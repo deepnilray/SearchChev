@@ -104,3 +104,10 @@ Not adopted (caution only): stratified bootstrap by order, extra injection tiles
 - [ ] R8 GATE (wording rule from Deepnil, 28 Nov 12:53): the paper states no "not checked / not done" items. So every count
       that depends on vetting (\nhitstovet, \nnAB, catalogue, new stars) is regenerated after the vet-o46 run, and nothing is
       released until A1 (rerun) and A4/A8 (vetting) are complete. Ofek 2020: catalogues checked are listed explicitly.
+
+- [x] A1-A3 sf-rerun complete (280/280, 28 Nov 21:18 IST). Same pipeline both groups, isolation vs all Gaia, shared-ZTF dedupe,
+      eclipse alias cut. det_clf: F 8,527, Q 2,709, C_all 75.9% (74.5-77.3); C_SC 76.9% (F_sc 8,299 / Q_sc 2,494).
+      Classifier-free: C_all 73.4% (71.9-74.7). Headline unchanged from the denominator run (77%). Files: paper/v2/sf_rerun_*.
+      NOTE: det_free SCoPe counts equal det_clf's in the summary; check sf_rerun_analysis.py before quoting det_free C_SC.
+- [ ] R1 (cont.) port b_analysis.py to the sf-rerun rows (bins, bootstrap, tables, figure) and regenerate numbers_b.tex.
+- [~] A4/A8 vet run launched 21:18 IST: run 46161771493, branch vet-o46, 2,763 hits.
