@@ -62,7 +62,11 @@ jobs:
           git clone -q --depth 1 --branch "$B" "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" res || exit 0
           LEFT=$(P="$P" python3 - <<'PY'
           import json, glob, os
-          want = set(map(str, json.load(open("eng/freeze/denominator_tiles.json"))))
+          if os.environ['P'] == 'vet':
+              import csv
+              want = {r['tile'] for r in csv.DictReader(open("eng/freeze/o46_tovet.csv"))}
+          else:
+              want = set(map(str, json.load(open("eng/freeze/denominator_tiles.json"))))
           done = set()
           for f in glob.glob(f"res/shard*/{os.environ['P']}_state.json"):
               done |= set(map(str, json.load(open(f))["done"]))
