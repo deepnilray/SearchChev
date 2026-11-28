@@ -111,3 +111,8 @@ Not adopted (caution only): stratified bootstrap by order, extra injection tiles
       NOTE: det_free SCoPe counts equal det_clf's in the summary; check sf_rerun_analysis.py before quoting det_free C_SC.
 - [ ] R1 (cont.) port b_analysis.py to the sf-rerun rows (bins, bootstrap, tables, figure) and regenerate numbers_b.tex.
 - [~] A4/A8 vet run launched 21:18 IST: run 46161771493, branch vet-o46, 2,763 hits.
+
+- [~] A4/A8 new-star pipeline (28 Nov 23:55 IST): 1,065 new A/B -> SCoPe (23/24 bundles): 888 known, 114 below threshold, 63 absent.
+      63 -> exhaustive_check (SIMBAD, ALeRCE, all-VizieR via idia, Gaia via ARI fallback): 12 known, 51 candidates
+      (freeze/newab_candidates_28nov.csv). NEXT (Sun): last SCoPe bundle; VSX 30"; SNAD; ZVAR (needs Deepnil logged in);
+      image + contamination + light-curve checks as for the 32; manual screen of keyword-flagged VizieR hits.

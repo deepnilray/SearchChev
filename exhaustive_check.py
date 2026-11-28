@@ -7,13 +7,16 @@ D = pd.read_csv(sys.argv[1]); D = D[D.tier.isin(["A", "B"])].reset_index(drop=Tr
 KEY = re.compile(r"variab|period|eclips|binar|rotat|pulsat|flare|light.?curve|RR ?Lyr|Cepheid|Scuti|W ?UMa|contact|"
                  r"spot|transient|AGN|quasar|YSO|young stell|dipper|ZTF|TESS|Kepler|K2|WISE.*var|NSVS|ASAS|CRTS|Catalina|"
                  r"ATLAS|OGLE|SuperWASP|WASP|HAT|KELT|PTF|ellipsoid|time.?serie|multi.?epoch", re.I)
-MIRRORS = ["https://vizier.cfa.harvard.edu", "https://vizier.idia.ac.za"]
+MIRRORS = ["https://vizier.idia.ac.za"]
 titles = json.load(open("runs/vizier_titles.json")) if __import__("os").path.exists("runs/vizier_titles.json") else {}
 
 def gaia(ids):
     import pyvo
-    s = pyvo.dal.TAPService("https://gea.esac.esa.int/tap-server/tap")
     il = ",".join(map(str, ids))
+    for url in ("https://gea.esac.esa.int/tap-server/tap", "https://gaia.ari.uni-heidelberg.de/tap"):
+        try:
+            s = pyvo.dal.TAPService(url); s.run_sync("select top 1 source_id from gaiadr3.gaia_source"); break
+        except Exception: continue
     a = s.run_sync(f"select source_id, phot_variable_flag from gaiadr3.gaia_source where source_id in ({il})").to_table().to_pandas()
     b = s.run_sync(f"select source_id from gaiadr3.vari_summary where source_id in ({il})").to_table().to_pandas()
     c = s.run_sync(f"select source_id, best_class_name from gaiadr3.vari_classifier_result where source_id in ({il})").to_table().to_pandas()
