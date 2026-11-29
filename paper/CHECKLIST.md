@@ -122,3 +122,5 @@ Not adopted (caution only): stratified bootstrap by order, extra injection tiles
       light curves: 5 NEW (4406356177610015872, 1728768836797975296, 3310649512897846656, 1810645237175398656,
       4342055599448045440 = detached EB, P=0.677 d), 2 uncertain (saturated neighbour), 2 weak, 1 blend. freeze/newstars_batch2_29nov.csv.
       ZVAR for the 5: needs Deepnil logged in. New total: 37.
+
+- [x] ZVAR batch 2 (29 Nov 11:55 IST, API cone 2", his login): 3 of 6 recovered (FAP<1e-3, factor 0.5/1/2 within 1%); totals 27 recovered, 11 by no other source. Release gate cleared.
