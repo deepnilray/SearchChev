@@ -1,0 +1,456 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\input{numbers.tex}
+\input{numbers_b.tex}
+\input{numbers_inj.tex}
+\title[Periodic variables Gaia DR3 did not report]{Periodic variables that Gaia DR3 did not report: \nnAB\ ZTF variables,
+\nnew\ of them new, and the completeness of the DR3 variability catalogue}
+\author[D. Ray]{Deepnil Ray,$^{1,2}$\thanks{E-mail: deepnilray\_ug2025@ashoka.edu.in}
+\\
+$^{1}$Ashoka University, Rajiv Gandhi Education City, Sonipat, Haryana 131029, India\\
+$^{2}$The NoRCEL Institute, United Kingdom}
+\date{Accepted XXX. Received YYY; in original form ZZZ}
+\pubyear{2026}
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+\begin{abstract}
+Gaia DR3 published variability results for 10.5 million of its 1.8 billion sources; a star without one may be
+constant or an unreported variable. I searched Zwicky Transient Facility (ZTF) DR23 light curves of
+\nscoredM\ million Gaia DR3 stars without a variability result ($13\le G\le18.5$, $|b|\ge15^\circ$, \narea\ deg$^2$)
+with a detector whose threshold was fixed, and whose performance was measured, on sky tiles sealed before the search.
+The search recovers \nnAB\ periodic variables that pass vetting requiring the same period in at least two separate
+light curves; \nknownany\ are listed in published variable-star catalogues, and the others are recovered independently. \nnewWord\ are listed as variable in no published catalogue and pass image, contamination and
+light-curve checks: they are new variable stars, among them four detached eclipsing binaries, one with a 25.4-d orbit.
+Running the same frozen detector on Gaia-flagged and Gaia-quiet stars in \nbNtiles\ random sky partitions, and counting
+variables confirmed by the ZTF SCoPe classifier on both sides, DR3 published a variability result for \nbCsc\ per cent
+(\nbCsclo--\nbCschi\ per cent) of the ZTF-detectable periodic variables. The fraction rises from \nbCsnlow\ per cent at
+a ZTF signal-to-noise ratio of 5--8 to \nbCsnhigh\ per cent above 20, is about 90 per cent below 0.5 d and about half
+at 1.6--160 d, and the period trend persists at fixed amplitude. The catalogue and a prediction of what Gaia DR4 will
+report for its stars were deposited before DR4.
+\end{abstract}
+\begin{keywords}
+stars: variables: general -- binaries: eclipsing -- surveys -- catalogues -- methods: data analysis
+\end{keywords}
+
+\section{Introduction}
+Gaia \citep{Gaia2016} DR3 \citep{Gaia2023} contains the largest homogeneous census of variable stars to date, built
+by a pipeline that reports only the sources it identified as variable \citep{Eyer2023,Rimoldini2023}. A star absent
+from the variability tables may be constant, or it may be a real variable that the pipeline missed because of Gaia's
+sparse, scanning-law-driven sampling, a small amplitude, or its brightness. \citet{Everall2022} describe a selection
+function for Gaia's variable samples as ``hugely valuable'' and note that building one requires knowing which sources
+Gaia would have classified as variable had they been variable. To my knowledge, the fraction of real periodic
+variables that DR3 left unflagged has not been measured as a function of period, amplitude and magnitude.
+
+A ground-based survey with dense, multi-year sampling can measure it directly. ZTF \citep{Bellm2019,Masci2019} has
+observed the northern sky every few nights since 2018. Large ZTF variable catalogues exist
+\citep{Chen2020,Ofek2020,Healy2024}, and their question is how many variables ZTF contains. The question here is
+narrower: of the periodic variables that one fixed ZTF detector finds, what fraction did Gaia DR3 flag, which kinds
+did it miss, and how many such variables are there among the stars it called quiet.
+
+Three design choices make the answer checkable. The detector and its threshold were frozen and validated on sealed
+data before the search (\S\ref{sec:val}). The same frozen detector was run, unchanged, on Gaia-flagged and Gaia-quiet
+stars in the same sky, so that the two counts share every selection effect of the ZTF side (\S\ref{sec:sf}). And the
+rules that decide what is claimed, the frozen catalogue and a prediction for Gaia DR4 were made public before DR4
+(\S\ref{sec:dr4}).
+
+\section{Data}
+\subsection{Targets}
+I selected Gaia DR3 sources with $13\le G\le18.5$, RUWE $<1.4$, no entry in \texttt{vari\_summary} and
+\texttt{phot\_variable\_flag} not equal to VARIABLE, at $|b|\ge15^\circ$ and $\delta\ge-25^\circ$. The sky was divided
+into the HEALPix partitions of the ZTF HATS archive (orders 4, 5 and 6; 13.4, 3.36 and 0.84 deg$^2$). At the
+catalogue freeze (27 November 2026, 03:45 UTC), \ntiles\ partitions (136, 2,646 and 14 of the three orders;
+\narea\ deg$^2$) had been searched. They contain \nquietM\ million such stars. Of these, \nscoredM\ million have an
+isolated, matched ZTF $r$-band light curve with at least 60 epochs and enough scatter to pass a pre-filter that keeps
+95 per cent of the known variables in the sealed validation set (interquartile range over median error), and were scored by
+the detector.
+
+\subsection{Light curves}
+ZTF DR23 PSF-photometry light curves were read from the IRSA HATS archive. Each Gaia star was matched to the ZTF object with
+the most epochs among those within $1.5''$, and stars with another target star within $3''$ were
+dropped. The detector runs on the star's $r$-band light curve. Vetting (\S\ref{sec:vet}) then uses every $g$, $r$ and $i$
+light curve of the star (different fields, CCD quadrants and filters), kept separate so that each can confirm the
+others independently.
+
+\section{Method}
+\subsection{Detector}
+For each light curve I compute shape features: the Lomb--Scargle \citep{Lomb1976,Scargle1982} period over 0.1--200 d,
+its power and false-alarm probability, the amplitude as the 5--95 per cent range of the magnitudes, amplitude over median
+photometric error, reduced $\chi^2$ about the mean, skewness, the von Neumann ratio, and the output of a box-fit
+eclipse channel for detached eclipsing binaries. A gradient-boosted decision-tree classifier maps the features to a
+score. A light curve passes the periodic channel if $\log_{10}{\rm FAP}\le-6$, the amplitude is at least five times the
+median error, and the period is not within 2 per cent of 0.5, 1 or 2 d, a lunar month or a year; the eclipse channel has its
+own box-fit criteria. A star is a search hit if its score is above the frozen threshold, at least one channel passes,
+and each half of the light curve, split in time, recovers the period independently (within 3 per cent, allowing factors 0.5
+and 2; for the eclipse channel, both halves must also show a significant dip). For eclipsing binaries and other variables with two similar minima, the Lomb--Scargle period can be half the
+true one.
+
+A separate short-period channel covers 20 min to 2.4 h, below the detector's 0.1-d floor. It is run on stars with
+reduced $\chi^2>2.5$ that are not already hits, and keeps a star when $\log_{10}{\rm FAP}<-10$, the semi-amplitude is
+at least three times the median error, the frequency is not within 0.02 d$^{-1}$ of a whole number of cycles per day
+or a harmonic of a longer significant period, and both halves of the light curve recover it. It contributed
+\nhitsshort\ hits and \nnABshort\ catalogue stars, and is not used in the selection function.
+
+\subsection{Sealed validation}\label{sec:val}
+Before any light curve was downloaded, a seeded manifest assigned every tile to training, validation or search. The
+classifier was trained on Gaia DR3 classified variables (positives) and Gaia-quiet stars (negatives) from training
+tiles only, with positives restricted to classes ZTF can see (eclipsing, RR Lyrae, Cepheid, long-period, RS CVn, young
+stellar and cataclysmic variables), and its threshold was set from out-of-fold scores on training data. Both were
+then frozen, and only then were the validation tiles opened, once. On \nnvalpos\ Gaia-classified variables and
+\nnvalneg\ Gaia-quiet stars in the validation tiles the classifier reached AUC \nauc\ (lower 95 per cent bound \nauclo),
+against \naucshuf\ for a shuffled-label control. The score threshold together with a passing channel recovers
+\nrulerecall\ per cent of the sealed Gaia variables (\nrecEcl\ per cent of \nnEcl\ eclipsing binaries, \nrecRR\ per cent of \nnRR\ RR Lyrae,
+\nrecRS\ per cent of \nnRS\ RS CVn stars, \nrecLPV\ per cent of \nnLPV\ long-period variables) and fires on \nrulefp\ of the
+\nnvalneg\ quiet stars (\nrulefpr\ per cent, upper 95 per cent bound \nrulefprhi\ per cent). That rate is an upper limit on false positives,
+because some of the ``negatives'' are unflagged variables of exactly the kind this search looks for; the season split,
+applied in the search, further reduces it.
+
+\subsection{Prior art at search time}
+Every search hit was checked within $5''$ against 17 published variable-star catalogues through VizieR (VSX,
+\citealt{Watson2006}; the ZTF catalogue of \citealt{Chen2020}, including its suspected variables, and the ZTF
+machine-learning catalogue of \citealt{Arevalo2026}; ASAS-SN; ATLAS; CRTS; WISE; TESS eclipsing-binary and period catalogues; and the Gaia
+DR3 classification, rotation and eclipsing-binary tables, with their VizieR identifiers listed in the code) and a
+published list of ZTF eclipsing white dwarfs. For the machine-learning catalogue of \citet{Arevalo2026}, which also
+classifies sources as non-variable, only entries with a variable-star class count as a match. A hit with a match was marked known and was not vetted further. Because a Gaia-quiet star has, by construction, no
+entry in the Gaia DR3 variability tables, a match there is a different source within $5''$; such hits are counted
+separately below.
+
+\subsection{Vetting rules}\label{sec:vet}
+A hit not matched at search time becomes a catalogue star only if (i) at least two of the star's separate ZTF light
+curves (the detection light curve and others from different fields, CCD quadrants or filters) each give the same period
+(within 1 per cent, factors 0.5, 1 or 2) with $\log_{10}{\rm FAP}<-3$, and no Gaia star brighter than $G+1$ lies between $1''$
+and $8''$; (ii) where at least two observing seasons can be tested (periods up to 60 d, seasons with at least 40 points
+spanning three cycles), the period is detected in at least half, and at least two, of them; (iii) neither the period nor twice it lies within 1 per cent of a sampling alias (1/3, 1/2, 1 and 2 d, half and one
+lunar month, half and one year); (iv) for periods above 1 d, the phases are evenly covered; and (v) no brighter Gaia
+star lies within $6''$, and none two magnitudes brighter within $12''$. A star failing any of these, or sharing its
+period with other stars in the same tile, is graded C and never claimed. The others are graded A (amplitude
+$\ge0.08$ mag with at least three agreeing light curves in both $g$ and $r$, or amplitude $\ge0.15$ mag with two) or B.
+For \nnseasonuntested\ catalogue stars, most with periods above 60 d, fewer than two seasons could be tested. Only
+grades A and B form the catalogue.
+
+\subsection{Registered decision rules}
+The rules that decide what is claimed were committed publicly on 24 November 2026, during the search and before the
+catalogue was frozen
+(see the repository history): when the catalogue freezes; that a catalogue star is known, and not claimed as new, if
+it appears in VSX within $5''$ (or within $30''$ with the same period), in any of 17 VizieR variable-star catalogues,
+in SIMBAD with a variable-star type, in ALeRCE \citep{SanchezSaez2021} with a periodic class at probability $\ge0.8$,
+or in the latest SCoPe release \citep{Healy2024} with variable probability $\ge0.8$ and either a class probability
+$\ge0.8$ or a matching period (factors 0.5, 1 or 2, within 1 per cent); and that every surviving star is inspected on sky
+images. A check that fails is retried, and a star it still cannot check is not claimed. Two refinements were made
+after registration and apply to every star: a match to the machine-learning catalogue of \citet{Arevalo2026} counts as
+known only when its class is a variable-star class, since that catalogue also classifies sources as non-variable; and
+vetting reads light curves from all three partition orders. The selection-function
+measurement of \S\ref{sec:sf} and its binning were registered in the same document.
+
+\subsection{Contamination checks}
+Every catalogue star that is listed as variable in no other catalogue was inspected on Pan-STARRS1 \citep{Chambers2016} $gri$
+images ($40''$ cutouts). Galaxies and blends within $3''$ were dropped. Two further conditions move a star to
+``uncertain'': a known variable within $30''$, whose light could leak into the ZTF photometry, or a ZTF magnitude more
+than 0.5 mag brighter than Gaia $G$ with no Gaia $G_{BP}-G_{RP}$, a sign of a blend that Gaia resolves. A saturated star or scattered light within $25''$ is recorded as a flag, and the
+light-curve inspection that follows decides. Finally every
+light curve was inspected by eye, and only those with a coherent shape well above the scatter in both bands are
+claimed.
+
+\subsection{Use of AI tools}
+The analysis code was developed, and the analysis and drafting of this manuscript were carried out, with the
+assistance of an AI system (Claude, Anthropic). The author designed and directed the work, checked every number
+against the data files and code, and takes full responsibility for the content. Every number in the text is generated
+by a script from the archived data (Data availability).
+
+\section{What fraction of periodic variables did Gaia DR3 publish?}\label{sec:sf}
+\subsection{Design}
+Gaia DR3 publishes a variability result only for the sources its pipeline identified as variable, and \citet{Eyer2023}
+estimate that far more sources were potentially variable than the 10.5 million that were published. The quantity
+measured here is therefore the fraction of ZTF-detectable periodic variables for which DR3 \emph{published} a
+variability result; a star without one may still have been seen to vary by Gaia.
+
+In \nbNtiles\ partitions drawn at random with a fixed seed (listed in the archive), I ran the frozen detector,
+unchanged, on two groups of Gaia DR3 stars: those Gaia flagged (an entry in \texttt{vari\_summary} or
+\texttt{phot\_variable\_flag} = VARIABLE) and those it did not. Both groups pass through one pipeline with the same
+magnitude range and RUWE cut, the same $1\farcs5$ cross-match to ZTF, the same isolation test against every Gaia DR3
+source of any magnitude in the partition within $3''$, the same rejection of ZTF objects matched to more than one target, the same
+pre-filter, score threshold, channels, alias cuts and independent-halves test. The fraction
+\begin{equation}
+C = \frac{N_{\rm flagged}}{N_{\rm flagged}+N_{\rm quiet}},
+\end{equation}
+where both counts are detections by the frozen detector, compares DR3 with the variables this ZTF detector finds. It
+carries no information about variables too faint, too low in amplitude or too long in period for ZTF.
+In total the detector finds \nbNF\ variables among flagged stars and \nbNQ\ among quiet ones.
+
+\subsection{What counts as a real detection}
+A spurious detection among quiet stars would bias $C$ low, so $N_{\rm quiet}$ is counted three ways. The first counts
+every detection. The second counts a quiet detection only if it has independent support, either a published
+catalogue entry within $5''$ or a pass through the vetting of \S\ref{sec:vet}, and so treats every vetting failure
+as spurious. The third is symmetric and is the headline: SCoPe \citep{Healy2024} classifies ZTF light curves keyed by
+Gaia source identifier, so counting only SCoPe-confirmed variables (probability $\ge0.8$) on both sides removes false
+detections from the two groups by one rule. SCoPe confirms more of the flagged detections than of the quiet ones,
+which are fainter in amplitude, so if anything this count removes more real quiet variables and biases $C$ upward. Inside SCoPe's coverage it confirms \nbpurQ\ per cent of the quiet detections
+(\nbNQsc\ of \nbNQin), rising from \nbpurQlow\ per cent at ZTF S/N 5--8 to \nbpurQhigh\ per cent at S/N $\ge20$, and \nbpurF\ per cent of the
+flagged ones.
+
+\subsection{Result}
+Counting SCoPe-confirmed variables on both sides, DR3 published a variability result for \nbCsc\ per cent of the ZTF-detected
+periodic variables (95 per cent interval \nbCsclo--\nbCschi\ per cent, from 2{,}000 bootstrap resamples over partitions). Counting
+every detection gives \nbCall\ per cent (\nbCalllo--\nbCallhi\ per cent) and counting supported detections gives \nbCsup\ per cent
+(\nbCsuplo--\nbCsuphi\ per cent). Nearly one ZTF-detectable periodic variable in four in this footprint and magnitude range therefore
+has no published DR3 variability result.
+
+The missing fraction depends strongly on how clearly ZTF sees the signal and on period (Table~\ref{tab:sf},
+Figure~\ref{fig:sf}). $C$ rises from \nbCsnlow\ per cent at ZTF S/N 5--8 to \nbCsnhigh\ per cent at S/N $\ge20$. It is about 90 per cent for
+periods below 0.5 d and about half for periods between 1.6 and 160 d. The period trend survives at fixed amplitude: for
+amplitudes of 0.05--0.1 mag, $C$ in the five period bins of Table~\ref{tab:pa} is \nbPAlowseq\ per cent. The dependence on $G$
+is weak. Gaia's own classes tell the same story from the other side: the detector recovers \nbrecECL\ per cent of the stars
+DR3 classifies as eclipsing binaries and \nbrecRR\ per cent of its RR Lyrae stars, but only \nbrecRS\ per cent of its RS CVn stars and
+\nbrecSOLARLIKE\ per cent of its solar-like variables (Table~\ref{tab:class}); these rates are among flagged stars that pass the pre-filter. The variables DR3 left unpublished are mainly low-amplitude stars at multi-day periods, the regime of
+starspot modulation on cool dwarfs, which is what most catalogue stars are (\S\ref{sec:pop}).
+
+\subsection{Injection test}
+If the detector found variability more easily in quiet stars than in flagged ones, $C$ would be biased low. I injected
+\niN\ sinusoidal and eclipse signals into the light curves of flagged and quiet stars that the detector had not already
+flagged, and ran the frozen pipeline on them. After reweighting the quiet stars to the $G$ distribution of the flagged
+ones, sinusoids of semi-amplitude $\ge0.02$ mag are recovered at \nihiF\ per cent in flagged and \nihiQ\ per cent in quiet stars. At
+0.01--0.02 mag the rates are \nilowF\ per cent and \nilowQ\ per cent (\nilowNF\ and \nilowNQ\ injections), so there is no evidence that the detector finds quiet variables more easily than flagged ones. The classifier-gated and classifier-free
+detectors recover the same fraction of sinusoids (\niclf\ per cent and \nifree\ per cent). Narrow eclipses are recovered in only
+\niecl\ per cent of injections, so $C$ applies to variables with sinusoid-like light curves and says little about detached
+eclipsing binaries.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.98\textwidth]{fig_sf.pdf}
+\caption{Fraction $C$ of ZTF-detected periodic variables for which Gaia DR3 published a variability result, against
+ZTF S/N, period, amplitude and $G$, in \nbNtiles\ random partitions. Points: SCoPe-confirmed variables on both sides
+(headline), with 95 per cent bootstrap intervals over partitions. Lines: every detection (solid) and supported detections
+(dashed). Bins with fewer than 30 stars are omitted.\label{fig:sf}}
+\end{figure*}
+
+\input{m_table_sn.tex}
+\input{m_table_pa.tex}
+\input{m_table_class.tex}
+
+\section{The catalogue}
+\subsection{From detections to catalogue}
+Table~\ref{tab:res} follows every detection at the freeze. The detector found \nhits\ Gaia-quiet stars with a
+confirmed periodic signal (\nhitsmain\ in the main channels and \nhitsshort\ in the short-period channel). Of these,
+\nhitsknown\ were matched to a published catalogue at search time: \nhitsknownext\ to catalogues other than Gaia's own
+(VSX \nextVSX, ATLAS \nextATLAS, \citealt{Chen2020} \nextChen, ASAS-SN \nextASASSN, with overlaps), \nhitsknowngaianb\
+only to a Gaia DR3 variable within $5''$, and \nhitsknownother\ only to catalogues without periods or types. The
+matched stars are reported in the archive but not claimed individually, because a $5''$ match does not prove that the
+catalogued variable and the Gaia source are the same star. The remaining \nhitstovet\ hits were vetted, and \nnAB\
+(\nnA\ grade A, \nnB\ grade B) form the catalogue analysed below. Their periods run from \nPmin\ d to \nPmax\ d (median
+\nPmed\ d) and their median $r$-band amplitude is \nampmed\ mag (Figure~\ref{fig:pamp}).
+
+\begin{table*}
+\centering
+\caption{From detections to catalogue: search frozen 27 November 2026, 03:45 UTC; vetting and prior-art checks complete on 29 November 2026.\label{tab:res}}
+\begin{tabular}{lr}
+\hline
+Quantity & Value \\
+\hline
+Partitions searched ($|b|\ge15^\circ$) & \ntiles\ (\narea\ deg$^2$) \\
+Gaia-DR3-quiet stars, $13\le G\le18.5$ & \nquiet \\
+\quad scored by the detector & \nscored \\
+Confirmed periodic signals & \nhits \\
+\quad matched to a published catalogue within $5''$ & \nhitsknown \\
+\qquad to a non-Gaia catalogue & \nhitsknownext \\
+\qquad only to a neighbouring Gaia DR3 variable & \nhitsknowngaianb \\
+\quad vetted & \nhitstovet \\
+\qquad passing vetting (A, B, C) & \npass \\
+\qquad \textbf{catalogue (grade A or B)} & \textbf{\nnAB} \\
+\quad in SCoPe as variable, matching class or period & \nscopeknown\ (\nscopeknownpct\ per cent) \\
+\quad in SCoPe below its variable threshold & \nscopebelow\ (\nscopebelowpct\ per cent) \\
+\quad absent from SCoPe & \nscopeabsent\ (\nscopeabsentpct\ per cent) \\
+\quad not in SCoPe's sky coverage & \nscopenofield \\
+\quad known in any catalogue (registered rules) & \nknownany \\
+\quad not known, in SCoPe below threshold or with another class or period & \nnotknownnoimg \\
+\quad in no catalogue & \nnocat \\
+\qquad dropped (blend) & \ndrop \\
+\qquad uncertain (possible blend or contamination) & \nuncertain \\
+\qquad light curve too weak to claim & \nweak \\
+\qquad \textbf{new variable stars} & \textbf{\nnew} \\
+\hline
+\end{tabular}
+\begin{flushleft}\footnotesize SCoPe percentages are of the \nscopein\ catalogue stars inside SCoPe's coverage. The \nnotknownnoimg\
+stars not known under the registered rules but present in SCoPe are reported as variables independently recovered
+here, with a vetted period.
+\end{flushleft}
+\end{table*}
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.82\textwidth]{fig_sky.pdf}
+\caption{Sky positions (Galactic coordinates, Mollweide projection) of the \nnAB\ catalogue stars. Grey: already
+classified as variable by another catalogue; blue: in no catalogue as a confirmed variable; orange stars: the \nnew\
+new variables. The searched partitions lie at $|b|\ge15^\circ$ and $\delta\ge-25^\circ$.\label{fig:sky}}
+\end{figure*}
+
+\subsection{An external check: SCoPe}
+SCoPe \citep{Healy2024} classifies ZTF light curves with its own features and models, trained on a manually constructed set of light curves drawn from existing catalogues, independently of this work. Of the \nscopein\ catalogue stars inside its coverage, it lists \nscopeknown\ (\nscopeknownpct\ per cent) as variable
+with a matching class or period. A detector that found noise or artefacts would not agree with an independent
+classifier at this rate. A further \nscopebelow\ (\nscopebelowpct\ per cent) are in SCoPe but below its own variable threshold,
+or with a different period and class; for these the present work supplies a vetted period confirmed in independent
+light curves and across seasons.
+
+\subsection{New variable stars}
+\nnocat\ catalogue stars are listed as variable in no catalogue. After the image, contamination and light-curve checks,
+\nnew\ are claimed as new (Table~\ref{tab:new}, Figure~\ref{fig:lc}). None is listed as variable in VSX, any VizieR
+catalogue, SIMBAD, ALeRCE, SNAD or the ZTF Variability Archive \citep[ZVAR;][]{Graham2026}, whose automated
+periodograms recover the period of \nzvarrec\ of them; the other \nzvarnone\ are recovered by no other source. One
+(346276760375634816) is in SCoPe below its variable threshold, which the registered rules do not count as known. Two
+lie in young-star membership lists \citep{Kerr2021,Kerr2023}, and one in a list of H$\alpha$ accretion
+measurements \citep{Delfini2025}; none of these lists variability. They include four detached eclipsing binaries:
+Gaia DR3 4342055599448045440 ($P=0.677$ d, eclipses 0.6 mag deep in $g$ and $r$), 1198491283713804928 ($P=1.890$ d),
+1052374297278903936 ($P=3.024$ d) and 346276760375634816, whose 25.4-d orbit with narrow eclipses makes it a good target
+for radial-velocity follow-up. Two are contact binaries with periods
+of 0.248 and 0.290 d. The others are periodic variables at 0.23 to 22 d with amplitudes of 0.06--0.32 mag; their types
+are not assigned here, and for these the true period may be twice the ZTF period. A further \nweak\ stars passed every
+catalogue and image check but have light curves too weak to claim; they are listed in the archive as candidates. Here
+``new'' means not listed as a variable in any published catalogue; the ZVAR periodograms, which are not a
+classification, are reported alongside.
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.95\textwidth]{fig_lc.png}
+\caption{Six of the new variables: ZTF $g$ (green, upper panels) and $r$ (red, lower panels) light curves folded at
+the ZTF period (left of each pair) and twice it (right). From top left: the 25.4-d eclipsing binary
+346276760375634816; the eclipsing binaries 1052374297278903936 and 1198491283713804928; the 22-d variable
+321766687685841536; the 0.34-d variable 220985864201130880; and the 0.248-d contact binary 4230919197495489024.\label{fig:lc}}
+\end{figure*}
+
+\subsection{What kind of stars they are}\label{sec:pop}
+Of the \nncmd\ catalogue stars with parallax over error above 5, \nredfrac\ per cent have $G_{BP}-G_{RP}>1.8$ and the median
+absolute magnitude is $M_G=\nMGmed$: almost all lie on the main sequence, and most are K and M dwarfs
+(Figure~\ref{fig:cmd}). Among these, the stars no catalogue had classified are redder (median $G_{BP}-G_{RP}=\nbprpunk$
+against \nbprpknown\ for the known ones). Across the whole catalogue they also have smaller amplitudes (median
+\nampunk\ against \nampknown\ mag) and longer periods (median \nPunk\ against \nPknown\ d).
+
+For \nnpairs\ catalogue stars paired with a quiet control star of matching
+position, brightness and colour, the median paired difference in the number of Gaia DR3 $G$-band observations
+(\texttt{phot\_g\_n\_obs}) is $\nnobsdiff$, and a Wilcoxon signed-rank test finds no difference ($p=\nnobsp$;
+Figure~\ref{fig:nobs}). The total number of Gaia observations therefore does not separate them from quiet stars; the
+timing of those observations is not tested here.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{fig_pamp.pdf}
+\caption{Period and amplitude of the \nnAB\ catalogue stars (colours as in Figure~\ref{fig:sky}).\label{fig:pamp}}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{fig_cmd.pdf}
+\caption{Gaia colour--absolute magnitude diagram of catalogue stars with parallax over error above 5 (colours as in
+Figure~\ref{fig:sky}). Almost all are main-sequence stars, most of them K and M dwarfs.\label{fig:cmd}}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{fig_nobs.pdf}
+\caption{Number of Gaia DR3 $G$-band observations for \nnpairs\ catalogue stars and their matched quiet control stars.
+The distributions are indistinguishable (Wilcoxon $p=\nnobsp$).\label{fig:nobs}}
+\end{figure}
+
+\section{Prediction for Gaia DR4}\label{sec:dr4}
+The following was fixed, and deposited with its files, scoring script and SHA-256 hashes, on 27 November 2026, before
+DR4 appears. Stars are matched through DR4's \texttt{dr3\_neighbourhood} table, with a $1''$ position match as a reported
+fallback.
+
+The prediction concerns the \npredcand\ catalogue stars of the deposited version~1 catalogue. A seeded 20 per cent of them
+were paired with control stars, each chosen at random among Gaia-quiet stars within $0.5^\circ$ of its catalogue star
+with $|\Delta G|<0.25$ and $|\Delta(G_{BP}-G_{RP})|<0.15$; the Gaia archive returned controls for \nncontrol\ of the
+\npredsampled\ sampled stars. Because these pairs are fainter than the rest of the sample, every comparison with
+controls is made pair by pair. An amendment fixing the tests below was deposited on 29 November 2026, also before DR4.
+
+\textbf{P1.} Within the matched pairs, DR4 flags the catalogue star as VARIABLE more often than its control (McNemar
+test, one-sided, $\alpha=0.001$). The fraction over all catalogue stars, and the POSSIBLE and NON\_VARIABLE fractions, are
+reported separately.
+
+\textbf{P2.} DR4 $G$-band light curves show the ZTF period (factor 0.5, 1 or 2, within 1 per cent) with false-alarm probability
+$<10^{-3}$ more often for catalogue stars than for their controls tested at the paired star's period (matched pairs,
+McNemar test, $\alpha=0.001$; periodogram implementation fixed in the amendment).
+
+\textbf{P3.} Among catalogue stars, the DR4 VARIABLE fraction rises with amplitude and falls for faint stars and for
+periods beyond about 10 d, measured in bins fixed in advance (8 in $\log P$ over 0.05--500 d, 5 in amplitude, 1-mag bins
+in $G$ from 12 to 19, Wilson intervals; Cochran--Armitage trend tests at $\alpha=0.01$ with the stated signs).
+
+No target fraction is set, and the outcome will be reported whatever it is. DR4 also allows the measurement of
+\S\ref{sec:sf} to be repeated with DR4 flags, giving the change in the flagged fraction between releases.
+
+\section{Discussion}
+The measurement of \S\ref{sec:sf} needs no model of Gaia's pipeline: it compares two groups of stars that a frozen
+detector found in the same sky with the same light curves. The same design applies to any pair of surveys, and to
+DR4 as soon as it is released. Its result is concrete. At $13\le G\le18.5$ and high latitude, DR3 flagged most short-period,
+large-amplitude variables but only about half of the low-amplitude variables with periods of days to months, which in this
+sample are mostly spotted K and M dwarfs. Studies that use the DR3 variability tables as a census of such stars, for
+example of rotation or activity in the solar neighbourhood, should allow for this.
+
+Two effects can bias $C$ upward, so the missed fractions quoted here are more likely to be too small than too large.
+The detector was trained with Gaia-classified variables as positives and Gaia-quiet stars, which include unflagged
+variables, as negatives, so it may detect variables that resemble Gaia's flagged ones more efficiently than those
+Gaia missed. SCoPe confirmation, as noted in \S\ref{sec:sf}, also removes real low-amplitude variables more often on the quiet side.
+Isolation and de-duplication, by contrast, are applied identically to both groups (\S\ref{sec:sf}).
+
+Several further limitations should be stated plainly. $C$ is the flagged fraction among variables this detector finds, so
+it does not include variables ZTF cannot detect, and it is measured only within $13\le G\le18.5$, RUWE $<1.4$, isolated
+stars, $|b|\ge15^\circ$ and $\delta\ge-25^\circ$. The supported count of Gaia-quiet detections treats every vetting failure
+as spurious and every $5''$ catalogue match as the same star; the SCoPe-only count avoids both assumptions but is
+limited to SCoPe's coverage and threshold. Periods are Lomb--Scargle periods, so eclipsing and ellipsoidal binaries
+appear at half their orbital period. The amplitude includes photometric noise and so overestimates the true amplitude
+of the faintest stars. Crowded low-latitude fields, where blending is worse, are not included.
+
+The search continues on further partitions, and the DR4 test and a DR4 version of the selection function will follow
+the release.
+
+\section*{Data Availability}
+The frozen catalogue, the new-variable list, the DR4 prediction with its control list and scoring script, the image and
+light-curve checks, and a code snapshot are archived on Zenodo (\href{https://doi.org/10.5281/zenodo.24579691}{doi:10.5281/zenodo.24579691},
+published 27 November 2026). The selection-function inputs (search detections, detections among Gaia-flagged stars,
+partition list and SCoPe lookups) and the script that generates every number in this paper are in the repository,
+\url{https://github.com/deepnilray/SearchChev}.
+
+\section*{Acknowledgements}
+I thank Prof. T. R. Seshadri (Ashoka University) for reviewing this project and for his advice on its method.
+This work used data from the Zwicky Transient Facility, obtained through the NASA/IPAC Infrared Science Archive, and
+data from the ESA mission Gaia, processed by the Gaia Data Processing and Analysis Consortium. It made use of the
+ZTF SCoPe classifications, the ALeRCE broker, the AAVSO VSX catalogue, the SIMBAD and VizieR services of CDS, the
+Pan-STARRS1 image archive, and the Gaia mirror of the Leibniz Institute for Astrophysics Potsdam. The use of AI tools
+is described in the Method section.
+
+
+\section*{Conflicts of interest}
+The author declares no conflicts of interest.
+
+\begin{thebibliography}{}
+\bibitem[Ar\'evalo et al.(2026)]{Arevalo2026} Ar\'evalo, et al. 2026, A\&A, 705, A247
+\bibitem[Bellm et al.(2019)]{Bellm2019} Bellm, E. C., et al. 2019, PASP, 131, 018002
+\bibitem[Chambers et al.(2016)]{Chambers2016} Chambers, K. C., et al. 2016, arXiv:1612.05560
+\bibitem[Chen et al.(2020)]{Chen2020} Chen, X., et al. 2020, ApJS, 249, 18
+\bibitem[Everall \& Boubert(2022)]{Everall2022} Everall, A., \& Boubert, D. 2022, MNRAS, 509, 6205
+\bibitem[Eyer et al.(2023)]{Eyer2023} Eyer, L., et al. 2023, A\&A, 674, A13
+\bibitem[Gaia Collaboration et al.(2016)]{Gaia2016} Gaia Collaboration, Prusti, T., et al. 2016, A\&A, 595, A1
+\bibitem[Gaia Collaboration et al.(2023)]{Gaia2023} Gaia Collaboration, Vallenari, A., et al. 2023, A\&A, 674, A1
+\bibitem[Ray(2026)]{Ray2026zenodo} Ray, D. 2026, SearchChev catalogue v1, Zenodo, doi:10.5281/zenodo.24579691
+\bibitem[Kerr et al.(2021)]{Kerr2021} Kerr, R., et al. 2021, ApJ, 917, 23
+\bibitem[Kerr et al.(2023)]{Kerr2023} Kerr, R., et al. 2023, ApJ, 954, 134
+\bibitem[Graham et al.(2026)]{Graham2026} Graham, M. J., Whitebook, S., Drake, A. J., Prince, T., Culino, T., et al. 2026, arXiv:2611.16166
+\bibitem[Delfini et al.(2025)]{Delfini2025} Delfini, et al. 2025, A\&A, 699, A145
+\bibitem[Healy et al.(2024)]{Healy2024} Healy, B. F., et al. 2024, ApJS, 272, 14
+\bibitem[Lomb(1976)]{Lomb1976} Lomb, N. R. 1976, Ap\&SS, 39, 447
+\bibitem[Masci et al.(2019)]{Masci2019} Masci, F. J., et al. 2019, PASP, 131, 018003
+\bibitem[Ofek et al.(2020)]{Ofek2020} Ofek, E. O., et al. 2020, MNRAS, 499, 5782
+\bibitem[Rimoldini et al.(2023)]{Rimoldini2023} Rimoldini, L., et al. 2023, A\&A, 674, A14
+\bibitem[S\'anchez-S\'aez et al.(2021)]{SanchezSaez2021} S\'anchez-S\'aez, P., et al. 2021, AJ, 161, 141
+\bibitem[Scargle(1982)]{Scargle1982} Scargle, J. D. 1982, ApJ, 263, 835
+\bibitem[Watson et al.(2006)]{Watson2006} Watson, C. L., Henden, A. A., \& Price, A. 2006, SASS, 25, 47
+\end{thebibliography}
+
+\appendix
+\section{The new variable stars}
+\input{m_newtable.tex}
+
+\bsp
+\label{lastpage}
+\end{document}
