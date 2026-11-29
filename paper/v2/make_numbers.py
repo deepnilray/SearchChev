@@ -81,6 +81,47 @@ put('notknownnoimg', fmt(int((~known_any).sum() - len(img))))
 put('Pmed', f"{c.P.median():.1f}"); put('ampmed', f"{c.amp.median():.2f}")
 put('Pmin', f"{c.P.min():.3f}"); put('Pminmain', f"{c[c.channel != 'short'].P.min():.2f}"); put('Pmax', f"{c.P.max():.0f}")
 
+# ---- v2: second vetting batch (29 Nov): order-4/6 partitions + Arevalo non-variable-only matches ---------------
+nb = pd.read_csv(f'{R}/freeze/newab_28nov.csv'); nsc = pd.read_csv(f'{R}/freeze/newab_scope_28nov.csv')[['source_id', 'scope']]
+nex = pd.read_csv(f'{R}/freeze/newab_exhaustive_28nov.csv'); b2 = pd.read_csv(f'{R}/freeze/newstars_batch2_29nov.csv')
+av = pd.read_csv(f'{R}/freeze/arevalo_classes.csv'); arev_nonvar = set(av[~av.any_variable_class.astype(bool)].source_id)
+kn2 = kn[~kn.source_id.isin(arev_nonvar)]; gnb2, ext2 = split(kn2)
+put('hitsknown', fmt(len(kn2))); put('hitsknownext', fmt(int(ext2.sum()))); put('hitsknowngaianb', fmt(int(gnb2.sum())))
+put('hitsknownother', fmt(int(len(kn2) - ext2.sum() - gnb2.sum()))); put('hitstovet', fmt(len(H) - len(kn2)))
+cnt = Counter()
+for x in kn2[ext2].prior_art.fillna('').str.split(';'): cnt.update(set(x) - gaia - weak - {''})
+put('extVSX', fmt(cnt['VSX'])); put('extATLAS', fmt(cnt['ATLAS_Heinze2018'])); put('extChen', fmt(cnt['ZTF_Chen2020'])); put('extASASSN', fmt(cnt['ASASSN']))
+h = H.set_index('source_id')
+nb = nb.merge(nsc, on='source_id', how='left')
+nb['P'] = nb.period_refined.fillna(nb.period); nb['amp'] = nb.source_id.map(h.amp).astype(float); nb['bp_rp'] = nb.source_id.map(h.bp_rp)
+nb['channel'] = nb.source_id.map(h.channel)
+flagged = set(nex.source_id) - set(pd.read_csv(f'{R}/freeze/newab_candidates_28nov.csv').source_id)
+nb['scope_status'] = nb.scope.map({'KNOWN': 'KNOWN', 'PRESENT_LOW': 'PRESENT_LOW', 'ABSENT': 'ABSENT'})
+nb['known_nonscope'] = nb.source_id.isin(flagged)
+c = pd.concat([c, nb[['source_id', 'P', 'amp', 'bp_rp', 'G', 'auto_grade', 'channel', 'scope_status', 'known_nonscope', 'seasons_tested']]], ignore_index=True)
+c.to_csv(f'{R}/freeze/catalogue_v2_core.csv', index=False)
+put('nAB', fmt(len(c))); put('nA', fmt(int((c.auto_grade == 'A').sum()))); put('nB', fmt(int((c.auto_grade == 'B').sum())))
+put('nABshort', str(int((c.channel == 'short').sum()))); put('nABecl', str(int((c.channel == 'eclipse').sum())))
+put('vetpassfrac', f"{100*len(c)/(len(H) - len(kn2)):.0f}"); put('missedlo', fmt(int(ext2.sum() + len(c))))
+ss = c.scope_status.value_counts(); inside = len(c) - ss.get('NO_SCOPE_FIELD', 0)
+put('scopein', fmt(inside)); put('scopeknown', fmt(ss['KNOWN'])); put('scopeknownpct', f"{100*ss['KNOWN']/inside:.1f}")
+below = ss.get('SCOPE_CANDIDATE', 0) + ss.get('KNOWN_PERIOD_MATCH_LOWVNV', 0) + ss['PRESENT_LOW']
+put('scopebelow', fmt(below)); put('scopebelowpct', f"{100*below/inside:.1f}")
+put('scopeabsent', fmt(ss['ABSENT'])); put('scopeabsentpct', f"{100*ss['ABSENT']/inside:.1f}")
+known_any = (c.scope_status == 'KNOWN') | c.known_nonscope.fillna(False).astype(bool)
+put('knownany', fmt(int(known_any.sum()))); put('nseasonuntested', fmt(int((c.seasons_tested < 2).sum())))
+v = b2.verdict.fillna('')
+n_new = len(nv) + int(v.str.startswith('NEW').sum())
+V2 = pd.read_csv(f'{R}/freeze/vet2_rows.csv'); g2 = V2.auto_grade.value_counts()
+put('pass', fmt(sum(meta['grades'].values()) + int(g2.get('A', 0) + g2.get('B', 0) + g2.get('C', 0)))); put('gradeC', fmt(meta['grades']['C'] + int(g2.get('C', 0))))
+put('nocat', str(len(img) + len(b2))); put('drop', str(int((img.image_verdict == 'DROP').sum() + v.str.startswith('DROP').sum())))
+put('uncertain', str(int((img.image_verdict == 'UNCERTAIN').sum() + v.str.startswith('UNCERTAIN').sum())))
+put('weak', str(len(lowamp) + int(v.str.startswith('WEAK').sum()))); put('new', str(n_new))
+put('newbatchtwo', str(int(v.str.startswith('NEW').sum())))
+put('notknownnoimg', fmt(int((~known_any).sum() - len(img) - len(b2))))
+put('Pmed', f"{c.P.median():.1f}"); put('ampmed', f"{c.amp.median():.2f}")
+put('Pmin', f"{c.P.min():.3f}"); put('Pminmain', f"{c[c.channel != 'short'].P.min():.2f}"); put('Pmax', f"{c.P.max():.0f}")
+
 # ---- population ----------------------------------------------------------------------------------------------
 g = pd.read_csv('gaia_params.csv'); cg = c.merge(g[['source_id', 'parallax', 'parallax_over_error', 'phot_g_n_obs']], on='source_id', how='left')
 m = cg.parallax_over_error > 5; MG = cg.G + 5*np.log10(cg.parallax/100.)
@@ -192,3 +233,16 @@ with open('numbers.tex', 'w') as fh:
 json.dump(N, open('numbers.json', 'w'), indent=1)
 print(json.dumps(N, indent=0))
 print(T.round(3).to_string())
+
+# ---- ZVAR recovery for the new stars (all must be checked; '??' marks a gap that blocks release) -------------
+import os
+zz = [pd.read_csv(f) for f in (f'{R}/freeze/zvar_check_28nov.csv', f'{R}/freeze/zvar_check_batch2.csv') if os.path.exists(f)]
+Z = pd.concat(zz).drop_duplicates('source_id') if zz else pd.DataFrame(columns=['source_id', 'zvar_match'])
+newids = set(nv.source_id) | set(b2[b2.verdict.fillna('').str.startswith('NEW')].source_id)
+if newids <= set(Z.source_id):
+    zm = Z[Z.source_id.isin(newids)].zvar_match.astype(str).str.upper().isin(['Y', 'YES', 'TRUE'])
+    put('zvarrec', str(int(zm.sum()))); put('zvarnone', str(int((~zm).sum())))
+else:
+    put('zvarrec', '??'); put('zvarnone', '??')
+with open('numbers.tex', 'w') as fh:
+    for k, v in sorted(N.items()): fh.write(f"\\newcommand{{\\n{k}}}{{{v}}}\n")

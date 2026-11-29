@@ -1,10 +1,11 @@
 import pandas as pd,numpy as np,matplotlib
 matplotlib.use('Agg');import matplotlib.pyplot as plt
 plt.rcParams.update({'font.size':8,'axes.linewidth':0.6,'xtick.major.width':0.6,'ytick.major.width':0.6,'savefig.dpi':300,'font.family':'serif','pdf.fonttype':42,'ps.fonttype':42})
-c=pd.read_csv('/home/claude/searchchev/zenodo_v1/catalogue_v1.csv',low_memory=False)
+c=pd.read_csv('/home/claude/searchchev/freeze/catalogue_v2_core.csv',low_memory=False)
 g=pd.read_csv('gaia_params.csv');n=pd.read_csv('/home/claude/searchchev/zenodo_v1/new_variables_v1.csv')
 c=c.merge(g[['source_id','parallax','parallax_over_error','phot_g_n_obs','l','b']],on='source_id',how='left')
-known=(c.scope_status=='KNOWN')|c.known_nonscope
+known=(c.scope_status=='KNOWN')|c.known_nonscope.fillna(False).astype(bool)
+b2=pd.read_csv('/home/claude/searchchev/freeze/newstars_batch2_29nov.csv');n=pd.concat([n[['source_id']],b2[b2.verdict.fillna('').str.startswith('NEW')][['source_id']]])
 new=c.source_id.isin(n.source_id); other=~known&~new
 GREY,BLUE,ORG='#b5b5b5','#257de0','#f47230'
 def layers(ax,x,y,s=2):

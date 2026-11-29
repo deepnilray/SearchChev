@@ -27,10 +27,10 @@ ways of counting). The fraction rises from \nbCsnlow\% at ZTF S/N 5--8 to \nbCsn
 below 0.5 d and about half at periods of 1.6--160 d, and the period trend persists at fixed amplitude. Over the whole
 search the detector found \nhitsmain\ periodic signals among Gaia-quiet stars; \nhitsknownext\ lie within $5''$ of a
 published variable star, and \nnAB\ others pass vetting that requires the period in at least two separate light
-curves. Thirty-two are listed as variable in no published catalogue checked (VSX, all of VizieR, SIMBAD, ALeRCE, SCoPe,
+curves. \nnew\ are listed as variable in no published catalogue checked (VSX, all of VizieR, SIMBAD, ALeRCE, SCoPe,
 SNAD and ZVAR) and pass image, contamination and light-curve checks; they are new variable stars found by this search,
-including three detached eclipsing binaries, one with a 25.4-d orbit. ZVAR's automated periodograms recover 24 of
-their periods; the other 8 are recovered by no other source. The catalogue and a prediction of what Gaia DR4
+including four detached eclipsing binaries, one with a 25.4-d orbit. ZVAR's automated periodograms recover \nzvarrec\
+of their periods; the other \nzvarnone\ are recovered by no other source. The catalogue and a prediction of what Gaia DR4
 (2 December 2026) will report for these stars were deposited publicly before DR4.
 \end{abstract}
 
@@ -139,7 +139,10 @@ it appears in VSX within $5''$ (or within $30''$ with the same period), in any o
 in SIMBAD with a variable-star type, in ALeRCE \citep{SanchezSaez2021} with a periodic class at probability $\ge0.8$,
 or in the latest SCoPe release \citep{Healy2024} with variable probability $\ge0.8$ and either a class probability
 $\ge0.8$ or a matching period (factors 0.5, 1 or 2, within 1\%); and that every surviving star is inspected on sky
-images. A check that fails is retried, and a star it still cannot check is not claimed. The selection-function
+images. A check that fails is retried, and a star it still cannot check is not claimed. Two refinements were made
+after registration and apply to every star: a match to the machine-learning catalogue of \citet{Arevalo2026} counts as
+known only when its class is a variable-star class, since that catalogue also classifies sources as non-variable; and
+vetting reads light curves from all three partition orders. The selection-function
 measurement of \S\ref{sec:sf} and its binning were registered in the same document.
 
 \subsection{Contamination checks}
@@ -289,13 +292,14 @@ light curves and across seasons.
 \nnocat\ catalogue stars are listed as variable in no catalogue. After the image, contamination and light-curve checks,
 \nnew\ are claimed as new (Table~\ref{tab:new}, Figure~\ref{fig:lc}). None is listed as variable in VSX, any VizieR
 catalogue, SIMBAD, ALeRCE, SNAD or the ZTF Variability Archive \citep[ZVAR;][]{Graham2026}, whose automated
-periodograms recover the period of 24 of them; the other 8 are recovered by no other source. One
+periodograms recover the period of \nzvarrec\ of them; the other \nzvarnone\ are recovered by no other source. One
 (346276760375634816) is in SCoPe below its variable threshold, which the registered rules do not count as known. Two
 lie in young-star membership lists \citep{Kerr2021,Kerr2023}, and one in a list of H$\alpha$ accretion
-measurements \citep{Delfini2025}; none of these lists variability. They include three detached eclipsing binaries:
-Gaia DR3 1198491283713804928 ($P=1.890$ d), 1052374297278903936 ($P=3.024$ d) and 346276760375634816, whose 25.4-d
-orbit with narrow eclipses makes it a good target for radial-velocity follow-up. Two are contact binaries with periods
-of 0.248 and 0.290 d. The others are periodic variables at 0.24 to 22 d with amplitudes of 0.06--0.32 mag; their types
+measurements \citep{Delfini2025}; none of these lists variability. They include four detached eclipsing binaries:
+Gaia DR3 4342055599448045440 ($P=0.677$ d, eclipses 0.6 mag deep in $g$ and $r$), 1198491283713804928 ($P=1.890$ d),
+1052374297278903936 ($P=3.024$ d) and 346276760375634816, whose 25.4-d orbit with narrow eclipses makes it a good target
+for radial-velocity follow-up. Two are contact binaries with periods
+of 0.248 and 0.290 d. The others are periodic variables at 0.23 to 22 d with amplitudes of 0.06--0.32 mag; their types
 are not assigned here, and for these the true period may be twice the ZTF period. A further \nweak\ stars passed every
 catalogue and image check but have light curves too weak to claim; they are listed in the archive as candidates.
 

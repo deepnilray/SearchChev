@@ -7,7 +7,15 @@ both sides). Intervals: 2.5-97.5 percentiles of a bootstrap over partitions (2,0
 import json, glob
 import numpy as np, pandas as pd
 SF = '/home/claude/sf'
-F = pd.read_pickle(f'{SF}/F.pkl'); Q = pd.read_pickle(f'{SF}/Q.pkl')
+import os
+if os.environ.get('SFRERUN'):            # sf-rerun rows (A1-A3): one pipeline for both groups, frozen classifier gate (det_clf)
+    R = pd.concat([pd.read_csv(f) for f in glob.glob(os.environ['SFRERUN'] + '/shard*/sf_rows.csv')], ignore_index=True)
+    R = R[R.det_clf.astype(bool)].drop_duplicates(['group', 'source_id'])
+    conf = pd.read_pickle(f'{SF}/Q.pkl').set_index('source_id').conf
+    F = R[R.group == 'flagged'].copy(); Q = R[R.group == 'quiet'].copy()
+    Q['conf'] = Q.source_id.map(conf).fillna(False).astype(bool)
+else:
+    F = pd.read_pickle(f'{SF}/F.pkl'); Q = pd.read_pickle(f'{SF}/Q.pkl')
 for d in (F, Q):
     d['tile'] = d.tile.astype(str)
     for c in ('amp', 'period', 'amp_over_err', 'G', 'score'): d[c] = d[c].astype(float)
