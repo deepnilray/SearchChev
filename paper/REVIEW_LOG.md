@@ -22,3 +22,13 @@ Fixed:
 Not changed: C_sup's 22 stars without a search-time record count as unsupported (conservative, ~0.1 pt); narrow-eclipse
 limitation already stated in the injection subsection.
 Open (release gate): ZVAR check of the 6 batch-2 new stars (macros print ?? until done).
+
+## Round 3 (29 Nov, final error-only audit of the MNRAS version)
+Verified by the auditor: every Table 4 sum, all 38 Table A1 rows against the source files, ZVAR 27/11, headline fractions,
+abstract vs body, every method constant against the code, MNRAS format (236-word abstract, approved keywords, short title).
+Fixed:
+1. Table A1 period of 144104918810873600 restored to 0.48126 d (period_refined, used in every data product; round 2 item 1
+   had wrongly replaced it with the detection-stage LS period 0.24063 d).
+2. Bibliography alphabetical; initials added (Arévalo P., Delfini L.); Zenodo deposit cited in Data Availability.
+Checked and kept: "Two lie in young-star membership lists" is correct (3212111109018082688 in Kerr 2021 and 2023;
+batch-2 star 3283394612510067840 in Kerr 2021, checked 29 Nov via VizieR; neither list gives variability).
