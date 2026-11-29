@@ -124,3 +124,5 @@ Not adopted (caution only): stratified bootstrap by order, extra injection tiles
       ZVAR for the 5: needs Deepnil logged in. New total: 37.
 
 - [x] ZVAR batch 2 (29 Nov 11:55 IST, API cone 2", his login): 3 of 6 recovered (FAP<1e-3, factor 0.5/1/2 within 1%); totals 27 recovered, 11 by no other source. Release gate cleared.
+
+- [x] DR4 engine rehearsal on DR3 (28-29 Nov): stage A 424 ranges, gate failed as expected; stage C 2,962 ranges; 3,386 ranges, 11.33 M stars, ~2.6 job-minutes per range at 10 parallel, 0 failed jobs. DR3 light curves exist only for flagged variables, so 0 unflagged dips/impacts/steps; anomaly follow-up 300 checked, 0 with independent support. White-dwarf search (uc.yml) launched 29 Nov 20:55 IST.
