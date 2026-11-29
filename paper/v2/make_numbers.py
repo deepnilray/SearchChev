@@ -134,6 +134,7 @@ k = k.merge(g[['source_id', 'phot_g_n_obs']].rename(columns={'source_id': 'contr
      .merge(g[['source_id', 'phot_g_n_obs']].rename(columns={'source_id': 'paired_candidate', 'phot_g_n_obs': 'nk'}), on='paired_candidate')
 put('npairs', str(len(k))); put('nobsdiff', f"{np.median(k.nk - k.nc):.0f}"); put('nobsp', f"{wilcoxon(k.nk, k.nc).pvalue:.2f}")
 put('ncontrol', str(len(pd.read_csv(f'{R}/dr4_prediction/control_list.csv'))))
+_pc = pd.read_csv(f'{R}/dr4_prediction/prediction_candidates.csv'); put('predcand', fmt(len(_pc))); put('predsampled', fmt(len(_pc.sample(frac=0.2, random_state=20261127))))
 
 # ---- selection function (denominator) ------------------------------------------------------------------------
 F = pd.read_pickle(f'{SF}/F.pkl'); Q = pd.read_pickle(f'{SF}/Q.pkl')

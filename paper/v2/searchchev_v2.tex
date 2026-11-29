@@ -31,7 +31,7 @@ curves. \nnew\ are listed as variable in no published catalogue checked (VSX, al
 SNAD and ZVAR) and pass image, contamination and light-curve checks; they are new variable stars found by this search,
 including four detached eclipsing binaries, one with a 25.4-d orbit. ZVAR's automated periodograms recover \nzvarrec\
 of their periods; the other \nzvarnone\ are recovered by no other source. The catalogue and a prediction of what Gaia DR4
-(2 December 2026) will report for these stars were deposited publicly before DR4.
+(2 December 2026) will report for its stars were deposited publicly before DR4 \citep{Ray2026zenodo}.
 \end{abstract}
 
 \keywords{Variable stars (1761) --- Sky surveys (1464) --- Astronomy data analysis (1858) --- Eclipsing binary stars (444)}
@@ -149,7 +149,8 @@ measurement of \S\ref{sec:sf} and its binning were registered in the same docume
 Every catalogue star that is listed as variable in no other catalogue was inspected on Pan-STARRS1 \citep{Chambers2016} $gri$
 images ($40''$ cutouts). Galaxies and blends within $3''$ were dropped. Two further conditions move a star to
 ``uncertain'': a known variable within $30''$, whose light could leak into the ZTF photometry, or a ZTF magnitude more
-than 0.5 mag brighter than Gaia $G$ with no Gaia $G_{BP}-G_{RP}$, a sign of a blend that Gaia resolves. Finally every
+than 0.5 mag brighter than Gaia $G$ with no Gaia $G_{BP}-G_{RP}$, a sign of a blend that Gaia resolves. A saturated star or scattered light within $25''$ is recorded as a flag, and the
+light-curve inspection that follows decides. Finally every
 light curve was inspected by eye, and only those with a coherent shape well above the scatter in both bands are
 claimed.
 
@@ -160,7 +161,6 @@ against the data files and code, and takes full responsibility for the content. 
 by a script from the archived data (Data availability).
 
 \section{What fraction of periodic variables did Gaia DR3 publish?}\label{sec:sf}
-% Numbers: denominator run (280 partitions). Regenerated from the sf-rerun (CHECKLIST A1-A3) before release.
 \subsection{Design}
 Gaia DR3 publishes a variability result only for the sources its pipeline identified as variable, and \citet{Eyer2023}
 estimate that far more sources were potentially variable than the 10.5 million that were published. The quantity
@@ -171,7 +171,7 @@ In \nbNtiles\ partitions drawn at random with a fixed seed (listed in the archiv
 unchanged, on two groups of Gaia DR3 stars: those Gaia flagged (an entry in \texttt{vari\_summary} or
 \texttt{phot\_variable\_flag} = VARIABLE) and those it did not. Both groups pass through one pipeline with the same
 magnitude range and RUWE cut, the same $1\farcs5$ cross-match to ZTF, the same isolation test against every Gaia DR3
-source of any magnitude within $3''$, the same rejection of ZTF objects matched to more than one target, the same
+source of any magnitude in the partition within $3''$, the same rejection of ZTF objects matched to more than one target, the same
 pre-filter, score threshold, channels, alias cuts and independent-halves test. The fraction
 \begin{equation}
 C = \frac{N_{\rm flagged}}{N_{\rm flagged}+N_{\rm quiet}},
@@ -243,7 +243,7 @@ catalogued variable and the Gaia source are the same star. The remaining \nhitst
 \nPmed\ d) and their median $r$-band amplitude is \nampmed\ mag (Figure~\ref{fig:pamp}).
 
 \begin{deluxetable}{lc}
-\tablecaption{From detections to catalogue, at the freeze (27 November 2026, 03:45 UTC).\label{tab:res}}
+\tablecaption{From detections to catalogue: search frozen 27 November 2026, 03:45 UTC; vetting and prior-art checks complete on 29 November 2026.\label{tab:res}}
 \tablehead{\colhead{Quantity} & \colhead{Value}}
 \startdata
 Partitions searched ($|b|\ge15^\circ$) & \ntiles\ (\narea\ deg$^2$) \\
@@ -260,7 +260,7 @@ Confirmed periodic signals & \nhits \\
 \quad in SCoPe below its variable threshold & \nscopebelow\ (\nscopebelowpct\%) \\
 \quad absent from SCoPe & \nscopeabsent\ (\nscopeabsentpct\%) \\
 \quad not in SCoPe's sky coverage & \nscopenofield \\
-\quad known in any catalogue (pre-registered rules) & \nknownany \\
+\quad known in any catalogue (registered rules) & \nknownany \\
 \quad not known, in SCoPe below threshold or with another class or period & \nnotknownnoimg \\
 \quad in no catalogue & \nnocat \\
 \qquad dropped (blend) & \ndrop \\
@@ -282,7 +282,7 @@ new variables. The searched partitions lie at $|b|\ge15^\circ$ and $\delta\ge-25
 \end{figure*}
 
 \subsection{An external check: SCoPe}
-SCoPe \citep{Healy2024} classifies ZTF light curves with its own features and models, independently of this work. Of the \nscopein\ catalogue stars inside its coverage, it lists \nscopeknown\ (\nscopeknownpct\%) as variable
+SCoPe \citep{Healy2024} classifies ZTF light curves with its own features and models, trained on a manually constructed set of light curves drawn from existing catalogues, independently of this work. Of the \nscopein\ catalogue stars inside its coverage, it lists \nscopeknown\ (\nscopeknownpct\%) as variable
 with a matching class or period. A detector that found noise or artefacts would not agree with an independent
 classifier at this rate. A further \nscopebelow\ (\nscopebelowpct\%) are in SCoPe but below its own variable threshold,
 or with a different period and class; for these the present work supplies a vetted period confirmed in independent
@@ -301,7 +301,9 @@ Gaia DR3 4342055599448045440 ($P=0.677$ d, eclipses 0.6 mag deep in $g$ and $r$)
 for radial-velocity follow-up. Two are contact binaries with periods
 of 0.248 and 0.290 d. The others are periodic variables at 0.23 to 22 d with amplitudes of 0.06--0.32 mag; their types
 are not assigned here, and for these the true period may be twice the ZTF period. A further \nweak\ stars passed every
-catalogue and image check but have light curves too weak to claim; they are listed in the archive as candidates.
+catalogue and image check but have light curves too weak to claim; they are listed in the archive as candidates. Here
+``new'' means not listed as a variable in any published catalogue; the ZVAR periodograms, which are not a
+classification, are reported alongside.
 
 \begin{figure*}
 \centering
@@ -350,16 +352,23 @@ The following was fixed, and deposited with its files, scoring script and SHA-25
 DR4 appears. Stars are matched through DR4's \texttt{dr3\_neighbourhood} table, with a $1''$ position match as a reported
 fallback.
 
-\textbf{P1.} DR4 flags a larger fraction of the \nnAB\ catalogue stars as VARIABLE than of \nncontrol\ control stars,
-each chosen at random among Gaia-quiet stars within $0.5^\circ$ of a catalogue star with $|\Delta G|<0.25$ and
-$|\Delta(G_{BP}-G_{RP})|<0.15$, at $z>3.3$. The POSSIBLE and NON\_VARIABLE fractions are reported separately.
+The prediction concerns the \npredcand\ catalogue stars of the deposited version~1 catalogue. A seeded 20\% of them
+were paired with control stars, each chosen at random among Gaia-quiet stars within $0.5^\circ$ of its catalogue star
+with $|\Delta G|<0.25$ and $|\Delta(G_{BP}-G_{RP})|<0.15$; the Gaia archive returned controls for \nncontrol\ of the
+\npredsampled\ sampled stars. Because these pairs are fainter than the rest of the sample, every comparison with
+controls is made pair by pair. An amendment fixing the tests below was deposited on 29 November 2026, also before DR4.
+
+\textbf{P1.} Within the matched pairs, DR4 flags the catalogue star as VARIABLE more often than its control (McNemar
+test, one-sided, $\alpha=0.001$). The fraction over all catalogue stars, and the POSSIBLE and NON\_VARIABLE fractions, are
+reported separately.
 
 \textbf{P2.} DR4 $G$-band light curves show the ZTF period (factor 0.5, 1 or 2, within 1\%) with false-alarm probability
-$<10^{-3}$ more often for catalogue stars than for controls tested at their paired star's period.
+$<10^{-3}$ more often for catalogue stars than for their controls tested at the paired star's period (matched pairs,
+McNemar test, $\alpha=0.001$; periodogram implementation fixed in the amendment).
 
 \textbf{P3.} Among catalogue stars, the DR4 VARIABLE fraction rises with amplitude and falls for faint stars and for
 periods beyond about 10 d, measured in bins fixed in advance (8 in $\log P$ over 0.05--500 d, 5 in amplitude, 1-mag bins
-in $G$ from 12 to 19, Wilson intervals).
+in $G$ from 12 to 19, Wilson intervals; Cochran--Armitage trend tests at $\alpha=0.01$ with the stated signs).
 
 No target fraction is set, and the outcome will be reported whatever it is. DR4 also allows the measurement of
 \S\ref{sec:sf} to be repeated with DR4 flags, giving the change in the flagged fraction between releases.
@@ -417,6 +426,7 @@ The author declares no conflicts of interest.
 \bibitem[Eyer et al.(2023)]{Eyer2023} Eyer, L., et al. 2023, A\&A, 674, A13
 \bibitem[Gaia Collaboration et al.(2016)]{Gaia2016} Gaia Collaboration, Prusti, T., et al. 2016, A\&A, 595, A1
 \bibitem[Gaia Collaboration et al.(2023)]{Gaia2023} Gaia Collaboration, Vallenari, A., et al. 2023, A\&A, 674, A1
+\bibitem[Ray(2026)]{Ray2026zenodo} Ray, D. 2026, SearchChev catalogue v1, Zenodo, doi:10.5281/zenodo.24579691
 \bibitem[Kerr et al.(2021)]{Kerr2021} Kerr, R., et al. 2021, ApJ, 917, 23
 \bibitem[Kerr et al.(2023)]{Kerr2023} Kerr, R., et al. 2023, ApJ, 954, 134
 \bibitem[Graham et al.(2026)]{Graham2026} Graham, M. J., Whitebook, S., Drake, A. J., Prince, T., Culino, T., et al. 2026, arXiv:2611.16166

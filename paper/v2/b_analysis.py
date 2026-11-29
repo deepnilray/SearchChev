@@ -114,7 +114,7 @@ for (plo, phi), g in PA.groupby(['plo', 'phi']):
     cells = ['--' if pd.isna(r.C_sc) else f"{100 * r.C_sc:.0f} ({100 * r.C_all:.0f})" for r in g.itertuples()]
     L.append(f"{plo:g}--{phi:g} & " + " & ".join(cells) + r" \\")
 L += [r"\enddata", r"\end{deluxetable}"]; open('table_pa.tex', 'w').write("\n".join(L) + "\n")
-L = [r"\begin{deluxetable}{lrr}", r"\tablecaption{Detection rate of the frozen detector among Gaia-flagged stars that pass the pre-filter, by Gaia DR3 class (classes with at least 300 stars).\label{tab:class}}",
+L = [r"\begin{deluxetable}{lrr}", r"\tablecaption{Detection rate of the frozen detector among Gaia-flagged stars that pass the pre-filter, by Gaia DR3 class (classes with at least 300 stars), from the run of the frozen detector on the same 280 partitions that preceded the matched rerun of Section~\\ref{sec:sf}.\label{tab:class}}",
      r"\tablehead{\colhead{Gaia DR3 class} & \colhead{Stars} & \colhead{Detected (\%)}}", r"\startdata"]
 for k, r in cls[cls.n >= 300].iterrows():
     L.append(f"{k.replace('_', ' ').replace('|', '/')} & {int(r.n):,} & {100 * r.recall:.1f} \\\\")
