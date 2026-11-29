@@ -116,3 +116,9 @@ Not adopted (caution only): stratified bootstrap by order, extra injection tiles
       63 -> exhaustive_check (SIMBAD, ALeRCE, all-VizieR via idia, Gaia via ARI fallback): 12 known, 51 candidates
       (freeze/newab_candidates_28nov.csv). NEXT (Sun): last SCoPe bundle; VSX 30"; SNAD; ZVAR (needs Deepnil logged in);
       image + contamination + light-curve checks as for the 32; manual screen of keyword-flagged VizieR hits.
+
+- [x] Batch 2 new stars (29 Nov 09:55 IST): all 24 SCoPe bundles -> of 1,065: 930 known, 117 below threshold, 18 absent; 13 pass
+      catalogue screen (SIMBAD/ALeRCE/VizieR); VSX live 30" and SNAD clean for all 13; contamination rule removes 3; images +
+      light curves: 5 NEW (4406356177610015872, 1728768836797975296, 3310649512897846656, 1810645237175398656,
+      4342055599448045440 = detached EB, P=0.677 d), 2 uncertain (saturated neighbour), 2 weak, 1 blend. freeze/newstars_batch2_29nov.csv.
+      ZVAR for the 5: needs Deepnil logged in. New total: 37.
