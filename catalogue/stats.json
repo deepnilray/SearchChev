@@ -1,0 +1,17 @@
+{
+ "ranges": 3386,
+ "stars": 11328395,
+ "by_phase": {
+  "search": 2962,
+  "train": 279,
+  "validation": 145
+ },
+ "dips": 19649,
+ "dips_unflagged": 0,
+ "impact": 1289,
+ "impact_unflagged": 0,
+ "step": 269,
+ "step_unflagged": 0,
+ "anomaly": 33860,
+ "missed": 0
+}
