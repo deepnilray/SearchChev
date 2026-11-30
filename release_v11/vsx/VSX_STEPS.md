@@ -11,8 +11,8 @@ Submission needs a logged-in AAVSO account at https://vsx.aavso.org. Use **Submi
 | ra_j2000_hms, dec_j2000_dms (or ra_deg, dec_deg) | Coordinates, J2000 |
 | variability_type | Variability type: EA or EW where the paper assigns it (6 stars); VAR for the other 32 |
 | period_d | Period (days); for EA/EW this is the orbital period given in the paper's table |
-| epoch_hjd | Epoch: blank (not computed) |
-| max_mag, min_mag, mag_band | Max/min magnitude and band "r (ZTF)": filled only for the 32 stars with a ZTF mean magnitude (mean -/+ amp_r/2); blank for the 6 batch-2 stars |
+| epoch_hjd | Epoch (HJD): time of minimum for EA/EW (phase-binned ZTF r light curve), time of maximum for VAR |
+| max_mag, min_mag, mag_band | Max/min magnitude and band "r (ZTF)": from each star's ZTF r light curve: max = 5th percentile; min = 95th percentile (VAR) or faintest phase-binned median (EA/EW); see mag_note column |
 | reference | Reference / source: Ray 2026, Zenodo doi:10.5281/zenodo.24579691 |
 | amplitude_r_mag | Remarks (amplitude, 5-95 per cent r range) |
 
