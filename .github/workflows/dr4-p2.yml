@@ -3,12 +3,15 @@ name: dr4-p2
 # once it serves data, fetches the 550 pairs, runs the frozen periodogram (dr4_lc_periods.py, unchanged) and writes the
 # McNemar result to the new branch dr4-p2. Probing stops once that branch holds a result.
 on:
-  schedule: [{cron: "17 */3 * * *"}]
+  schedule: [{cron: "17 */3 * * *"}]     # active only once this file is also on the default branch
   workflow_dispatch:
+  push:
+    branches: [dr4-engine]
+    paths: [".github/workflows/dr4-p2.yml", "dr4_prediction/p2_github.py", "dr4_prediction/P2_PROBE"]
 jobs:
   p2:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 355
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
@@ -27,8 +30,12 @@ jobs:
         id: probe
         working-directory: dr4_prediction
         run: |
-          python p2_github.py probe | tee probe.txt
-          if grep -q '^OK' probe.txt; then echo "up=1" >> "$GITHUB_OUTPUT"; fi
+          # within one run: probe every 20 minutes for up to 5 hours
+          for i in $(seq 1 15); do
+            python p2_github.py probe | tee probe.txt
+            if grep -q '^OK' probe.txt; then echo "up=1" >> "$GITHUB_OUTPUT"; break; fi
+            sleep 1200
+          done
       - name: Fetch, run frozen periodogram, score
         if: steps.probe.outputs.up == '1'
         working-directory: dr4_prediction
