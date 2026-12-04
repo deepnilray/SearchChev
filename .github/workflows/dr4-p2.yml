@@ -1,0 +1,45 @@
+name: dr4-p2
+# Registered DR4 test P2 (dr4_prediction/AMENDMENT_29NOV.md). Probes the Gaia DR4 epoch-photometry service every 3 hours;
+# once it serves data, fetches the 550 pairs, runs the frozen periodogram (dr4_lc_periods.py, unchanged) and writes the
+# McNemar result to the new branch dr4-p2. Probing stops once that branch holds a result.
+on:
+  schedule: [{cron: "17 */3 * * *"}]
+  workflow_dispatch:
+jobs:
+  p2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - name: Skip if already scored
+        id: done
+        run: |
+          if git ls-remote --exit-code origin dr4-p2 >/dev/null; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.done.outputs.skip != '1'
+        with: {python-version: "3.12"}
+      - if: steps.done.outputs.skip != '1'
+        run: pip install -q numpy pandas scipy astropy requests
+      - name: Probe the DR4 epoch-photometry service
+        if: steps.done.outputs.skip != '1'
+        id: probe
+        working-directory: dr4_prediction
+        run: |
+          python p2_github.py probe | tee probe.txt
+          if grep -q '^OK' probe.txt; then echo "up=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Fetch, run frozen periodogram, score
+        if: steps.probe.outputs.up == '1'
+        working-directory: dr4_prediction
+        run: python p2_github.py run
+      - name: Publish to branch dr4-p2
+        if: steps.probe.outputs.up == '1'
+        run: |
+          rm -f dr4_prediction/p2_epochs.csv
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          git checkout -q -b dr4-p2
+          git add dr4_prediction/p2_*
+          git commit -qm "P2 scored on GitHub Actions with the frozen dr4_lc_periods.py"
+          git push -q origin dr4-p2
