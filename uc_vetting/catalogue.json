@@ -1,0 +1,4102 @@
+[
+ {
+  "source_id": 3859020040917830400,
+  "phot_g_mean_mag": 18.775902,
+  "bp_rp": 0.06385994,
+  "parallax": 5.121961919068633,
+  "parallax_over_error": 17.877382,
+  "ruwe": 0.9055605,
+  "pmra": -11.022396436561367,
+  "pmdec": 41.69926343677242,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3859020040917830400",
+   "Pwd": " 0.995908",
+   "TeffH": " 11210.16",
+   "loggH": " 8.292854",
+   "TeffHe": " 10955.74"
+  },
+  "simbad": [
+   {
+    "main_id": "SDSS J103533.02+055158.4",
+    "otype": "CV*",
+    "sp_type": "DA",
+    "sep": "0.69"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "SDSS J103533.03+055158.4",
+    "AUID": "000-BFT-550",
+    "RA2000": "158.88762",
+    "Declination2000": "5.86622",
+    "VariabilityType": "UG+E",
+    "Period": "0.0570067",
+    "Epoch": "2453799.481",
+    "MaxMag": "15.5 B",
+    "MinMag": "19.1 B",
+    "SpectralType": "DA + em",
+    "Category": "Variable",
+    "OID": "166625",
+    "Constellation": "Sex"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF19aaafjxl",
+    "ndet": 37,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.68
+     ],
+     [
+      "lc_classifier_top",
+      "Stochastic",
+      0.51
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.48
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.54
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.57
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.59
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIIn",
+      0.21
+     ],
+     [
+      "lc_classifier_periodic",
+      "RRL",
+      0.23
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.7
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.49
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.69
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "RRLab",
+      0.28
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.36
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.35
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.46
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.24
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.28
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.57
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.24
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.96
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.98
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.85
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.38
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.47
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.73
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "II/356",
+   "II/370",
+   "II/378",
+   "IX/59",
+   "IX/63",
+   "IX/65",
+   "IX/68",
+   "IX/69",
+   "J/MNRAS/373/687",
+   "V/123",
+   "V/139",
+   "V/158",
+   "V/162",
+   "VII/292"
+  ],
+  "vanroestel": {
+   "ztfname": "ZTFJ1035+0551",
+   "ra": "158.887558",
+   "dec": "5.866485",
+   "period": "0.0570066699157887"
+  },
+  "dr4": [
+   {
+    "dr4_id": "3859020040917830400",
+    "angular_distance": "0.1594119",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "18.77818"
+   }
+  ]
+ },
+ {
+  "source_id": 5739571574550633600,
+  "phot_g_mean_mag": 19.850094,
+  "bp_rp": 0.28001213,
+  "parallax": 2.0388601866423213,
+  "parallax_over_error": 5.4416633,
+  "ruwe": 1.0289787,
+  "pmra": 0.043072494249208,
+  "pmdec": 1.6349380757919598,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "5739571574550633600",
+   "Pwd": " 0.804365",
+   "TeffH": "  9063.46",
+   "loggH": " 7.196330",
+   "TeffHe": "  8992.52"
+  },
+  "simbad": [
+   {
+    "main_id": "ASASSN -15eu",
+    "otype": "CV*",
+    "sp_type": NaN,
+    "sep": "0.63"
+   },
+   {
+    "main_id": "GALEX J092001.0-110302",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.03"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "ASASSN-15eu",
+    "AUID": "000-BLP-637",
+    "RA2000": "140.00421",
+    "Declination2000": "-11.05069",
+    "VariabilityType": "UG",
+    "MaxMag": "13.8 V",
+    "MinMag": "20.3 V",
+    "Discoverer": "ASAS-SN",
+    "Category": "Variable",
+    "OID": "400308",
+    "Constellation": "Hya"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF21aahymnz",
+    "ndet": 11,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "bogus",
+      0.41
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "II/267",
+   "II/366",
+   "J/A+A/644/A69",
+   "J/A+A/668/A99",
+   "J/A+A/674/A22",
+   "J/A+A/705/A247",
+   "J/ApJ/664/53",
+   "J/ApJ/910/120",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/503/3975",
+   "J/MNRAS/508/3877",
+   "VII/285",
+   "VII/298"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "5739571574550633600",
+    "angular_distance": "0.3064949",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "19.874475"
+   }
+  ]
+ },
+ {
+  "source_id": 2529337507976700928,
+  "phot_g_mean_mag": 16.79269,
+  "bp_rp": -0.33738327,
+  "parallax": 12.580513954342782,
+  "parallax_over_error": 146.13406,
+  "ruwe": 1.1872691,
+  "pmra": -23.648568061428257,
+  "pmdec": -18.258395581911927,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "2529337507976700928",
+   "Pwd": " 0.999152",
+   "TeffH": " 24332.45",
+   "loggH": " 9.035621",
+   "TeffHe": " 27569.45"
+  },
+  "simbad": [
+   {
+    "main_id": "PHL   855",
+    "otype": "WD*",
+    "sp_type": "DA",
+    "sep": "0.48"
+   }
+  ],
+  "vsx": [],
+  "alerce": [
+   {
+    "oid": "ZTF18abtmfyz",
+    "ndet": 3,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "AGN",
+      0.51
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.48
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/327",
+   "I/331",
+   "I/346",
+   "II/313",
+   "II/374",
+   "V/139",
+   "V/160",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "2529337507976700928",
+    "angular_distance": "0.016593153",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.81944"
+   }
+  ]
+ },
+ {
+  "source_id": 3302538209462061696,
+  "phot_g_mean_mag": 17.067139,
+  "bp_rp": -0.41623878,
+  "parallax": 7.035039505020032,
+  "parallax_over_error": 78.19884,
+  "ruwe": 1.0228682,
+  "pmra": 26.02113386688961,
+  "pmdec": -25.452220428980453,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3302538209462061696",
+   "Pwd": " 0.999631",
+   "TeffH": " 34058.40",
+   "loggH": " 8.861318",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "1RXS J035315.5+095700",
+    "otype": "WD*",
+    "sp_type": "DA",
+    "sep": "0.58"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 3302538209462061696",
+    "RA2000": "58.31547",
+    "Declination2000": "9.94272",
+    "ProperMotionRA": "26.0210",
+    "ProperMotionDec": "-25.4520",
+    "VariabilityType": "WD",
+    "MaxMag": "16.85 G",
+    "MinMag": "17.16 G",
+    "SpectralType": "O",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "2932680",
+    "Constellation": "Tau"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF21aaijeuo",
+    "ndet": 3,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "VS",
+      0.5
+     ]
+    ]
+   },
+   {
+    "oid": "ZTF19aadbgan",
+    "ndet": 53,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_transient",
+      "SNIa",
+      0.32
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.42
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Periodic",
+      0.51
+     ],
+     [
+      "lc_classifier_periodic",
+      "DSCT",
+      0.56
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.88
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.4
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.87
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.32
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIIn",
+      0.28
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.47
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.55
+     ],
+     [
+      "lc_classifier",
+      "DSCT",
+      0.49
+     ],
+     [
+      "lc_classifier",
+      "DSCT",
+      0.14
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.21
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.18
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "EA",
+      0.38
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "EB/EW",
+      0.42
+     ]
+    ]
+   },
+   {
+    "oid": "ZTF19acjlqqq",
+    "ndet": 10,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "VS",
+      0.63
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.5
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "I/358",
+   "V/139",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3302538209462061696",
+    "angular_distance": "0.15313396",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.088024"
+   }
+  ]
+ },
+ {
+  "source_id": 641464292054953600,
+  "phot_g_mean_mag": 20.214325,
+  "bp_rp": -0.03540802,
+  "parallax": 1.9064258785836647,
+  "parallax_over_error": 2.2624848,
+  "ruwe": 0.99076855,
+  "pmra": -19.48883587855208,
+  "pmdec": 12.183102747195967,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 641464292054953600",
+   "Pwd": " 0.989868",
+   "TeffH": " 13142.58",
+   "loggH": " 7.973902",
+   "TeffHe": " 12983.53"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 641464292054953600",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.37"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia21fgn",
+    "AUID": "000-BPF-571",
+    "RA2000": "146.78679",
+    "Declination2000": "23.53106",
+    "VariabilityType": "UG/IBWD:",
+    "MaxMag": "14.2 g",
+    "MinMag": "20.6 g",
+    "Discoverer": "Gaia",
+    "Category": "Variable",
+    "OID": "2225354",
+    "Constellation": "Leo"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF21acohmer",
+    "ndet": 95,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_top",
+      "Transient",
+      0.77
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.49
+     ],
+     [
+      "lc_classifier",
+      "SLSN",
+      0.31
+     ],
+     [
+      "lc_classifier",
+      "SLSN",
+      0.28
+     ],
+     [
+      "lc_classifier_periodic",
+      "RRL",
+      0.4
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.76
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.4
+     ],
+     [
+      "stamp_classifier",
+      "asteroid",
+      0.27
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.4
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.46
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "V/139",
+   "V/158",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "641464292054953600",
+    "angular_distance": "0.49358535",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "20.245472"
+   }
+  ]
+ },
+ {
+  "source_id": 591295333120740224,
+  "phot_g_mean_mag": 20.12536,
+  "bp_rp": 0.3045559,
+  "parallax": 2.697899141387218,
+  "parallax_over_error": 4.574863,
+  "ruwe": 0.9793441,
+  "pmra": -55.342578008019984,
+  "pmdec": 12.617166919874244,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 591295333120740224",
+   "Pwd": " 0.932445",
+   "TeffH": "  8430.50",
+   "loggH": " 7.613960",
+   "TeffHe": "  8400.17"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 591295333120740224",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.91"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "V/139",
+   "VII/285"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "591295333120740224",
+    "angular_distance": "0.10357591",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "20.142319"
+   }
+  ]
+ },
+ {
+  "source_id": 498913610243369728,
+  "phot_g_mean_mag": 16.470608,
+  "bp_rp": -0.03847313,
+  "parallax": 2.462698422819001,
+  "parallax_over_error": 48.7958,
+  "ruwe": 1.0281575,
+  "pmra": 5.068127713751566,
+  "pmdec": 0.0219910907986775,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 498913610243369728",
+   "Pwd": " 0.902643",
+   "TeffH": " 15084.87",
+   "loggH": " 5.988917",
+   "TeffHe": " 15716.25"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J051348.7+721752",
+    "otype": "WD*",
+    "sp_type": "DA",
+    "sep": "0.08"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 498913610243369728",
+    "RA2000": "78.45294",
+    "Declination2000": "72.29787",
+    "ProperMotionRA": "5.0680",
+    "ProperMotionDec": "0.0220",
+    "VariabilityType": "VAR",
+    "Period": "0.1386589",
+    "MaxMag": "16.41 G",
+    "MinMag": "16.52 G",
+    "SpectralType": "O",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "4209253",
+    "Constellation": "Cam"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF18abvmjxk",
+    "ndet": 32,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.5
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.51
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNII",
+      0.26
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.47
+     ],
+     [
+      "lc_classifier_transient",
+      "SNII",
+      0.38
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.56
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.6
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.3
+     ],
+     [
+      "lc_classifier_stochastic",
+      "YSO",
+      0.73
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.6
+     ],
+     [
+      "lc_classifier_periodic",
+      "Periodic-Other",
+      0.33
+     ],
+     [
+      "lc_classifier",
+      "YSO",
+      0.34
+     ],
+     [
+      "lc_classifier",
+      "YSO",
+      0.23
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.3
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.21
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.94
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.6
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/322",
+   "I/342",
+   "I/358",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/684/A29",
+   "J/A+A/704/A70",
+   "J/ApJ/984/58",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "498913610243369728",
+    "angular_distance": "0.03850663",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.490458"
+   }
+  ]
+ },
+ {
+  "source_id": 2375576682347401216,
+  "phot_g_mean_mag": 16.888096,
+  "bp_rp": 0.31409454,
+  "parallax": 18.98646093014728,
+  "parallax_over_error": 216.53918,
+  "ruwe": 0.9016464,
+  "pmra": 148.579888907028,
+  "pmdec": -150.605995406838,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "2375576682347401216",
+   "Pwd": " 0.993087",
+   "TeffH": "  8440.80",
+   "loggH": " 8.338453",
+   "TeffHe": "  8258.96"
+  },
+  "simbad": [
+   {
+    "main_id": "LP  705-64",
+    "otype": "WD*",
+    "sp_type": "D",
+    "sep": "3.38"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 2375576682347401216",
+    "RA2000": "8.80367",
+    "Declination2000": "-12.41912",
+    "ProperMotionRA": "148.5800",
+    "ProperMotionDec": "-150.6060",
+    "VariabilityType": "WD",
+    "MaxMag": "16.85 G",
+    "MinMag": "16.93 G",
+    "SpectralType": "B",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "2600352",
+    "Constellation": "Cet"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF18abxnhhe",
+    "ndet": 3,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "AGN",
+      0.51
+     ],
+     [
+      "stamp_classifier",
+      "bogus",
+      0.78
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/199",
+   "I/322",
+   "I/327",
+   "I/331",
+   "I/358",
+   "J/A+A/649/A6",
+   "J/A+A/657/A7",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/679/A127",
+   "J/A+A/682/A5",
+   "J/A+A/684/A29",
+   "J/A+A/688/A168",
+   "J/A+A/699/A3",
+   "J/A+A/705/A247",
+   "J/AJ/158/93",
+   "J/AJ/159/84",
+   "J/AJ/161/234",
+   "J/ApJ/902/127",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/MNRAS/469/621",
+   "J/MNRAS/480/4505",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/485/5573",
+   "J/MNRAS/508/3877",
+   "J/MNRAS/518/5106",
+   "V/160",
+   "VII/233",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "2375576682347401216",
+    "angular_distance": "0.0038713089",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.907352"
+   }
+  ]
+ },
+ {
+  "source_id": 645338489994532992,
+  "phot_g_mean_mag": 18.810928,
+  "bp_rp": -0.09599304,
+  "parallax": 9.28612961225479,
+  "parallax_over_error": 35.3179,
+  "ruwe": 1.0106428,
+  "pmra": -5.306922484160616,
+  "pmdec": -50.14675348223544,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 645338489994532992",
+   "Pwd": " 1.000000",
+   "TeffH": " 14234.23",
+   "loggH": " 9.246803",
+   "TeffHe": " 13019.01"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J093156.5+244037",
+    "otype": "WD*",
+    "sp_type": "DC",
+    "sep": "0.81"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "II/374",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "645338489994532992",
+    "angular_distance": "0.19858706",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "18.841696"
+   }
+  ]
+ },
+ {
+  "source_id": 309429475731319296,
+  "phot_g_mean_mag": 19.912199,
+  "bp_rp": -0.2990322,
+  "parallax": 0.5272054985074959,
+  "parallax_over_error": 1.0764626,
+  "ruwe": 1.0061215,
+  "pmra": -13.101264727989935,
+  "pmdec": -7.825413626864048,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 309429475731319296",
+   "Pwd": " 0.786063",
+   "TeffH": "         ",
+   "loggH": "         ",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 309429475731319296",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.24"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "V/139",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "309429475731319296",
+    "angular_distance": "0.12016655",
+    "phot_variable_flag": "POSSIBLE",
+    "phot_g_mean_mag": "19.928875"
+   }
+  ]
+ },
+ {
+  "source_id": 57021123989934464,
+  "phot_g_mean_mag": 15.837281,
+  "bp_rp": 0.21217823,
+  "parallax": 15.03954536230316,
+  "parallax_over_error": 312.6988,
+  "ruwe": 1.0352622,
+  "pmra": 16.95045038470056,
+  "pmdec": -32.576567932096594,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "  57021123989934464",
+   "Pwd": " 0.967545",
+   "TeffH": "  9304.99",
+   "loggH": " 7.532660",
+   "TeffHe": "  9195.74"
+  },
+  "simbad": [
+   {
+    "main_id": "TIC 114058447",
+    "otype": "WD*",
+    "sp_type": "DA",
+    "sep": "0.59"
+   }
+  ],
+  "vsx": [],
+  "alerce": [
+   {
+    "oid": "ZTF25aaavnck",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "bogus",
+      0.66
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/322",
+   "I/327",
+   "I/342",
+   "II/313",
+   "II/374",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "57021123989934464",
+    "angular_distance": "0.019941559",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "15.859972"
+   }
+  ]
+ },
+ {
+  "source_id": 5090605830056251776,
+  "phot_g_mean_mag": 17.822313,
+  "bp_rp": -0.30350304,
+  "parallax": 1.2464693517106138,
+  "parallax_over_error": 13.185745,
+  "ruwe": 0.97736365,
+  "pmra": 2.939173667041948,
+  "pmdec": -9.75919842463103,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "5090605830056251776",
+   "Pwd": " 0.938245",
+   "TeffH": " 24811.70",
+   "loggH": " 6.708772",
+   "TeffHe": " 28357.42"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J035814.4-213813",
+    "otype": "WD*",
+    "sp_type": "DA:",
+    "sep": "0.16"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 5090605830056251776",
+    "RA2000": "59.56048",
+    "Declination2000": "-21.63715",
+    "ProperMotionRA": "2.9390",
+    "ProperMotionDec": "-9.7590",
+    "VariabilityType": "VAR",
+    "Period": "0.0747969",
+    "MaxMag": "17.67 G",
+    "MinMag": "17.94 G",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "2941794",
+    "Constellation": "Eri"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF20acisayl",
+    "ndet": 17,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "AGN",
+      0.57
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.76
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Periodic",
+      0.65
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.32
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIIn",
+      0.23
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.58
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.11
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.2
+     ],
+     [
+      "lc_classifier",
+      "Periodic-Other",
+      0.21
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "Periodic-Other",
+      0.21
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.84
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.99
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.68
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "I/358",
+   "II/357",
+   "J/A+A/648/A44",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/682/A5",
+   "J/A+A/704/A70",
+   "J/A+A/705/A247",
+   "J/AJ/156/241",
+   "J/AJ/158/16",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/MNRAS/469/621",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/488/2892",
+   "J/MNRAS/508/3877",
+   "V/160",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "5090605830056251776",
+    "angular_distance": "0.08676964",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.835176"
+   }
+  ]
+ },
+ {
+  "source_id": 3218565547214437632,
+  "phot_g_mean_mag": 17.81912,
+  "bp_rp": 0.07065964,
+  "parallax": 3.3628772122883905,
+  "parallax_over_error": 27.95446,
+  "ruwe": 0.9531263,
+  "pmra": -12.954189986912326,
+  "pmdec": 13.797645484408417,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3218565547214437632",
+   "Pwd": " 0.976943",
+   "TeffH": " 11206.41",
+   "loggH": " 7.013498",
+   "TeffHe": " 11711.86"
+  },
+  "simbad": [
+   {
+    "main_id": "PNV J05580574-0011155",
+    "otype": "CV*",
+    "sp_type": "DB",
+    "sep": "0.3"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "PNV J05580574-0011155",
+    "AUID": "000-BMM-333",
+    "RA2000": "89.52454",
+    "Declination2000": "-0.18775",
+    "VariabilityType": "UGWZ",
+    "MaxMag": "12.6 V",
+    "MinMag": "18.3 V",
+    "Discoverer": "Tadashi Kojima",
+    "Category": "Variable",
+    "OID": "554613",
+    "Constellation": "Ori"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF19acehtsn",
+    "ndet": 85,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.61
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.43
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.5
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.58
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNII",
+      0.21
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.65
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "SNII",
+      0.91
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.42
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.46
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.48
+     ],
+     [
+      "lc_classifier_periodic",
+      "Periodic-Other",
+      0.3
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.24
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "DSCT",
+      0.29
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.29
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.75
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.13
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.17
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.94
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.19
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.99
+     ],
+     [
+      "lc_classifier",
+      "Periodic-Other",
+      0.2
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/346",
+   "I/358",
+   "II/366",
+   "J/A+A/608/A148",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/675/A195",
+   "J/A+A/682/A5",
+   "J/A+A/688/A168",
+   "J/A+A/704/A70",
+   "J/AJ/165/163",
+   "J/AJ/170/94",
+   "J/ApJ/910/120",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/ApJS/204/5",
+   "J/ApJS/276/53",
+   "J/MNRAS/448/2260",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/488/2892",
+   "J/MNRAS/504/2420",
+   "J/MNRAS/508/3877",
+   "V/139",
+   "V/156",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3218565547214437632",
+    "angular_distance": "0.057588793",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.792067"
+   }
+  ]
+ },
+ {
+  "source_id": 836687632448189184,
+  "phot_g_mean_mag": 20.535566,
+  "bp_rp": 0.9046612,
+  "parallax": 5.978876836676799,
+  "parallax_over_error": 6.6978455,
+  "ruwe": 1.0959793,
+  "pmra": 0.8318042672872323,
+  "pmdec": -102.21346867931348,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 836687632448189184",
+   "Pwd": " 0.984165",
+   "TeffH": "  5434.12",
+   "loggH": " 7.954997",
+   "TeffHe": "  5333.09"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 836687632448189184",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "1.64"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "V/139",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "836687632448189184",
+    "angular_distance": "0.49164635",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "20.539614"
+   }
+  ]
+ },
+ {
+  "source_id": 6257419870238536832,
+  "phot_g_mean_mag": 18.35214,
+  "bp_rp": -0.088788986,
+  "parallax": 0.8250495533731348,
+  "parallax_over_error": 3.7520266,
+  "ruwe": 0.93883514,
+  "pmra": 4.068965501204164,
+  "pmdec": -14.02632065516968,
+  "neighbours": [
+   {
+    "source_id": 6257419874533576832,
+    "sep": 2.373,
+    "phot_g_mean_mag": 20.591
+   }
+  ],
+  "gf21": {
+   "GaiaEDR3": "6257419870238536832",
+   "Pwd": " 0.797585",
+   "TeffH": "         ",
+   "loggH": "         ",
+   "TeffHe": " 15445.72"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 6257419870238536832",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.23"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 6257419870238536832",
+    "RA2000": "228.09544",
+    "Declination2000": "-18.24070",
+    "ProperMotionRA": "4.0690",
+    "ProperMotionDec": "-14.0260",
+    "VariabilityType": "E",
+    "Period": "0.298245",
+    "MaxMag": "18.16 G",
+    "MinMag": "18.50 G",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "5495020",
+    "Constellation": "Lib"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF19aawxdun",
+    "ndet": 31,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIa",
+      0.23
+     ],
+     [
+      "lc_classifier_periodic",
+      "E",
+      0.26
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.56
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.64
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Periodic",
+      0.69
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.49
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.52
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.79
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.21
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.36
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.36
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.61
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.16
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.2
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.21
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "Periodic-Other",
+      0.15
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.53
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "I/358",
+   "J/A+A/596/A25",
+   "J/A+A/621/A38",
+   "J/A+A/648/A44",
+   "J/A+A/649/A3",
+   "J/A+A/662/A40",
+   "J/A+A/668/A99",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/698/A322",
+   "J/A+A/705/A247",
+   "J/A+A/706/A284",
+   "J/AJ/153/204",
+   "J/AJ/156/241",
+   "J/ApJ/708/717",
+   "J/ApJ/928/20",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877",
+   "VII/291"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "6257419870238536832",
+    "angular_distance": "0.29994684",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "18.370178"
+   }
+  ]
+ },
+ {
+  "source_id": 769375702394078208,
+  "phot_g_mean_mag": 16.596786,
+  "bp_rp": 0.028217316,
+  "parallax": 11.052761041321908,
+  "parallax_over_error": 120.09949,
+  "ruwe": 1.211692,
+  "pmra": -72.71504270228957,
+  "pmdec": -35.39722024396046,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 769375702394078208",
+   "Pwd": " 0.997477",
+   "TeffH": " 11473.18",
+   "loggH": " 8.001754",
+   "TeffHe": " 11423.99"
+  },
+  "simbad": [
+   {
+    "main_id": "V* IZ UMa",
+    "otype": "WD*",
+    "sp_type": "DA4.1",
+    "sep": "1.29"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "IZ UMa",
+    "AUID": "000-BFP-125",
+    "RA2000": "174.92258",
+    "Declination2000": "42.08853",
+    "VariabilityType": "ZZA",
+    "Period": "0.0029850",
+    "MaxMag": "16.78 B",
+    "MinMag": "(0.15) B",
+    "SpectralType": "DA",
+    "Category": "Variable",
+    "OID": "37347",
+    "Constellation": "UMa"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF18acidveg",
+    "ndet": 4,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "AGN",
+      0.63
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/327",
+   "I/331",
+   "I/342",
+   "II/106",
+   "II/313",
+   "II/366",
+   "II/374",
+   "V/139",
+   "V/156",
+   "V/160",
+   "V/162",
+   "V/164",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "769375702394078208",
+    "angular_distance": "0.066895984",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.612312"
+   }
+  ]
+ },
+ {
+  "source_id": 3683277061567168000,
+  "phot_g_mean_mag": 19.570974,
+  "bp_rp": 0.0566864,
+  "parallax": 1.519741437356682,
+  "parallax_over_error": 3.2654338,
+  "ruwe": 0.9933171,
+  "pmra": -3.5010104188165205,
+  "pmdec": -7.7371558930540285,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3683277061567168000",
+   "Pwd": " 0.945294",
+   "TeffH": " 10756.53",
+   "loggH": " 7.015119",
+   "TeffHe": " 10927.48"
+  },
+  "simbad": [
+   {
+    "main_id": "2QZ J124058.0-015920",
+    "otype": "CV*",
+    "sp_type": "DBe",
+    "sep": "0.14"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "SDSS J124058.03-015919.2",
+    "AUID": "000-BDB-107",
+    "RA2000": "190.24178",
+    "Declination2000": "-1.98866",
+    "VariabilityType": "UG/IBWD",
+    "Period": "0.025941",
+    "MaxMag": "13.3 V",
+    "MinMag": "19.8 V",
+    "SpectralType": "DBe",
+    "Discoverer": "Gijsbert Hendrik Aloys Roelofs, Paul Joseph Groot, Daniel T. H. Steeghs, Gijsbert Akijo Nelemans",
+    "Category": "Variable",
+    "OID": "132563",
+    "Constellation": "Vir"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF18acyerom",
+    "ndet": 735,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.76
+     ],
+     [
+      "lc_classifier_top",
+      "Stochastic",
+      0.54
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.47
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.99
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.66
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.57
+     ],
+     [
+      "lc_classifier_periodic",
+      "DSCT",
+      0.42
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.46
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.43
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.44
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.54
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SLSN",
+      0.2
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.87
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "RRLab",
+      0.38
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.24
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.53
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.66
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.99
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.24
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.8
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.73
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      1.0
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.69
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.94
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.81
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.75
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.72
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "II/340",
+   "II/356",
+   "II/370",
+   "II/378",
+   "IX/50",
+   "IX/54",
+   "IX/55",
+   "IX/59",
+   "IX/61",
+   "IX/63",
+   "IX/64",
+   "IX/65",
+   "IX/66",
+   "IX/68",
+   "IX/69",
+   "V/123",
+   "V/139",
+   "V/158",
+   "VII/241",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3683277061567168000",
+    "angular_distance": "0.41525283",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "19.589636"
+   }
+  ]
+ },
+ {
+  "source_id": 926663967483367808,
+  "phot_g_mean_mag": 19.460331,
+  "bp_rp": 0.1697712,
+  "parallax": 3.942894785450681,
+  "parallax_over_error": 11.3726845,
+  "ruwe": 1.0471296,
+  "pmra": 3.884243504040917,
+  "pmdec": -33.87975356611625,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 926663967483367808",
+   "Pwd": " 0.991798",
+   "TeffH": " 10339.79",
+   "loggH": " 8.195028",
+   "TeffHe": "  9961.67"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 926663967483367808",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.55"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "V/139"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "926663967483367808",
+    "angular_distance": "0.31561944",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "19.472456"
+   }
+  ]
+ },
+ {
+  "source_id": 3509435507186636288,
+  "phot_g_mean_mag": 17.34652,
+  "bp_rp": -0.5663357,
+  "parallax": 1.4303460646130446,
+  "parallax_over_error": 14.365989,
+  "ruwe": 0.9154885,
+  "pmra": -3.5662856197212958,
+  "pmdec": -17.236888887053876,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3509435507186636288",
+   "Pwd": " 0.991575",
+   "TeffH": "         ",
+   "loggH": "         ",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J125005.1-203632",
+    "otype": "WD*",
+    "sp_type": "DO",
+    "sep": "0.28"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 3509435507186636288",
+    "RA2000": "192.52130",
+    "Declination2000": "-20.60897",
+    "ProperMotionRA": "-3.5660",
+    "ProperMotionDec": "-17.2370",
+    "VariabilityType": "WD",
+    "MaxMag": "17.20 G",
+    "MinMag": "17.45 G",
+    "SpectralType": "O",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "4995871",
+    "Constellation": "Crv"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF19aapunnd",
+    "ndet": 80,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "EA",
+      0.24
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.48
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Periodic",
+      0.45
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.69
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.5
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.51
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIIn",
+      0.28
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.57
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.53
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.57
+     ],
+     [
+      "lc_classifier_periodic",
+      "Periodic-Other",
+      0.4
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.22
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "QSO",
+      0.33
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.21
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.15
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.91
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.17
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.19
+     ],
+     [
+      "lc_classifier",
+      "Periodic-Other",
+      0.28
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.49
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/327",
+   "I/331",
+   "I/346",
+   "I/358",
+   "J/A+A/648/A44",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/682/A5",
+   "J/A+A/705/A247",
+   "J/AJ/156/241",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3509435507186636288",
+    "angular_distance": "0.047901485",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.360096"
+   }
+  ]
+ },
+ {
+  "source_id": 6260329800780772608,
+  "phot_g_mean_mag": 17.517563,
+  "bp_rp": -0.19831848,
+  "parallax": 0.9952166685870362,
+  "parallax_over_error": 8.876876,
+  "ruwe": 1.0660791,
+  "pmra": 2.3698194253138216,
+  "pmdec": -5.590004912304973,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "6260329800780772608",
+   "Pwd": " 0.768130",
+   "TeffH": " 31289.78",
+   "loggH": " 6.475601",
+   "TeffHe": " 35954.57"
+  },
+  "simbad": [
+   {
+    "main_id": "ATO J236.1079-18.2809",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.1"
+   }
+  ],
+  "vsx": [],
+  "alerce": [
+   {
+    "oid": "ZTF19aawaamt",
+    "ndet": 133,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Periodic",
+      0.56
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.63
+     ],
+     [
+      "lc_classifier_transient",
+      "SNII",
+      0.38
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.51
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.67
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.54
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.83
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.57
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.81
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.35
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIIn",
+      0.28
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.51
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.61
+     ],
+     [
+      "lc_classifier_periodic",
+      "Periodic-Other",
+      0.4
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.25
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.22
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.18
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.2
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.2
+     ],
+     [
+      "lc_classifier",
+      "Periodic-Other",
+      0.25
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.41
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.67
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "RSCVn",
+      0.78
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/327",
+   "I/331",
+   "I/346",
+   "II/374",
+   "J/A+A/648/A44",
+   "J/A+A/674/A22",
+   "J/A+A/688/A168",
+   "J/A+A/705/A247",
+   "J/AJ/156/241",
+   "J/ApJ/950/141",
+   "J/ApJ/984/58",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/488/2892",
+   "J/MNRAS/508/3877",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "6260329800780772608",
+    "angular_distance": "0.12539844",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.553972"
+   }
+  ]
+ },
+ {
+  "source_id": 6799989928963170688,
+  "phot_g_mean_mag": 17.969296,
+  "bp_rp": -0.17029381,
+  "parallax": 1.2202960705685433,
+  "parallax_over_error": 8.546584,
+  "ruwe": 1.0615983,
+  "pmra": -5.751370883461547,
+  "pmdec": -10.276668158131407,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "6799989928963170688",
+   "Pwd": " 0.931883",
+   "TeffH": " 18824.39",
+   "loggH": " 6.383237",
+   "TeffHe": " 19176.76"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J203838.4-261637",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.19"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 6799989928963170688",
+    "RA2000": "309.66027",
+    "Declination2000": "-26.27697",
+    "ProperMotionRA": "-5.7510",
+    "ProperMotionDec": "-10.2770",
+    "VariabilityType": "VAR",
+    "Period": "0.052382",
+    "MaxMag": "17.86 G",
+    "MinMag": "18.09 G",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "7789789",
+    "Constellation": "Cap"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF24aarjtyv",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "AGN",
+      0.59
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "I/358",
+   "J/A+A/621/A38",
+   "J/A+A/648/A44",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/704/A70",
+   "J/A+A/705/A247",
+   "J/ApJ/928/20",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "6799989928963170688",
+    "angular_distance": "0.10706048",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.996847"
+   }
+  ]
+ },
+ {
+  "source_id": 3511710744637872896,
+  "phot_g_mean_mag": 19.537582,
+  "bp_rp": -0.15369797,
+  "parallax": 1.8810746891808867,
+  "parallax_over_error": 4.4947753,
+  "ruwe": 1.0649066,
+  "pmra": -38.55770641626588,
+  "pmdec": 2.097565404077425,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3511710744637872896",
+   "Pwd": " 0.997385",
+   "TeffH": " 19051.19",
+   "loggH": " 7.904309",
+   "TeffHe": " 18688.50"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J130207.7-174642",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.62"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "CSS 110401:130208-174642",
+    "AUID": "000-BLN-325",
+    "RA2000": "195.53238",
+    "Declination2000": "-17.77831",
+    "VariabilityType": "UG",
+    "MaxMag": "15.8 V",
+    "MinMag": "19.8 CV",
+    "Category": "Variable",
+    "OID": "256220",
+    "Constellation": "Vir"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF20aaocfje",
+    "ndet": 112,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_top",
+      "Transient",
+      0.53
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.87
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.32
+     ],
+     [
+      "lc_classifier_transient",
+      "SNII",
+      0.3
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.5
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.23
+     ],
+     [
+      "lc_classifier_periodic",
+      "RRL",
+      0.41
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.99
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SLSN",
+      0.22
+     ],
+     [
+      "stamp_classifier",
+      "bogus",
+      0.42
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.86
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.29
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.31
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.74
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "J/A+A/674/A22",
+   "J/A+A/705/A247",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3511710744637872896",
+    "angular_distance": "0.26931933",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "19.664818"
+   }
+  ]
+ },
+ {
+  "source_id": 3608015074033774336,
+  "phot_g_mean_mag": 20.384415,
+  "bp_rp": 0.043245316,
+  "parallax": 1.1096866821213778,
+  "parallax_over_error": 1.774458,
+  "ruwe": 0.9508266,
+  "pmra": -29.261240059577226,
+  "pmdec": 16.08298858947481,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3608015074033774336",
+   "Pwd": " 0.898141",
+   "TeffH": " 11520.09",
+   "loggH": " 7.129170",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "ASASSN -19rg",
+    "otype": "CV*",
+    "sp_type": "D",
+    "sep": "0.53"
+   },
+   {
+    "main_id": "Gaia DR3 3608015074033776768",
+    "otype": "AGN",
+    "sp_type": NaN,
+    "sep": "8.68"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "ASASSN-19rg",
+    "AUID": "000-BND-799",
+    "RA2000": "201.49221",
+    "Declination2000": "-14.87397",
+    "VariabilityType": "UGWZ:/IBWD:",
+    "MaxMag": "13.4 g",
+    "MinMag": "20.4 g",
+    "Discoverer": "ASAS-SN",
+    "Category": "Variable",
+    "OID": "838131",
+    "Constellation": "Vir"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF19abdsnjm",
+    "ndet": 6,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "asteroid",
+      0.34
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "II/366",
+   "J/A+A/674/A22",
+   "J/A+A/700/A107",
+   "J/ApJ/910/120",
+   "J/MNRAS/508/3877"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3608015074033774336",
+    "angular_distance": "0.05893234",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "20.402052"
+   }
+  ]
+ },
+ {
+  "source_id": 5168828660668909056,
+  "phot_g_mean_mag": 18.291056,
+  "bp_rp": 0.028614044,
+  "parallax": 5.0822763259522254,
+  "parallax_over_error": 34.040783,
+  "ruwe": 1.0196561,
+  "pmra": 29.20956712246049,
+  "pmdec": 53.52501896200896,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "5168828660668909056",
+   "Pwd": " 0.996882",
+   "TeffH": " 11436.92",
+   "loggH": " 7.982176",
+   "TeffHe": " 11171.19"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J032352.4-065931",
+    "otype": "WD*",
+    "sp_type": "DA",
+    "sep": "0.98"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 5168828660668908416",
+    "RA2000": "50.96935",
+    "Declination2000": "-6.99657",
+    "ProperMotionRA": "-2.0670",
+    "ProperMotionDec": "-3.4680",
+    "VariabilityType": "E",
+    "Period": "0.8767",
+    "MaxMag": "16.90 G",
+    "MinMag": "17.32 G",
+    "SpectralType": "K",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "2887278",
+    "Constellation": "Eri"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF23abqdpsw",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "bogus",
+      0.43
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "II/313",
+   "II/374",
+   "V/139",
+   "V/160",
+   "VII/292",
+   "VII/298"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "5168828660668909056",
+    "angular_distance": "0.057407487",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "18.31318"
+   }
+  ]
+ },
+ {
+  "source_id": 5682988438442443776,
+  "phot_g_mean_mag": 20.306864,
+  "bp_rp": 0.16644478,
+  "parallax": 3.1539538611040183,
+  "parallax_over_error": 5.0956717,
+  "ruwe": 1.073085,
+  "pmra": -11.90584542410524,
+  "pmdec": 19.73217254370841,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "5682988438442443776",
+   "Pwd": " 0.990112",
+   "TeffH": " 10444.33",
+   "loggH": " 8.418391",
+   "TeffHe": " 10117.61"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 5682988438442443776",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.37"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "J/MNRAS/508/3877"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "5682988438442443776",
+    "angular_distance": "0.17397851",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "20.32118"
+   }
+  ]
+ },
+ {
+  "source_id": 2377863773908424448,
+  "phot_g_mean_mag": 14.533612,
+  "bp_rp": -0.27223682,
+  "parallax": 32.12258599900451,
+  "parallax_over_error": 757.7571,
+  "ruwe": 1.07163,
+  "pmra": -145.63095655739056,
+  "pmdec": -134.875833891028,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "2377863773908424448",
+   "Pwd": " 0.998532",
+   "TeffH": " 20638.17",
+   "loggH": " 8.775096",
+   "TeffHe": " 21341.10"
+  },
+  "simbad": [
+   {
+    "main_id": "Feige   7",
+    "otype": "WD*",
+    "sp_type": "DBAP3",
+    "sep": "3.18"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "BV Cet",
+    "AUID": "000-BDL-809",
+    "RA2000": "10.94142",
+    "Declination2000": "-10.00689",
+    "ProperMotionRA": "-143.9000",
+    "ProperMotionDec": "-133.2000",
+    "VariabilityType": "ZZ",
+    "MaxMag": "14.51 V",
+    "MinMag": "(0.1) V",
+    "SpectralType": "DBAP3",
+    "Category": "Variable",
+    "OID": "9169",
+    "Constellation": "Cet"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF18abslcmg",
+    "ndet": 4,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "VS",
+      0.6
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.49
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.16
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.65
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/199",
+   "I/312",
+   "I/322",
+   "I/327",
+   "I/331",
+   "I/358",
+   "II/287",
+   "II/366",
+   "III/235",
+   "J/A+A/596/A49",
+   "J/A+A/629/A139",
+   "J/A+A/649/A6",
+   "J/A+A/657/A7",
+   "J/A+A/669/A15",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/675/A195",
+   "J/A+A/679/A127",
+   "J/A+A/682/A5",
+   "J/A+A/699/A3",
+   "J/A+A/705/A247",
+   "J/AJ/141/189",
+   "J/AJ/156/241",
+   "J/AJ/158/93",
+   "J/AJ/159/84",
+   "J/AJ/161/234",
+   "J/AJ/168/83",
+   "J/ApJ/582/1011",
+   "J/ApJ/607/426",
+   "J/ApJ/902/127",
+   "J/ApJ/935/L12",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/ApJS/123/639",
+   "J/ApJS/147/145",
+   "J/ApJS/152/103",
+   "J/ApJS/161/394",
+   "J/ApJS/204/5",
+   "J/ApJS/276/53",
+   "J/MNRAS/417/1210",
+   "J/MNRAS/448/2260",
+   "J/MNRAS/469/621",
+   "J/MNRAS/472/4173",
+   "J/MNRAS/480/4505",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/485/5573",
+   "J/MNRAS/508/3877",
+   "J/MNRAS/518/5106",
+   "J/MNRAS/527/8687",
+   "V/139",
+   "V/156",
+   "V/160",
+   "VI/110",
+   "VI/135",
+   "VII/233"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "2377863773908424448",
+    "angular_distance": "0.056095228",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "14.552479"
+   }
+  ]
+ },
+ {
+  "source_id": 5151170778804482816,
+  "phot_g_mean_mag": 17.924444,
+  "bp_rp": -0.42564774,
+  "parallax": 6.37414403349023,
+  "parallax_over_error": 46.22682,
+  "ruwe": 1.0112305,
+  "pmra": -7.6833484419244,
+  "pmdec": -39.88191662242499,
+  "neighbours": [
+   {
+    "source_id": 5151170783099946880,
+    "sep": 7.156,
+    "phot_g_mean_mag": 21.57
+   }
+  ],
+  "gf21": {
+   "GaiaEDR3": "5151170778804482816",
+   "Pwd": " 0.999380",
+   "TeffH": " 30314.64",
+   "loggH": " 9.093974",
+   "TeffHe": " 37743.93"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J021409.3-121201",
+    "otype": "WD*",
+    "sp_type": "DAH",
+    "sep": "0.65"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "I/331",
+   "I/346",
+   "II/350",
+   "II/374",
+   "II/383",
+   "J/A+A/674/A22",
+   "J/A+A/674/A33",
+   "J/A+A/677/A159",
+   "J/A+A/682/A5",
+   "J/A+A/699/A3",
+   "J/A+A/705/A247",
+   "J/A+A/706/A284",
+   "J/AJ/141/189",
+   "J/AJ/161/234",
+   "J/ApJ/886/100",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/MNRAS/452/2087",
+   "J/MNRAS/469/621",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877",
+   "J/MNRAS/520/1371",
+   "V/139",
+   "V/160",
+   "VII/233",
+   "VII/250",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "5151170778804482816",
+    "angular_distance": "0.15136003",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "17.943932"
+   }
+  ]
+ },
+ {
+  "source_id": 480736995111347712,
+  "phot_g_mean_mag": 20.203299,
+  "bp_rp": -0.061267853,
+  "parallax": 1.3451148239086432,
+  "parallax_over_error": 2.9722538,
+  "ruwe": 1.0272136,
+  "pmra": -4.612448335933118,
+  "pmdec": -9.045978570529048,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 480736995111347712",
+   "Pwd": " 0.991969",
+   "TeffH": " 19367.46",
+   "loggH": " 7.741615",
+   "TeffHe": " 19528.44"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J055921.8+673557",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.16"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "I/267",
+   "J/A+A/674/A22"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "480736995111347712",
+    "angular_distance": "0.097390294",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "20.217257"
+   }
+  ]
+ },
+ {
+  "source_id": 1710719047756794368,
+  "phot_g_mean_mag": 20.493532,
+  "bp_rp": 0.3606987,
+  "parallax": 1.896002580648326,
+  "parallax_over_error": 3.3170662,
+  "ruwe": 0.9200822,
+  "pmra": -13.299157397070246,
+  "pmdec": 25.91688791344844,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "1710719047756794368",
+   "Pwd": " 0.772691",
+   "TeffH": "         ",
+   "loggH": "         ",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 1710719047756794368",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.47"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "TCP J16420534+8156125",
+    "AUID": "000-BPQ-695",
+    "RA2000": "250.53879",
+    "Declination2000": "81.93219",
+    "VariabilityType": "UGWZ",
+    "Period": "0.06087",
+    "MaxMag": "12.6 g",
+    "MinMag": "20.5 g",
+    "Discoverer": "Stanislav Korotkiy, Kirill Sokolovsky, Olga Smolyankina, Anna Prokudina, Sergei Ostapenko",
+    "Category": "Variable",
+    "OID": "2387708",
+    "Constellation": "UMi"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF23aavlnot",
+    "ndet": 18,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier",
+      "SNII",
+      0.13
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.46
+     ],
+     [
+      "lc_classifier_transient",
+      "SNII",
+      0.33
+     ],
+     [
+      "lc_classifier_periodic",
+      "RRL",
+      0.24
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.75
+     ],
+     [
+      "stamp_classifier",
+      "bogus",
+      0.64
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.25
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "J/A+A/668/A99",
+   "J/MNRAS/443/725",
+   "J/MNRAS/506/1651",
+   "J/MNRAS/508/3877",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "1710719047756794368",
+    "angular_distance": "0.16669331",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "20.509651"
+   }
+  ]
+ },
+ {
+  "source_id": 3598424931753893888,
+  "phot_g_mean_mag": 16.427322,
+  "bp_rp": 0.28005028,
+  "parallax": 24.0988709432107,
+  "parallax_over_error": 455.82303,
+  "ruwe": 0.99603003,
+  "pmra": -306.7252878810571,
+  "pmdec": -77.61728414788534,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3598424931753893888",
+   "Pwd": " 0.993212",
+   "TeffH": "  8772.07",
+   "loggH": " 8.454676",
+   "TeffHe": "  8551.23"
+  },
+  "simbad": [
+   {
+    "main_id": "LP  673-41",
+    "otype": "WD*",
+    "sp_type": "DA",
+    "sep": "5.06"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 3598424931753893888",
+    "RA2000": "177.63894",
+    "Declination2000": "-6.60502",
+    "ProperMotionRA": "-306.7250",
+    "ProperMotionDec": "-77.6170",
+    "VariabilityType": "WD",
+    "MaxMag": "16.38 G",
+    "MinMag": "16.47 G",
+    "SpectralType": "B",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "4801010",
+    "Constellation": "Vir"
+   }
+  ],
+  "alerce": [],
+  "vizier": [
+   "I/322",
+   "I/327",
+   "I/358",
+   "II/339",
+   "J/A+A/583/A115",
+   "J/A+A/629/A139",
+   "J/A+A/649/A6",
+   "J/A+A/657/A7",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/679/A127",
+   "J/A+A/682/A5",
+   "J/A+A/684/A29",
+   "J/A+A/699/A3",
+   "J/A+A/705/A247",
+   "J/AJ/158/93",
+   "J/AJ/159/84",
+   "J/AJ/161/234",
+   "J/ApJ/902/127",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/ApJS/247/66",
+   "J/MNRAS/469/621",
+   "J/MNRAS/472/4173",
+   "J/MNRAS/480/4505",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/485/5573",
+   "J/MNRAS/508/3877",
+   "J/MNRAS/518/5106",
+   "V/160",
+   "VII/233"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3598424931753893888",
+    "angular_distance": "0.03589451",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.452726"
+   }
+  ]
+ },
+ {
+  "source_id": 6609580078678720512,
+  "phot_g_mean_mag": 16.671864,
+  "bp_rp": -0.49684715,
+  "parallax": 2.2330716227810314,
+  "parallax_over_error": 34.56006,
+  "ruwe": 0.94894123,
+  "pmra": 4.910897035530067,
+  "pmdec": -4.41569690621071,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "6609580078678720512",
+   "Pwd": " 0.993177",
+   "TeffH": " 72547.98",
+   "loggH": " 7.791446",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "2dFGRS TGS183Z148",
+    "otype": "G",
+    "sp_type": NaN,
+    "sep": "9.0"
+   },
+   {
+    "main_id": "Ton S 77",
+    "otype": "WD*",
+    "sp_type": "DO",
+    "sep": "0.11"
+   }
+  ],
+  "vsx": [],
+  "alerce": [
+   {
+    "oid": "ZTF23aaykuqu",
+    "ndet": 19,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.46
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.4
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNII",
+      0.26
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.97
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.38
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.67
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.22
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.3
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.19
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.96
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.92
+     ]
+    ]
+   },
+   {
+    "oid": "ZTF18acchmca",
+    "ndet": 61,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.37
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.48
+     ],
+     [
+      "stamp_classifier",
+      "AGN",
+      0.55
+     ],
+     [
+      "lc_classifier_top",
+      "Periodic",
+      0.7
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.96
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "Periodic-Other",
+      0.42
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.55
+     ],
+     [
+      "lc_classifier_transient",
+      "SLSN",
+      0.31
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.55
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "TDE",
+      0.23
+     ],
+     [
+      "lc_classifier_periodic",
+      "Periodic-Other",
+      0.34
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.17
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.2
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.21
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      0.93
+     ],
+     [
+      "lc_classifier",
+      "Periodic-Other",
+      0.23
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "Periodic-Other",
+      0.74
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/254",
+   "I/277",
+   "I/327",
+   "I/331",
+   "I/358",
+   "II/383",
+   "J/A+A/648/A44",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/682/A5",
+   "J/A+A/699/A3",
+   "J/A+A/705/A247",
+   "J/A+A/705/A78",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/ApJS/279/26",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877",
+   "V/160"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "6609580078678720512",
+    "angular_distance": "0.08239262",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.693392"
+   }
+  ]
+ },
+ {
+  "source_id": 362222801417874816,
+  "phot_g_mean_mag": 16.313927,
+  "bp_rp": 0.08427429,
+  "parallax": 7.696494381230578,
+  "parallax_over_error": 151.12476,
+  "ruwe": 1.0072184,
+  "pmra": 102.5678164701261,
+  "pmdec": -79.04817658215336,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 362222801417874816",
+   "Pwd": " 0.983763",
+   "TeffH": " 10486.20",
+   "loggH": " 7.153702",
+   "TeffHe": " 10831.36"
+  },
+  "simbad": [
+   {
+    "main_id": "LAMOST J004628.31+343319.8",
+    "otype": "WD*",
+    "sp_type": "DA3",
+    "sep": "2.07"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 362222801417874816",
+    "RA2000": "11.61765",
+    "Declination2000": "34.55571",
+    "ProperMotionRA": "102.5680",
+    "ProperMotionDec": "-79.0480",
+    "VariabilityType": "WD",
+    "MaxMag": "16.26 G",
+    "MinMag": "16.34 G",
+    "SpectralType": "B",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "2623235",
+    "Constellation": "And"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF23aajaest",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "bogus",
+      0.7
+     ]
+    ]
+   },
+   {
+    "oid": "ZTF18aclacsd",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "bogus",
+      0.63
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/322",
+   "I/327",
+   "I/342",
+   "I/358",
+   "V/139",
+   "V/146",
+   "V/149",
+   "V/153",
+   "V/156",
+   "V/160",
+   "V/162",
+   "V/164"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "362222801417874816",
+    "angular_distance": "0.03963319",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "16.334497"
+   }
+  ]
+ },
+ {
+  "source_id": 6838380064640842624,
+  "phot_g_mean_mag": 19.680054,
+  "bp_rp": 0.21063232,
+  "parallax": 4.689679042645533,
+  "parallax_over_error": 8.848546,
+  "ruwe": 0.99996907,
+  "pmra": -8.360302363062909,
+  "pmdec": -8.527211359132473,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "6838380064640842624",
+   "Pwd": " 0.992851",
+   "TeffH": "  9666.06",
+   "loggH": " 8.453179",
+   "TeffHe": "  9397.60"
+  },
+  "simbad": [
+   {
+    "main_id": "Gaia DR3 6838380064640842624",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.19"
+   }
+  ],
+  "vsx": [],
+  "alerce": [],
+  "vizier": [
+   "I/331",
+   "IX/72",
+   "J/A+A/674/A22",
+   "J/A+A/705/A247",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "6838380064640842624",
+    "angular_distance": "0.40157884",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "19.697117"
+   }
+  ]
+ },
+ {
+  "source_id": 381884955540495232,
+  "phot_g_mean_mag": 20.833548,
+  "bp_rp": -0.05957985,
+  "parallax": 5.432073893736775,
+  "parallax_over_error": 1.9004911,
+  "ruwe": 0.83990777,
+  "pmra": 0.6725387804098011,
+  "pmdec": -29.0966785668932,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 381884955540495232",
+   "Pwd": " 0.998053",
+   "TeffH": "         ",
+   "loggH": "         ",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "V* LS And",
+    "otype": "No*",
+    "sp_type": NaN,
+    "sep": "0.47"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "LS And",
+    "AUID": "000-BBB-781",
+    "RA2000": "8.04279",
+    "Declination2000": "41.96953",
+    "VariabilityType": "UGWZ",
+    "Epoch": "2441188",
+    "MaxMag": "11.7 B",
+    "MinMag": "20.8 g",
+    "Discoverer": "E. Herbst",
+    "Category": "Variable",
+    "OID": "267",
+    "Constellation": "And"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF22aahofcd",
+    "ndet": 514,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier_periodic",
+      "LPV",
+      0.37
+     ],
+     [
+      "lc_classifier_top",
+      "Transient",
+      0.65
+     ],
+     [
+      "lc_classifier",
+      "SNII",
+      0.22
+     ],
+     [
+      "lc_classifier_transient",
+      "SNII",
+      0.34
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      0.9
+     ],
+     [
+      "stamp_classifier",
+      "bogus",
+      0.7
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/267",
+   "I/358",
+   "II/225",
+   "V/123"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "381884955540495232",
+    "angular_distance": "1.0692525",
+    "phot_variable_flag": "NON_VARIABLE",
+    "phot_g_mean_mag": "20.831554"
+   }
+  ]
+ },
+ {
+  "source_id": 6253056939379854976,
+  "phot_g_mean_mag": 18.49453,
+  "bp_rp": -0.3226242,
+  "parallax": 0.961308314086549,
+  "parallax_over_error": 2.8829756,
+  "ruwe": 0.95474076,
+  "pmra": -3.6514054835410494,
+  "pmdec": -1.046743301763676,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "6253056939379854976",
+   "Pwd": " 0.912238",
+   "TeffH": " 25943.53",
+   "loggH": " 6.731675",
+   "TeffHe": " 30943.13"
+  },
+  "simbad": [
+   {
+    "main_id": "[SDS2012] NGC 5897    50",
+    "otype": "**",
+    "sp_type": "sdA+ELMD",
+    "sep": "0.06"
+   }
+  ],
+  "vsx": [],
+  "alerce": [
+   {
+    "oid": "ZTF22aaumaxp",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "VS",
+      0.37
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/331",
+   "II/350",
+   "J/A+A/621/A38",
+   "J/A+A/648/A44",
+   "J/A+A/649/A3",
+   "J/A+A/662/A40",
+   "J/A+A/674/A22",
+   "J/A+A/705/A247",
+   "J/AJ/143/121",
+   "J/ApJ/894/53",
+   "J/ApJ/928/20",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "6253056939379854976",
+    "angular_distance": "0.7777502",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "18.528082"
+   }
+  ]
+ },
+ {
+  "source_id": 231728432107379712,
+  "phot_g_mean_mag": 19.161263,
+  "bp_rp": -0.1769371,
+  "parallax": 2.754660771610877,
+  "parallax_over_error": 8.80708,
+  "ruwe": 0.95809466,
+  "pmra": 12.99863570720564,
+  "pmdec": -14.186490639172549,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": " 231728432107379712",
+   "Pwd": " 0.999113",
+   "TeffH": " 32971.13",
+   "loggH": " 8.678555",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J035352.9+431525",
+    "otype": "WD?",
+    "sp_type": NaN,
+    "sep": "0.31"
+   }
+  ],
+  "vsx": [],
+  "alerce": [
+   {
+    "oid": "ZTF18abydggj",
+    "ndet": 1,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "stamp_classifier",
+      "AGN",
+      0.51
+     ]
+    ]
+   }
+  ],
+  "vizier": [],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "231728432107379712",
+    "angular_distance": "0.082900204",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "19.205576"
+   }
+  ]
+ },
+ {
+  "source_id": 3652542030783440256,
+  "phot_g_mean_mag": 20.364397,
+  "bp_rp": -0.18086815,
+  "parallax": 3.3496509960241947,
+  "parallax_over_error": 2.480914,
+  "ruwe": 1.0811219,
+  "pmra": -11.430183337969684,
+  "pmdec": -2.2386808454959173,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "3652542030783440256",
+   "Pwd": " 0.997471",
+   "TeffH": "         ",
+   "loggH": "         ",
+   "TeffHe": ""
+  },
+  "simbad": [
+   {
+    "main_id": "V* V558 Vir",
+    "otype": "CV*",
+    "sp_type": NaN,
+    "sep": "0.19"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "V0558 Vir",
+    "AUID": "000-BJQ-784",
+    "RA2000": "216.75654",
+    "Declination2000": "-1.38619",
+    "VariabilityType": "UG/IBWD",
+    "Period": "0.02539",
+    "MaxMag": "15.1 R",
+    "MinMag": "20.4 R",
+    "SpectralType": "pec(e)",
+    "Category": "Variable",
+    "OID": "132639",
+    "Constellation": "Vir"
+   }
+  ],
+  "alerce": [
+   {
+    "oid": "ZTF18acuekcf",
+    "ndet": 51,
+    "cls": null,
+    "prob": null,
+    "classifier": null,
+    "top": [
+     [
+      "lc_classifier",
+      "SNIa",
+      0.22
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_transient",
+      "SNIa",
+      0.29
+     ],
+     [
+      "lc_classifier_top",
+      "Transient",
+      0.73
+     ],
+     [
+      "lc_classifier_transient",
+      "SNIa",
+      0.3
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_top",
+      "Stochastic",
+      0.88
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "AGN",
+      0.66
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.33
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.52
+     ],
+     [
+      "stamp_classifier",
+      "VS",
+      0.31
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.93
+     ],
+     [
+      "stamp_classifier_2025_beta",
+      "VS",
+      0.89
+     ],
+     [
+      "lc_classifier_periodic",
+      "RRL",
+      0.52
+     ],
+     [
+      "lc_classifier_stochastic",
+      "CV/Nova",
+      1.0
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_periodic",
+      "CEP",
+      0.29
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot_stochastic",
+      "CV/Nova",
+      0.94
+     ],
+     [
+      "lc_classifier",
+      "CV/Nova",
+      0.3
+     ],
+     [
+      "lc_classifier_BHRF_forced_phot",
+      "CV/Nova",
+      0.83
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      1.0
+     ],
+     [
+      "LC_classifier_BHRF_forced_phot(beta)",
+      "CV/Nova",
+      0.16
+     ],
+     [
+      "LC_classifier_ATAT_forced_phot(beta)",
+      "CV/Nova",
+      1.0
+     ]
+    ]
+   }
+  ],
+  "vizier": [
+   "I/267",
+   "I/331",
+   "II/339",
+   "II/370",
+   "II/378",
+   "IX/59",
+   "IX/61",
+   "IX/63",
+   "IX/64",
+   "IX/65",
+   "IX/66",
+   "IX/68",
+   "IX/69",
+   "V/123",
+   "V/139",
+   "V/158",
+   "VII/241",
+   "VII/258",
+   "VII/292"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "3652542030783440256",
+    "angular_distance": "0.75432825",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "20.276165"
+   }
+  ]
+ },
+ {
+  "source_id": 2405493294227579392,
+  "phot_g_mean_mag": 18.03619,
+  "bp_rp": -0.38388443,
+  "parallax": 4.553411207512839,
+  "parallax_over_error": 35.972454,
+  "ruwe": 0.95309794,
+  "pmra": -18.068554980765825,
+  "pmdec": -12.72952937838526,
+  "neighbours": [],
+  "gf21": {
+   "GaiaEDR3": "2405493294227579392",
+   "Pwd": " 0.999460",
+   "TeffH": " 26233.89",
+   "loggH": " 8.628494",
+   "TeffHe": " 32540.50"
+  },
+  "simbad": [
+   {
+    "main_id": "GALEX J232029.8-175734",
+    "otype": "WD*",
+    "sp_type": "DB",
+    "sep": "0.35"
+   }
+  ],
+  "vsx": [
+   {
+    "Name": "Gaia DR3 2405493294227579392",
+    "RA2000": "350.12425",
+    "Declination2000": "-17.95956",
+    "ProperMotionRA": "-18.0690",
+    "ProperMotionDec": "-12.7300",
+    "VariabilityType": "WD",
+    "MaxMag": "17.98 G",
+    "MinMag": "18.18 G",
+    "Discoverer": "Gaia collaboration",
+    "Category": "Variable",
+    "OID": "8210795",
+    "Constellation": "Aqr"
+   }
+  ],
+  "alerce": [],
+  "vizier": [
+   "I/331",
+   "I/358",
+   "J/A+A/648/A44",
+   "J/A+A/674/A22",
+   "J/A+A/674/A25",
+   "J/A+A/674/A33",
+   "J/A+A/677/A159",
+   "J/A+A/682/A5",
+   "J/A+A/699/A3",
+   "J/ApJ/886/100",
+   "J/ApJ/970/181",
+   "J/ApJ/984/58",
+   "J/MNRAS/469/621",
+   "J/MNRAS/480/4505",
+   "J/MNRAS/482/4570",
+   "J/MNRAS/508/3877",
+   "V/160",
+   "VII/259"
+  ],
+  "vanroestel": null,
+  "dr4": [
+   {
+    "dr4_id": "2405493294227579392",
+    "angular_distance": "0.0056136656",
+    "phot_variable_flag": "VARIABLE",
+    "phot_g_mean_mag": "18.05862"
+   }
+  ]
+ }
+]
