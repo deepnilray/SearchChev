@@ -8,6 +8,8 @@ Scored against the registered tests of README.md (27 Nov) and AMENDMENT_29NOV.md
 |---|---|---|
 | P1 (VARIABLE, 550 matched pairs) | candidates 544/550 (98.9%) vs controls 137/550 (24.9%) VARIABLE; McNemar b=409, c=2, one-sided exact p = 1.6e-119 (score_p1.py) | PASS |
 | P2 (DR4 G light curve shows the ZTF period) | Not scored. DR4 epoch photometry could not be retrieved (below) | NOT TESTED (no pass or fail) |
+| P4 (selection-function partitions, DR4 vs DR3) | SCoPe-confirmed detections: 76.9% (DR3) -> 99.6% (DR4) with a variability result; every S/N bin rises, largest rise in the lowest bin (45.6 -> 99.3%) | PASS |
+| P5 (new variables with a DR4 result) | 38 of 38 VARIABLE | PASS |
 | P3 (trends in VARIABLE fraction) | amplitude FAIL (p=0.135); G PASS (p=0.0083); log P above 10 d FAIL (p=0.72) | 1 of 3 directions confirmed; as a whole FAIL |
 
 ## P1: matching note
@@ -48,3 +50,8 @@ The fractions sit near 99% in every bin, so all effects are small (a few tenths 
 
 ## Files
 `p3_bins.csv`, `p3_trend_tests.csv`, `score_p3.py`, this file.
+
+
+## P4 and P5
+
+`score_p4.py` (run with SFRERUN=/home/claude/sf/sfr2) on `sf_dr4_xmatch.csv` (all 11,238 detections matched through dr3_neighbourhood by `sf_dr4_fast.py`); bins in `p4_bins.csv`, tile-bootstrap intervals as in the paper. Of the 2,709 Gaia-quiet detections (no SCoPe gate), DR4 flags 97.6% VARIABLE, 0.8% POSSIBLE, 1.6% NON_VARIABLE. P5: `new38_dr4.csv`, all 38 VARIABLE.
