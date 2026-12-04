@@ -3,13 +3,16 @@
 # publish after every tile so nothing is lost at the job time limit.
 set -u
 export CACHE=cache
+RB=${RESULTS_BRANCH:-realsky-results}   # realsky-dr4-results when GAIA_RELEASE=dr4
 K=$1; N=$2; BUDGET_MIN=${3:-320}
 OUT=work/shard$K; mkdir -p $OUT cache scratch
 cp results/realsky1/model/{frozen.joblib,manifest.json,validation_report.json,val_features.parquet} $OUT/
 cp results/realsky1/model/search_state_seed.json $OUT/search_state.json
+# DR4 targets: every search tile is searched again from the start (the seed's done list refers to DR3 targets)
+[ "${GAIA_RELEASE:-dr3}" = "dr3" ] || python -c "import json;p='$OUT/search_state.json';s=json.load(open(p));s['done']=[];json.dump(s,open(p,'w'))"
 # resume: mark every tile already finished by any earlier run as done, so repeated runs continue the sky
 URL0="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
-if git clone -q --depth 1 --branch realsky-results "${URL_OVERRIDE:-$URL0}" prev 2>/dev/null; then
+if git clone -q --depth 1 --branch "$RB" "${URL_OVERRIDE:-$URL0}" prev 2>/dev/null; then
   python - "$OUT/search_state.json" <<'PY'
 import json, glob, sys
 p = sys.argv[1]; s = json.load(open(p)); done = set(map(str, s["done"]))
@@ -24,12 +27,12 @@ publish () {
   D=pub/shards/run${GITHUB_RUN_ID:-local}/shard$K
   URL="${URL_OVERRIDE:-https://x-access-token:${TOKEN}@github.com/${REPO}.git}"
   for try in 1 2 3 4 5 6; do
-    rm -rf pub; git clone -q --depth 1 --branch realsky-results "$URL" pub 2>/dev/null || { mkdir -p pub && cd pub && git init -q && git checkout -q -b realsky-results && git remote add origin "$URL" && cd ..; }
+    rm -rf pub; git clone -q --depth 1 --branch "$RB" "$URL" pub 2>/dev/null || { mkdir -p pub && cd pub && git init -q && git checkout -q -b "$RB" && git remote add origin "$URL" && cd ..; }
     mkdir -p $D
     cp $OUT/search_hits.csv $OUT/search_state.json $OUT/dossier.csv $D/ 2>/dev/null
     for v in $OUT/vet_t*; do [ -d "$v" ] && mkdir -p $D/$(basename $v) && cp $v/vetting.csv $v/*.png $v/*_lc.npz $D/$(basename $v)/ 2>/dev/null; done
     cd pub; git add -A; git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "shard $K run ${GITHUB_RUN_ID:-local}" || { cd ..; return; }
-    if git push -q origin HEAD:realsky-results; then cd ..; return; fi
+    if git push -q origin HEAD:"$RB"; then cd ..; return; fi
     cd ..; sleep $(( RANDOM % 20 + 5 ))
   done
 }

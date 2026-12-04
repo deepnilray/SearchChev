@@ -122,14 +122,24 @@ class Seal:
 
 # ------------------------------------------------------------------- data ---
 def gaia_tile(tile, cache):
-    p = os.path.join(cache, f"gaia_{tile['id']}.parquet")
+    rel = os.environ.get("GAIA_RELEASE", "dr3")
+    p = os.path.join(cache, f"gaia_{tile['id']}.parquet" if rel == "dr3" else f"gaia{rel}_{tile['id']}.parquet")
     if os.path.exists(p):
         return pd.read_parquet(p)
     import pyvo
     k, npix = tile.get("order", 5), tile.get("npix", tile["id"])
     span = 4 ** (12 - k) * 2 ** 35
     lo = npix * span
-    q = f"""SELECT g.source_id, g.ra, g.dec, g.pmra, g.pmdec, g.phot_g_mean_mag, g.bp_rp,
+    if os.environ.get("GAIA_RELEASE", "dr3") == "dr4":   # same targets rule, applied to the Gaia DR4 tables
+        q = f"""SELECT g.source_id, g.ra, g.dec, g.pmra, g.pmdec, g.phot_g_mean_mag, g.bp_rp,
+      g.phot_g_n_obs, g.phot_g_mean_flux_over_error, g.ruwe, g.phot_variable_flag,
+      g.phot_variable_best_class AS best_class_name, v.source_id AS vari_id
+      FROM gaiadr4.gaia_source AS g
+      LEFT JOIN gaiadr4.vari_summary AS v ON v.source_id = g.source_id
+      WHERE g.source_id BETWEEN {lo} AND {lo + span - 1}
+      AND g.phot_g_mean_mag BETWEEN 13 AND 18.5"""
+    else:
+        q = f"""SELECT g.source_id, g.ra, g.dec, g.pmra, g.pmdec, g.phot_g_mean_mag, g.bp_rp,
       g.phot_g_n_obs, g.phot_g_mean_flux_over_error, g.ruwe, g.phot_variable_flag,
       c.best_class_name, c.best_class_score, v.source_id AS vari_id
       FROM gaiadr3.gaia_source AS g

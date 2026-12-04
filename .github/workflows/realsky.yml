@@ -4,8 +4,10 @@ name: realsky-search
 # When a run ends and tiles remain, it starts the next run itself. To stop: Actions -> realsky-search -> "..." -> Disable workflow.
 on:
   workflow_dispatch:
+    inputs:
+      release: {description: "Gaia release whose unflagged stars are searched: dr3 or dr4", default: "dr3", required: true}
 concurrency:
-  group: realsky-search
+  group: realsky-search-${{ inputs.release }}
   cancel-in-progress: false
 jobs:
   shard:
@@ -15,7 +17,7 @@ jobs:
       contents: write
     strategy:
       fail-fast: false
-      max-parallel: 20
+      max-parallel: 10
       matrix:
         shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
     steps:
@@ -29,6 +31,8 @@ jobs:
         env:
           TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          GAIA_RELEASE: ${{ inputs.release }}
+          RESULTS_BRANCH: ${{ inputs.release == 'dr4' && 'realsky-dr4-results' || 'realsky-results' }}
         run: ./ci_shard.sh ${{ matrix.shard }} 20 330
   next:
     needs: shard
@@ -47,13 +51,15 @@ jobs:
       - name: Start the next run if sky tiles remain
         env:
           GH_TOKEN: ${{ github.token }}
+          GAIA_RELEASE: ${{ inputs.release }}
         run: |
-          git clone -q --depth 1 --branch realsky-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" prev || exit 0
+          RB=$([ "$GAIA_RELEASE" = dr4 ] && echo realsky-dr4-results || echo realsky-results)
+          git clone -q --depth 1 --branch "$RB" "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" prev || exit 0
           mkdir -p cache
           LEFT=$(python remaining.py prev | tail -1)
           echo "tiles remaining: $LEFT"
           if [ "$LEFT" -gt 0 ]; then
-            gh workflow run realsky.yml --ref "${{ github.ref_name }}" -R "${{ github.repository }}"
-          else
+            gh workflow run realsky.yml --ref "${{ github.ref_name }}" -R "${{ github.repository }}" -f release="$GAIA_RELEASE"
+          elif [ "$GAIA_RELEASE" = dr3 ]; then
             gh workflow run postprocess.yml --ref "${{ github.ref_name }}" -R "${{ github.repository }}"
           fi
