@@ -6,9 +6,13 @@ Scored against the registered tests of README.md (27 Nov) and AMENDMENT_29NOV.md
 
 | Prediction | Result | Verdict |
 |---|---|---|
-| P1 (VARIABLE, 550 matched pairs) | candidates 98.9% vs controls 18.5% VARIABLE; McNemar b=443, c=1, p ~ 1e-131 (value supplied by the caller, not recomputed here) | PASS |
+| P1 (VARIABLE, 550 matched pairs) | candidates 544/550 (98.9%) vs controls 137/550 (24.9%) VARIABLE; McNemar b=409, c=2, one-sided exact p = 1.6e-119 (score_p1.py) | PASS |
 | P2 (DR4 G light curve shows the ZTF period) | Not scored. DR4 epoch photometry could not be retrieved (below) | NOT TESTED (no pass or fail) |
 | P3 (trends in VARIABLE fraction) | amplitude FAIL (p=0.135); G PASS (p=0.0083); log P above 10 d FAIL (p=0.72) | 1 of 3 directions confirmed; as a whole FAIL |
+
+## P1: matching note
+
+159 of the 550 controls are absent from `gaiadr4.dr3_neighbourhood`. The registered 1-arcsec position fallback finds a DR4 source for all 159 (maximum separation 0.23 arcsec; `control_pos1arcsec.csv`). An earlier tally the same day counted those 159 as not VARIABLE and gave controls 18.5% (b=443, c=1); with the registered fallback the control fraction is 24.9% and the result is b=409, c=2. Every pair is now matched; `p1_pairs.csv` lists both flags per pair.
 
 ## P2: why it was stopped
 
