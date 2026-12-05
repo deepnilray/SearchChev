@@ -1,2 +1,0 @@
-source_id,n,gmed,chi2,amp,passed,period,power,fap,ra,dec,ruwe,phot_g_mean_mag,phot_variable_flag,phot_variable_best_class,nb_g_5as,alias,dr4_period_tables,dr4_vari_class,dr4_vari_class_prob
-4042498192043840640,69,18.560848236083984,73.43786512880816,0.30643137643067947,True,0.08043275267545658,0.6704856267549628,6.97760633661816e-11,269.5241735250285,-33.41377668160154,0.9717932,18.536922,VARIABLE,,19.566429138183594,,,,
