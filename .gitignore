@@ -6,3 +6,4 @@ out*/
 *.joblib
 ztf_cache/
 cache/
+priorart/_scope/

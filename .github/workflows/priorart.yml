@@ -1,0 +1,92 @@
+name: priorart
+# "Is this star really new?" checker. Runs priorart/run_check.py on every priorart/in_*.csv whose out_*.csv is missing or
+# stale (first line of priorart/RUN = "force" re-runs all). Needs repository secrets ZVAR_USERNAME and ZVAR_PASSWORD.
+# Jobs: tests (pytest, QUALITY.md item 5) -> scope (24 SCoPe bundles, matrix) -> check (all other sources, commits outputs).
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["priorart/in_*.csv", "priorart/RUN"]
+  workflow_dispatch:
+concurrency: {group: priorart, cancel-in-progress: false}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pytest pandas requests pyarrow numpy fsspec aiohttp
+      - run: python -m pytest -q priorart/tests
+
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: {n: "${{ steps.ids.outputs.n }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas requests
+      - id: ids
+        run: |
+          python priorart/run_check.py --write-ids scope_ids.csv | tee ids.log
+          echo "n=$(head -1 ids.log | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: scope-ids, path: scope_ids.csv}
+
+  scope:
+    needs: [prep, tests]
+    if: needs.prep.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        bundle: ["01_00","02_01","03_02","04_03","05_04","06_05","07_06","08_07","09_08","10_09","11_10","12_11","13_12","14_13","15_14","16_15","17_16","18_17","19_18","20_19","21_20","22_21","23_22","24_23"]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas pyarrow
+      - uses: actions/download-artifact@v4
+        with: {name: scope-ids, path: .}
+      - run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true
+          for try in $(seq 1 30); do
+            curl -sSL --fail -C - -o b.zip "https://zenodo.org/api/records/20057104/files/${{ matrix.bundle }}_fields.zip/content" && break
+            sleep 20
+          done
+          CAND=scope_ids.csv python -I scopecheck/idx.py b.zip idx_${{ matrix.bundle }}.parquet
+      - uses: actions/upload-artifact@v4
+        with: {name: "scope-idx-${{ matrix.bundle }}", path: "idx_${{ matrix.bundle }}.parquet"}
+
+  check:
+    needs: [prep, tests, scope]
+    if: always() && needs.tests.result == 'success' && needs.prep.outputs.n != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas requests pyarrow fsspec aiohttp
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "scope-idx-*", path: priorart/_scope, merge-multiple: true}
+      - run: ls priorart/_scope || true
+      - run: python priorart/run_check.py
+        env:
+          ZVAR_USERNAME: ${{ secrets.ZVAR_USERNAME }}
+          ZVAR_PASSWORD: ${{ secrets.ZVAR_PASSWORD }}
+      - run: |
+          git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
+          git add priorart/out_*.csv priorart/out_*_evidence.jsonl priorart/out_*.meta.json priorart/SOURCES.md
+          git commit -qm "priorart: check results" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin dr4-engine && git push -q origin HEAD:dr4-engine && break; sleep 15; done

@@ -1,0 +1,17 @@
+name: priorart-tests
+# pytest for the prior-art checker verdict logic and parsers (QUALITY.md item 5): on every change to the checker code.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["priorart/*.py", "priorart/tests/**", ".github/workflows/priorart-tests.yml"]
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pytest pandas requests pyarrow numpy fsspec aiohttp
+      - run: python -m pytest -q priorart/tests
