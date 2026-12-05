@@ -77,11 +77,7 @@ def main():
     new = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame(columns=COLS)
     old = pd.read_csv(a.out, dtype={"source_id": "int64"}) if os.path.exists(a.out) else None
     out = merge(old, new)
-    for c in COLS:
-        if c not in out:
-            out[c] = None
-    extra = [c for c in out.columns if c not in COLS]
-    out = out[COLS + extra]
+    out = out[["source_id", "ra", "dec", "period_d"]]   # the published input holds only what the checks need
     out.to_csv(a.out, index=False)
     print(f"{len(new)} PASS rows found, {len(out)} stars in {a.out} ({len(out) - (0 if old is None else len(old))} new)")
 

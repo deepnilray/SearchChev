@@ -65,7 +65,7 @@ def pending(force=False):
     for p in inputs():
         n = name_of(p)
         mp = meta_path(n)
-        if force or not os.path.exists(mp) or not os.path.exists(os.path.join(HERE, f"out_{n}.csv")) \
+        if force or not os.path.exists(mp) or not any(os.path.exists(os.path.join(HERE, f"out_{n}.csv{x}")) for x in ("", ".age")) \
                 or json.load(open(mp)).get("input_sha256") != sha256(p):
             out.append(n)
     return out

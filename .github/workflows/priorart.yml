@@ -63,7 +63,7 @@ jobs:
           done
           CAND=scope_ids.csv python -I scopecheck/idx.py b.zip idx_${{ matrix.bundle }}.parquet
       - uses: actions/upload-artifact@v4
-        with: {name: "scope-idx-${{ matrix.bundle }}", path: "idx_${{ matrix.bundle }}.parquet"}
+        with: {name: "scope-idx-${{ matrix.bundle }}", path: "idx_${{ matrix.bundle }}.parquet", retention-days: 1}
 
   check:
     needs: [prep, tests, scope]
@@ -76,17 +76,19 @@ jobs:
         with: {ref: dr4-engine}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q pandas requests pyarrow fsspec aiohttp
+      - run: pip install -q pandas requests pyarrow fsspec aiohttp pyrage
       - uses: actions/download-artifact@v4
         continue-on-error: true
         with: {pattern: "scope-idx-*", path: priorart/_scope, merge-multiple: true}
       - run: ls priorart/_scope || true
-      - run: python priorart/run_check.py
+      # logs and outputs of a public repository: no per-star table in the log, results sealed before commit
+      - run: python priorart/run_check.py > /dev/null
         env:
           ZVAR_USERNAME: ${{ secrets.ZVAR_USERNAME }}
           ZVAR_PASSWORD: ${{ secrets.ZVAR_PASSWORD }}
       - run: |
           git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
-          git add priorart/out_*.csv priorart/out_*_evidence.jsonl priorart/out_*.meta.json priorart/SOURCES.md
+          python seal.py --files priorart/out_*.csv priorart/out_*_evidence.jsonl
+          git add -A 'priorart/out_*' priorart/SOURCES.md
           git commit -qm "priorart: check results" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin dr4-engine && git push -q origin HEAD:dr4-engine && break; sleep 15; done
