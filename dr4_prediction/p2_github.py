@@ -51,9 +51,8 @@ def locate(sid):
         mid = (lo + hi) // 2
         if footer(mid)[-1][1] < sid: lo = mid + 1
         else: hi = mid
-    for r, (a, b) in enumerate(footer(lo)):
-        if a <= sid <= b: return lo, r
-    return None
+    hits = [(i, r) for i in (lo, lo + 1) if i < len(FILES) for r, (a, b) in enumerate(footer(i)) if a <= sid <= b]
+    return hits or None   # a star's transits can straddle row groups or files: return all of them
 
 
 def fetch_bulk(dr4_ids):
@@ -61,8 +60,8 @@ def fetch_bulk(dr4_ids):
     import fsspec, pyarrow.parquet as pq
     loc = {}
     for s in dr4_ids:
-        x = locate(int(s))
-        if x: loc.setdefault(x, []).append(int(s))
+        for x in (locate(int(s)) or []):
+            loc.setdefault(x, []).append(int(s))
     def one(item):
         (i, r), ss = item
         for k in range(6):
@@ -99,6 +98,7 @@ def ids():
 
 def to_long(df, map34):
     sc, tc, mc, nc = pick(df, "sid"), pick(df, "t"), pick(df, "m"), pick(df, "snr")
+    df = df[df[nc].astype(float) > 0]
     bc = pick(df, "band")
     if bc: df = df[df[bc].astype(str).str.upper() == "G"]
     out = pd.DataFrame({"dr3_source_id": df[sc].map(map34), "time": df[tc].astype(float), "mag": df[mc].astype(float),

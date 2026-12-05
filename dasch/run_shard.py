@@ -165,6 +165,9 @@ def run(pix, outdir, max_stars=MAX_STARS_DEFAULT, cache_lc=False, time_budget_s=
                               gaia_v=float(cat.gaia_v(row.phot_g_mean_mag, row.bp_rp)) if np.isfinite(row.bp_rp) else np.nan))
         stars.append(cl)
     t_lc = time.time() - t_lc0
+    attempted = n_fetch + skipped["api_err"]
+    if attempted == 0 or skipped["api_err"] > 0.02 * attempted:   # outage or empty answer: leave the pixel undone so it is retried
+        raise RuntimeError(f"pixel {pix}: {skipped['api_err']} API errors of {attempted} light-curve requests; not marking done")
     if cache_lc:
         with gzip.open(os.path.join(outdir, "clean_lcs.pkl.gz"), "wb") as f: pickle.dump(stars, f)
     return finish(pix, outdir, stars, dict(n_gaia_targets=n_all, subsample_fraction=sub, n_targets_used=len(tg),

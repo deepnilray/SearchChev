@@ -484,7 +484,9 @@ def bulk_lookup(table, columns, ids):
     for (i, r), ss in sorted(loc.items()):
         with fsspec.filesystem("https").open(f"{BULK_ROOT}{prefix}/{bulk_files(prefix)['files'][i]}", block_size=8 * 2 ** 20) as f:
             pf = pq.ParquetFile(f)
-            want = ["source_id"] + [c for c in columns if c in pf.schema.names]
+            miss = [c for c in columns if c not in pf.schema.names]
+            if miss: raise RuntimeError(f"bulk table lacks columns {miss}")   # never let a renamed period column turn into NEW
+            want = ["source_id"] + list(columns)
             t = pf.read_row_group(r, columns=want).to_pandas()
         t = t[t.source_id.isin(ss)]
         parts.append(t.astype(str))

@@ -18,6 +18,8 @@ os.makedirs(os.path.join(OUT, "sheets"), exist_ok=True)
 WEAK = {"GaiaDR2_LAV_Mowlavi2021", "TESS_10k_unvetted", "YSO_Delfini2025"}   # flags with no period or type
 
 frames = []
+if glob.glob(os.path.join(SRC, "shards", "*", "*", "dossier.csv.age")):
+    raise SystemExit("sealed dossiers present: decrypt first with python seal.py --open KEY <dir>")
 for f in glob.glob(os.path.join(SRC, "shards", "*", "*", "dossier.csv")):
     d = pd.read_csv(f)
     if len(d):

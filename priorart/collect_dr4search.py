@@ -35,8 +35,19 @@ def from_git(branch, cwd=HERE):
         subprocess.run(["git", "fetch", "-q", "origin", branch.split("/", 1)[-1]], cwd=cwd, check=False)
     files = subprocess.run(["git", "ls-tree", "-r", "--full-tree", "--name-only", branch], cwd=cwd, capture_output=True, text=True,
                            check=True).stdout.splitlines()
-    for f in sorted(x for x in files if x.endswith("dossier.csv")):
-        yield f, subprocess.run(["git", "show", f"{branch}:{f}"], cwd=cwd, capture_output=True, text=True, check=True).stdout
+    sealed = [x for x in files if x.endswith("dossier.csv.age")]
+    if sealed:
+        key = os.environ.get("AGE_KEY_FILE") or os.path.expanduser("~/searchchev_age_key.txt")
+        if not os.path.exists(key):
+            raise SystemExit(f"{len(sealed)} sealed dossiers on {branch} and no key (set AGE_KEY_FILE); refusing to skip them")
+        import pyrage
+        ids = [pyrage.x25519.Identity.from_str(l.strip()) for l in open(key) if l.startswith("AGE-SECRET-KEY")]
+    for f in sorted(x for x in files if x.endswith("dossier.csv") or x.endswith("dossier.csv.age")):
+        if f.endswith(".age"):
+            raw = subprocess.run(["git", "show", f"{branch}:{f}"], cwd=cwd, capture_output=True, check=True).stdout
+            yield f, pyrage.decrypt(raw, ids).decode()
+        else:
+            yield f, subprocess.run(["git", "show", f"{branch}:{f}"], cwd=cwd, capture_output=True, text=True, check=True).stdout
 
 
 def from_dir(d):
