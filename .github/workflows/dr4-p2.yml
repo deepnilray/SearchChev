@@ -24,8 +24,8 @@ jobs:
         if: steps.done.outputs.skip != '1'
         with: {python-version: "3.12"}
       - if: steps.done.outputs.skip != '1'
-        run: pip install -q numpy pandas scipy astropy requests
-      - name: Probe the DR4 epoch-photometry service
+        run: pip install -q numpy pandas scipy astropy requests pyarrow fsspec aiohttp
+      - name: Probe the DR4 bulk epoch photometry
         if: steps.done.outputs.skip != '1'
         id: probe
         working-directory: dr4_prediction

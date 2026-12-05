@@ -1,4 +1,7 @@
-"""P2 runner for GitHub Actions (registered test: AMENDMENT_29NOV.md; periodogram frozen in dr4_lc_periods.py, unchanged).
+"""P2 runner for GitHub Actions. Epochs come from the Gaia DR4 bulk-download repository (EpochPhotometry parquet,
+one row per transit, G band); the DataLink service is not used. The bulk files carry no rejected_by_* columns, so the
+frozen script keeps every epoch with a valid G magnitude (its flag filter applies only "when present").
+ (registered test: AMENDMENT_29NOV.md; periodogram frozen in dr4_lc_periods.py, unchanged).
 
   python p2_github.py probe    -> exit 0 and print OK if the DR4 EPOCH_PHOTOMETRY service returns rows, else print DOWN
   python p2_github.py run      -> fetch G epochs for all 550 pairs, run the frozen periodogram, score the McNemar test,
@@ -19,6 +22,63 @@ def pick(df, role):
     for c in ROLE[role]:
         if c in df.columns: return c
     return None
+
+
+BULK = "https://gaia-dr4.eu-1.cdn77-storage.com/Gaia/gdr4/Photometry/EpochPhotometry/"
+FILES = [l.split("\t")[0].lstrip("./") for l in open("dr4_epoch_files.txt") if l.strip()]   # bulk file list, source_id order
+_foot = {}
+
+
+def footer(i):
+    """(row-group min, max source_id) list of bulk file i, read from the parquet footer only."""
+    if i not in _foot:
+        import fsspec, pyarrow.parquet as pq
+        for k in range(6):
+            try:
+                with fsspec.filesystem("https").open(BULK + FILES[i], block_size=2 ** 20) as f:
+                    m = pq.ParquetFile(f).metadata
+                j = m.schema.names.index("source_id")
+                _foot[i] = [(m.row_group(r).column(j).statistics.min, m.row_group(r).column(j).statistics.max)
+                            for r in range(m.num_row_groups)]; break
+            except Exception as e:
+                print("footer retry", i, e, flush=True); time.sleep(10 * (k + 1))
+    return _foot[i]
+
+
+def locate(sid):
+    lo, hi = 0, len(FILES) - 1
+    while lo < hi:                      # first file whose max source_id >= sid
+        mid = (lo + hi) // 2
+        if footer(mid)[-1][1] < sid: lo = mid + 1
+        else: hi = mid
+    for r, (a, b) in enumerate(footer(lo)):
+        if a <= sid <= b: return lo, r
+    return None
+
+
+def fetch_bulk(dr4_ids):
+    """G-band epochs of the given DR4 sources from the bulk-download repository (one row per transit)."""
+    import fsspec, pyarrow.parquet as pq
+    loc = {}
+    for s in dr4_ids:
+        x = locate(int(s))
+        if x: loc.setdefault(x, []).append(int(s))
+    def one(item):
+        (i, r), ss = item
+        for k in range(6):
+            try:
+                with fsspec.filesystem("https").open(BULK + FILES[i], block_size=8 * 2 ** 20) as f:
+                    t = pq.ParquetFile(f).read_row_group(r, columns=["source_id", "g_obs_time", "g_mag", "g_flux_over_error"]).to_pandas()
+                return t[t.source_id.isin(ss)]
+            except Exception as e:
+                print("read retry", FILES[i], e, flush=True); time.sleep(20 * (k + 1))
+        raise RuntimeError("could not read " + FILES[i])
+    from concurrent.futures import ThreadPoolExecutor
+    out = []
+    with ThreadPoolExecutor(8) as ex:
+        for n, t in enumerate(ex.map(one, sorted(loc.items()))):
+            out.append(t); print("row groups read", n + 1, "of", len(loc), flush=True)
+    return pd.concat(out) if out else pd.DataFrame(columns=["source_id", "g_obs_time", "g_mag", "g_flux_over_error"])
 
 
 def fetch(dr4_ids):
@@ -53,18 +113,13 @@ def main():
     M = ids(); C = pd.read_csv("control_list.csv")
     if sys.argv[1] == "probe":
         try:
-            d = fetch([M[int(C.control_source_id.iloc[0])]]); ok = len(d) > 0 and pick(d, "t") is not None
+            d = fetch_bulk([M[int(C.control_source_id.iloc[0])]]); ok = len(d) > 0
         except Exception as e:
             print("DOWN", e); return
         print("OK" if ok else "DOWN empty/unknown columns:" + ",".join(d.columns)); return
     stars = pd.unique(pd.concat([C.paired_candidate, C.control_source_id]).astype("int64"))
     m43 = {M[s]: s for s in stars if s in M}
-    parts, todo = [], list(m43)
-    for i in range(0, len(todo), 20):
-        for k in range(6):
-            try: parts.append(to_long(fetch(todo[i:i + 20]), m43)); break
-            except Exception as e: print("retry", i, e, flush=True); time.sleep(30 * (k + 1))
-        print("fetched", i + 20, "of", len(todo), flush=True)
+    parts = [to_long(fetch_bulk(list(m43)), m43)]
     E = pd.concat(parts); E.to_csv("p2_epochs.csv.gz", index=False)
     E.to_csv("p2_epochs.csv", index=False)
     C[["paired_candidate", "paired_ztf_period_d"]].drop_duplicates("paired_candidate").rename(
