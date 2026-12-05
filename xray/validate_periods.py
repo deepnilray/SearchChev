@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C, ztfbatch as Z
 D = sys.argv[1]; out = sys.argv[2]
 K = pd.read_csv(os.path.join(D, "known_recovery.csv")); S = pd.read_csv(os.path.join(D, "selected.csv"))
-K = K[K.selected & (K.period_d > 0.02) & (K.period_d < 20)].drop_duplicates("source_id").merge(S[["source_id", "ra", "dec"]], on="source_id")
+K = K[K.selected & (K.period_d > 0.02) & (K.period_d < 20)].drop_duplicates("source_id").drop(columns=["ra", "dec"]).merge(S[["source_id", "ra", "dec"]], on="source_id")
 K = K[K.dec > -30]
 lcs, errs, _ = Z.fetch(K[["source_id", "ra", "dec"]], workers=4)
 rows = []
