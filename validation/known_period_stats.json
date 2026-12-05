@@ -1,0 +1,9 @@
+{
+ "known_selected_with_catalogued_period_dec_gt_m30": 142,
+ "with_ztf_lc": 130,
+ "period_matches_x0p5_1_2_within_1pct": 16,
+ "flagged_periodic": 43,
+ "flagged_periodic_and_match": 10,
+ "fraction_match_of_flagged": 0.233,
+ "fraction_match_of_all_with_lc": 0.123
+}

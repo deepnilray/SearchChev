@@ -1,0 +1,11 @@
+kind,amp,n,recovered,frac
+none,0.0,100,34,0.34
+outburst,0.5,100,32,0.32
+outburst,1.0,100,34,0.34
+outburst,2.0,100,66,0.66
+outburst,3.0,100,80,0.8
+periodic,0.03,200,11,0.055
+periodic,0.05,200,27,0.135
+periodic,0.1,200,41,0.205
+periodic,0.2,200,63,0.315
+periodic,0.4,200,98,0.49
