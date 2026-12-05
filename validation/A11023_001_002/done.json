@@ -1,0 +1,32 @@
+{
+ "file": "data/region=A11023/sector_001/EpochPhotometry_A11023_001_002.parquet",
+ "phase": "validation",
+ "events": true,
+ "ncpu": 4,
+ "code_sha": "46b32ff58e378a8f",
+ "epoch_rows": 3750031,
+ "t_read_s": 2,
+ "t_gaiasource_s": 6,
+ "n_sources_epochs": 110975,
+ "n_south_sources": 80262,
+ "t_prefilter_s": 7,
+ "n_prefilter_raw": 4788,
+ "n_ls_run": 2556,
+ "n_south_ge40": 51130,
+ "n_prefilter_pass": 2556,
+ "prefilter_fraction": 0.05,
+ "t_ls_s": 75,
+ "n_fap_amp": 190,
+ "n_not_alias": 116,
+ "n_ruwe": 67,
+ "n_no_neighbour": 38,
+ "n_dr4_period_published": 30,
+ "n_candidates": 8,
+ "n_events": {
+  "dips": 2,
+  "impact": 0,
+  "step": 0,
+  "anomaly": 5
+ },
+ "seconds": 84
+}
