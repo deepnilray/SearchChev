@@ -1,1 +1,1 @@
-{"mode": "test", "generation": 2, "test_pixels": [14649, 15627, 30310], "note": "known-variable-rich plane fields (Cyg, Cep, Aql) + injection recovery; thresholds frozen in dasch/FROZEN.md"}
+{"mode": "test", "generation": 3, "test_pixels": [28823, 28865], "note": "bulge fields rich in Mira/SR/eclipsing known variables (positive controls) + injection recovery; thresholds frozen in dasch/FROZEN.md"}

@@ -16,6 +16,14 @@ VSX_MATCH_ARCSEC = 5.0
 MAX_STARS_DEFAULT = 6000
 
 
+def mag_consistent(g, bp_rp, stdmag, tol=1.2):
+    """APASS stdmag (blue) must be within tol of the B magnitude expected from Gaia G and BP-RP, else the crossmatch is wrong."""
+    if not (np.isfinite(bp_rp) and 0 < stdmag < 30): return True
+    c = float(np.clip(bp_rp, -0.3, 3.0))
+    b_est = float(cat.gaia_v(g, c)) + float(np.clip(0.78 * c, -0.2, 1.9))
+    return abs(stdmag - b_est) <= tol
+
+
 def xyz(ra, dec):
     ra = np.radians(ra); dec = np.radians(dec)
     return np.c_[np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)]
@@ -26,10 +34,11 @@ def chord(arcsec):
 
 
 def cones_for(tg, c, R=R_CONE, step_fac=1.35):
+    n_half = int(np.ceil(0.75 / (R * step_fac / 3600.0)))
     """Cone centres on a tangent grid covering the targets; cones that contain no target are skipped."""
     ra0 = np.median(tg.ra); dec0 = np.median(tg.dec)
     step = R * step_fac / 3600.0
-    n = 3
+    n = n_half
     cs = []
     for i in range(-n, n + 1):
         for j in range(-n, n + 1):
@@ -54,10 +63,16 @@ def query_cone(c, ra, dec, R, depth=0):
         return out
 
 
-def apass_sources(c, tg):
+def cone_radius(ctx_density):
+    """Cone radius (arcsec) so that a cone holds ~4000 APASS sources (about 3x the Gaia G<16 density); 120..1000 arcsec."""
+    area = 4000.0 / (3.0 * max(ctx_density, 1.0))
+    return float(np.clip(np.sqrt(area / np.pi) * 3600.0, 120.0, R_CONE))
+
+
+def apass_sources(c, tg, R=R_CONE):
     rows = {}
-    for (ra, dec) in cones_for(tg, c):
-        for r in query_cone(c, ra, dec, R_CONE):
+    for (ra, dec) in cones_for(tg, c, R):
+        for r in query_cone(c, ra, dec, R):
             rows[r["ref_number"]] = r
     df = pd.DataFrame(list(rows.values()))
     for k in ["ra_deg", "dec_deg", "stdmag", "pm_ra_masyr", "pm_dec_masyr", "gsc_bin_index"]:
@@ -107,23 +122,30 @@ def run(pix, outdir, max_stars=MAX_STARS_DEFAULT, cache_lc=False, time_budget_s=
     c = Client()
     tg, ctx = cat.gaia_context(pix)
     n_all = len(tg)
+    vsx = cat.vsx_cone(*[x.deg for x in cat.HP.healpix_to_lonlat(pix)], 0.8)
+    vm_all = vsx_match(tg, vsx)
+    tg = tg.assign(_vsx=[v is not None for v in vm_all])
     sub = 1.0
-    if n_all > max_stars:
-        tg = tg.sample(max_stars, random_state=seed).sort_values("source_id").reset_index(drop=True); sub = max_stars / n_all
-    ap = apass_sources(c, tg)
+    if n_all > max_stars:   # random subsample, but every known variable is kept (positive controls)
+        keep = tg[tg._vsx]; rest = tg[~tg._vsx].sample(max(max_stars - len(keep), 0), random_state=seed)
+        tg = pd.concat([keep, rest]).sort_values("source_id").reset_index(drop=True); sub = len(tg) / n_all
+    vm = vsx_match(tg, vsx)
+    dens = len(ctx[ctx.pix == pix]) / 0.84
+    ap = apass_sources(c, tg, cone_radius(dens))
     mi, amb = crossmatch(tg, ap)
     nb_flag, nb_d = neighbour_flags(tg, ctx)
-    vsx = cat.vsx_cone(*[x.deg for x in cat.HP.healpix_to_lonlat(pix)], 0.8)
-    vm = vsx_match(tg, vsx)
+    shared = pd.Series(mi).where(lambda x: x >= 0).duplicated(keep=False).values   # two Gaia stars on one APASS source
     t_prep = time.time() - t0
     if deadline and time.time() + est_s_per_star * int((mi >= 0).sum()) > deadline:
         return None   # would not finish inside this job: leave the pixel for the next run
-    stars = []; skipped = dict(no_apass=0, few_clean=0, api_err=0)
+    stars = []; skipped = dict(no_apass=0, few_clean=0, api_err=0, shared_apass=0, mag_mismatch=0)
     t_lc0 = time.time(); n_fetch = 0
     for k, row in tg.iterrows():
         if time_budget_s and time.time() - t0 > time_budget_s: break
         if mi[k] < 0: skipped["no_apass"] += 1; continue
+        if shared[k]: skipped["shared_apass"] += 1; continue
         a = ap.iloc[mi[k]]
+        if not mag_consistent(row.phot_g_mean_mag, row.bp_rp, a.stdmag): skipped["mag_mismatch"] += 1; continue
         try:
             lc = c.lightcurve(a.gsc_bin_index, a.ref_number)
         except Exception as e:

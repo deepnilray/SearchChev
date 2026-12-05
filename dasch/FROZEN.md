@@ -41,3 +41,8 @@ requires a new version of this file and a re-run of the injection-recovery test.
 
 ## Outputs per pixel
 `candidates_raw.csv` (before any prior-art check), `known_variables.csv`, `metrics.csv.gz` (all stars), `calibration_table.csv`, `field_summary.json`, `lc/<gaia_id>.csv` per candidate.
+
+## Cross-match quality (added before the full run, after the first test fields)
+- A target is dropped if two Gaia stars match the same APASS source, or if the APASS stdmag differs by more than 1.2 mag from the blue magnitude
+  expected from Gaia G and BP-RP (wrong source). APASS cone radius adapts to stellar density (120-1000 arcsec).
+- Known variables (VSX within 5 arcsec) are always kept when a crowded pixel is subsampled (cap 6000 targets).

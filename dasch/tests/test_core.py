@@ -148,3 +148,9 @@ def test_parse_lc_blanks():
     row = ",".join(["2411368.5", "a", "1", "0", "0", "15", "12.1", "", "11", "0", "0", "0", "7", "3", "", "2.0", "5", "1", "1"])
     d = parse_lc([head, row])
     assert d["magcal_magdep"][0] == 12.1 and np.isnan(d["magcal_magdep_rms"][0]) and d["series"][0] == "a"
+
+
+def test_mag_consistency():
+    assert rs.mag_consistent(13.0, 1.0, 14.4)          # B ~ G + 1.3 for a K star
+    assert not rs.mag_consistent(11.3, 0.9, 13.75)     # wrong APASS source
+    assert rs.mag_consistent(13.0, np.nan, 20.0)       # no colour: cannot test
