@@ -1,0 +1,16 @@
+{
+ "input_sha256": "550e066a4cb177bbfd73a82361da7cd83ceacde4f11dab383f84775a1afc52ec",
+ "finished_utc": "2026-12-05T08:04:47Z",
+ "n_stars": 6,
+ "verdicts": {
+  "KNOWN_PERIOD": 3,
+  "UNVERIFIED": 2,
+  "KNOWN_OTHER_PERIOD": 1
+ },
+ "failed_sources": {
+  "zvar": {
+   "stars": 6,
+   "error": "TypeError: requests.api.request() got multiple values for keyword argument 'headers'"
+  }
+ }
+}
