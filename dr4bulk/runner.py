@@ -46,7 +46,8 @@ def publish(url, tmp, items, tag):
         pj = os.path.join(tmp, "progress", tag + ".jsonl")
         with open(pj, "w") as f:
             for line in ITEMS_LOG: f.write(line + "\n")
-        sh(["git", "add", "-A"], cwd=tmp)
+        paths = [os.path.join(ph, i) for ph, i, _ in items] + [os.path.join("progress", tag + ".jsonl")]
+        sh(["git", "add", "--"] + paths, cwd=tmp)      # never -A: the checkout is empty, -A would stage the deletion of every other file
         sh(["git", "-c", "user.name=searchchev-bot", "-c", "user.email=bot@users.noreply.github.com", "commit", "-qm", f"{tag}: +{len(items)} files"], cwd=tmp)
         r = sh(["git", "push", "-q", "origin", "HEAD:" + BR], cwd=tmp, check=False)
         if r.returncode == 0: return True
@@ -94,7 +95,11 @@ def main():
     print(f"shard finished: {nfiles} files in {round((time.time() - t_start) / 60, 1)} min", flush=True)
 
 def flush(url, batch, tag):
-    if not publish(url, "pubtmp", batch, tag): print("PUBLISH FAILED", flush=True)
+    for k in range(5):
+        if publish(url, "pubtmp", batch, tag): break
+        print("PUBLISH FAILED, retrying", flush=True); time.sleep(60)
+    else:
+        raise SystemExit("PUBLISH FAILED repeatedly; local results kept in work/")
     for _, _, loc in batch: shutil.rmtree(loc, ignore_errors=True)
 
 if __name__ == "__main__": main()

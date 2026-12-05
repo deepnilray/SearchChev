@@ -1,0 +1,23 @@
+name: xray-final
+# After-check: prior art (VSX, Ritter-Kolb, SIMBAD, Gaia DR3/DR4 vari, Milliquas, Inight, ZVAR output) + public spectra. Trigger: change xray/FINAL.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["xray/FINAL"]
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine, fetch-depth: 0}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy astropy-healpix requests pyarrow fsspec aiohttp s3fs pytest
+      - run: python -m pytest -q xray/tests
+      - run: |
+          mkdir -p out; git show origin/xray-results:run/candidates_raw.csv > out/candidates_raw.csv
+          python xray/s4_prior.py out/candidates_raw.csv zvar/out_xray.csv out
+          python xray/s5_spectra.py out/candidates_checked.csv out/candidates_checked_spectra.csv | tee out/s5_stats.txt
+      - run: bash xray/publish.sh final out/candidates_checked.csv out/candidates_checked_spectra.csv out/s5_stats.txt

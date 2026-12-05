@@ -208,7 +208,7 @@ def process(fn, outdir, phase, do_events=True):
             row = dict(source_id=sid, n=len(t_), gmed=med, chi2=chi2, amp=amp, passed="ls" in r, period=np.nan, power=np.nan, fap=np.nan)
             if "ls" in r: row.update(period=1 / r["ls"][0], power=r["ls"][1], fap=r["ls"][2])
             rows.append(row)
-    A = pd.DataFrame(rows)
+    A = pd.DataFrame(rows, columns=["source_id", "n", "gmed", "chi2", "amp", "passed", "period", "power", "fap"])
     st["n_south_ge40"] = len(A); st["n_prefilter_pass"] = int(A.passed.sum())
     st["prefilter_fraction"] = round(st["n_prefilter_pass"] / max(len(A), 1), 4)
     st["t_ls_s"] = round(time.time() - t0)
