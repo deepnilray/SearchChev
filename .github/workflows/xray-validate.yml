@@ -1,0 +1,29 @@
+name: xray-validate
+# eRASS1 compact-binary search: unit tests, selection, known-object recovery, injection-recovery. Trigger: change xray/VALIDATE.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["xray/VALIDATE"]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy astropy-healpix requests pyarrow fsspec aiohttp s3fs pytest
+      - run: python -m pytest -q xray/tests 2>&1 | tee /tmp/pytest.txt
+      - run: |
+          mkdir -p out
+          python xray/s1_select.py out
+          python xray/known.py out
+          python xray/validate_known.py out
+          python xray/validate_periods.py out out
+          python xray/validate_inject.py out/selected.csv out 100
+          cp /tmp/pytest.txt out/pytest.txt
+      - name: publish to xray-results/validation
+        if: always()
+        run: bash xray/publish.sh validation out/*.json out/pytest.txt out/inject_results.csv out/inject_summary.csv out/known_recovery.csv out/known_period_recovery.csv
