@@ -19,7 +19,7 @@ jobs:
       - name: Skip if already scored
         id: done
         run: |
-          if git ls-remote --exit-code origin dr4-p2 >/dev/null; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
+          if [ -f dr4_prediction/p2_result.csv ]; then echo "skip=1" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/setup-python@v5
         if: steps.done.outputs.skip != '1'
         with: {python-version: "3.12"}
@@ -40,13 +40,12 @@ jobs:
         if: steps.probe.outputs.up == '1'
         working-directory: dr4_prediction
         run: python p2_github.py run
-      - name: Publish to branch dr4-p2
+      - name: Publish results to dr4-engine
         if: steps.probe.outputs.up == '1'
         run: |
           rm -f dr4_prediction/p2_epochs.csv
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          git checkout -q -b dr4-p2
           git add dr4_prediction/p2_*
           git commit -qm "P2 scored on GitHub Actions with the frozen dr4_lc_periods.py"
-          git push -q origin dr4-p2
+          for i in 1 2 3 4 5; do git pull -q --rebase origin dr4-engine && git push -q origin HEAD:dr4-engine && break; sleep 15; done
