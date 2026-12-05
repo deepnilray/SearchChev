@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.16)  5 DEC 2026 15:36
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.11.16)  5 DEC 2026 16:21
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -540,12 +540,23 @@ File: fig_nobs.pdf Graphic file (type pdf)
 Package pdftex.def Info: fig_nobs.pdf  used on input line 358.
 (pdftex.def)             Requested size: 390.0pt x 309.75276pt.
 [13] [14 <./fig_lc.png (PNG copy)>] [15 <./fig_pamp.pdf>] [16 <./fig_cmd.pdf>]
-[17 <./fig_nobs.pdf>] [18] [19] [20] [21] [22]
+[17 <./fig_nobs.pdf>] [18] [19] [20]
+Overfull \hbox (45.52536pt too wide) in paragraph at lines 473--479
+\T1/ptm/m/n/12 de-posited as a new ver-sion of the same record ([]Ray[], []2026
+b[]) ([]doi:10.5281/zenodo.24867256[];
+ []
+
+[21] [22]
 Underfull \hbox (badness 10000) in paragraph at lines 524--525
 []\T1/ptm/m/n/12 Ray, D. 2026a, SearchChev cat-a-logue (ver-sion 1), Zen-odo,
  []
 
-[23] [24] (./m_newtable.tex) [25] [26] (./searchchev_newast.aux)
+[23]
+Underfull \hbox (badness 10000) in paragraph at lines 549--550
+[]\T1/ptm/m/n/12 Ray, D. 2026b, SearchChev cat-a-logue (ver-sion 2), Zen-odo,
+ []
+
+[24] (./m_newtable.tex) [25] [26] (./searchchev_newast.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -570,10 +581,10 @@ ist/fonts/type1/urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/
 urw/symbol/usyr.pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmb8a
 .pfb></usr/share/texlive/texmf-dist/fonts/type1/urw/times/utmr8a.pfb></usr/shar
 e/texlive/texmf-dist/fonts/type1/urw/times/utmri8a.pfb>
-Output written on searchchev_newast.pdf (26 pages, 1358256 bytes).
+Output written on searchchev_newast.pdf (26 pages, 1361023 bytes).
 PDF statistics:
- 725 PDF objects out of 1000 (max. 8388607)
- 555 compressed objects within 6 object streams
+ 739 PDF objects out of 1000 (max. 8388607)
+ 561 compressed objects within 6 object streams
  125 named destinations out of 1000 (max. 500000)
  247 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -24,7 +24,9 @@ needed and takes full responsibility for the content of the published article.
 
 """
 a=body.index('\\section*{Acknowledgements}'); b=body.index('\\begin{thebibliography}')
-body=body[:a]+decl+body[a:b]+body[b:]
+ai=decl[decl.index('\\section*{Declaration of generative AI'):]
+decl=decl[:decl.index('\\section*{Declaration of generative AI')]
+body=body[:a]+decl+body[a:b]+ai+body[b:]
 pre=r"""\documentclass[preprint,12pt,authoryear]{elsarticle}
 \usepackage[T1]{fontenc}
 \usepackage{mathptmx}
