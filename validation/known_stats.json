@@ -1,0 +1,13 @@
+{
+ "known_in_west_hemisphere": 9102,
+ "with_clean_erass1_gaia_counterpart_3arcsec": 1658,
+ "pass_base_cuts": 850,
+ "recovered_by_selection": 649,
+ "recall_given_clean_counterpart": 0.391,
+ "recall_given_base_cuts": 0.764,
+ "by_criterion": {
+  "crit_W": 582,
+  "crit_X": 407,
+  "crit_B": 14
+ }
+}
