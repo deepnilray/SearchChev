@@ -1,0 +1,75 @@
+name: dasch-search
+# Whole-sky DASCH century-scale variability search (SearchChev). Triggered by a push to dr4-engine that changes dasch/trigger/run.json
+# ("mode": "test" runs the 3 test fields + injection-recovery; "full" works through dasch/order.txt).
+# At most 2 parallel runners (matrix max-parallel 2). Results go to branch dasch-results after every pixel; reruns resume.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["dasch/trigger/run.json"]
+concurrency:
+  group: dasch-search
+  cancel-in-progress: false
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: dasch/requirements.txt}
+      - run: pip install -r dasch/requirements.txt pytest
+      - run: python -m pytest -q dasch/tests
+  shard:
+    needs: unit-tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions:
+      contents: write
+      actions: write
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: dasch/requirements.txt}
+      - run: pip install -r dasch/requirements.txt
+      - name: Work through pixels
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: python dasch/worker.py ${{ matrix.shard }} 2 335
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lcs-shard${{ matrix.shard }}
+          path: artifacts/
+          if-no-files-found: ignore
+          retention-days: 3
+  inject:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: dasch/requirements.txt}
+      - run: pip install -r dasch/requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {path: lcs, pattern: "lcs-shard*", merge-multiple: true}
+        continue-on-error: true
+      - name: Run injection
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          MODE=$(python -c "import json;print(json.load(open('dasch/trigger/run.json')).get('mode','full'))")
+          [ "$MODE" = test ] || exit 0
+          ls lcs
+          python dasch/inject.py inject_${GITHUB_RUN_ID}.json lcs/*.pkl.gz
+          ./dasch/push_file.sh inject_${GITHUB_RUN_ID}.json tests/inject_${GITHUB_RUN_ID}.json
