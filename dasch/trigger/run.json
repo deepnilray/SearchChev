@@ -1,1 +1,1 @@
-{"mode": "test", "generation": 3, "test_pixels": [28823, 28865], "note": "bulge fields rich in Mira/SR/eclipsing known variables (positive controls) + injection recovery; thresholds frozen in dasch/FROZEN.md"}
+{"mode": "test", "generation": 4, "test_pixels": [28823, 28865, 14649], "note": "bulge fields + Cyg re-run with corrected VSX matching (max-mag plausibility, amplitude parsing) + injection recovery"}

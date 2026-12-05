@@ -63,22 +63,27 @@ def vsx_cone(ra, dec, rad_deg):
     """VSX entries in a cone. Returns DataFrame(Name, ra, dec, Type, vmax, vmin, Period)."""
     def go():
         r = requests.get(VSX, params={"-source": "B/vsx/vsx", "-c": f"{ra:.5f} {dec:+.5f}", "-c.rd": f"{rad_deg:.4f}",
-                                     "-out": "Name,RAJ2000,DEJ2000,Type,max,min,Period", "-out.max": "100000"}, timeout=180)
+                                     "-out": "Name,RAJ2000,DEJ2000,Type,max,l_min,min,Period", "-out.max": "100000"}, timeout=180)
         r.raise_for_status()
         return r.text
     return parse_vsx(retry(go))
 
 
 def parse_vsx(text):
+    """Parse VizieR asu-tsv of B/vsx/vsx -> Name, ra, dec, Type, vmax (mag at maximum), amp (amplitude, mag), Period."""
+    empty = pd.DataFrame(columns=["Name", "ra", "dec", "Type", "vmax", "vmin", "amp", "Period"])
     lines = [l for l in text.splitlines() if l and not l.startswith("#")]
-    if not lines: return pd.DataFrame(columns=["Name", "ra", "dec", "Type", "vmax", "vmin", "Period"])
+    if not lines: return empty
     start = next((i for i, l in enumerate(lines) if l.startswith("---") or l.startswith("-")), None)
     head = [h.strip() for h in lines[0].split("\t")]
     rows = [[x.strip() for x in l.split("\t")] for l in lines[(start + 1) if start is not None else 1:]]
-    rows = [r for r in rows if len(r) >= 7]
-    df = pd.DataFrame(rows, columns=head[:len(rows[0])] if rows else head)
-    if df.empty: return pd.DataFrame(columns=["Name", "ra", "dec", "Type", "vmax", "vmin", "Period"])
+    rows = [r for r in rows if len(r) >= len(head)]
+    if not rows: return empty
+    df = pd.DataFrame(rows, columns=head)
     num = lambda s: pd.to_numeric(s.astype(str).str.extract(r"([-+]?\d+\.?\d*)")[0], errors="coerce")
+    vmax = num(df["max"]); vmin = num(df["min"])
+    is_amp = df["l_min"].astype(str).str.contains(r"\(") if "l_min" in df else vmin < 5
+    amp = np.where(is_amp, vmin, vmin - vmax)
     return pd.DataFrame({"Name": df["Name"], "ra": pd.to_numeric(df["RAJ2000"], errors="coerce"),
                          "dec": pd.to_numeric(df["DEJ2000"], errors="coerce"), "Type": df["Type"],
-                         "vmax": num(df["max"]), "vmin": num(df["min"]), "Period": num(df["Period"])})
+                         "vmax": vmax, "vmin": vmin, "amp": amp, "Period": num(df["Period"])})

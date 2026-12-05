@@ -129,9 +129,9 @@ def test_gaia_v_sane():
 
 
 def test_parse_vsx():
-    txt = "#h\nName\tRAJ2000\tDEJ2000\tType\tmax\tmin\tPeriod\n\t\t\t\t\t\t\n----\t---\t---\t---\t---\t---\t---\nFoo\t10.1\t20.2\tM\t8.0\t14.0\t300.0\n"
+    txt = "#h\nName\tRAJ2000\tDEJ2000\tType\tmax\tl_min\tmin\tPeriod\n\t\t\t\t\t\t\t\n----\t---\t---\t---\t---\t---\t---\t---\nFoo\t10.1\t20.2\tM\t8.0\t\t14.0\t300.0\nBar\t10.2\t20.2\tROT\t12.0\t(\t0.3\t\n"
     df = cat.parse_vsx(txt)
-    assert len(df) == 1 and df.Type[0] == "M" and df.vmin[0] == 14.0
+    assert len(df) == 2 and df.Type[0] == "M" and df.amp[0] == 6.0 and abs(df.amp[1] - 0.3) < 1e-9
 
 
 def test_crossmatch_propagation():

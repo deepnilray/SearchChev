@@ -105,14 +105,18 @@ def neighbour_flags(tg, ctx):
 
 
 def vsx_match(tg, vsx):
+    """VSX entry within 5 arcsec whose maximum magnitude is plausible for the Gaia star (G-4 < max < G+2.5):
+    this rejects faint VSX variables that happen to lie next to a bright target."""
     out = [None] * len(tg)
     if vsx.empty: return out
-    v = vsx.dropna(subset=["ra", "dec"])
+    v = vsx.dropna(subset=["ra", "dec"]).reset_index(drop=True)
     tree = cKDTree(xyz(v.ra.values, v.dec.values))
-    d, i = tree.query(xyz(tg.ra.values, tg.dec.values), k=1)
     for k in range(len(tg)):
-        if d[k] < chord(VSX_MATCH_ARCSEC):
-            r = v.iloc[i[k]]; out[k] = (r.Name, r.Type, r.vmax, r.vmin, r.Period)
+        g = tg.phot_g_mean_mag.values[k]
+        for j in tree.query_ball_point(xyz(tg.ra.values[k:k+1], tg.dec.values[k:k+1])[0], chord(VSX_MATCH_ARCSEC)):
+            r = v.iloc[j]
+            if np.isfinite(r.vmax) and not (g - 4.0 < r.vmax < g + 2.5): continue
+            out[k] = (r.Name, r.Type, r.vmax, r.amp, r.Period); break
     return out
 
 
@@ -178,7 +182,7 @@ def finish(pix, outdir, stars, info, vsx=None):
         d.update(classes="|".join(m["classes"]), ra=st["ra"], dec=st["dec"], bp_rp=st["bp_rp"], ruwe=st["ruwe"],
                  neighbour=st["neighbour"], nb_dist=st["nb_dist"], apass_dup=st["apass_dup"], n_raw=st["n_raw"],
                  known=st["vsx"][0] if st["vsx"] else "", known_type=st["vsx"][1] if st["vsx"] else "",
-                 known_vsx_max=st["vsx"][2] if st["vsx"] else np.nan, known_vsx_min=st["vsx"][3] if st["vsx"] else np.nan,
+                 known_vsx_max=st["vsx"][2] if st["vsx"] else np.nan, known_amp=st["vsx"][3] if st["vsx"] else np.nan,
                  known_period=st["vsx"][4] if st["vsx"] else np.nan)
         rows.append(d)
     df = pd.DataFrame(rows)
@@ -219,8 +223,7 @@ def evidence(r):
 def known_recovery(df):
     k = df[df.known != ""].copy()
     if k.empty: return {}
-    amp = np.where(k.known_vsx_min < 5, k.known_vsx_min, k.known_vsx_min - k.known_vsx_max)
-    k["amp"] = amp
+    k["amp"] = k.known_amp
     k["type_group"] = k.known_type.fillna("").str.upper().map(grp)
     out = {"n_known_in_sample": int(len(k)), "n_recovered_any": int((k.classes != "").sum())}
     for name, sel in [("amp>=0.5", k.amp >= 0.5), ("amp>=1.0", k.amp >= 1.0), ("amp<0.5_or_unknown", ~(k.amp >= 0.5))]:
