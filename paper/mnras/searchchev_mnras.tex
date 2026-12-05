@@ -397,7 +397,60 @@ repository (\texttt{dr4\_prediction/RESULTS\_DR4.md}). Table~\ref{tab:dr4} summa
 Test & Result & Verdict \\
 \hline
 P1 & \dfourCandPct\ vs \dfourCtrlPct\ per cent VARIABLE; $p=\dfourPman\times10^{\dfourPexp}$ & pass \\
-P2 & epoch photometry not yet served & pending \\
+P2 & \dfourPtwoCand\ vs \dfourPtwoCtrl\ recover the ZTF period; $p=\dfourPtwoPman\times10^{\dfourPtwoPexp}$ & pass \\
+P3 & $G$ trend $p=\dfourGP$; amplitude, period & 1 of 3 \\
+P4 & \dfourPfourSummary & \dfourPfourVerdict \\
+P5 & \dfourNewVar\ of \dfourNewN\ VARIABLE & pass \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{The catalogue and the new stars.} DR4 flags \dfourNcatVar\ of the \dfourNcat\ catalogue stars
+(\dfourCatVarPct\ per cent) as VARIABLE, \dfourCatPoss\ as POSSIBLE and \dfourCatNon\ as NON\_VARIABLE; \dfourCatNA\ have
+no flag. All \dfourNewN\ new variables of Table~\ref{tab:new} are flagged VARIABLE, so P5 passes in the strongest form
+available. DR4 assigns \dfourNewSolar\ of them to its SOLARLIKE class, as expected for a list dominated by spotted K and M
+dwarfs, and \dfourNewEcl\ to ECL: the detached binary 4342055599448045440, the contact binary 4230919197495489024, and two
+stars at 0.243 and 0.228\,d that Table~\ref{tab:new} leaves unclassified, which DR4 independently places among eclipsing
+binaries. The other three detached binaries of Table~\ref{tab:new} are SOLARLIKE in DR4; their eclipses are seen in
+separate ZTF light curves at the same period (\S\ref{sec:new}), and a classification from Gaia's sparser sampling does
+not override them.
+
+\textbf{P1.} Within the \dfourPairs\ matched pairs DR4 flags \dfourCandVar\ catalogue stars and \dfourCtrlVar\ controls as
+VARIABLE. In \dfourB\ pairs only the catalogue star is flagged and in \dfourC\ only the control (exact McNemar test,
+one-sided $p=\dfourPman\times10^{\dfourPexp}$), so P1 passes. \dfourFallback\ controls have no row in
+\texttt{dr3\_neighbourhood} and were matched by the registered $1''$ fallback, all within $0.23''$.
+
+\textbf{P2.} The per-transit $G$ light curves were read from the DR4 bulk epoch-photometry files, because the
+archive's epoch-photometry service returned server errors in the days after the release, and the deposited
+periodogram was run on them unchanged. In \dfourPtwoPairs\ scored pairs the Gaia light curve shows the ZTF period of
+the catalogue star in \dfourPtwoCand\ catalogue stars and \dfourPtwoCtrl\ controls; in \dfourPtwoB\ pairs only the
+catalogue star does and in \dfourPtwoC\ only the control (exact McNemar test, one-sided
+$p=\dfourPtwoPman\times10^{\dfourPtwoPexp}$), so P2 passes. Gaia's own photometry, independent of ZTF, recovers the
+periods found here.
+
+\textbf{P3.} Among catalogue stars, the DR4 VARIABLE fraction rises with amplitude and falls for faint stars and for
+periods beyond about 10 d, measured in bins fixed in advance (8 in $\log P$ over 0.05--500 d, 5 in amplitude, 1-mag bins
+in $G$ from 12 to 19, Wilson intervals; Cochran--Armitage trend tests at $\alpha=0.01$ with the stated signs).
+
+The amendment added two further predictions: \textbf{P4}, that in the \nbNtiles\ selection-function partitions the
+fraction of ZTF-detected periodic variables with a DR4 variability result exceeds the DR3 value in every signal-to-noise
+bin of Table~\ref{tab:sf} and rises most in the lowest bin; and \textbf{P5}, that more than half of the new variables
+have a DR4 variability result. Every outcome was to be reported whatever it was.
+
+\subsection{The outcome}
+Gaia DR4 was released on 2 December 2026, five days after the deposit. The tests were scored on 4 December with the
+deposited scripts against the files whose hashes were fixed in advance; the scoring code and its outputs are in the
+repository (\texttt{dr4\_prediction/RESULTS\_DR4.md}). Table~\ref{tab:dr4} summarises the result.
+
+\begin{table}
+\centering
+\caption{Gaia DR4 outcome of the predictions deposited before DR4.\label{tab:dr4}}
+\begin{tabular}{lll}
+\hline
+Test & Result & Verdict \\
+\hline
+P1 & \dfourCandPct\ vs \dfourCtrlPct\ per cent VARIABLE; $p=\dfourPman\times10^{\dfourPexp}$ & pass \\
+P2 & \dfourPtwoCand\ vs \dfourPtwoCtrl\ recover the ZTF period; $p=\dfourPtwoPman\times10^{\dfourPtwoPexp}$ & pass \\
 P3 & $G$ trend $p=\dfourGP$; amplitude, period & 1 of 3 \\
 P4 & \dfourPfourSummary & \dfourPfourVerdict \\
 P5 & \dfourNewVar\ of \dfourNewN\ VARIABLE & pass \\

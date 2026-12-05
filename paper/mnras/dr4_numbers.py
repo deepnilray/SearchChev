@@ -43,3 +43,12 @@ P['dfourPfourText']=(r"Among the \dfourNsf\ SCoPe-confirmed detections of the se
  r"\S\ref{sec:sf} was a property of DR3: DR4, with longer time coverage, closes it to below one per cent at every signal-to-noise ratio.")
 for k,x in P.items(): w.write(f"\\newcommand{{\\{k}}}{{{x}}}\n")
 w.close(); print(P)
+# P2 (scored on GitHub Actions from the DR4 bulk epoch photometry)
+p2 = pd.read_csv(D + 'p2_result.csv', index_col=0)['value']
+e2 = math.floor(math.log10(float(p2.p))); m2 = float(p2.p) / 10 ** e2
+w = open('paper/mnras/numbers_dr4.tex', 'a')
+for k, x in dict(dfourPtwoPairs=int(float(p2.pairs_scored)), dfourPtwoCand=int(float(p2.cand_detected)),
+                 dfourPtwoCtrl=int(float(p2.ctrl_detected)), dfourPtwoB=int(float(p2.b)), dfourPtwoC=int(float(p2.c)),
+                 dfourPtwoPman=f"{m2:.1f}", dfourPtwoPexp=e2).items():
+    w.write(f"\\newcommand{{\\{k}}}{{{x}}}\n")
+w.close()
