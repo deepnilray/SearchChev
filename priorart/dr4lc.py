@@ -17,8 +17,11 @@ def q(s):
     raise SystemExit("TAP failed")
 for f in sorted(glob.glob(os.path.join(ROOT, "priorart", "in_*.csv"))):
     T = pd.read_csv(f).drop_duplicates("source_id")
-    N = q(f"SELECT dr3_source_id, source_id, angular_distance FROM gaiadr4.dr3_neighbourhood WHERE dr3_source_id IN ({','.join(map(str, T.source_id))})")
-    N = N.sort_values("angular_distance").drop_duplicates("dr3_source_id")
+    if os.path.basename(f) == "in_dr4search.csv":   # the DR4 re-search targets are already Gaia DR4 ids (column name dr3_source_id = our id)
+        N = pd.DataFrame(dict(dr3_source_id=T.source_id, source_id=T.source_id))
+    else:
+        N = q(f"SELECT dr3_source_id, source_id, angular_distance FROM gaiadr4.dr3_neighbourhood WHERE dr3_source_id IN ({','.join(map(str, T.source_id))})")
+        N = N.sort_values("angular_distance").drop_duplicates("dr3_source_id")
     E = P.to_long(P.fetch_bulk(list(N.source_id)), dict(zip(N.source_id, N.dr3_source_id)))
     out = []
     for r in T.itertuples():
