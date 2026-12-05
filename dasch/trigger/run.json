@@ -1,1 +1,1 @@
-{"mode": "test", "test_pixels": [2623, 6336, 1216], "note": "test fields + injection recovery; thresholds frozen in dasch/FROZEN.md"}
+{"mode": "test", "generation": 2, "test_pixels": [14649, 15627, 30310], "note": "known-variable-rich plane fields (Cyg, Cep, Aql) + injection recovery; thresholds frozen in dasch/FROZEN.md"}
