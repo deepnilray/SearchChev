@@ -7,7 +7,7 @@ Scored against the registered tests of README.md (27 Nov) and AMENDMENT_29NOV.md
 | Prediction | Result | Verdict |
 |---|---|---|
 | P1 (VARIABLE, 550 matched pairs) | candidates 544/550 (98.9%) vs controls 137/550 (24.9%) VARIABLE; McNemar b=409, c=2, one-sided exact p = 1.6e-119 (score_p1.py) | PASS |
-| P2 (DR4 G light curve shows the ZTF period) | Not scored. DR4 epoch photometry could not be retrieved (below) | NOT TESTED (no pass or fail) |
+| P2 (DR4 G light curve shows the ZTF period) | 549 pairs: catalogue 286 vs controls 7; McNemar b=283, c=4, p=1.1e-78 | PASS |
 | P4 (selection-function partitions, DR4 vs DR3) | SCoPe-confirmed detections: 76.9% (DR3) -> 99.6% (DR4) with a variability result; every S/N bin rises, largest rise in the lowest bin (45.6 -> 99.3%) | PASS |
 | P5 (new variables with a DR4 result) | 38 of 38 VARIABLE | PASS |
 | P3 (trends in VARIABLE fraction) | amplitude FAIL (p=0.135); G PASS (p=0.0083); log P above 10 d FAIL (p=0.72) | 1 of 3 directions confirmed; as a whole FAIL |
@@ -16,7 +16,11 @@ Scored against the registered tests of README.md (27 Nov) and AMENDMENT_29NOV.md
 
 159 of the 550 controls are absent from `gaiadr4.dr3_neighbourhood`. The registered 1-arcsec position fallback finds a DR4 source for all 159 (maximum separation 0.23 arcsec; `control_pos1arcsec.csv`). An earlier tally the same day counted those 159 as not VARIABLE and gave controls 18.5% (b=443, c=1); with the registered fallback the control fraction is 24.9% and the result is b=409, c=2. Every pair is now matched; `p1_pairs.csv` lists both flags per pair.
 
-## P2: why it was stopped
+## P2: scored 5 Dec from the DR4 bulk files
+
+The DataLink service kept failing, so p2_github.py reads the per-transit G epochs from the DR4 bulk EpochPhotometry parquet files (https://gaia-dr4.eu-1.cdn77-storage.com/Gaia/gdr4/Photometry/EpochPhotometry/) and runs dr4_lc_periods.py unchanged; the bulk files carry no rejected_by_* columns, so the script's flag filter (applied only when present) keeps every valid epoch. Result in p2_result.csv. The history below records the earlier failed attempts.
+
+## P2: earlier attempts (4 Dec)
 
 The flags table confirms `has_epoch_photometry = true` for the stars tested, and DR4 DataLink lists an `EPOCH_PHOTOMETRY` product for them
 (`https://gea.esac.esa.int/data-server/datalink/links?ID=978017860650218112&RELEASE=Gaia+DR4`; the working ID form is `ID=Gaia+DR4+<source_id>&LINKING_PARAMETER=SOURCE_ID`).
