@@ -32,7 +32,7 @@ requires a new version of this file and a re-run of the injection-recovery test.
 - Z_CAND = 5.0 sigma against the comparison stars.
 - TREND (fade or brighten): |z_slope| > Z_CAND, |change over the data span| > TREND_MIN_CHANGE = 0.3 mag, |slope| > 3 x its Theil-Sen error,
   and the trend direction supported by at least MIN_SERIES_SUPPORT = 2 independent series.
-- LEVEL_VS_MODERN: |z| > Z_CAND on (median 1975-1992 level minus APASS stdmag), |difference| > LEVEL_MIN_DIFF = 0.4 mag, at least 8 points in 1975-1992.
+- LEVEL_VS_MODERN: |z| > Z_CAND on the colour-corrected residual of (median 1975-1992 level minus APASS stdmag) (robust quadratic in Gaia BP-RP fitted over the pixel's stars, then z against same-magnitude comparators), |residual| > LEVEL_MIN_DIFF = 0.4 mag, at least 8 points in 1975-1992.
 - EPISODE (dim or bright): a run of EP_MIN_RUN = 4 consecutive plates, each more than EP_MIN_OFF = 0.5 mag from the star's median on the same side,
   spanning at least 2 plate series, with noise-weighted mean-shift significance > Z_CAND.
 - AMPLITUDE: |z_sigma| > Z_CAND on the robust scatter, 95th-5th percentile range > AMP_MIN = 0.5 mag, and scatter above twice the noise floor in at least MIN_SERIES_SUPPORT = 2 series.

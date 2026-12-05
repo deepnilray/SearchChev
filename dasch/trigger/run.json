@@ -1,1 +1,1 @@
-{"mode": "test", "generation": 4, "test_pixels": [28823, 28865, 14649], "note": "bulge fields + Cyg re-run with corrected VSX matching (max-mag plausibility, amplitude parsing) + injection recovery"}
+{"mode": "test", "generation": 5, "test_pixels": [28823, 28865, 14649], "note": "bulge + Cyg: colour-corrected level test, corrected VSX matching, injection recovery"}

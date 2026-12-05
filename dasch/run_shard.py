@@ -214,7 +214,7 @@ def finish(pix, outdir, stars, info, vsx=None):
 def evidence(r):
     ev = []
     if "TREND" in r.classes: ev.append(f"slope {r.slope_per_century:+.2f}+-{r.slope_err_per_century:.2f} mag/century (z={r.z_slope:.1f}), span change {r.change_span:+.2f} mag, {r.sup_trend} series support")
-    if "LEVEL" in r.classes: ev.append(f"1980s level - APASS = {r.level_minus_apass:+.2f} mag (z={r.z_level:.1f})")
+    if "LEVEL" in r.classes: ev.append(f"1980s level - APASS = {r.level_minus_apass:+.2f} mag, colour-corrected {r.level_resid:+.2f} (z={r.z_level:.1f})")
     if "EPISODE" in r.classes: ev.append(f"{int(r.ep_len)} plates at {r.ep_amp:+.2f} mag around {r.ep_tmid:.1f}, {int(r.ep_nseries)} series, z={r.ep_z:.1f}")
     if "AMPLITUDE" in r.classes: ev.append(f"robust scatter {r.sigma_rob:.2f} mag (z={r.z_sigma:.1f}), p95-p5 {r.amp_p95_p5:.2f}, {r.sup_scatter} series")
     return "; ".join(ev)

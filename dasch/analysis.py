@@ -196,7 +196,26 @@ def series_support(st, sig_tab, out):
     return sup_scatter, sup_trend
 
 
-def calibrate(metrics, keys=("sigma_rob", "slope_per_century", "level_minus_apass", "amp_p95_p5")):
+def fit_color_offset(metrics, deg=2):
+    """Robust polynomial of (1980s level - APASS B) against Gaia BP-RP over the field's stars (colour terms of the
+    photographic bandpass differ from APASS B). Returns coefficients or None."""
+    x = np.array([m.get("bp_rp", np.nan) for m in metrics], float); y = np.array([m.get("level_minus_apass", np.nan) for m in metrics], float)
+    ok = np.isfinite(x) & np.isfinite(y)
+    if ok.sum() < 30: return None
+    x, y = x[ok], y[ok]; keep = np.ones(len(x), bool)
+    for _ in range(4):
+        co = np.polyfit(x[keep], y[keep], deg)
+        res = y - np.polyval(co, x); sg = mad_sigma(res)
+        keep = np.abs(res) < 3 * max(sg, 0.02)
+    return co
+
+
+def level_resid(m, co):
+    if co is None or not np.isfinite(m.get("bp_rp", np.nan)) or not np.isfinite(m.get("level_minus_apass", np.nan)): return np.nan
+    return m["level_minus_apass"] - float(np.polyval(co, m["bp_rp"]))
+
+
+def calibrate(metrics, keys=("sigma_rob", "slope_per_century", "level_resid", "amp_p95_p5")):
     """Comparison-star calibration: per metric and magnitude bin, the median and robust sigma over the field's stars
     (bins with <30 stars are merged with neighbours). Returns caltab {(metric, bin): (median, sigma)}, z arrays, rows."""
     g = np.array([m["med_mag"] for m in metrics]); nb = len(BIN_EDGES) - 1
@@ -227,7 +246,7 @@ def apply_z(m, caltab):
         c = caltab.get((k, b))
         return (v - c[0]) / c[1] if c is not None and np.isfinite(v) else np.nan
     m["z_sigma"] = zz("sigma_rob", m["sigma_rob"]); m["z_slope"] = zz("slope_per_century", m["slope_per_century"])
-    m["z_level"] = zz("level_minus_apass", m.get("level_minus_apass", np.nan)); m["z_amp"] = zz("amp_p95_p5", m["amp_p95_p5"])
+    m["z_level"] = zz("level_resid", m.get("level_resid", np.nan)); m["z_amp"] = zz("amp_p95_p5", m["amp_p95_p5"])
     m["classes"] = classify(m)
     return m
 
@@ -240,7 +259,7 @@ def classify(m):
     if abs(f("z_slope")) > Z_CAND and abs(f("change_span")) > TREND_MIN_CHANGE \
             and abs(f("slope_per_century")) > 3 * f("slope_err_per_century") and m["sup_trend"] >= MIN_SERIES_SUPPORT:
         cls.append("TREND_FADE" if m["slope_per_century"] > 0 else "TREND_BRIGHTEN")
-    if abs(f("z_level")) > Z_CAND and abs(f("level_minus_apass")) > LEVEL_MIN_DIFF and m["n_1980s"] >= 8:
+    if abs(f("z_level")) > Z_CAND and abs(f("level_resid")) > LEVEL_MIN_DIFF and m["n_1980s"] >= 8:
         cls.append("LEVEL_VS_MODERN")
     if m["ep_z"] > Z_CAND and m["ep_len"] >= EP_MIN_RUN and abs(m["ep_amp"]) > EP_MIN_OFF and m["ep_nseries"] >= 2:
         cls.append("EPISODE_DIM" if m["ep_amp"] > 0 else "EPISODE_BRIGHT")
@@ -258,12 +277,14 @@ def analyse_field(stars):
     metrics = []
     for st in stars:
         m = star_metrics(st, sig_tab, st.get("modern"))
-        m["g"] = st["g"]; m["source_id"] = st.get("source_id")
+        m["g"] = st["g"]; m["source_id"] = st.get("source_id"); m["bp_rp"] = st.get("bp_rp", np.nan)
         m["sup_scatter"], m["sup_trend"] = series_support(st, sig_tab, m)
         metrics.append(m)
+    co = fit_color_offset(metrics)
+    for m in metrics: m["level_resid"] = level_resid(m, co)
     z, table, caltab = calibrate(metrics)
     for m in metrics: apply_z(m, caltab)
-    return stars, metrics, table, dict(offsets=offsets, sig_tab=sig_tab, caltab=caltab)
+    return stars, metrics, table, dict(offsets=offsets, sig_tab=sig_tab, caltab=caltab, color_coef=co)
 
 
 def score_star(st, ctx):
@@ -274,6 +295,7 @@ def score_star(st, ctx):
     st["m_c"] = st["m"] - adj
     st["r"] = st["m_c"] - np.median(st["m_c"])
     m = star_metrics(st, ctx["sig_tab"], st.get("modern"))
-    m["g"] = st["g"]; m["source_id"] = st.get("source_id")
+    m["g"] = st["g"]; m["source_id"] = st.get("source_id"); m["bp_rp"] = st.get("bp_rp", np.nan)
     m["sup_scatter"], m["sup_trend"] = series_support(st, ctx["sig_tab"], m)
+    m["level_resid"] = level_resid(m, ctx.get("color_coef"))
     return apply_z(m, ctx["caltab"])
