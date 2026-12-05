@@ -1,0 +1,65 @@
+{
+ "n_gaia_targets": 1785,
+ "subsample_fraction": 1.0,
+ "n_targets_used": 1785,
+ "n_lc_fetched": 1728,
+ "skipped": {
+  "no_apass": 55,
+  "few_clean": 663,
+  "api_err": 2
+ },
+ "seconds_prep": 119.65096378326416,
+ "seconds_lc": 859.5890846252441,
+ "stars_per_hour": 7236.9462470688395,
+ "api_calls": 1762,
+ "api_retries": 21,
+ "n_vsx_in_pixel": 2239,
+ "n_analysed": 1065,
+ "n_flagged_any": 4,
+ "n_candidates_raw": 2,
+ "n_flagged_known": 1,
+ "n_flagged_neighbour": 2,
+ "class_counts": {
+  "LEVEL_VS_MODERN": 3,
+  "EPISODE_BRIGHT": 1,
+  "EPISODE_DIM": 1
+ },
+ "false_alarm_rate_all": 0.003755868544600939,
+ "known_recovery": {
+  "n_known_in_sample": 94,
+  "n_recovered_any": 1,
+  "amp>=0.5": [
+   0,
+   2
+  ],
+  "amp>=1.0": [
+   0,
+   0
+  ],
+  "amp<0.5_or_unknown": [
+   1,
+   92
+  ],
+  "type_ECLIPSING": [
+   0,
+   15
+  ],
+  "type_LPV": [
+   0,
+   21
+  ],
+  "type_OTHER": [
+   0,
+   3
+  ],
+  "type_PULSATING": [
+   1,
+   31
+  ],
+  "type_ROT_SPOT": [
+   0,
+   24
+  ]
+ },
+ "wall_s": 992.3483402729034
+}
