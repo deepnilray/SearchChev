@@ -107,7 +107,7 @@ for var in edges:
         r = r._asdict()
         if r['F_all'] + r['Q_all'] < 30: continue
         L.append(f"{rng_(var, r['lo'], r['hi'])} & {r['F_all']:,} & {r['Q_all']:,} & {cell(r, 'all')} & {cell(r, 'sup')} & {cell(r, 'sc')} \\\\")
-L += [r"\enddata", r"\end{deluxetable}"]; open('table_sn.tex', 'w').write("\n".join(L) + "\n")
+L += [r"\enddata", r"\tablecomments{The bins sum to \nSNsumF\ flagged and \nSNsumQ\ quiet detections, against totals of \nbNF\ and \nbNQ, because stars with S/N below 5 lie outside the bin edges.}", r"\end{deluxetable}"]; open('table_sn.tex', 'w').write("\n".join(L) + "\n")
 L = [r"\begin{deluxetable}{lcccc}", r"\tablecaption{$C$ (\%) by period and amplitude, SCoPe-confirmed variables on both sides (all detections in brackets). Cells with fewer than 20 stars are left out.\label{tab:pa}}",
      r"\tablehead{\colhead{Period (d)} & \colhead{0.05--0.1 mag} & \colhead{0.1--0.2 mag} & \colhead{0.2--0.4 mag} & \colhead{$\ge0.4$ mag}}", r"\startdata"]
 for (plo, phi), g in PA.groupby(['plo', 'phi']):

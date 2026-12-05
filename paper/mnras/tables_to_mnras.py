@@ -19,11 +19,12 @@ def convert(t, star=False):
     if '\\tablecomments' in t:
         c, _ = arg(t, t.index('\\tablecomments') + len('\\tablecomments')); com = '\n\\begin{flushleft}\\footnotesize ' + c + '\n\\end{flushleft}'
     env = 'table*' if star else 'table'
-    return (f'\\begin{{{env}}}\n\\centering\n\\caption{{{cap}}}\n\\begin{{tabular}}{{{spec}}}\n\\hline\n{head} \\\\\n\\hline\n'
+    return (f'\\begin{{{env}}}\n\\centering\n\\small\n\\setlength{{\\tabcolsep}}{{4pt}}\n\\caption{{{cap}}}\n\\begin{{tabular}}{{{spec}}}\n\\hline\n{head} \\\\\n\\hline\n'
             f'{body}\n\\hline\n\\end{{tabular}}{com}\n\\end{{{env}}}\n')
 for f in ('table_sn.tex', 'table_pa.tex', 'table_class.tex'):
     open('m_' + f, 'w').write(convert(open(os.path.join(SRC, f)).read()))
 rows = open(os.path.join(SRC, 'table.tex')).read().strip()
+rows = '\n'.join(sorted(rows.splitlines(), key=lambda l: float(l.split('&')[4])))   # Table A1 sorted by period
 open('m_newtable.tex', 'w').write(open('m_newtable_head.tex').read().replace('\\input{m_table.tex}', rows))
 for f in ('numbers.tex', 'numbers_b.tex', 'numbers_inj.tex'):
     open(f, 'w').write(open(os.path.join(SRC, f)).read())

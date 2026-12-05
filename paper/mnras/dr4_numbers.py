@@ -34,11 +34,13 @@ P=dict(dfourCthree=f"{v(sc.C3[4]):.1f}",dfourCfour=f"{v(sc.C4[4]):.1f}",dfourCfo
  dfourNQ=f"{len(q):,}",dfourQVarPct=f"{100*q.phot_variable_flag.eq('VARIABLE').mean():.1f}",dfourQNonPct=f"{100*q.phot_variable_flag.eq('NON_VARIABLE').mean():.1f}",
  dfourPfourVerdict='pass')
 P['dfourPfourSummary']=f"{P['dfourCthree']} $\\to$ {P['dfourCfour']} per cent"
-P['dfourPfourText']=(r"Among the \dfourNsf\ SCoPe-confirmed detections of the selection-function partitions, DR4 publishes a variability "
- r"result for \dfourCfour\ per cent (\dfourCfourlo--\dfourCfourhi), against \dfourCthree\ per cent in DR3. The fraction exceeds the DR3 "
+P['dfourPfourText']=(r"Among the \dfourNsf\ SCoPe-confirmed detections with signal-to-noise ratio $\ge5$ in the selection-function partitions "
+ r"(the \nbNFsc\ flagged and \nbNQsc\ quiet SCoPe-confirmed detections of \S\ref{sec:sf} include \nPfourExcl\ more at lower signal-to-noise ratio, outside the bins of Table~\ref{tab:sf}), "
+ r"DR4 flags \dfourCfour\ per cent (\dfourCfourlo--\dfourCfourhi) as VARIABLE, against \dfourCthree\ per cent in DR3. The fraction exceeds the DR3 "
  r"value in every signal-to-noise bin and rises most in the lowest, from \dfourLowThree\ to \dfourLowFour\ per cent at a signal-to-noise ratio of 5--8 "
  r"(from \dfourHighThree\ to \dfourHighFour\ per cent above 20), so P4 passes. Of the \dfourNQ\ detections among stars that DR3 left "
- r"unflagged, with no SCoPe requirement, DR4 flags \dfourQVarPct\ per cent as VARIABLE and \dfourQNonPct\ per cent as NON\_VARIABLE. "
+ r"unflagged, with no SCoPe requirement, DR4 flags \dfourQVarPct\ per cent as VARIABLE and \dfourQNonPct\ per cent as NON\_VARIABLE, against "
+ r"\dfourCtrlPct\ per cent VARIABLE among the matched quiet control stars of P1, the base rate for DR3-quiet stars. "
  r"Gaia itself thus confirms that the variables this search found among DR3-quiet stars are real, and that the gap measured in "
  r"\S\ref{sec:sf} was a property of DR3: DR4, with longer time coverage, closes it to below one per cent at every signal-to-noise ratio.")
 for k,x in P.items(): w.write(f"\\newcommand{{\\{k}}}{{{x}}}\n")

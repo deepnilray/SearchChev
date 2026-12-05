@@ -37,13 +37,14 @@ pre=r"""\documentclass[preprint,12pt,authoryear]{elsarticle}
 \input{numbers_b.tex}
 \input{numbers_inj.tex}
 \input{numbers_dr4.tex}
+\input{numbers_extra.tex}
 \journal{New Astronomy}
 \begin{document}
 \begin{frontmatter}
 \title{Variable stars hidden in Gaia DR3: an independent search of 13.9 million stars in ZTF finds \nnAB\ periodic
 variables, \nnew\ of them new}
 \author[ash,nor]{Deepnil Ray\corref{cor1}}
-\ead{deepnilray_ug2025@ashoka.edu.in}
+\ead{deepnil.ray_ug2025@ashoka.edu.in}
 \cortext[cor1]{Corresponding author.}
 \affiliation[ash]{organization={Ashoka University}, addressline={Rajiv Gandhi Education City}, city={Sonipat},
   postcode={131029}, state={Haryana}, country={India}}

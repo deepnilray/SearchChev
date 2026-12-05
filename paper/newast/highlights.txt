@@ -1,5 +1,5 @@
 A frozen ZTF search of 13.9 million Gaia DR3 stars finds 6,843 periodic variables
-38 are new to all published catalogues, including four detached eclipsing binaries
+38 were in no catalogue before Gaia DR4, including four detached eclipsing binaries
 Gaia DR3 gave a variability result for 77% of ZTF-detectable periodic variables
-Predictions deposited five days before Gaia DR4 were confirmed by DR4 itself
-Gaia DR4 light curves recover the ZTF periods in 286 stars against 7 controls
+Four of five predictions deposited before Gaia DR4 passed; the trend test failed
+Gaia DR4 light curves recover the ZTF period for 286 of 549 stars, 7 of 549 controls

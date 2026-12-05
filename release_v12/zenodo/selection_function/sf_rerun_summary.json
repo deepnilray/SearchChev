@@ -1,0 +1,84 @@
+{
+ "tiles_done": 280,
+ "tiles_skipped": 0,
+ "counts": {
+  "flagged": {
+   "targets": 100681,
+   "matched": 92869,
+   "isolated": 88389,
+   "unique_ztf": 88389,
+   "prefilter": 55219
+  },
+  "quiet": {
+   "targets": 3893410,
+   "matched": 3384831,
+   "isolated": 3191344,
+   "unique_ztf": 3191344,
+   "prefilter": 1199864
+  }
+ },
+ "det_orig": {
+  "F": 8542,
+  "Q": 2720,
+  "C": 0.7584798437222519,
+  "C_lo": 0.7441758994984894,
+  "C_hi": 0.7723652503481858,
+  "F_in_scope": 8347,
+  "Q_in_scope": 2641,
+  "F_sc": 8314,
+  "Q_sc": 2505,
+  "C_sc": 0.7684628893613088
+ },
+ "det_clf": {
+  "F": 8527,
+  "Q": 2709,
+  "C": 0.7588999644001424,
+  "C_lo": 0.744815526230838,
+  "C_hi": 0.7732803154522473,
+  "F_in_scope": 8332,
+  "Q_in_scope": 2630,
+  "F_sc": 8299,
+  "Q_sc": 2494,
+  "C_sc": 0.7689243027888446
+ },
+ "det_free": {
+  "F": 8685,
+  "Q": 3154,
+  "C": 0.733592364219951,
+  "C_lo": 0.7192365890477173,
+  "C_hi": 0.747262608633009,
+  "F_in_scope": 8332,
+  "Q_in_scope": 2630,
+  "F_sc": 8299,
+  "Q_sc": 2494,
+  "C_sc": 0.7689243027888446
+ },
+ "det_clf_flagged_classes": {
+  "ECL": 4804,
+  "RS": 1364,
+  "RR": 1309,
+  "none": 415,
+  "DSCT|GDOR|SXPHE": 316,
+  "SOLAR_LIKE": 206,
+  "YSO": 53,
+  "LPV": 27,
+  "CEP": 11,
+  "ELL": 11,
+  "S": 5,
+  "WD": 4
+ },
+ "det_free_flagged_classes": {
+  "ECL": 4851,
+  "RS": 1394,
+  "RR": 1310,
+  "none": 444,
+  "DSCT|GDOR|SXPHE": 338,
+  "SOLAR_LIKE": 230,
+  "YSO": 58,
+  "LPV": 27,
+  "CEP": 11,
+  "ELL": 11,
+  "S": 5,
+  "WD": 4
+ }
+}
