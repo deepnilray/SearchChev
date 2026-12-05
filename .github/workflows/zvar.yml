@@ -1,0 +1,25 @@
+name: zvar-check
+# Runs zvar/zvar_check.py on every zvar/in_*.csv. Needs repository secrets ZVAR_USERNAME and ZVAR_PASSWORD.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["zvar/in_*.csv", "zvar/zvar_check.py", "zvar/RUN"]
+jobs:
+  zvar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pandas requests
+      - run: python zvar/zvar_check.py
+        env:
+          ZVAR_USERNAME: ${{ secrets.ZVAR_USERNAME }}
+          ZVAR_PASSWORD: ${{ secrets.ZVAR_PASSWORD }}
+      - run: |
+          git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
+          git add zvar/out_*.csv; git commit -qm "ZVAR check results" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin dr4-engine && git push -q origin HEAD:dr4-engine && break; sleep 15; done
