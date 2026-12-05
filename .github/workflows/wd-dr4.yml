@@ -1,0 +1,21 @@
+name: wd-dr4-check
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["uc_vetting/dr4/wd_dr4_check.py", "uc_vetting/dr4/ids.csv"]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy requests pyarrow fsspec aiohttp
+      - run: python uc_vetting/dr4/wd_dr4_check.py
+      - run: |
+          git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
+          git add uc_vetting/dr4/*.csv; git commit -qm "WD candidates: Gaia DR4 tables and light-curve check" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin dr4-engine && git push -q origin HEAD:dr4-engine && break; sleep 15; done
