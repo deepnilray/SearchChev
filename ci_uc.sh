@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # One shard of the ultracompact white-dwarf search; publishes after every HATS partition.
 set -u
-K=$1; N=$2; BUDGET_MIN=$3; BR=uc-results
+K=$1; N=$2; BUDGET_MIN=$3; BR=${BR:-uc-results}; SKIP=${SKIP:-}
 URL="https://x-access-token:${TOKEN}@github.com/${REPO}.git"
 mkdir -p cache out
-git clone -q --depth 1 --branch "$BR" "$URL" prev 2>/dev/null || mkdir -p prev
+mkdir -p prev
+for b in $BR $SKIP; do git clone -q --depth 1 --branch "$b" "$URL" prev_b 2>/dev/null && cp prev_b/uc_*.csv prev/; rm -rf prev_b; done
 END=$(( $(date +%s) + BUDGET_MIN * 60 ))
 publish () {
   for try in 1 2 3 4 5 6; do
