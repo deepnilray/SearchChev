@@ -193,7 +193,8 @@ def ztf_tile(tile, cache, min_epochs=60):
     return d
 
 
-def crossmatch(z, g, radius=1.5):
+def crossmatch(z, g, radius=1.5, field=None):
+    """field: every Gaia star used for the isolation cut (must contain g); default g itself."""
     from astropy.coordinates import SkyCoord
     import astropy.units as u
     if z.empty or g.empty:
@@ -201,7 +202,8 @@ def crossmatch(z, g, radius=1.5):
     cz = SkyCoord(z.ra.values * u.deg, z.dec.values * u.deg)
     cg = SkyCoord(g.ra.values * u.deg, g.dec.values * u.deg)
     idx, sep, _ = cg.match_to_catalog_sky(cz)                    # nearest ZTF row per Gaia star
-    _, sep2, _ = cg.match_to_catalog_sky(cg, nthneighbor=2)      # isolation from other Gaia stars
+    cf = cg if field is None else SkyCoord(field.ra.values * u.deg, field.dec.values * u.deg)
+    _, sep2, _ = cg.match_to_catalog_sky(cf, nthneighbor=2)      # isolation from other Gaia stars, flagged ones included
     ok = (sep.arcsec < radius) & (sep2.arcsec > 3.0)
     m = g[ok].assign(zi=idx[ok], zsep=sep.arcsec[ok])
     # several ZTF rows (fields) per star: matching picks the nearest; keep the one with most epochs
@@ -450,7 +452,7 @@ def run_search(a):
         z = ztf_tile(tile, a.scratch)
         g = gaia_tile(tile, a.cache)
         tgt = g[g.vari_id.isna() & (g.phot_variable_flag != "VARIABLE") & (g.ruwe < 1.4)]
-        m = crossmatch(z, tgt)
+        m = crossmatch(z, tgt, field=g)
         zz = z.reset_index(drop=True)
         io = np.array([cheap_stats(zz.t.iat[i], zz.m.iat[i], zz.e.iat[i]) for i in m.zi.values])
         m = m[io >= cut]

@@ -12,9 +12,10 @@ UA = {"User-Agent": "searchchev-priorart/1.0 (research prior-art check)"}
 def http(method, url, tries=4, backoff=4.0, timeout=120, ok=(200,), **kw):
     """requests with retries. Returns the response; raises the last problem after `tries` attempts."""
     err = None
+    headers = {**UA, **kw.pop("headers", {})}
     for k in range(tries):
         try:
-            r = requests.request(method, url, timeout=timeout, headers=UA, **kw)
+            r = requests.request(method, url, timeout=timeout, headers=headers, **kw)
             if r.status_code in ok:
                 return r
             err = RuntimeError(f"HTTP {r.status_code} from {url[:80]}: {r.text[:120]!r}")
