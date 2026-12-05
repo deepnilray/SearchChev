@@ -31,6 +31,7 @@ publish () {
     mkdir -p $D
     cp $OUT/search_hits.csv $OUT/search_state.json $OUT/dossier.csv $D/ 2>/dev/null
     for v in $OUT/vet_t*; do [ -d "$v" ] && mkdir -p $D/$(basename $v) && cp $v/vetting.csv $v/*.png $v/*_lc.npz $D/$(basename $v)/ 2>/dev/null; done
+    python seal.py "$D"   # results are encrypted before publishing (SEAL_RECIPIENT); search_state.json stays readable for resuming
     cd pub; git add -A; git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "shard $K run ${GITHUB_RUN_ID:-local}" || { cd ..; return; }
     if git push -q origin HEAD:"$RB"; then cd ..; return; fi
     cd ..; sleep $(( RANDOM % 20 + 5 ))
