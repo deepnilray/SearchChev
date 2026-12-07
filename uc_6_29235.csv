@@ -1,0 +1,2 @@
+best_band,freq,period_min,log_fap,power,n_best,other_log_fap,n_other,candidate,source_id,ra,dec,G
+r,479.46586362768693,3.0033420713308248,0.0,0.27885390642370106,71,0.0,0,False,4114488582637965696,258.74074127755,-22.89156586138,20.4784
