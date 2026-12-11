@@ -2,31 +2,68 @@
  "n_gaia_targets": 7571,
  "subsample_fraction": 0.7924976885484084,
  "n_targets_used": 6000,
- "n_lc_fetched": 3656,
+ "n_lc_fetched": 3568,
  "skipped": {
-  "no_apass": 616,
-  "few_clean": 3360,
-  "api_err": 10,
-  "shared_apass": 211,
-  "mag_mismatch": 1507
+  "no_apass": 699,
+  "few_clean": 3282,
+  "api_err": 9,
+  "shared_apass": 208,
+  "mag_mismatch": 1516
  },
- "seconds_prep": 205.16001224517822,
- "seconds_lc": 2005.313392162323,
- "stars_per_hour": 6563.363138869725,
- "api_calls": 3797,
- "api_retries": 60,
- "n_vsx_in_pixel": 0,
- "n_analysed": 296,
- "n_flagged_any": 4,
- "n_candidates_raw": 2,
+ "seconds_prep": 244.37922716140747,
+ "seconds_lc": 2036.2164616584778,
+ "stars_per_hour": 6308.170197945477,
+ "api_calls": 3707,
+ "api_retries": 59,
+ "n_vsx_in_pixel": 88057,
+ "n_analysed": 286,
+ "n_flagged_any": 1,
+ "n_candidates_raw": 1,
  "n_flagged_known": 0,
- "n_flagged_neighbour": 2,
+ "n_flagged_neighbour": 0,
  "class_counts": {
-  "EPISODE_DIM": 2,
-  "TREND_BRIGHTEN": 1,
-  "EPISODE_BRIGHT": 1
+  "EPISODE_DIM": 1
  },
- "false_alarm_rate_all": 0.013513513513513514,
- "known_recovery": {},
- "wall_s": 2214.571128129959
+ "false_alarm_rate_all": 0.0034965034965034965,
+ "known_recovery": {
+  "n_known_in_sample": 54,
+  "n_recovered_any": 0,
+  "amp>=0.5": [
+   0,
+   1
+  ],
+  "amp>=1.0": [
+   0,
+   1
+  ],
+  "amp<0.5_or_unknown": [
+   0,
+   53
+  ],
+  "type_ECLIPSING": [
+   0,
+   2
+  ],
+  "type_ERUPTIVE_CV": [
+   0,
+   1
+  ],
+  "type_LPV": [
+   0,
+   23
+  ],
+  "type_OTHER": [
+   0,
+   11
+  ],
+  "type_PULSATING": [
+   0,
+   15
+  ],
+  "type_ROT_SPOT": [
+   0,
+   2
+  ]
+ },
+ "wall_s": 2284.5616874694824
 }
