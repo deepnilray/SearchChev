@@ -1,0 +1,29 @@
+name: code-tests
+# QUALITY.md item 5: pytest on every change to the DASCH, dr4bulk and X-ray search code (one job, one runner; the search
+# workflows also run their own tests before any shard starts).
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["dasch/**.py", "dasch/FROZEN.md", "dasch/requirements.txt", "dr4bulk/**.py", "xray/**.py", "xray/FROZEN.md", ".github/workflows/code-tests.yml"]
+concurrency:
+  group: code-tests
+  cancel-in-progress: false
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r dasch/requirements.txt numpy pandas scipy astropy astropy-healpix pyarrow fsspec aiohttp s3fs requests nifty-ls finufft scikit-learn pytest
+      - name: dasch
+        if: always()
+        run: python -m pytest -q dasch/tests
+      - name: dr4bulk
+        if: always()
+        run: cd dr4bulk && python -m pytest -q tests
+      - name: xray
+        if: always()
+        run: python -m pytest -q xray/tests

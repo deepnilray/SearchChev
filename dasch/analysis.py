@@ -15,7 +15,7 @@ EP_MIN_RUN = 4           # consecutive plates in an episode
 EP_MIN_OFF = 0.5         # mag off the median
 Z_CAND = 5.0             # sigma against same-magnitude field comparison stars
 TREND_MIN_CHANGE = 0.3   # mag, total change across the data span (TREND_METHOD "binned" only)
-TREND_METHOD = "binned"  # "binned" (v1: Theil-Sen through 2-yr bin medians) or one of TREND_METHODS below (v2 candidates)
+TREND_METHOD = "w_t_rate_jk"  # v2 (FROZEN.md): chosen by the pre-registered rule in LOG.md from the 11 Dec injection test; "binned" was v1
 TREND_MIN_RATE = 0.2     # mag per century, physical floor for the v2 methods (the injection amplitude unit)
 TREND_T_MIN = 3.0        # |slope / cluster-robust error| for the v2 methods
 JK_T_MIN = 3.0           # every leave-one-series-out refit keeps the sign with |t| >= JK_T_MIN (jackknife support)

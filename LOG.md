@@ -47,3 +47,13 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
 - PARTIAL, no result: DASCH test run 48754435079 (generation 7). The bulk Gaia fallback worked (pixel 1216 analysed), but the
   VizieR CfA mirror returned a non-table page, so parse_vsx failed (KeyError 'max') on pixels 28865 and 26356. Fix: VSX
   lookups try the IDIA mirror too and reject error pages (reviewed, dasch/REVIEW.md). Re-run as generation 8.
+- DONE: DASCH test run 48756556268 (generation 8), all 7 pixels, `tests/inject_48756556268.json` on dasch-results.
+  Pre-registered rule applied: eligible (dev any-class FA <= 0.005) are binned, w_slope_span_old, w_t_rate_old,
+  w_slope_rate_w, w_t_rate_w (0.0043) and w_t_rate_jk (0.0036); highest mean recovery at 0.3/0.4/0.6 mag/century is
+  w_t_rate_jk (0.164; w_t_rate_w 0.150); its holdout FA is 0.0028 (<= 0.005). Selected: w_t_rate_jk.
+  Recovery (mean of fade and brighten) at 0.3 / 0.4 / 0.6 / 1.2 mag per century: holdout 43 / 59 / 79 / 96 % (v1 binned
+  10 / 27 / 47 / 75 %); dev 8 / 14 / 27 / 65 % (v1 1 / 5 / 12 / 34 %). Holdout stars G < 12.5: 92 % at 0.3 mag.
+  The dev set is dominated by the crowded bulge pixel 28823, where the comparator z gate removes most injected trends.
+- DONE: dasch/FROZEN.md v2 (TREND_METHOD = w_t_rate_jk and its constants, frozen_code_sha, outputs and sealing); worker.py
+  refuses a full run unless the code hash is listed; test_core checks the constants and the hash. New workflow
+  code-tests.yml runs the dasch, dr4bulk and xray pytest suites on every code change (QUALITY gate 5).

@@ -85,22 +85,48 @@ def test_classify_requires_series_support_and_threshold():
     base = dict(n_clean=200, n_series10=3, z_slope=8, change_span=0.5, slope_per_century=1.0, slope_err_per_century=0.1,
                 sup_trend=2, sup_scatter=0, z_level=0, level_minus_apass=0, n_1980s=0, ep_z=0, ep_len=0, ep_amp=0,
                 ep_nseries=0, z_sigma=0, amp_p95_p5=0.1)
+    assert an.classify(base, "binned") == ["TREND_FADE"]
+    assert an.classify({**base, "sup_trend": 1}, "binned") == []
+    assert an.classify({**base, "z_slope": 4.9}, "binned") == []
+    assert an.classify({**base, "change_span": 0.2}, "binned") == []
+    assert an.classify({**base, "n_series10": 1}, "binned") == []
+    assert an.classify({**base, "slope_per_century": -1.0}, "binned") == ["TREND_BRIGHTEN"]
+
+
+def test_classify_v2_trend_rule():
+    base = dict(n_clean=200, n_series10=3, t_first=1890.0, t_last=1989.0, z_wt=8, wslope_per_century=0.5, wslope_t=6.0,
+                jk_n=3, jk_ok=3, sup_trend=0, wsup_trend=0, z_level=0, n_1980s=0, ep_z=0, ep_len=0, ep_amp=0,
+                ep_nseries=0, z_sigma=0, amp_p95_p5=0.1)
+    assert an.TREND_METHOD == "w_t_rate_jk"
     assert an.classify(base) == ["TREND_FADE"]
-    assert an.classify({**base, "sup_trend": 1}) == []
-    assert an.classify({**base, "z_slope": 4.9}) == []
-    assert an.classify({**base, "change_span": 0.2}) == []
+    assert an.classify({**base, "wslope_per_century": -0.5}) == ["TREND_BRIGHTEN"]
+    assert an.classify({**base, "z_wt": 4.9}) == []
+    assert an.classify({**base, "wslope_per_century": 0.19}) == []
+    assert an.classify({**base, "wslope_t": 2.9}) == []
+    assert an.classify({**base, "jk_ok": 2}) == []
+    assert an.classify({**base, "jk_n": 1, "jk_ok": 1}) == []
     assert an.classify({**base, "n_series10": 1}) == []
-    assert an.classify({**base, "slope_per_century": -1.0}) == ["TREND_BRIGHTEN"]
 
 
 def test_frozen_md_matches_code():
     txt = open(os.path.join(os.path.dirname(__file__), "..", "FROZEN.md")).read()
     for name in ["Z_CAND", "EP_MIN_RUN", "EP_MIN_OFF", "TREND_MIN_CHANGE", "LEVEL_MIN_DIFF", "AMP_MIN", "MIN_CLEAN",
-                 "MIN_SERIES_SUPPORT", "LIMMAG_MARGIN", "MIN_SERIES_PTS"]:
+                 "MIN_SERIES_SUPPORT", "LIMMAG_MARGIN", "MIN_SERIES_PTS", "TREND_MIN_RATE", "TREND_T_MIN", "JK_T_MIN",
+                 "TREND_CLUSTER_YR", "HUBER_C", "DEFAULT_SIG"]:
         m = re.search(rf"{name}\s*=\s*([0-9.]+)", txt)
         assert m is not None, name
         assert float(m.group(1)) == float(getattr(an, name)), name
     assert str(an.AFLAG_BAD) in txt and str(an.BFLAG_BAD) in txt
+    assert f"TREND_METHOD = {an.TREND_METHOD}" in txt and an.TREND_METHOD in an.TREND_METHODS
+
+
+def test_frozen_md_lists_code_sha():
+    import hashlib
+    d = os.path.join(os.path.dirname(__file__), "..")
+    h = hashlib.sha256()
+    for f in ("analysis.py", "run_shard.py", "catalogs.py", "dasch_api.py", "dasch_series.py"): h.update(open(os.path.join(d, f), "rb").read())
+    listed = re.findall(r"(?:frozen|deviation)_code_sha:\s*([0-9a-f]{16})", open(os.path.join(d, "FROZEN.md")).read())
+    assert h.hexdigest()[:16] in listed, "code changed after freezing: add a deviation_code_sha entry to FROZEN.md"
 
 
 def test_score_star_flags_injected_fade():
@@ -263,3 +289,11 @@ def test_parse_vsx_rejects_error_page_and_vsx_cone_tries_next_mirror(monkeypatch
     monkeypatch.setattr(cat.requests, "get", get); monkeypatch.setattr(cat.time, "sleep", lambda s: None)
     df = cat.vsx_cone(10.0, -40.0, 0.1)
     assert calls == cat.VSX_MIRRORS and list(df.Name) == ["V1"] and abs(df.amp.iloc[0] - 0.5) < 1e-9
+
+
+def test_evidence_uses_frozen_trend_fit():
+    import types, run_shard
+    r = types.SimpleNamespace(classes="TREND_FADE", wslope_per_century=0.45, wslope_err_per_century=0.1, wslope_t=4.5,
+                              z_wt=6.2, jk_ok=3, jk_n=3, slope_per_century=float("nan"))
+    ev = run_shard.evidence(r)
+    assert "+0.45" in ev and "3/3" in ev and "nan" not in ev

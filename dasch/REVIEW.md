@@ -20,3 +20,12 @@
 |---|---|---|
 | 1 | A VizieR error given only as #-comment lines would read as an empty cone (known variables lost as controls) | FIXED: such a page raises and the next mirror / retry is used |
 | - | Empty cones still return an empty table; the mirror and retry loop always ends; caller handles both | — |
+
+## Review 3 (11 Dec 2026): freeze of v2 (TREND_METHOD, FROZEN.md v2, code-hash gate, code-tests.yml)
+| # | Finding | Status |
+|---|---|---|
+| 1 | run_shard.evidence() still wrote the v1 binned slope for TREND candidates, which can be NaN or of opposite sign under the v2 rule | FIXED: writes the weighted slope, t, z and jackknife count when TREND_METHOD is not "binned"; test added |
+| 2 | dasch_api.py and dasch_series.py also decide what a candidate is but were not hashed | FIXED: added to the hashed files (worker.py, test_core.py, FROZEN.md) |
+| 3 | test_frozen_md_lists_code_sha also blocks test-mode runs after any change to hashed code | ANSWERED: intended; any post-freeze code change is logged as a deviation (QUALITY gate 3) |
+| 4 | code-tests.yml path filter missed xray/FROZEN.md, which xray tests read | FIXED |
+| 5 | code-tests.yml takes a runner on every code push | ANSWERED: pushes are timed so that at most 2 of our jobs run while realsky runs |

@@ -2,7 +2,7 @@
 Reads dasch/trigger/run.json: {"mode": "test"|"full", "test_pixels": [...], "holdout_pixels": [...]}.
 Results are pushed to branch dasch-results after every pixel (env TOKEN, REPO): test mode under pixels/<pix>, full mode
 under full/pixels/<pix> (so test pixels scored with earlier rules are never mistaken for finished full-run pixels)."""
-import os, sys, json, time, shutil, subprocess, glob
+import os, sys, json, time, shutil, subprocess, glob, hashlib, re
 here = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, here)
 import run_shard
 
@@ -65,11 +65,28 @@ def seal_outputs(out):
     seal.seal_files(files)
 
 
+CODE_FILES = ("analysis.py", "run_shard.py", "catalogs.py", "dasch_api.py", "dasch_series.py")
+
+
+def code_sha():
+    """sha256 (first 16 hex) of the code that decides what a candidate is; FROZEN.md must list it before a full run."""
+    h = hashlib.sha256()
+    for f in CODE_FILES: h.update(open(os.path.join(here, f), "rb").read())
+    return h.hexdigest()[:16]
+
+
+def frozen_shas():
+    txt = open(os.path.join(here, "FROZEN.md")).read()
+    return set(re.findall(r"(?:frozen|deviation)_code_sha:\s*([0-9a-f]{16})", txt))
+
+
 def main():
     shard, nsh, budget = int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3])
     t_end = time.time() + budget * 60
     cfg = json.load(open(os.path.join(here, "trigger", "run.json")))
     mode = cfg.get("mode", "full")
+    if mode != "test" and code_sha() not in frozen_shas():
+        sys.exit(f"code sha {code_sha()} is not listed in dasch/FROZEN.md (frozen_code_sha / deviation_code_sha): refusing a full run")
     prev = clone_results("prev"); done = done_pixels(prev, mode)
     if mode == "test":
         todo = (list(cfg["test_pixels"]) + list(cfg.get("holdout_pixels", [])))[shard::nsh]
