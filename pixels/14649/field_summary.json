@@ -2,31 +2,66 @@
  "n_gaia_targets": 1785,
  "subsample_fraction": 1.0,
  "n_targets_used": 1785,
- "n_lc_fetched": 1639,
+ "n_lc_fetched": 1640,
  "skipped": {
   "no_apass": 55,
-  "few_clean": 615,
-  "api_err": 3,
+  "few_clean": 617,
+  "api_err": 2,
   "shared_apass": 54,
   "mag_mismatch": 34
  },
- "seconds_prep": 96.50258326530457,
- "seconds_lc": 960.0730619430542,
- "stars_per_hour": 6145.782267922831,
- "api_calls": 1685,
- "api_retries": 28,
- "n_vsx_in_pixel": 0,
- "n_analysed": 1024,
+ "seconds_prep": 172.41138339042664,
+ "seconds_lc": 866.4426984786987,
+ "stars_per_hour": 6814.068616847082,
+ "api_calls": 1679,
+ "api_retries": 21,
+ "n_vsx_in_pixel": 2239,
+ "n_analysed": 1023,
  "n_flagged_any": 4,
  "n_candidates_raw": 2,
- "n_flagged_known": 0,
+ "n_flagged_known": 1,
  "n_flagged_neighbour": 2,
  "class_counts": {
   "LEVEL_VS_MODERN": 3,
   "EPISODE_BRIGHT": 1,
   "EPISODE_DIM": 1
  },
- "false_alarm_rate_all": 0.00390625,
- "known_recovery": {},
- "wall_s": 1074.3116466999054
+ "false_alarm_rate_all": 0.0039100684261974585,
+ "known_recovery": {
+  "n_known_in_sample": 84,
+  "n_recovered_any": 1,
+  "amp>=0.5": [
+   0,
+   1
+  ],
+  "amp>=1.0": [
+   0,
+   0
+  ],
+  "amp<0.5_or_unknown": [
+   1,
+   83
+  ],
+  "type_ECLIPSING": [
+   0,
+   10
+  ],
+  "type_LPV": [
+   0,
+   18
+  ],
+  "type_OTHER": [
+   0,
+   3
+  ],
+  "type_PULSATING": [
+   1,
+   29
+  ],
+  "type_ROT_SPOT": [
+   0,
+   24
+  ]
+ },
+ "wall_s": 1056.1691510677338
 }
