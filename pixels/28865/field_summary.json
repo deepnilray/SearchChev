@@ -2,19 +2,19 @@
  "n_gaia_targets": 11050,
  "subsample_fraction": 0.5429864253393665,
  "n_targets_used": 6000,
- "n_lc_fetched": 1914,
+ "n_lc_fetched": 1930,
  "skipped": {
-  "no_apass": 940,
-  "few_clean": 1805,
-  "api_err": 6,
-  "shared_apass": 242,
-  "mag_mismatch": 2898
+  "no_apass": 942,
+  "few_clean": 1821,
+  "api_err": 5,
+  "shared_apass": 240,
+  "mag_mismatch": 2883
  },
- "seconds_prep": 362.92809772491455,
- "seconds_lc": 1185.7939066886902,
- "stars_per_hour": 5810.790527032921,
- "api_calls": 2051,
- "api_retries": 40,
+ "seconds_prep": 294.2354428768158,
+ "seconds_lc": 1124.3082456588745,
+ "stars_per_hour": 6179.799914149244,
+ "api_calls": 2061,
+ "api_retries": 35,
  "n_vsx_in_pixel": 47843,
  "n_analysed": 109,
  "n_flagged_any": 1,
@@ -61,5 +61,5 @@
    2
   ]
  },
- "wall_s": 1549.8011968135834
+ "wall_s": 1419.5059831142426
 }
