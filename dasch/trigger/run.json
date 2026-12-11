@@ -1,1 +1,1 @@
-{"mode": "test", "generation": 6, "test_pixels": [28823, 28865, 14649, 1216], "note": "trend-sensitivity test: per-pixel injection about the median epoch, v1 rule vs weighted-trend variants; holdout pixels scored separately", "holdout_pixels": [16384, 26356, 33000]}
+{"mode": "test", "generation": 7, "test_pixels": [28823, 28865, 14649, 1216], "note": "trend-sensitivity test: per-pixel injection about the median epoch, v1 rule vs weighted-trend variants; holdout pixels scored separately", "holdout_pixels": [16384, 26356, 33000]}

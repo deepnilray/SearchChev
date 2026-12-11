@@ -7,3 +7,10 @@
 | 4 | Test-mode `lcs-shard*` artifacts (clean DASCH light curves of all stars, 3 days) are downloadable by signed-in users | ANSWERED: public DASCH photometry of every star in the field, no candidate flags; needed by the injection job |
 | 7 | Full-mode results now go to full/pixels | ANSWERED: no full run has been published yet (branch holds pixels/ and tests/ only) |
 | - | "binned" (v1) rule reproduces the old classify exactly; weighted fit, jackknife, inject.py holdout and false-alarm counts: no errors | — |
+
+## 2026-12-11, review of the Gaia fallback (ARI TAP answered HTTP 500 to every query in run 48752535401)
+| # | Finding | Status |
+|---|---|---|
+| 1 | Each gaia_pixel call would wait through the whole ARI retry loop before falling back (~7 min per pixel) | FIXED: after the first ARI failure the job reads the bulk files directly |
+| 2 | Fallback inserted dr4bulk/ at the front of sys.path on every call | FIXED: appended once |
+| - | Source-id bounds, file coverage (region cells tile the whole id range), columns, Actions imports, new test: no errors | — |

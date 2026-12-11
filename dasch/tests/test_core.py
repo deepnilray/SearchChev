@@ -231,3 +231,20 @@ def test_trend_checks_v2_methods():
     assert an.classify({**base, "wslope_per_century": 0.19}, "w_t_rate_w") == []
     assert an.classify({**base, "wsup_trend": 1}, "w_t_rate_w") == []
     assert an.classify({**base, "z_wslope": 4.9}, "w_slope_rate_w") == []
+
+
+def test_gaia_pixel_falls_back_to_bulk_files(monkeypatch):
+    import catalogs as C, pandas as pd
+    def boom(*a, **k): raise RuntimeError("HTTP 500")
+    monkeypatch.setattr(C.requests, "post", boom); monkeypatch.setattr(C.time, "sleep", lambda s: None); monkeypatch.setattr(C, "_ARI_DOWN", False)
+    sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "dr4bulk")); import dr4bulk
+    seen = {}
+    def fake(table, lo, hi, cols, folder):
+        seen.update(table=table, lo=lo, hi=hi)
+        return pd.DataFrame({"source_id": [lo, lo, lo + 1, hi], "ra": 1.0, "dec": -1.0, "pmra": 0.0, "pmdec": 0.0,
+                             "phot_g_mean_mag": [10.0, 10.0, 17.0, 12.0], "bp_rp": 0.5, "ruwe": 1.0, "extra": 0})
+    monkeypatch.setattr(dr4bulk, "table_rows", fake)
+    d = C.gaia_pixel(5, gmax=16.0)
+    lo = 5 * 4096 * 2 ** 35
+    assert seen == {"table": "GaiaSource", "lo": lo, "hi": 6 * 4096 * 2 ** 35 - 1}
+    assert list(d.source_id) == [lo, 6 * 4096 * 2 ** 35 - 1] and "extra" not in d

@@ -1,5 +1,5 @@
 """Gaia (ARI TAP, DR4 archive) and VSX (VizieR B/vsx) access, HEALPix helpers."""
-import io, time
+import io, os, sys, time
 import numpy as np
 import pandas as pd
 import requests
@@ -23,6 +23,9 @@ def retry(fn, tries=5):
             time.sleep(d); d *= 2
 
 
+_ARI_DOWN = False
+
+
 def gaia_pixel(pix, gmax=G_CTX):
     """All Gaia sources G<gmax in a nside=64 nested HEALPix pixel (via source_id range)."""
     lo = int(pix) * 4096 * _L12; hi = (int(pix) + 1) * 4096 * _L12
@@ -33,7 +36,24 @@ def gaia_pixel(pix, gmax=G_CTX):
                                      "MAXREC": "3000000"}, timeout=600)
         r.raise_for_status()
         return pd.read_csv(io.StringIO(r.text))
-    return retry(go)
+    if _ARI_DOWN: return gaia_pixel_bulk(lo, hi, gmax)
+    try:
+        return retry(go)
+    except Exception as e:   # ARI TAP down (HTTP 500 on 11 Dec): same rows from the Gaia DR4 bulk GaiaSource files
+        print("ARI TAP failed for pixel", pix, repr(e)[:120], "- using the DR4 bulk GaiaSource files from now on", flush=True)
+        globals()["_ARI_DOWN"] = True
+        return gaia_pixel_bulk(lo, hi, gmax)
+
+
+def gaia_pixel_bulk(lo, hi, gmax):
+    """Rows lo <= source_id < hi with G < gmax from the DR4 bulk GaiaSource files (reader of ../dr4bulk/dr4bulk.py)."""
+    d4 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dr4bulk"))
+    if d4 not in sys.path: sys.path.append(d4)
+    import dr4bulk
+    cols = ["source_id", "ra", "dec", "pmra", "pmdec", "phot_g_mean_mag", "bp_rp", "ruwe"]
+    d = dr4bulk.table_rows("GaiaSource", lo, hi - 1, cols, "")
+    d = d[d.phot_g_mean_mag < gmax].drop_duplicates("source_id")
+    return d[cols].reset_index(drop=True)
 
 
 def pixel_with_neighbours(pix):

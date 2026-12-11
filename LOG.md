@@ -41,3 +41,6 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
   dr4bulk/REVIEW.md, xray/REVIEW.md, dasch/REVIEW.md. Deviation: zvar_in_xray.csv is sealed on xray-results (it lists every raw
   candidate); xray-final now runs the ZVAR check itself, so the copy to zvar/in_xray.csv is not needed.
 - DONE: pushed bb09068; priorart-tests run 48752450681 passed (Task 4 on Actions).
+- FAILED, no result: DASCH test run 48752535401 (generation 6). The ARI Gaia TAP answered HTTP 500 to every pixel query, so no
+  pixel was analysed and the injection step had no input. Fix: dasch/catalogs.py falls back to the DR4 bulk GaiaSource files
+  (reviewed, dasch/REVIEW.md). Re-run as generation 7 with the same pixels and the same pre-registered selection rule.

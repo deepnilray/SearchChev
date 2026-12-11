@@ -5,3 +5,6 @@ astropy
 astropy-healpix
 requests
 pyrage
+pyarrow
+fsspec
+aiohttp
