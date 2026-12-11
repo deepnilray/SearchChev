@@ -44,3 +44,6 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
 - FAILED, no result: DASCH test run 48752535401 (generation 6). The ARI Gaia TAP answered HTTP 500 to every pixel query, so no
   pixel was analysed and the injection step had no input. Fix: dasch/catalogs.py falls back to the DR4 bulk GaiaSource files
   (reviewed, dasch/REVIEW.md). Re-run as generation 7 with the same pixels and the same pre-registered selection rule.
+- PARTIAL, no result: DASCH test run 48754435079 (generation 7). The bulk Gaia fallback worked (pixel 1216 analysed), but the
+  VizieR CfA mirror returned a non-table page, so parse_vsx failed (KeyError 'max') on pixels 28865 and 26356. Fix: VSX
+  lookups try the IDIA mirror too and reject error pages (reviewed, dasch/REVIEW.md). Re-run as generation 8.

@@ -9,6 +9,7 @@ NSIDE = 64
 HP = HEALPix(nside=NSIDE, order="nested")
 ARI = "https://gaia.ari.uni-heidelberg.de/tap/sync"
 VSX = "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv"
+VSX_MIRRORS = [VSX, "https://vizier.idia.ac.za/viz-bin/asu-tsv"]   # same mirrors as dr4bulk/vsx_fetch.py
 G_MIN, G_MAX, G_CTX = 9.0, 14.5, 16.0
 _L12 = 2 ** 35   # DR3/DR4 source_id = healpix_level12_nested * 2^35 + ...
 
@@ -82,20 +83,30 @@ def gaia_v(g, c):
 def vsx_cone(ra, dec, rad_deg):
     """VSX entries in a cone. Returns DataFrame(Name, ra, dec, Type, vmax, vmin, Period)."""
     def go():
-        r = requests.get(VSX, params={"-source": "B/vsx/vsx", "-c": f"{ra:.5f} {dec:+.5f}", "-c.rd": f"{rad_deg:.4f}",
-                                     "-out": "Name,RAJ2000,DEJ2000,Type,max,l_min,min,Period", "-out.max": "100000"}, timeout=180)
-        r.raise_for_status()
-        return r.text
-    return parse_vsx(retry(go))
+        err = None
+        for url in VSX_MIRRORS:
+            try:
+                r = requests.get(url, params={"-source": "B/vsx/vsx", "-c": f"{ra:.5f} {dec:+.5f}", "-c.rd": f"{rad_deg:.4f}",
+                                             "-out": "Name,RAJ2000,DEJ2000,Type,max,l_min,min,Period", "-out.max": "100000"}, timeout=180)
+                r.raise_for_status()
+                return parse_vsx(r.text)        # raises on a page that is not a VSX table, so the next mirror / retry is tried
+            except Exception as e:
+                err = e
+        raise err
+    return retry(go)
 
 
 def parse_vsx(text):
     """Parse VizieR asu-tsv of B/vsx/vsx -> Name, ra, dec, Type, vmax (mag at maximum), amp (amplitude, mag), Period."""
     empty = pd.DataFrame(columns=["Name", "ra", "dec", "Type", "vmax", "vmin", "amp", "Period"])
+    if 'QUERY_STATUS="ERROR"' in text or any(l.startswith("#***") for l in text.splitlines()):
+        raise ValueError("VizieR reported an error")   # retried / next mirror, never read as an empty cone
     lines = [l for l in text.splitlines() if l and not l.startswith("#")]
     if not lines: return empty
     start = next((i for i, l in enumerate(lines) if l.startswith("---") or l.startswith("-")), None)
     head = [h.strip() for h in lines[0].split("\t")]
+    missing = {"Name", "RAJ2000", "DEJ2000", "Type", "max", "min", "Period"} - set(head)
+    if missing: raise ValueError(f"not a VSX table (missing {sorted(missing)}): {lines[0][:80]!r}")
     rows = [[x.strip() for x in l.split("\t")] for l in lines[(start + 1) if start is not None else 1:]]
     rows = [r for r in rows if len(r) >= len(head)]
     if not rows: return empty

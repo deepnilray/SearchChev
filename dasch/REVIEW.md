@@ -14,3 +14,9 @@
 | 1 | Each gaia_pixel call would wait through the whole ARI retry loop before falling back (~7 min per pixel) | FIXED: after the first ARI failure the job reads the bulk files directly |
 | 2 | Fallback inserted dr4bulk/ at the front of sys.path on every call | FIXED: appended once |
 | - | Source-id bounds, file coverage (region cells tile the whole id range), columns, Actions imports, new test: no errors | — |
+
+## 2026-12-11, review of the VSX lookup fix (KeyError 'max' on pixels 28865 and 26356 in run 48754435079)
+| # | Finding | Status |
+|---|---|---|
+| 1 | A VizieR error given only as #-comment lines would read as an empty cone (known variables lost as controls) | FIXED: such a page raises and the next mirror / retry is used |
+| - | Empty cones still return an empty table; the mirror and retry loop always ends; caller handles both | — |

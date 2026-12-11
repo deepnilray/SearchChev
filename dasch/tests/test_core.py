@@ -248,3 +248,18 @@ def test_gaia_pixel_falls_back_to_bulk_files(monkeypatch):
     lo = 5 * 4096 * 2 ** 35
     assert seen == {"table": "GaiaSource", "lo": lo, "hi": 6 * 4096 * 2 ** 35 - 1}
     assert list(d.source_id) == [lo, 6 * 4096 * 2 ** 35 - 1] and "extra" not in d
+
+
+def test_parse_vsx_rejects_error_page_and_vsx_cone_tries_next_mirror(monkeypatch):
+    import pytest
+    with pytest.raises(ValueError): cat.parse_vsx("<html><body>Service unavailable</body></html>")
+    good = "Name\tRAJ2000\tDEJ2000\tType\tmax\tl_min\tmin\tPeriod\n----\t---\t---\t---\t---\t---\t---\t---\nV1\t10.0\t-40.0\tEW\t12.0\t\t12.5\t0.3"
+    calls = []
+    class R:
+        def __init__(self, t): self.text = t
+        def raise_for_status(self): pass
+    def get(url, params=None, timeout=None):
+        calls.append(url); return R("<html>down</html>" if len(calls) == 1 else good)
+    monkeypatch.setattr(cat.requests, "get", get); monkeypatch.setattr(cat.time, "sleep", lambda s: None)
+    df = cat.vsx_cone(10.0, -40.0, 0.1)
+    assert calls == cat.VSX_MIRRORS and list(df.Name) == ["V1"] and abs(df.amp.iloc[0] - 0.5) < 1e-9
