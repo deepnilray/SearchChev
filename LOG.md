@@ -69,3 +69,8 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
   in the branch history).
 - DONE: dr4bulk/FROZEN.md v1 (frozen_code_sha 3e9d3de055e711b1, the code that ran the validation) and tests that check the
   hash and constants. Search phase not launched: realsky run 48722596046 still in progress.
+- DONE: ops/advance.py launches and resumes the three searches only when the latest realsky run is completed and
+  realsky-dr4-results holds 5233/5233 tiles (11 Dec 13:50 UTC: 4000/5233, run 48722596046 in progress). Dry run with the
+  realsky gate skipped: it would set dr4bulk PHASE=search with max-parallel 3, DASCH mode full, and create xray/RUN.
+  Later calls bump dr4bulk `serial` and DASCH `generation` when no run is active, stop bumping DASCH if a generation
+  adds no pixels, and create xray/FINAL after a successful xray-run. Meant to be run every 6 h until all are done.
