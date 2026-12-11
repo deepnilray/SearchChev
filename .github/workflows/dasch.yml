@@ -1,6 +1,6 @@
 name: dasch-search
 # Whole-sky DASCH century-scale variability search (SearchChev). Triggered by a push to dr4-engine that changes dasch/trigger/run.json
-# ("mode": "test" runs the 3 test fields + injection-recovery; "full" works through dasch/order.txt).
+# ("mode": "test" runs test_pixels + holdout_pixels + injection-recovery; "full" works through dasch/order.txt).
 # At most 2 parallel runners (matrix max-parallel 2). Results go to branch dasch-results after every pixel; reruns resume.
 on:
   push:
@@ -71,5 +71,6 @@ jobs:
           MODE=$(python -c "import json;print(json.load(open('dasch/trigger/run.json')).get('mode','full'))")
           [ "$MODE" = test ] || exit 0
           ls lcs
-          python dasch/inject.py inject_${GITHUB_RUN_ID}.json lcs/*.pkl.gz
+          HOLD=$(python -c "import json;print(','.join(map(str,json.load(open('dasch/trigger/run.json')).get('holdout_pixels',[]))))")
+          python dasch/inject.py inject_${GITHUB_RUN_ID}.json --holdout "$HOLD" lcs/*.pkl.gz
           ./dasch/push_file.sh inject_${GITHUB_RUN_ID}.json tests/inject_${GITHUB_RUN_ID}.json

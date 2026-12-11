@@ -43,12 +43,12 @@ def dr4_epochs(ids3):
 
 def analyse(df, log=print):
     rows = {int(s): dict(source_id=int(s)) for s in df.source_id}
-    south = df[df.dec <= -30]; north = df[df.dec > -30]
+    south = df[df.dec <= -30]; north = df[df.dec > -30]; south_ids = {int(s) for s in south.source_id}
     lcs, errs, outside = {}, [], set()
     if len(north):
         lcs, errs, outside = Z.fetch(north[["source_id", "ra", "dec"]], workers=4, log=log)
     for s, r in rows.items():
-        if s in outside or s in set(south.source_id): r["ztf_status"] = "no_coverage"; continue
+        if s in outside or s in south_ids: r["ztf_status"] = "no_coverage"; continue
         c = Z.best_curve(lcs.get(s, []), "r"); g = Z.best_curve(lcs.get(s, []), "g")
         if c is None and g is None: r["ztf_status"] = "no_lc" if not errs else "no_lc_or_error"; continue
         r["ztf_status"] = "ok"

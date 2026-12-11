@@ -1,6 +1,7 @@
 name: dr4bulk
 # SearchChev Gaia DR4 southern bulk search (dec < -30), code in dr4bulk/.  Triggered by pushing dr4-engine with a changed
 # dr4bulk/TRIGGER (line 1: PHASE=validation | search | test).  Results: branch dr4bulk-results.  Resumable: re-push TRIGGER.
+#   PHASE=inject or PHASE=score run just that job.
 #   validation: sealed sample of 150 files + injection-recovery + known-VSX recovery (score)
 #   search:     whole southern list; refuses to start unless dr4bulk/FROZEN.md lists the hash of dr4bulk.py + events.py
 on:
@@ -30,7 +31,7 @@ jobs:
     permissions: {contents: write}
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 2           # validation runs beside the realsky search (2 free runners); 3 for the full search after it ends
       matrix: {shard: [0, 1, 2, 3, 4, 5]}
     env: {OMP_NUM_THREADS: "1", OPENBLAS_NUM_THREADS: "1", MKL_NUM_THREADS: "1", GH_TOKEN: "${{ github.token }}"}
     steps:
@@ -38,12 +39,12 @@ jobs:
         with: {ref: dr4-engine}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q numpy pandas scipy astropy pyarrow fsspec aiohttp requests nifty-ls finufft scikit-learn
+      - run: pip install -q numpy pandas scipy astropy pyarrow fsspec aiohttp requests nifty-ls finufft scikit-learn pyrage
       - name: Survey shard
         run: cd dr4bulk && python runner.py --phase "${{ needs.unit.outputs.phase }}" --shard ${{ matrix.shard }} --nshards 6 --budget-min 328
   inject:
-    needs: unit
-    if: needs.unit.outputs.phase == 'validation'
+    needs: [unit, shard]          # after the shards, so at most two jobs of this workflow run at once
+    if: always() && (needs.unit.outputs.phase == 'validation' || needs.unit.outputs.phase == 'inject')
     runs-on: ubuntu-latest
     timeout-minutes: 120
     permissions: {contents: write}
@@ -56,7 +57,7 @@ jobs:
       - run: pip install -q numpy pandas scipy astropy pyarrow fsspec aiohttp requests nifty-ls finufft scikit-learn
       - name: Injection-recovery on three sealed validation files
         run: |
-          cd dr4bulk
+          mkdir -p inj_out; cd dr4bulk
           F=$(awk -F'\t' '$1=="validation"{print $2}' south_files.txt | sed -n '2p;60p;120p' | tr '\n' ' ')
           python inject.py ../inj_out $F --n 1500 | tee ../inj_out/log.txt
       - name: Publish
@@ -67,7 +68,7 @@ jobs:
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin dr4bulk-results && git push -q origin HEAD:dr4bulk-results && break; sleep 10; done
   score:
     needs: [unit, shard]
-    if: always() && needs.unit.outputs.phase == 'validation'
+    if: always() && (needs.unit.outputs.phase == 'validation' || needs.unit.outputs.phase == 'score')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions: {contents: write}
@@ -81,7 +82,7 @@ jobs:
       - name: Known-VSX recovery
         run: |
           git clone -q --depth 1 --branch dr4bulk-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
-          python dr4bulk/score_validation.py pub/validation score_out | tee score_out.log
+          python dr4bulk/score_validation.py pub/validation score_out | tee score_out.log   # reads the readable vsx_matches files only
           mkdir -p pub/validation_reports/vsx && cp score_out/validation_recovery.csv score_out/validation_summary.json score_out/validation_matches.csv.gz pub/validation_reports/vsx/
           cd pub && git add -A && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "known-VSX recovery"
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin dr4bulk-results && git push -q origin HEAD:dr4bulk-results && break; sleep 10; done

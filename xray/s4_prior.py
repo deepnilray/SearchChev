@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); sys
 import common as C
 import prior_art as PA   # repo module: VizieR cone with two mirrors
 
-CATS = {"VSX": "B/vsx/vsx", "RitterKolb": "B/cb/cbdata", "Milliquas": "VII/294", "Inight2023": "J/MNRAS/525/3597", "Inight2024": "J/MNRAS/536/1057",
+CATS = {"VSX": "B/vsx/vsx", "RitterKolb": "B/cb/cbdata", "Milliquas": "VII/294", "Inight2023": "J/MNRAS/525/3597/tablea1", "Inight2025": "J/MNRAS/536/1057/table1",
         "GaiaDR3_vari": "I/358/vclassre", "ZTF_Chen2020": "J/ApJS/249/18/table2", "ASASSN": "II/366/catv2021", "CRTS": "J/ApJS/213/9",
         "ATLAS": "J/AJ/156/241/table4", "ZTF_ML_Arevalo2026": "J/A+A/705/A247"}
 CV_FAMILY = ("CV*", "DN*", "AM*", "NL*", "No*", "CV?", "Nv?", "XB*", "LXB", "HXB", "Pec", "WD*", "WD?", "bC*", "Psr", "SN*", "Sy*")

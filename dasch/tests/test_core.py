@@ -154,3 +154,80 @@ def test_mag_consistency():
     assert rs.mag_consistent(13.0, 1.0, 14.4)          # B ~ G + 1.3 for a K star
     assert not rs.mag_consistent(11.3, 0.9, 13.75)     # wrong APASS source
     assert rs.mag_consistent(13.0, np.nan, 20.0)       # no colour: cannot test
+
+
+# ---- v2 trend estimator (Dec 2026)
+def _sparse_late(seed, slope=0.0, n_early=250, n_late=12, noise=0.12):
+    rng = np.random.default_rng(seed)
+    t = np.r_[rng.uniform(1890, 1950, n_early), rng.uniform(1970, 1990, n_late)]; t.sort()
+    r = slope * (t - 1940) + rng.normal(0, noise, len(t))
+    return t, r, np.full(len(t), noise)
+
+
+def test_weighted_trend_recovers_slope_and_uses_sparse_late_plates():
+    t, r, s = _sparse_late(11, slope=0.006)
+    b, e, tt = an.weighted_trend(t, r, s)
+    assert abs(b - 0.006) < 4 * e and e < 0.002 and tt > 3
+    sl, se, nb = an.binned_trend(t, r)       # the v1 estimator drops 2-yr bins with < 3 points (most late plates)
+    assert e < se
+
+
+def test_weighted_trend_flat_and_error_calibrated():
+    ts = []
+    for k in range(200):
+        t, r, s = _sparse_late(100 + k)
+        ts.append(an.weighted_trend(t, r, s)[2])
+    ts = np.array(ts)
+    assert abs(np.median(ts)) < 0.3 and 0.6 < an.mad_sigma(ts) < 1.6
+
+
+def test_weighted_trend_resists_outliers():
+    t, r, s = _sparse_late(12, slope=0.0)
+    r = r.copy(); r[:15] += 3.0                       # a few wild early points
+    b, e, tt = an.weighted_trend(t, r, s)
+    assert abs(tt) < 4
+
+
+def test_weighted_trend_degenerate():
+    assert np.isnan(an.weighted_trend(np.arange(5.0), np.zeros(5), np.ones(5))[0])
+    assert np.isnan(an.weighted_trend(np.full(50, 1900.0), np.zeros(50), np.ones(50))[0])
+
+
+def test_jackknife_rejects_a_single_series_offset():
+    rng = np.random.default_rng(13)
+    t = np.r_[rng.uniform(1890, 1950, 200), rng.uniform(1970, 1990, 60)]
+    ser = np.array(["a"] * 200 + ["dnb"] * 60)
+    r = np.r_[rng.normal(0, 0.1, 200), rng.normal(0.5, 0.1, 60)]     # zero-point step between two series
+    s = np.full(len(t), 0.1)
+    b, e, tt = an.weighted_trend(t, r, s)
+    assert tt > 3                                                   # the plain fit sees a "trend"
+    n, ok, tmin = an.jackknife_series(t, r, ser, s, b)
+    assert n == 2 and ok < n                                        # dropping either series kills it
+
+
+def test_jackknife_keeps_a_real_trend():
+    rng = np.random.default_rng(14)
+    t = np.sort(rng.uniform(1890, 1990, 400)); ser = rng.choice(["a", "mc", "i"], 400)
+    r = 0.008 * (t - 1940) + rng.normal(0, 0.1, 400); s = np.full(400, 0.1)
+    b, e, tt = an.weighted_trend(t, r, s)
+    n, ok, tmin = an.jackknife_series(t, r, ser, s, b)
+    assert n == 3 and ok == 3 and tmin > an.JK_T_MIN
+
+
+def test_trend_checks_v2_methods():
+    base = dict(n_clean=200, n_series10=3, t_first=1890.0, t_last=1990.0, z_slope=0, change_span=0, slope_per_century=0,
+                slope_err_per_century=1, sup_trend=0, wslope_per_century=0.5, wslope_t=6.0, z_wslope=6, z_wt=6, wsup_trend=2,
+                jk_n=3, jk_ok=3, sup_scatter=0, z_level=0, level_minus_apass=0, n_1980s=0, ep_z=0, ep_len=0, ep_amp=0,
+                ep_nseries=0, z_sigma=0, amp_p95_p5=0.1)
+    assert an.classify(base, "binned") == []
+    for meth in an.TREND_METHODS:
+        if an.TREND_METHODS[meth]["sup"] == "old": continue
+        assert an.classify(base, meth) == ["TREND_FADE"], meth
+        assert an.classify({**base, "wslope_per_century": -0.5}, meth) == ["TREND_BRIGHTEN"], meth
+        assert an.classify({**base, "wslope_t": 2.9}, meth) == [], meth
+    assert an.classify({**base, "z_wt": 4.9}, "w_t_rate_jk") == []
+    assert an.classify({**base, "jk_ok": 2}, "w_t_rate_jk") == []
+    assert an.classify({**base, "jk_n": 1, "jk_ok": 1}, "w_t_rate_jk") == []
+    assert an.classify({**base, "wslope_per_century": 0.19}, "w_t_rate_w") == []
+    assert an.classify({**base, "wsup_trend": 1}, "w_t_rate_w") == []
+    assert an.classify({**base, "z_wslope": 4.9}, "w_slope_rate_w") == []

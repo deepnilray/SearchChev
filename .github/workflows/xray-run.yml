@@ -1,0 +1,73 @@
+name: xray-run
+# Full eRASS1 compact-binary search: selection -> light curves (2 shards) -> candidates_raw.csv. Trigger: change xray/RUN.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["xray/RUN"]
+concurrency: {group: xray, cancel-in-progress: false}
+# Intermediate files pass between jobs through the Actions cache (not artifacts, which anyone signed in can download from a
+# public repository).  Everything committed to xray-results that holds candidates is sealed.
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy astropy-healpix requests pyarrow fsspec aiohttp s3fs pytest
+      - run: python -m pytest -q xray/tests
+      - run: mkdir -p out && python xray/s1_select.py out
+      - uses: actions/cache/save@v4
+        with: {key: "xray-stage1-${{ github.run_id }}", path: out}
+  lc:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {shard: [0, 1]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy astropy-healpix requests pyarrow fsspec aiohttp s3fs
+      - uses: actions/cache/restore@v4
+        with: {key: "xray-stage1-${{ github.run_id }}", path: out, fail-on-cache-miss: true}
+      - run: mkdir -p lcout && python xray/s3_lc.py out/selected.csv lcout/lc_shard${{ matrix.shard }}.csv ${{ matrix.shard }} 2
+      - uses: actions/cache/save@v4
+        with: {key: "xray-lc${{ matrix.shard }}-${{ github.run_id }}", path: lcout}
+  merge:
+    needs: lc
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: write, actions: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas pyrage
+      - uses: actions/cache/restore@v4
+        with: {key: "xray-stage1-${{ github.run_id }}", path: out, fail-on-cache-miss: true}
+      - uses: actions/cache/restore@v4
+        with: {key: "xray-lc0-${{ github.run_id }}", path: lcout, fail-on-cache-miss: true}
+      - run: mv lcout/lc_shard0.csv out/
+      - uses: actions/cache/restore@v4
+        with: {key: "xray-lc1-${{ github.run_id }}", path: lcout, fail-on-cache-miss: true}
+      - run: mv lcout/lc_shard1.csv out/
+      - run: python xray/s3b_raw.py out/selected.csv out/lc_shard0.csv out/lc_shard1.csv out | tee out/s3_stats.txt
+      # plaintext copy for xray-final only (it restores and then deletes this cache entry); everything committed is sealed
+      - run: mkdir -p rawc && cp out/candidates_raw.csv rawc/ && echo "${{ github.run_id }}" > rawc/run_id.txt
+      - uses: actions/cache/save@v4
+        with: {key: "xray-raw-${{ github.run_id }}", path: rawc}
+      # zvar_in_xray.csv lists every raw candidate, so it is sealed too; xray-final rebuilds the ZVAR list from the cached copy
+      - run: python seal.py --files out/selected.csv out/lc_shard0.csv out/lc_shard1.csv out/candidates_raw.csv out/zvar_in_xray.csv
+      - run: bash xray/publish.sh run out/selected.csv.age out/s1_stats.json out/s3_stats.txt out/lc_shard0.csv.age out/lc_shard1.csv.age out/candidates_raw.csv.age out/zvar_in_xray.csv.age
+      - name: Delete the intermediate cache entries (xray-raw-<run> stays for xray-final)
+        if: success()
+        run: for k in stage1 lc0 lc1; do gh api -X DELETE "repos/${{ github.repository }}/actions/caches?key=xray-$k-${{ github.run_id }}" || true; done

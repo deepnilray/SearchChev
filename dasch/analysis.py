@@ -14,7 +14,14 @@ MIN_SERIES_PTS = 10      # a series "counts" with >= 10 clean points
 EP_MIN_RUN = 4           # consecutive plates in an episode
 EP_MIN_OFF = 0.5         # mag off the median
 Z_CAND = 5.0             # sigma against same-magnitude field comparison stars
-TREND_MIN_CHANGE = 0.3   # mag, total change across the data span
+TREND_MIN_CHANGE = 0.3   # mag, total change across the data span (TREND_METHOD "binned" only)
+TREND_METHOD = "binned"  # "binned" (v1: Theil-Sen through 2-yr bin medians) or one of TREND_METHODS below (v2 candidates)
+TREND_MIN_RATE = 0.2     # mag per century, physical floor for the v2 methods (the injection amplitude unit)
+TREND_T_MIN = 3.0        # |slope / cluster-robust error| for the v2 methods
+JK_T_MIN = 3.0           # every leave-one-series-out refit keeps the sign with |t| >= JK_T_MIN (jackknife support)
+TREND_CLUSTER_YR = 2.0   # width of the time clusters in the cluster-robust slope error
+HUBER_C = 2.0            # Huber tuning (units of the robust scale of the normalised residuals)
+DEFAULT_SIG = 0.15       # point noise when the (series, mag bin) floor is unknown
 LEVEL_MIN_DIFF = 0.4     # mag, 1980s level vs modern
 AMP_MIN = 0.5            # mag, p95-p5 amplitude for AMPLITUDE class
 MIN_SERIES_SUPPORT = 2
@@ -104,6 +111,76 @@ def binned_trend(t, r, width=2.0, min_pts=3):
     return sl, (hi - lo) / (2 * 1.645), len(bt)
 
 
+def point_sigma(ser, b, sig_tab):
+    return np.array([sig_tab.get((x, b), DEFAULT_SIG) for x in ser], float)
+
+
+def weighted_trend(t, r, sig, cluster_yr=TREND_CLUSTER_YR, c=HUBER_C, iters=8):
+    """Noise-weighted robust straight line through ALL clean points (no binning, so sparse late plates keep their lever arm).
+    Weights 1/sigma^2 from the comparison-star noise floor; Huber down-weighting of outliers (IRLS). The slope error is
+    cluster-robust with clusters = time bins of cluster_yr, so plate-epoch systematics shared by nearby plates widen it.
+    Returns slope (mag/yr), error (mag/yr), t = slope/error."""
+    t = np.asarray(t, float); r = np.asarray(r, float); sig = np.asarray(sig, float)
+    if len(t) < 10 or t.max() - t.min() < 5: return np.nan, np.nan, np.nan
+    w0 = 1.0 / sig ** 2; w = w0.copy(); b = a = 0.0
+    for _ in range(iters):
+        W = w.sum(); tm = (w * t).sum() / W; x = t - tm
+        sxx = (w * x * x).sum()
+        if not sxx > 0: return np.nan, np.nan, np.nan
+        b = (w * x * r).sum() / sxx; a = (w * r).sum() / W
+        u = (r - a - b * x) / sig
+        sc = max(mad_sigma(u), 1e-6)
+        k = np.abs(u) / (c * sc)
+        w = w0 * np.where(k > 1.0, 1.0 / np.maximum(k, 1e-12), 1.0)
+    W = w.sum(); tm = (w * t).sum() / W; x = t - tm; sxx = (w * x * x).sum()
+    if not sxx > 0: return np.nan, np.nan, np.nan
+    b = (w * x * r).sum() / sxx; a = (w * r).sum() / W
+    e = r - a - b * x
+    cl = np.floor((t - t.min()) / cluster_yr).astype(int)
+    sc = np.bincount(cl, weights=w * x * e)
+    G = int((sc != 0).sum())
+    if G < 3: return b, np.nan, np.nan
+    var = (sc ** 2).sum() / sxx ** 2 * G / (G - 1)          # small-sample correction
+    err = float(np.sqrt(var)) if var > 0 else np.nan
+    return float(b), err, (float(b / err) if err and np.isfinite(err) and err > 0 else np.nan)
+
+
+def jackknife_series(t, r, ser, sig, sl):
+    """Leave-one-series-out: refit without each series that has >= MIN_SERIES_PTS points. Returns (n refits, n that keep
+    the sign of sl with |t| >= JK_T_MIN, min signed t in the direction of sl)."""
+    n = ok = 0; tmin = np.inf
+    if not np.isfinite(sl) or sl == 0: return 0, 0, np.nan
+    for s in np.unique(ser):
+        k = ser == s
+        if k.sum() < MIN_SERIES_PTS: continue
+        n += 1
+        b, e, tt = weighted_trend(t[~k], r[~k], sig[~k])
+        ts = tt * np.sign(sl) if np.isfinite(tt) else -np.inf
+        tmin = min(tmin, ts)
+        ok += bool(ts >= JK_T_MIN)
+    return n, ok, (tmin if n else np.nan)
+
+
+def weighted_series_support(t, r, ser, sig, sl, tm):
+    """As series_support (trend part) but with the weighted fit inside each series: series spanning >= 15 yr support the
+    trend if their own slope has the same sign at > 2 sigma; shorter series if their median level sits > 2.5 sigma off
+    in the direction the global slope predicts for their epoch."""
+    sup = 0
+    if not np.isfinite(sl): return 0
+    for s in np.unique(ser):
+        k = ser == s
+        if k.sum() < MIN_SERIES_PTS: continue
+        span = t[k].max() - t[k].min()
+        if span >= 15:
+            b, e, tt = weighted_trend(t[k], r[k], sig[k])
+            if np.isfinite(tt) and np.sign(b) == np.sign(sl) and abs(tt) > 2: sup += 1
+        else:
+            expect = np.sign(sl) * np.sign(np.median(t[k]) - tm)
+            lev = np.median(r[k]) / (np.median(sig[k]) / np.sqrt(k.sum()) * 1.25)
+            if expect != 0 and lev * expect > 2.5: sup += 1
+    return sup
+
+
 def find_runs(r, series, thr=EP_MIN_OFF, min_len=EP_MIN_RUN):
     """Maximal runs of consecutive (time-ordered) plates with residual beyond thr on the same side.
     Returns list of (start, stop, sign, n_series)."""
@@ -151,6 +228,11 @@ def star_metrics(st, sig_tab, modern=None):
     out.update(slope_per_century=sl * 100, slope_err_per_century=se * 100, n_bins=nb,
                change_span=sl * (t.max() - t.min()) if np.isfinite(sl) else np.nan,
                change_1890_1990=sl * 100)
+    b_ = bin_of(st["med0"]); sg = point_sigma(ser, b_, sig_tab)
+    wsl, wse, wt = weighted_trend(t, r, sg)
+    out.update(wslope_per_century=wsl * 100, wslope_err_per_century=wse * 100, wslope_t=wt)
+    out["jk_n"], out["jk_ok"], out["jk_tmin"] = jackknife_series(t, r, ser, sg, wsl)
+    out["wsup_trend"] = weighted_series_support(t, r, ser, sg, wsl, np.median(t))
     sel = (t >= 1975) & (t <= 1992)
     out["n_1980s"] = int(sel.sum())
     out["level_1980s"] = float(np.median(st["m_c"][sel])) if sel.sum() >= 8 else np.nan
@@ -215,7 +297,10 @@ def level_resid(m, co):
     return m["level_minus_apass"] - float(np.polyval(co, m["bp_rp"]))
 
 
-def calibrate(metrics, keys=("sigma_rob", "slope_per_century", "level_resid", "amp_p95_p5")):
+CAL_KEYS = ("sigma_rob", "slope_per_century", "level_resid", "amp_p95_p5", "wslope_per_century", "wslope_t")
+
+
+def calibrate(metrics, keys=CAL_KEYS):
     """Comparison-star calibration: per metric and magnitude bin, the median and robust sigma over the field's stars
     (bins with <30 stars are merged with neighbours). Returns caltab {(metric, bin): (median, sigma)}, z arrays, rows."""
     g = np.array([m["med_mag"] for m in metrics]); nb = len(BIN_EDGES) - 1
@@ -247,18 +332,50 @@ def apply_z(m, caltab):
         return (v - c[0]) / c[1] if c is not None and np.isfinite(v) else np.nan
     m["z_sigma"] = zz("sigma_rob", m["sigma_rob"]); m["z_slope"] = zz("slope_per_century", m["slope_per_century"])
     m["z_level"] = zz("level_resid", m.get("level_resid", np.nan)); m["z_amp"] = zz("amp_p95_p5", m["amp_p95_p5"])
+    m["z_wslope"] = zz("wslope_per_century", m.get("wslope_per_century", np.nan)); m["z_wt"] = zz("wslope_t", m.get("wslope_t", np.nan))
     m["classes"] = classify(m)
     return m
 
 
-def classify(m):
+# Trend rules compared by inject.py (Dec 2026). "binned" is the v1 rule. The others use the weighted fit:
+#   z      which comparator-calibrated z must exceed Z_CAND: "wslope" (slope) or "wt" (slope / its error)
+#   floor  "span": |change over the data span| > TREND_MIN_CHANGE;  "rate": |slope| > TREND_MIN_RATE mag per century
+#   sup    "old" (v1 per-series binned test, >= 2), "w" (weighted per-series test, >= 2), "jk" (every leave-one-series-out
+#          refit keeps the sign with |t| >= JK_T_MIN, at least 2 refits), "none" (diagnostic only, never selectable)
+TREND_METHODS = {
+    "w_slope_span_old": dict(z="wslope", floor="span", sup="old"),
+    "w_t_rate_old": dict(z="wt", floor="rate", sup="old"),
+    "w_slope_rate_w": dict(z="wslope", floor="rate", sup="w"),
+    "w_t_rate_w": dict(z="wt", floor="rate", sup="w"),
+    "w_t_rate_jk": dict(z="wt", floor="rate", sup="jk"),
+    "w_t_rate_none": dict(z="wt", floor="rate", sup="none"),
+}
+
+
+def trend_checks(m, method=None):
+    """dict of the individual trend conditions (True = passed) for one rule; the trend class needs all of them."""
+    method = method or TREND_METHOD
+    f = lambda k: m.get(k, np.nan) if np.isfinite(m.get(k, np.nan)) else 0.0
+    if method == "binned":
+        return dict(z=abs(f("z_slope")) > Z_CAND, floor=abs(f("change_span")) > TREND_MIN_CHANGE,
+                    signif=abs(f("slope_per_century")) > 3 * f("slope_err_per_century"), support=m["sup_trend"] >= MIN_SERIES_SUPPORT)
+    p = TREND_METHODS[method]
+    span = m["t_last"] - m["t_first"]
+    floor = (abs(f("wslope_per_century")) * span / 100 > TREND_MIN_CHANGE) if p["floor"] == "span" else (abs(f("wslope_per_century")) > TREND_MIN_RATE)
+    sup = {"old": m["sup_trend"] >= MIN_SERIES_SUPPORT, "w": m.get("wsup_trend", 0) >= MIN_SERIES_SUPPORT,
+           "jk": m.get("jk_n", 0) >= 2 and m.get("jk_ok", 0) == m.get("jk_n", 0), "none": True}[p["sup"]]
+    return dict(z=abs(f("z_" + p["z"])) > Z_CAND, floor=floor, signif=abs(f("wslope_t")) > TREND_T_MIN, support=sup)
+
+
+def classify(m, method=None):
     """Frozen candidate rule. m: metrics dict incl. z_* and support counts. Returns list of classes."""
     cls = []
     f = lambda k: m.get(k, np.nan) if np.isfinite(m.get(k, np.nan)) else 0.0
     if m["n_clean"] < MIN_CLEAN or m["n_series10"] < 2: return cls
-    if abs(f("z_slope")) > Z_CAND and abs(f("change_span")) > TREND_MIN_CHANGE \
-            and abs(f("slope_per_century")) > 3 * f("slope_err_per_century") and m["sup_trend"] >= MIN_SERIES_SUPPORT:
-        cls.append("TREND_FADE" if m["slope_per_century"] > 0 else "TREND_BRIGHTEN")
+    method = method or TREND_METHOD
+    if all(trend_checks(m, method).values()):
+        sl = m["slope_per_century"] if method == "binned" else m["wslope_per_century"]
+        cls.append("TREND_FADE" if sl > 0 else "TREND_BRIGHTEN")
     if abs(f("z_level")) > Z_CAND and abs(f("level_resid")) > LEVEL_MIN_DIFF and m["n_1980s"] >= 8:
         cls.append("LEVEL_VS_MODERN")
     if m["ep_z"] > Z_CAND and m["ep_len"] >= EP_MIN_RUN and abs(m["ep_amp"]) > EP_MIN_OFF and m["ep_nseries"] >= 2:

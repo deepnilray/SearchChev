@@ -1,0 +1,47 @@
+name: xray-final
+# After-check: prior art (VSX, Ritter-Kolb, SIMBAD, Gaia DR3/DR4 vari, Milliquas, Inight, ZVAR output) + public spectra. Trigger: change xray/FINAL.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["xray/FINAL"]
+concurrency: {group: xray, cancel-in-progress: false}
+jobs:
+  final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions: {contents: write, actions: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy astropy-healpix requests pyarrow fsspec aiohttp s3fs pytest pyrage
+      - run: python -m pytest -q xray/tests
+      # candidates_raw.csv is sealed on xray-results; the plaintext copy is the Actions cache entry of the last successful xray-run
+      - name: Find the last successful xray-run
+        run: |
+          RID=$(gh run list -R "${{ github.repository }}" -w xray-run.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          test -n "$RID" || { echo "no successful xray-run"; exit 1; }
+          echo "RID=$RID" >> "$GITHUB_ENV"
+      - uses: actions/cache/restore@v4
+        with: {key: "xray-raw-${{ env.RID }}", path: rawc, fail-on-cache-miss: true}
+      - run: mkdir -p out && cp rawc/candidates_raw.csv out/
+      # zvar.yml seals its output, so the ZVAR check of the same list (built from these candidates as s3b_raw.py does) is
+      # repeated here and never committed
+      - name: ZVAR check of the X-ray list
+        run: |
+          find zvar -name 'in_*.csv' -delete   # workspace only
+          python -c "import pandas as pd; R = pd.read_csv('out/candidates_raw.csv'); z = R[['source_id', 'ra', 'dec']].copy(); z['period_d'] = R.period_d.fillna(1.0); z.to_csv('zvar/in_xray.csv', index=False)"
+          python zvar/zvar_check.py > /dev/null
+        env:
+          ZVAR_USERNAME: ${{ secrets.ZVAR_USERNAME }}
+          ZVAR_PASSWORD: ${{ secrets.ZVAR_PASSWORD }}
+      - run: |
+          python xray/s4_prior.py out/candidates_raw.csv zvar/out_xray.csv out
+          python xray/s5_spectra.py out/candidates_checked.csv out/candidates_checked_spectra.csv | tee out/s5_stats.txt
+          python seal.py --files out/candidates_checked.csv out/candidates_checked_spectra.csv
+      - run: bash xray/publish.sh final out/candidates_checked.csv.age out/candidates_checked_spectra.csv.age out/s5_stats.txt
+      - name: Delete the plaintext cache entry (only after success, so a failed run can be repeated)
+        if: success()
+        run: gh api -X DELETE "repos/${{ github.repository }}/actions/caches?key=xray-raw-${RID}" || true

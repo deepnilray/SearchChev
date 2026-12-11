@@ -76,6 +76,57 @@ def table_rows(table, lo, hi, columns, folder):
         out.append(d[(d.source_id >= lo) & (d.source_id <= hi)])
     return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=columns)
 
+# ---------------------------------------------------------------- stars that straddle two epoch files
+EP_COLS = ["source_id", "g_obs_time", "g_mag", "g_flux_over_error"]
+_ep = {}
+def epoch_files():
+    """all EpochPhotometry bulk files in source_id order (epoch_files.txt) and the set of files this survey processes."""
+    if not _ep:
+        _ep["all"] = [l.split("\t")[0].strip().lstrip("./") for l in open(os.path.join(HERE, "epoch_files.txt")) if l.strip()]
+        _ep["idx"] = {f: i for i, f in enumerate(_ep["all"])}
+        _ep["south"] = {l.split("\t")[1].strip() for l in open(os.path.join(HERE, "south_files.txt")) if l.strip()}
+    return _ep
+
+def rows_of(fn, sid):
+    """rows of source sid in bulk file fn: every row group whose [min, max] holds sid (as locate in p2_github.py)."""
+    path = "Photometry/EpochPhotometry/" + fn
+    rgs = [r for r, (a, b) in enumerate(footer(path)) if a <= sid <= b]
+    if not rgs: return pd.DataFrame(columns=EP_COLS)
+    d = read_rowgroups(path, EP_COLS, rgs)
+    return d[d.source_id == sid]
+
+PROCESSED = None   # names of the files the current phase processes (runner.py sets it); None = every south file
+
+def complete_boundaries(fn, ep, st):
+    """A star's transits can continue in the neighbouring bulk file. Each star is analysed once, by the processed file
+    holding its first rows: the first star of this file is dropped when a processed earlier file also holds it (that file
+    completes it), otherwise its earlier rows are added; the last star gets its rows from the following file(s)."""
+    E = epoch_files(); i = E["idx"].get(fn)
+    st["boundary_first"] = st["boundary_last"] = "none"; st["boundary_rows_added"] = 0
+    if i is None or not len(ep): return ep
+    s0, s1 = int(ep.source_id.min()), int(ep.source_id.max())
+    parts = [ep]
+    # --- first star: walk back while earlier files hold it
+    prev, j, owned_earlier = [], i - 1, False
+    while j >= 0:
+        d = rows_of(E["all"][j], s0)
+        if not len(d): break
+        if E["all"][j] in (E["south"] if PROCESSED is None else PROCESSED): owned_earlier = True; break
+        prev.append(d); j -= 1
+    if owned_earlier:
+        parts = [ep[ep.source_id != s0]]; st["boundary_first"] = "dropped (completed by an earlier file)"
+    elif prev:
+        parts = prev[::-1] + parts; st["boundary_first"] = "extended"; st["boundary_rows_added"] += sum(len(x) for x in prev)
+    # --- last star: walk forward while later files hold it (unless it was just dropped as the first star)
+    if not (owned_earlier and s1 == s0):
+        j = i + 1
+        while j < len(E["all"]):
+            d = rows_of(E["all"][j], s1)
+            if not len(d): break
+            parts.append(d); st["boundary_last"] = "extended"; st["boundary_rows_added"] += len(d); j += 1
+    out = pd.concat(parts, ignore_index=True) if len(parts) > 1 else parts[0]
+    return out.sort_values("source_id", kind="mergesort").reset_index(drop=True)
+
 # ---------------------------------------------------------------- alias handling
 ALIAS_BASE = {"1d": 1.0, "6h": 4.0, "1yr": 1 / 365.25, "63d": 1 / 63.0}
 def alias_flag(f):
@@ -161,9 +212,14 @@ def process(fn, outdir, phase, do_events=True):
     import hashlib
     st = {"file": fn, "phase": phase, "events": do_events, "ncpu": os.cpu_count(),
           "code_sha": hashlib.sha256(b"".join(open(os.path.join(HERE, x), "rb").read() for x in ("dr4bulk.py", "events.py"))).hexdigest()[:16]}
-    ep = read_rowgroups("Photometry/EpochPhotometry/" + fn, ["source_id", "g_obs_time", "g_mag", "g_flux_over_error"])
-    st["epoch_rows"] = len(ep); st["t_read_s"] = round(time.time() - t0)
+    ep = read_rowgroups("Photometry/EpochPhotometry/" + fn, EP_COLS)
+    st["epoch_rows"] = len(ep)
+    ep = complete_boundaries(fn, ep, st)
+    st["t_read_s"] = round(time.time() - t0)
     ep = ep[np.isfinite(ep.g_mag) & np.isfinite(ep.g_flux_over_error) & (ep.g_flux_over_error > 0) & np.isfinite(ep.g_obs_time)]
+    if not len(ep):   # e.g. a file holding only one star that an earlier file completes
+        st["n_candidates"] = 0; st["empty_after_boundaries"] = True; st["seconds"] = round(time.time() - t0)
+        json.dump(st, open(os.path.join(outdir, "done.json"), "w"), indent=1); return st
     sidv = ep.source_id.values
     gs = table_rows("GaiaSource", int(sidv.min()), int(sidv.max()), GS_COLS, "").drop_duplicates("source_id")
     gs["nb_g_5as"] = close_neighbours(gs, 5.0); gs["nb_g_3as"] = close_neighbours(gs, 3.0)
@@ -208,7 +264,7 @@ def process(fn, outdir, phase, do_events=True):
             row = dict(source_id=sid, n=len(t_), gmed=med, chi2=chi2, amp=amp, passed="ls" in r, period=np.nan, power=np.nan, fap=np.nan)
             if "ls" in r: row.update(period=1 / r["ls"][0], power=r["ls"][1], fap=r["ls"][2])
             rows.append(row)
-    A = pd.DataFrame(rows)
+    A = pd.DataFrame(rows, columns=["source_id", "n", "gmed", "chi2", "amp", "passed", "period", "power", "fap"])
     st["n_south_ge40"] = len(A); st["n_prefilter_pass"] = int(A.passed.sum())
     st["prefilter_fraction"] = round(st["n_prefilter_pass"] / max(len(A), 1), 4)
     st["t_ls_s"] = round(time.time() - t0)

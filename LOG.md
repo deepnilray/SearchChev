@@ -1,0 +1,42 @@
+# SearchChev work log (dr4-engine)
+
+One dated entry per step, verdict first. If an entry says a step is done, skip it.
+
+## 2026-12-11 — setup and code changes (not yet run on Actions)
+
+- DONE: read QUALITY.md (8 gates). No earlier LOG.md existed.
+- DONE: cherry-picked from `wip-stopped-agents` only `dr4bulk/**`, `xray/**`, `.github/workflows/{dr4bulk,xray-run,xray-final}.yml`
+  (`git checkout origin/wip-stopped-agents -- <paths>`). Nothing else taken; seal.py, priorart/dr4lc.py, dr4lc.yml untouched.
+- DONE (Task 4): `priorart/verdict.py` verdict NEW_FLAG_ONLY (no published period, but a VSX / SIMBAD / ALeRCE / SNAD
+  variability entry); new column `vsx_within_5as` (any VSX entry within 5 arcsec = known for VSX submissions); tests updated.
+  Note: paper code (`paper/v2/make_numbers.py`, `figs_v2.py`, release scripts) counts `verdict.startswith('NEW')`, which would
+  include NEW_FLAG_ONLY if re-run on new priorart output. Paper not edited (brief).
+- DONE (Task 1): `dr4bulk/dr4bulk.py` completes stars that straddle bulk files (`complete_boundaries`, row groups found as in
+  `p2_github.locate`); rows with non-positive or non-finite `g_flux_over_error` dropped. Unit tests added.
+  Validation outputs: `runner.py` now writes `vsx_matches.csv.gz` (known VSX stars only) and seals every other per-file output
+  with seal.py before commit; `score_validation.py` reads only the VSX matches. Workflow: 2 shards at a time; inject after shards.
+- DONE (Task 2): `xray-run.yml` line 38 YAML fixed, light-curve shards max-parallel 2; `s3_lc.py` builds the southern id set
+  once. The DR4 row-group fix is inherited from `dr4_prediction/p2_github.py` (`locate` returns all row groups; `to_long`
+  drops non-positive flux_over_error). Candidate files are sealed before commit to `xray-results`; `zvar_in_xray.csv`
+  (source_id, ra, dec, period) stays readable because zvar.yml reads it as `zvar/in_xray.csv`. xray-final reads the plaintext
+  raw candidates from the `xray_raw` artifact of the last successful xray-run (deleted after use) and repeats the ZVAR check
+  in-job, because zvar.yml seals its output.
+- DONE (Task 3, diagnosis): why the 5 Dec DASCH test (tests/inject_47489964539.json) missed slow trends:
+  1. `TREND_MIN_CHANGE = 0.3` mag over the data span (54-83 yr) makes a 0.3 mag/century trend fail by construction.
+  2. The trend z-score uses the raw binned Theil-Sen slope with comparator scatter 0.06-0.47 mag/century, so `Z_CAND = 5`
+     needs 0.7-2.4 mag/century; the per-(series, mag) noise floor is not the cause.
+  3. 2-yr bins with fewer than 3 plates are dropped, which removes most of the sparse 1970-1990 lever arm.
+  4. `sup_trend >= 2` series is met by only 0-6 % of stars.
+  5. The old injector pooled all pixels into one field and injected about 1890, shifting the median and the bins.
+  Fix candidates (`dasch/analysis.py`): weighted IRLS Huber slope with 2-yr cluster-robust errors, t-statistic gate,
+  leave-one-series-out jackknife; the v1 rule stays the default (`TREND_METHOD = "binned"`) until the test picks one.
+- DASCH selection rule, written before the test is run: among the methods in `inject.py` other than `w_t_rate_none`,
+  keep those whose any-class false-alarm rate on un-injected dev-pixel stars (VSX-known excluded) is <= 0.005 (the v1
+  baseline); pick the one with the highest mean trend recovery over amplitudes 0.3, 0.4, 0.6 mag/century (fade and brighten).
+  Its holdout-pixel false-alarm rate must also be <= 0.005, else the next one is taken. Holdout pixels 16384, 26356, 33000
+  (order.txt positions 0, 500, 1000) are only scored, never used to choose. Dev pixels: 28823, 28865, 14649, 1216.
+
+## 2026-12-11 — independent review
+- DONE: two fresh reviewer agents (errors only) on the whole change set and then on the fixes. Findings and answers in
+  dr4bulk/REVIEW.md, xray/REVIEW.md, dasch/REVIEW.md. Deviation: zvar_in_xray.csv is sealed on xray-results (it lists every raw
+  candidate); xray-final now runs the ZVAR check itself, so the copy to zvar/in_xray.csv is not needed.

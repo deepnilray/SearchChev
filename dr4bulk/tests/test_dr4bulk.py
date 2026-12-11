@@ -75,3 +75,62 @@ def test_event_step_found():
     t = sampling(120, seed=4); r = np.random.default_rng(4); e = np.full(t.size, 0.01)
     m = 15 + r.normal(0, 0.01, t.size) + 0.5 * (t > t[60])
     assert len(ev.search_step(ev_frame(t, m, e))) == 1
+
+
+# ---- bulk-file boundaries: a star's rows can continue in the neighbouring files
+def _fake_files(monkeypatch, files, south):
+    """files: list of (name, DataFrame of source_id rows) in source_id order; south: names the survey processes."""
+    data = {n: df for n, df in files}
+    monkeypatch.setattr(d, "epoch_files", lambda: {"all": [n for n, _ in files], "idx": {n: i for i, (n, _) in enumerate(files)}, "south": set(south)})
+    monkeypatch.setattr(d, "rows_of", lambda fn, sid: data[fn][data[fn].source_id == sid])
+    return data
+
+def _ep(ids, tag):
+    return pd.DataFrame({"source_id": ids, "g_obs_time": np.arange(len(ids), dtype=float), "g_mag": 15.0,
+                         "g_flux_over_error": 100.0, "tag": tag})
+
+def test_boundary_extends_last_star_into_next_files(monkeypatch):
+    data = _fake_files(monkeypatch, [("a", _ep([1, 1, 2, 5, 5], "a")), ("b", _ep([5, 5], "b")), ("c", _ep([5, 7], "c"))], {"a", "b", "c"})
+    st = {}; out = d.complete_boundaries("a", data["a"], st)
+    assert (out.source_id == 5).sum() == 5 and st["boundary_last"] == "extended" and st["boundary_rows_added"] == 3
+    assert list(out.source_id) == sorted(out.source_id)
+
+def test_boundary_drops_first_star_owned_by_earlier_processed_file(monkeypatch):
+    data = _fake_files(monkeypatch, [("a", _ep([1, 5], "a")), ("b", _ep([5, 5, 8], "b"))], {"a", "b"})
+    st = {}; out = d.complete_boundaries("b", data["b"], st)
+    assert 5 not in set(out.source_id) and set(out.source_id) == {8} and st["boundary_first"].startswith("dropped")
+
+def test_boundary_adds_earlier_rows_from_unprocessed_file(monkeypatch):
+    data = _fake_files(monkeypatch, [("a", _ep([1, 5], "a")), ("b", _ep([5, 5, 8], "b"))], {"b"})     # a is north: not processed
+    st = {}; out = d.complete_boundaries("b", data["b"], st)
+    assert (out.source_id == 5).sum() == 3 and st["boundary_first"] == "extended" and st["boundary_rows_added"] == 1
+
+def test_boundary_single_star_file_owned_earlier_is_empty(monkeypatch):
+    data = _fake_files(monkeypatch, [("a", _ep([1, 5], "a")), ("b", _ep([5, 5], "b")), ("c", _ep([5, 9], "c"))], {"a", "b", "c"})
+    st = {}; out = d.complete_boundaries("b", data["b"], st)
+    assert len(out) == 0 and st["boundary_last"] == "none"
+
+def test_boundary_each_star_counted_once_across_files(monkeypatch):
+    files = [("a", _ep([1, 2, 2], "a")), ("b", _ep([2, 3, 3], "b")), ("c", _ep([3, 3], "c")), ("e", _ep([3, 4], "e"))]
+    data = _fake_files(monkeypatch, files, {n for n, _ in files})
+    outs = [d.complete_boundaries(n, data[n], {}) for n, _ in files]
+    allrows = pd.concat(outs)
+    total = pd.concat([df for _, df in files])
+    assert allrows.source_id.value_counts().sort_index().equals(total.source_id.value_counts().sort_index())
+    for s in (1, 2, 3, 4):
+        assert sum(s in set(o.source_id) for o in outs) == 1      # analysed by exactly one file
+
+def test_vsx_match_keeps_only_close_pairs():
+    import vsxmatch
+    A = pd.DataFrame({"source_id": [1, 2, 3], "ra": [10.0, 10.0, 200.0], "dec": [-40.0, -40.01, -60.0], "period": [0.5, 1.0, 2.0]})
+    V = pd.DataFrame({"Name": ["V1", "V3"], "Type": ["EW", "RRAB"], "Period": [0.5, 2.0], "RAJ2000": [10.0 + 1.0 / 3600 / np.cos(np.radians(40)), 200.0],
+                      "DEJ2000": [-40.0, -60.0 + 2.0 / 3600], "min": [15.5, 16.0], "max": [15.0, 15.2]})
+    M = vsxmatch.match(A, V)
+    assert list(M.source_id) == [1] and M.vsx_name.iloc[0] == "V1" and abs(M.vsx_amp.iloc[0] - 0.5) < 1e-9
+    assert len(vsxmatch.match(A.iloc[:0], V)) == 0
+
+def test_boundary_uses_files_of_the_current_phase(monkeypatch):
+    data = _fake_files(monkeypatch, [("a", _ep([1, 5], "a")), ("b", _ep([5, 5, 8], "b"))], {"a", "b"})
+    monkeypatch.setattr(d, "PROCESSED", {"b"})                  # validation sample holds b but not a
+    st = {}; out = d.complete_boundaries("b", data["b"], st)
+    assert (out.source_id == 5).sum() == 3 and st["boundary_first"] == "extended"
