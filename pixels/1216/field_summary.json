@@ -2,19 +2,21 @@
  "n_gaia_targets": 449,
  "subsample_fraction": 1.0,
  "n_targets_used": 449,
- "n_lc_fetched": 447,
+ "n_lc_fetched": 430,
  "skipped": {
   "no_apass": 1,
-  "few_clean": 274,
-  "api_err": 1
+  "few_clean": 267,
+  "api_err": 0,
+  "shared_apass": 18,
+  "mag_mismatch": 0
  },
- "seconds_prep": 70.09288263320923,
- "seconds_lc": 218.07166242599487,
- "stars_per_hour": 7379.225627475099,
- "api_calls": 466,
- "api_retries": 6,
+ "seconds_prep": 93.47654700279236,
+ "seconds_lc": 112.9951274394989,
+ "stars_per_hour": 13699.705775621584,
+ "api_calls": 443,
+ "api_retries": 0,
  "n_vsx_in_pixel": 162,
- "n_analysed": 173,
+ "n_analysed": 163,
  "n_flagged_any": 0,
  "n_candidates_raw": 0,
  "n_flagged_known": 0,
@@ -49,5 +51,5 @@
    2
   ]
  },
- "wall_s": 290.74121737480164
+ "wall_s": 208.7478437423706
 }
