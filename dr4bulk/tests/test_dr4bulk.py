@@ -134,3 +134,20 @@ def test_boundary_uses_files_of_the_current_phase(monkeypatch):
     monkeypatch.setattr(d, "PROCESSED", {"b"})                  # validation sample holds b but not a
     st = {}; out = d.complete_boundaries("b", data["b"], st)
     assert (out.source_id == 5).sum() == 3 and st["boundary_first"] == "extended"
+
+
+def test_frozen_md_lists_code_sha():
+    import hashlib, re as _re
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+    h = hashlib.sha256(b"".join(open(os.path.join(d, x), "rb").read() for x in ("dr4bulk.py", "events.py"))).hexdigest()[:16]
+    listed = _re.findall(r"(?:frozen|deviation)_code_sha:\s*([0-9a-f]{16})", open(os.path.join(d, "FROZEN.md")).read())
+    assert h in listed, "dr4bulk code changed after freezing: add a deviation_code_sha entry to FROZEN.md"
+
+
+def test_frozen_md_constants_match_code():
+    import re as _re
+    txt = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "FROZEN.md")).read()
+    for name in ["MIN_EPOCHS", "PREF_CHI2", "ERR_FLOOR", "AMP_MIN", "FMIN", "FMAX", "FAP_MAX", "GMIN", "GMAX", "RUWE_MAX"]:
+        m = _re.search(rf"\b{name}\s*=\s*(\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)", txt)
+        assert m is not None, name
+        assert float(m.group(1)) == float(getattr(d, name)), name

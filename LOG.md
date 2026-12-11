@@ -60,3 +60,12 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
 - DONE: code-tests run 48776551000 passed (dasch, dr4bulk, xray suites) on 0cca713.
 - STARTED: dr4bulk validation (150 validation files, 6 shards, at most 2 runners) beside the realsky run, by bumping
   dr4bulk/TRIGGER serial to 2. The search phase waits for realsky to finish and for dr4bulk/FROZEN.md.
+- DONE: dr4bulk validation run 48776739103 (150 sealed validation files, 5.44 million southern stars with >= 40 epochs, 2 runners).
+  Known VSX periodic variables in the design range: 50.9 % of 6230 recovered at the VSX period (or half/double), 1.3 %
+  at a wrong period; RR Lyrae 78.5 %, eclipsing binaries 52.9 %, Cepheids 15/16, periods 0.2-1 d 70.7 %, 1-5 d 12.1 %,
+  5-20 d 5.4 %. Injection on 3 files: sinusoids 94.6 % (96-98 % above 0.05 mag), eclipses 67.5 %, single dips 27.4 %
+  (52.5 % longer than 30 d), steps 100 %, 1500 un-injected light curves gave no candidate and no event.
+  The earlier plaintext 5 Dec validation outputs at the tip of dr4bulk-results were replaced by sealed ones (they remain
+  in the branch history).
+- DONE: dr4bulk/FROZEN.md v1 (frozen_code_sha 3e9d3de055e711b1, the code that ran the validation) and tests that check the
+  hash and constants. Search phase not launched: realsky run 48722596046 still in progress.
