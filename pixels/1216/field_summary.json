@@ -10,9 +10,9 @@
   "shared_apass": 18,
   "mag_mismatch": 0
  },
- "seconds_prep": 93.47654700279236,
- "seconds_lc": 112.9951274394989,
- "stars_per_hour": 13699.705775621584,
+ "seconds_prep": 111.29294848442078,
+ "seconds_lc": 109.64486145973206,
+ "stars_per_hour": 14118.308686709548,
  "api_calls": 443,
  "api_retries": 0,
  "n_vsx_in_pixel": 162,
@@ -51,5 +51,5 @@
    2
   ]
  },
- "wall_s": 208.7478437423706
+ "wall_s": 223.21315145492554
 }
