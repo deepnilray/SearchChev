@@ -40,3 +40,4 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
 - DONE: two fresh reviewer agents (errors only) on the whole change set and then on the fixes. Findings and answers in
   dr4bulk/REVIEW.md, xray/REVIEW.md, dasch/REVIEW.md. Deviation: zvar_in_xray.csv is sealed on xray-results (it lists every raw
   candidate); xray-final now runs the ZVAR check itself, so the copy to zvar/in_xray.csv is not needed.
+- DONE: pushed bb09068; priorart-tests run 48752450681 passed (Task 4 on Actions).

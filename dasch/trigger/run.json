@@ -1,1 +1,1 @@
-{"mode": "test", "generation": 5, "test_pixels": [28823, 28865, 14649], "note": "bulge + Cyg: colour-corrected level test, corrected VSX matching, injection recovery"}
+{"mode": "test", "generation": 6, "test_pixels": [28823, 28865, 14649, 1216], "note": "trend-sensitivity test: per-pixel injection about the median epoch, v1 rule vs weighted-trend variants; holdout pixels scored separately", "holdout_pixels": [16384, 26356, 33000]}
