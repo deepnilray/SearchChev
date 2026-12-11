@@ -57,3 +57,6 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
 - DONE: dasch/FROZEN.md v2 (TREND_METHOD = w_t_rate_jk and its constants, frozen_code_sha, outputs and sealing); worker.py
   refuses a full run unless the code hash is listed; test_core checks the constants and the hash. New workflow
   code-tests.yml runs the dasch, dr4bulk and xray pytest suites on every code change (QUALITY gate 5).
+- DONE: code-tests run 48776551000 passed (dasch, dr4bulk, xray suites) on 0cca713.
+- STARTED: dr4bulk validation (150 validation files, 6 shards, at most 2 runners) beside the realsky run, by bumping
+  dr4bulk/TRIGGER serial to 2. The search phase waits for realsky to finish and for dr4bulk/FROZEN.md.
