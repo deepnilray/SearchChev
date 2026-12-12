@@ -1,0 +1,16 @@
+{
+ "input_sha256": "cc18391d0d2e85b36443f10b8c5e31e14bd85bc401667d79ad27f2fbe7d58871",
+ "finished_utc": "2026-12-12T15:37:09Z",
+ "n_stars": 59,
+ "verdicts": {
+  "KNOWN_OTHER_PERIOD": 36,
+  "KNOWN_PERIOD": 19,
+  "UNVERIFIED": 4
+ },
+ "failed_sources": {
+  "viz_all_index": {
+   "stars": 59,
+   "error": "RuntimeError: VizieR index unavailable: HTTP 403 from https://vizier.cfa.harvard.edu/viz-bin/VizieR-4: ''"
+  }
+ }
+}
