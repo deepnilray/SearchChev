@@ -1,0 +1,174 @@
+
+===== Bucket tree under Gaia/gdr4/ (3 levels, product folders only) =====
+top: ['Gaia/gdr4/All-source/', 'Gaia/gdr4/Astrophysical_parameters/', 'Gaia/gdr4/Auxiliary/', 'Gaia/gdr4/Bright_stars/', 'Gaia/gdr4/Cross_match/', 'Gaia/gdr4/Crowded_fields/', 'Gaia/gdr4/Extra-galactic/', 'Gaia/gdr4/GaiaSource/', 'Gaia/gdr4/GaiaSourceWithRv/', 'Gaia/gdr4/Golden_sample/', 'Gaia/gdr4/Non-single_stars/', 'Gaia/gdr4/Performance_verification/', 'Gaia/gdr4/Photometry/', 'Gaia/gdr4/Reference_frame/', 'Gaia/gdr4/Science_Alerts/', 'Gaia/gdr4/Simulation/', 'Gaia/gdr4/Solar_system/', 'Gaia/gdr4/Source_environment/', 'Gaia/gdr4/Spectroscopy/', 'Gaia/gdr4/SpuriousSignal/', 'Gaia/gdr4/Variability/'] [('Gaia/gdr4/_catalogue_sizes.txt', 5214), ('Gaia/gdr4/_citation.txt', 160), ('Gaia/gdr4/_disclaimer.txt', 1208), ('Gaia/gdr4/_license.txt', 109), ('Gaia/gdr4/_readme.txt', 1534)]
+Gaia/gdr4/All-source/ -> ['AllSourceAstrometry/', 'AllSourceFlags/', 'AllSourceMatch/', 'AllSourcePhotometry/', 'AllSourceRvs/', 'CrowdedFieldSourceEnvironmentMatch/'] []
+Gaia/gdr4/Astrophysical_parameters/ -> ['ApChem/', 'ApClass/', 'ApClassIr/', 'ApEmission/', 'ApHot/', 'ApRvs/', 'ApRvsEpoch/', 'ApXp/', 'ApXpEpoch/', 'ApXpSupp/', 'InterstellarMediumParams/', 'InterstellarMediumSpectra/', 'McmcSamplesGspPhot/', 'OaNeuronInformation/', 'OaNeuronXpSpectra/', 'TotalGalacticExtinctionMap/', 'TotalGalacticExtinctionMapOpt/', 'TrainingSourcesDsc/', 'TrainingSourcesUcaOa/', 'UcaNeuronInformation/', 'UcaNeuronXpSpectra/'] []
+Gaia/gdr4/Auxiliary/ -> ['BamObservation/', 'CommandedScanLaw/', 'GaiaGap/', 'GbotObservation/', 'OnboardDetectionAfXp/', 'OnboardDetectionRvs/'] []
+Gaia/gdr4/Bright_stars/ -> ['BrightSourceAstrometry/', 'BrightSourceEpochAstrometry/'] []
+Gaia/gdr4/Cross_match/ -> ['Dr3Neighbourhood/'] []
+Gaia/gdr4/Crowded_fields/ -> ['CrowdedFieldCoverageMap/', 'CrowdedFieldEpochAstrometry/', 'CrowdedFieldEpochPhotometry/', 'CrowdedFieldImage/', 'CrowdedFieldImageSummary/', 'CrowdedFieldSource/'] []
+Gaia/gdr4/Extra-galactic/ -> ['GalaxyCandidates/', 'GalaxyMorphologyInputList/', 'GravLensCombination/', 'GravLensComponent/', 'GravLensInputList/', 'GravLensObservation/', 'GravLensOutlier/', 'GravLensRedshift/', 'GravLensXpMeanSpectrum/', 'QsoCandidates/', 'QsoMorphologyInputList/'] []
+Gaia/gdr4/GaiaSource/ -> ['data/'] [('_MD5SUM.txt', 278024), ('_data_file_sizes.txt', 209896), ('_thumbnail.parquet', 6454760)]
+Gaia/gdr4/GaiaSourceWithRv/ -> ['data/'] [('_MD5SUM.txt', 187274), ('_data_file_sizes.txt', 142049)]
+Gaia/gdr4/Golden_sample/ -> ['EpochAstrometryGoldenSample/', 'EpochImageGoldenSample/', 'EpochPhotometryCcdGoldenSample/', 'RvsEpochSpectrumGoldenSample/', 'XpEpochCrowdingGoldenSample/', 'XpEpochSpectrumGoldenSample/'] []
+Gaia/gdr4/Non-single_stars/ -> ['NssAccelerationAstro/', 'NssAccelerationAstroSupp/', 'NssEpochFlags/', 'NssMasses/', 'NssMassesSupp/', 'NssMultipleOrbits/', 'NssMultipleOrbitsSupp/', 'NssMultiplicity/', 'NssNonLinearSpectro/', 'NssResolvedPair/', 'NssResolvedPairSupp/', 'NssTwoBodyOrbit/', 'NssTwoBodyOrbitSupp/', 'NssVimFl/', 'OpticalPair/'] []
+Gaia/gdr4/Performance_verification/ -> ['AsteroidFamilyProperElements/', 'AstrometricSatelliteDetections/', 'AstrometricSatellitePhysModel/', 'BhTwoBodyOrbit/', 'GaiaExoplanetCandidates/', 'Gbms/', 'GbmsMultiples/', 'GbmsSelectionFunction/', 'LmcSmcMembers/', 'M31M33Members/', 'NearestStarsDynamics/', 'NssOrbitalAlternativeValidationCriteriaK1A0/', 'NssOrbitalAlternativeValidationCriteriaK1A23/', 'NssOrbitalAlternativeValidationCriteriaK2A0/', 'OnboardSsoAfDetection/', 'ResolvedPairOrbit/', 'RvCombinedOrbitalSolutions/', 'RvConstrainedMultipleSystems/', 'RvConstrainedSingleSystems/'] []
+Gaia/gdr4/Photometry/ -> ['EpochPhotometry/', 'SyntheticPhotometryGspc/'] []
+Gaia/gdr4/Reference_frame/ -> ['FrameRotatorSource/', 'GaiaCrf4/', 'GaiaCrf4ExternalNames/'] []
+Gaia/gdr4/Science_Alerts/ -> ['AlertsMixedinSourceids/', 'ScienceAlerts/', 'SsoAlerts/'] []
+Gaia/gdr4/Simulation/ -> ['GaiaSourceSimulation/', 'GumGalaxy/', 'GumMw/', 'GumQso/', 'GumSn/'] []
+Gaia/gdr4/Solar_system/ -> ['SsoObservation/', 'SsoReflectanceSpectrum/', 'SsoSource/', 'SsoXpEpochSpectrum/'] []
+Gaia/gdr4/Source_environment/ -> ['GaiaSourceEnvironment/', 'ResidualImage/'] []
+Gaia/gdr4/Spectroscopy/ -> ['RvsEpochParametersDouble/', 'RvsEpochParametersSingle/', 'RvsMeanSpectrum/', 'RvsTransitDescription/', 'RvsTwoBodyOrbit/', 'XpContinuousMeanSpectrum/', 'XpSummary/'] []
+Gaia/gdr4/SpuriousSignal/ -> ['data/'] [('_MD5SUM.txt', 183698), ('_data_file_sizes.txt', 139733)]
+Gaia/gdr4/Variability/ -> ['VariAgn/', 'VariCepheid/', 'VariClassifierFeature/', 'VariClassifierResult/', 'VariCompactCompanion/', 'VariEclipsingBinary/', 'VariEpochFlags/', 'VariFlaringStar/', 'VariGvdClassifierFeature/', 'VariLongPeriodVariable/', 'VariMicrolensing/', 'VariPlanetaryTransit/', 'VariPmsOscillator/', 'VariRadVelStatistics/', 'VariRotationModulation/', 'VariRrlyrae/', 'VariShortTimescale/', 'VariSummary/', 'VariUnsupervised/', 'VariYso/'] []
+[Bucket tree under Gaia/gdr4/ (3 levels, product folders only): 2.8 s]
+
+===== XP epoch product folder: index files and first Parquet footer =====
+Gaia/gdr4/All-source/CrowdedFieldSourceEnvironmentMatch/ | subfolders 1 ['Gaia/gdr4/All-source/CrowdedFieldSourceEnvironmentMatch/data/'] | files [('_MD5SUM.txt', 88), ('_data_file_sizes.txt', 63)]
+Gaia/gdr4/Astrophysical_parameters/ApXp/ | subfolders 1 ['Gaia/gdr4/Astrophysical_parameters/ApXp/data/'] | files [('_MD5SUM.txt', 185294), ('_data_file_sizes.txt', 136742)]
+Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/ | subfolders 1 ['Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/data/'] | files [('_MD5SUM.txt', 112899), ('_data_file_sizes.txt', 79805)]
+Gaia/gdr4/Astrophysical_parameters/ApXpSupp/ | subfolders 1 ['Gaia/gdr4/Astrophysical_parameters/ApXpSupp/data/'] | files [('_MD5SUM.txt', 291882), ('_data_file_sizes.txt', 218774)]
+Gaia/gdr4/Astrophysical_parameters/InterstellarMediumSpectra/ | subfolders 1 ['Gaia/gdr4/Astrophysical_parameters/InterstellarMediumSpectra/data/'] | files [('_MD5SUM.txt', 2212), ('_data_file_sizes.txt', 1539)]
+Gaia/gdr4/Astrophysical_parameters/OaNeuronXpSpectra/ | subfolders 1 ['Gaia/gdr4/Astrophysical_parameters/OaNeuronXpSpectra/data/'] | files [('_MD5SUM.txt', 71), ('_data_file_sizes.txt', 44)]
+Gaia/gdr4/Astrophysical_parameters/UcaNeuronXpSpectra/ | subfolders 1 ['Gaia/gdr4/Astrophysical_parameters/UcaNeuronXpSpectra/data/'] | files [('_MD5SUM.txt', 72), ('_data_file_sizes.txt', 45)]
+Gaia/gdr4/Auxiliary/OnboardDetectionAfXp/ | subfolders 1 ['Gaia/gdr4/Auxiliary/OnboardDetectionAfXp/data/'] | files [('_MD5SUM.txt', 889604), ('_data_file_sizes.txt', 704777)]
+Gaia/gdr4/Crowded_fields/CrowdedFieldCoverageMap/ | subfolders 1 ['Gaia/gdr4/Crowded_fields/CrowdedFieldCoverageMap/data/'] | files [('_MD5SUM.txt', 1072), ('_data_file_sizes.txt', 820)]
+Gaia/gdr4/Crowded_fields/CrowdedFieldEpochAstrometry/ | subfolders 1 ['Gaia/gdr4/Crowded_fields/CrowdedFieldEpochAstrometry/data/'] | files [('_MD5SUM.txt', 19828), ('_data_file_sizes.txt', 15780)]
+Gaia/gdr4/Crowded_fields/CrowdedFieldEpochPhotometry/ | subfolders 1 ['Gaia/gdr4/Crowded_fields/CrowdedFieldEpochPhotometry/data/'] | files [('_MD5SUM.txt', 28100), ('_data_file_sizes.txt', 22143)]
+Gaia/gdr4/Crowded_fields/CrowdedFieldImage/ | subfolders 1 ['Gaia/gdr4/Crowded_fields/CrowdedFieldImage/data/'] | files [('_MD5SUM.txt', 1351422), ('_data_file_sizes.txt', 1043154)]
+Gaia/gdr4/Crowded_fields/CrowdedFieldImageSummary/ | subfolders 1 ['Gaia/gdr4/Crowded_fields/CrowdedFieldImageSummary/data/'] | files [('_MD5SUM.txt', 1063), ('_data_file_sizes.txt', 820)]
+Gaia/gdr4/Crowded_fields/CrowdedFieldSource/ | subfolders 1 ['Gaia/gdr4/Crowded_fields/CrowdedFieldSource/data/'] | files [('_MD5SUM.txt', 4136), ('_data_file_sizes.txt', 3199)]
+Gaia/gdr4/Extra-galactic/GravLensXpMeanSpectrum/ | subfolders 1 ['Gaia/gdr4/Extra-galactic/GravLensXpMeanSpectrum/data/'] | files [('_MD5SUM.txt', 174002), ('_data_file_sizes.txt', 133711)]
+Gaia/gdr4/Golden_sample/EpochPhotometryCcdGoldenSample/ | subfolders 1 ['Gaia/gdr4/Golden_sample/EpochPhotometryCcdGoldenSample/data/'] | files [('_MD5SUM.txt', 616378), ('_data_file_sizes.txt', 490366)]
+Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/ | subfolders 1 ['Gaia/gdr4/Golden_sample/RvsEpochSpectrumGoldenSample/data/'] | files [('_MD5SUM.txt', 3551648)]
+Gaia/gdr4/Golden_sample/XpEpochCrowdingGoldenSample/ | subfolders 1 ['Gaia/gdr4/Golden_sample/XpEpochCrowdingGoldenSample/data/'] | files [('_MD5SUM.txt', 206942), ('_data_file_sizes.txt', 161901)]
+Gaia/gdr4/Golden_sample/XpEpochSpectrumGoldenSample/ | subfolders 1 ['Gaia/gdr4/Golden_sample/XpEpochSpectrumGoldenSample/data/'] | files [('_MD5SUM.txt', 2661565), ('_data_file_sizes.txt', 2104768)]
+Gaia/gdr4/Non-single_stars/NssNonLinearSpectro/ | subfolders 1 ['Gaia/gdr4/Non-single_stars/NssNonLinearSpectro/data/'] | files [('_MD5SUM.txt', 189310), ('_data_file_sizes.txt', 140086)]
+Gaia/gdr4/Solar_system/SsoReflectanceSpectrum/ | subfolders 1 ['Gaia/gdr4/Solar_system/SsoReflectanceSpectrum/data/'] | files [('_MD5SUM.txt', 1720), ('_data_file_sizes.txt', 1180)]
+Gaia/gdr4/Solar_system/SsoXpEpochSpectrum/ | subfolders 1 ['Gaia/gdr4/Solar_system/SsoXpEpochSpectrum/data/'] | files [('_MD5SUM.txt', 4920), ('_data_file_sizes.txt', 3460)]
+Gaia/gdr4/Spectroscopy/RvsEpochParametersDouble/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/RvsEpochParametersDouble/data/'] | files [('_MD5SUM.txt', 189546), ('_data_file_sizes.txt', 142686)]
+Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/RvsEpochParametersSingle/data/'] | files [('_MD5SUM.txt', 242790), ('_data_file_sizes.txt', 190120)]
+Gaia/gdr4/Spectroscopy/RvsMeanSpectrum/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/RvsMeanSpectrum/data/'] | files [('_MD5SUM.txt', 672807), ('_data_file_sizes.txt', 515410)]
+Gaia/gdr4/Spectroscopy/RvsTransitDescription/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/RvsTransitDescription/data/'] | files [('_MD5SUM.txt', 204095), ('_data_file_sizes.txt', 158226)]
+Gaia/gdr4/Spectroscopy/RvsTwoBodyOrbit/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/RvsTwoBodyOrbit/data/'] | files [('_MD5SUM.txt', 185486), ('_data_file_sizes.txt', 135549)]
+Gaia/gdr4/Spectroscopy/XpContinuousMeanSpectrum/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/XpContinuousMeanSpectrum/data/'] | files [('_MD5SUM.txt', 15720256), ('_data_file_sizes.txt', 12366601)]
+Gaia/gdr4/Spectroscopy/XpSummary/ | subfolders 1 ['Gaia/gdr4/Spectroscopy/XpSummary/data/'] | files [('_MD5SUM.txt', 174758), ('_data_file_sizes.txt', 130000)]
+  Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/ -> 1 subfolders, e.g. ['data/']
+  Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/data/ -> 867 subfolders, e.g. ['region=000/', 'region=0010/', 'region=0011/']
+  Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/data/region=000/ -> 1 subfolders, e.g. ['sector_001/']
+first file Gaia/gdr4/Astrophysical_parameters/ApXpEpoch/data/region=000/sector_001/ApXpEpoch_000_001_001.parquet 59802 | parquet files in folder 1
+schema:
+ solution_id: int64 not null
+source_id: int64
+transit_id: int64
+observation_time: double
+teff_espucd: float
+teff_espucd_uncertainty: float
+ew_espucd_halpha: float
+ew_espucd_halpha_uncertainty: float
+flags_espucd: int32
+-- schema metadata --
+parquet.avro.schema: '{"type":"record","name":"ApXpEpochImpl","namespace"' + 631
+writer.model.name: 'avro'
+IVOA.VOTable-Parquet.version: '1.0'
+IVOA.VOTable-Parquet.content: '<?xml version="1.0" encoding="UTF-8"?>
+<VO' + 4688
+rows 2293 row groups 1 file bytes 59802
+  solution_id                                   compressed           78
+  source_id                                     compressed          644
+  transit_id                                    compressed        17446
+  observation_time                              compressed        17089
+  teff_espucd                                   compressed         7616
+  teff_espucd_uncertainty                       compressed         7906
+  ew_espucd_halpha                              compressed          405
+  ew_espucd_halpha_uncertainty                  compressed          405
+  flags_espucd                                  compressed          928
+rg0 rows 2293 rg0 compressed bytes 52517
+  solution_id: int64 = 8013491226738524289
+  source_id: int64 = 1342263179594880
+  transit_id: int64 = 23469770821748376
+  observation_time: float64 = 3.667156889833453e+16
+  teff_espucd: float32 = 2713.608154296875
+  teff_espucd_uncertainty: float32 = 103.51945495605469
+  ew_espucd_halpha: float32 = nan
+  ew_espucd_halpha_uncertainty: float32 = nan
+  flags_espucd: int32 = 4
+sources in rg0 63 | rows per source median 33.0 | compressed bytes per source 949
+[XP epoch product folder: index files and first Parquet footer: 5.5 s]
+
+===== ESA TAP: columns of all_source_flags and photometry columns of gaia_source =====
+table_name,column_name,datatype
+gaiadr4.all_source_flags,designation,char
+gaiadr4.all_source_flags,phot_variable_best_class,char
+gaiadr4.all_source_flags,phot_variable_flag,char
+gaiadr4.all_source_flags,has_all_source_rvs_rv,boolean
+gaiadr4.all_source_flags,has_all_source_rvs_vbroad,boolean
+gaiadr4.all_source_flags,has_epoch_astrometry,boolean
+gaiadr4.all_source_flags,has_epoch_image,boolean
+gaiadr4.all_source_flags,has_epoch_photometry,boolean
+gaiadr4.all_source_flags,has_epoch_rv,boolean
+gaiadr4.all_source_flags,has_epoch_rvs,short
+gaiadr4.all_source_flags,has_epoch_xp,boolean
+gaiadr4.all_source_flags,has_mcmc_gspphot,boolean
+gaiadr4.all_source_flags,has_residual_image,boolean
+gaiadr4.all_source_flags,has_rvs,short
+gaiadr4.all_source_flags,has_xp,boolean
+gaiadr4.all_source_flags,in_ap_chem,boolean
+gaiadr4.all_source_flags,in_ap_class,boolean
+gaiadr4.all_source_flags,in_ap_class_ir,boolean
+gaiadr4.all_source_flags,in_ap_emission,boolean
+gaiadr4.all_source_flags,in_ap_hot,boolean
+gaiadr4.all_source_flags,in_ap_rvs,boolean
+gaiadr4.all_source_flags,in_ap_rvs_epoch,boolean
+gaiadr4.all_source_flags,in_ap_xp,boolean
+gaiadr4.all_source_flags,in_ap_xp_epoch,boolean
+gaiadr4.all_source_flags,in_ap_xp_supp,boolean
+gaiadr4.all_source_flags,in_gaia_source,boolean
+gaiadr4.all_source_flags,in_galaxy_candidates,boolean
+gaiadr4.all_source_flags,in_qso_candidates,boolean
+gaiadr4.all_source_flags,lens_num_components,int
+gaiadr4.all_source_flags,non_single_star,short
+gaiadr4.all_source_flags,phot_variable_score,float
+gaiadr4.all_source_flags,random_index_as,long
+gaiadr4.all_source_flags,sea_env_flag,short
+gaiadr4.all_source_flags,solution_id,long
+gaiadr4.all_source_flags,source_id,long
+gaiadr4.gaia_source,phot_g_mean_mag,float
+gaiadr4.gaia_source,phot_g_mean_flux_error,float
+gaiadr4.gaia_source,rv_expected_sig_to_noise,float
+gaiadr4.gaia_source,phot_g_mean_flux,double
+gaiadr4.gaia_source,phot_g_mean_flux_over_error,float
+gaiadr4.gaia_source,phot_g_n_obs,short
+gaiadr4.gaia_source,has_systemic_rv,boolean
+
+[ESA TAP: columns of all_source_flags and photometry columns of gaia_source: 13.9 s]
+
+===== ESA TAP: one bright source id =====
+source_id,phot_g_mean_mag
+2208029840633355008,11.001669
+2148775063063610496,11.002329
+2233159419400562560,11.006296
+
+[ESA TAP: one bright source id: 12.9 s]
+
+===== ESA DataLink: products for one source and XP epoch download =====
+links HTTP 500 323
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Could not retrieve data from table dl_auxiliary_schema.join_tap_aux
+</INFO>
+<INFO name="HttpErrorCode" value="500"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
+
+all access URLs:
+[ESA DataLink: products for one source and XP epoch download: 60.2 s]
+
+===== ESA TAP: counts G<13, G<14, G<15 =====
+G<13: n 7296101 
+G<14: n 16765990 
+G<15: n 36699809 
+[ESA TAP: counts G<13, G<14, G<15: 91.6 s]
