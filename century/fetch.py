@@ -98,9 +98,9 @@ def dasch_star(c, row):
 
 
 def field_for(c, tgt, cache, stats):
-    hint = tgt.mag if np.isfinite(tgt.mag) else 11.0
+    hint, half = (tgt.mag, 1.8) if np.isfinite(tgt.mag) else (10.5, 3.0)
     for rdeg in (1.0, 2.0):
-        g = gaia_cone(tgt.ra, tgt.dec, rdeg, hint - 1.8, hint + 1.8)
+        g = gaia_cone(tgt.ra, tgt.dec, rdeg, hint - half, hint + half)
         if g.empty: continue
         d = sep_deg(tgt.ra, tgt.dec, g.ra.values, g.dec.values)
         near = g[d * 3600 < 5.0]

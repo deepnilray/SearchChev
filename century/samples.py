@@ -89,7 +89,8 @@ def tyc_norm(x):
 
 
 def tycho_f3():
-    d = vizier("III/231/cat", {"SpType": "F3*"})
+    d = vizier("III/231", {"SpType": "F3*"})
+    print("III/231 columns:", list(d.columns), len(d), "rows", flush=True)
     sp = d[col(d, "SpType", "Sp")]
     d = d[sp.map(f3_class_ok)]
     ra = d[col(d, "RAJ2000", "_RAJ2000", "RA(ICRS)", "RAdeg")]; de = d[col(d, "DEJ2000", "_DEJ2000", "DE(ICRS)", "DEdeg")]
