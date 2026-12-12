@@ -120,7 +120,8 @@ def _rrc():
 
 
 def test_lunar_real_rrc_near_0345_survives():
-    """Real star: a Gaia DR3 RRc in the 0.345 d window with its ZTF r light curve (make_lunar_fixture.py)."""
+    """Real star: Gaia DR3 2556184940522377216, an RRc (Gaia DR3 SOS) with P = 0.34381 d, inside the 0.345 d window, and its
+    546-epoch ZTF r light curve (make_lunar_fixture.py, run 49007083089).  At build: rho 0.048, p 0.26, kept."""
     import lunar_alias as L
     lc, meta = _rrc()
     p = meta["ztf_ls_period"]

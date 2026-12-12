@@ -141,7 +141,8 @@ channel that found it, its verdict and the evidence file.
     Hits now carry `lunar`, `lunar_rho`, `lunar_p`.
   - Unit tests: a real Gaia DR3 RRc in the 0.345 d window with its ZTF light curve must survive; on the same epochs, a
     constant star whose scatter grows with moonlight beyond its errors must be rejected (`exhaustive/tests`, fixture built on GitHub by
-    `make_lunar_fixture.py`).
+    `make_lunar_fixture.py`). Real star: Gaia DR3 2556184940522377216, RRc, P = 0.34381 d (ZTF 0.343814 d), G 13.8,
+    546 ZTF r epochs: rho 0.048, p 0.26, kept as LUNAR_HARMONIC. Fixture run 49007083089; all lunar tests pass.
   - Effect on finished work: channel 1's 4 hits at 1.035 d stay removed (hard window). Pilot run 48995512941 started
     before both deviations; its gate is recomputed with this rule before anything is frozen.
   - Gaia-only channels (3, 12): Gaia sees no moonlight and has no daily sampling, so there the hard windows can only
