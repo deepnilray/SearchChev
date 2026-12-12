@@ -5,6 +5,11 @@
   "RR": 159,
   "LPV": 3
  },
+ "eligible_stars": 857,
+ "eligible_by_class": {
+  "ECL": 750,
+  "RR": 107
+ },
  "searchchev_stars": 6,
  "searchchev_period_recovered": {
   "n": 6,
@@ -12,14 +17,15 @@
   "double_or_half": 0,
   "other": 1
  },
- "events": 523568,
- "qualified_events": 14998,
+ "events": 520966,
+ "qualified_events": 133413,
  "qualified_by_class": {
-  "RR": 14998
+  "ECL": 121845,
+  "RR": 11568
  },
- "stars_with_qualified_event": 118,
+ "stars_with_qualified_event": 613,
  "controls": 2400,
- "control_windows": 301960,
+ "control_windows": 570254,
  "tiles_done": 80,
  "tiles_failed": {},
  "footprint_used": [
