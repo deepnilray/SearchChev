@@ -1,5 +1,14 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-12 (night): Phase 1 pilot result
+Verdict: pilot fails all three pre-set criteria; the full search and Phase 2 do not start on this method.
+- Run 49030461020: 1,960 Be stars, 1,075 matched constants, 16,355 pool constants. Numbers in FROZEN.md and
+  xp_epoch/pilot/out/pilot_report.json.
+- Flat-G Be recovery 6.3% (criterion 10%), false-alarm rate 2.6% (criterion 1%), injection completeness 47.5% at
+  line flux one continuum sample (criterion 50%). H-alpha located at RP sample 16 on both halves.
+- Likely cause: instrumental shape changes between transits far above the quoted errors. A revised pilot would model
+  the per-transit shape against instrument covariates before testing for variability.
+
 ## 2026-12-12 (late): Phase 1 pilot launched
 Verdict: pilot code reviewed twice (14 errors fixed) and launched; pass criteria fixed before any result.
 - Sample: SIMBAD Be* with a Gaia DR3 id, mapped to DR4 (probable_match), G<15, located in the XpEpochSpectrum golden
