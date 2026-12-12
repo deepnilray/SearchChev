@@ -1,5 +1,21 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-12 (late): Phase 1 pilot launched
+Verdict: pilot code reviewed twice (14 errors fixed) and launched; pass criteria fixed before any result.
+- Sample: SIMBAD Be* with a Gaia DR3 id, mapped to DR4 (probable_match), G<15, located in the XpEpochSpectrum golden
+  sample; up to 5,000 drawn at random (seed 20261212). One constant star per Be star from the same row group (nearest in
+  G/0.3, BP-RP/0.1, blended-transit fraction/0.1, within 3 sigma), not flagged VARIABLE, not a known Be star; plus up to
+  10 extra constants per row group for the noise model.
+- Statistic: each transit divided by its summed BP+RP flux over the samples present in 90% of transits; per 3-sample
+  window, robust scatter over transits / median error (R); shape75 = 75th percentile of per-transit reduced chi2.
+- Noise model: 200 nearest constants of the other half (by random key) in G, BP-RP, crowding; robust z of log R.
+- Thresholds fixed now: H-alpha window z>5, shape z>5, any window z>6. "Flat G" = not flagged VARIABLE by DR4.
+- Pass criteria fixed now: false-alarm rate on matched constants <= 1%; injection completeness >= 50% at line flux equal
+  to one continuum sample; >= 10% of flat-G Be stars recovered.
+- H-alpha location is found on one half of the Be stars and applied to the other. CaT and TiO windows still need a
+  pseudo-wavelength calibration; until then the any-window statistic covers them.
+- Per-source outputs are keyed by random keys; key -> source_id maps and the flagged list are sealed.
+
 ## 2026-12-12
 Verdict: Phase 0 passes. Epoch XP spectra for G<15 can be read in bulk; nobody has published this search. Next: Phase 1 pilot.
 - Access (probes 1-4, reports in xp_epoch/phase0/): the full xp_epoch_spectrum (121 billion rows, 119 TB per the DR4 content page)

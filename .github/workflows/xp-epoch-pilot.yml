@@ -1,0 +1,88 @@
+name: xp-epoch-pilot
+on:
+  push:
+    branches: [xp-epoch]
+    paths: ["xp_epoch/pilot/RUN"]
+  workflow_dispatch:
+concurrency: {group: xp-epoch-pilot, cancel-in-progress: false}
+jobs:
+  select:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pyarrow fsspec aiohttp pandas numpy
+      - name: Select known Be stars and locate them in the golden sample
+        working-directory: xp_epoch/pilot
+        run: python -u select_be.py
+      - uses: actions/upload-artifact@v4
+        with: {name: select, path: "xp_epoch/pilot/work/", retention-days: 2}
+  shard:
+    needs: select
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q requests pyarrow fsspec aiohttp pandas numpy pyrage
+      - uses: actions/download-artifact@v4
+        with: {name: select, path: xp_epoch/pilot/work/}
+      - name: Extract epoch spectra, statistics and injections
+        if: always()
+        working-directory: xp_epoch/pilot
+        env: {BUDGET_MIN: "290"}
+        run: python -u shard.py ${{ matrix.shard }} 8
+      - name: Seal the key to source_id map
+        if: always()
+        run: python seal.py --files xp_epoch/pilot/work/shard${{ matrix.shard }}/idmap.csv
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shard${{ matrix.shard }}
+          path: |
+            xp_epoch/pilot/work/shard${{ matrix.shard }}/stats.parquet
+            xp_epoch/pilot/work/shard${{ matrix.shard }}/inject.parquet
+            xp_epoch/pilot/work/shard${{ matrix.shard }}/ratio.parquet
+            xp_epoch/pilot/work/shard${{ matrix.shard }}/shard_log.json
+            xp_epoch/pilot/work/shard${{ matrix.shard }}/idmap.csv.age
+          retention-days: 2
+  analyse:
+    needs: shard
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: xp-epoch}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pyarrow pandas numpy scipy pyrage
+      - uses: actions/download-artifact@v4
+        with: {pattern: "shard*", path: xp_epoch/pilot/work/}
+      - name: Noise model, Be recovery, false-alarm rate, injection completeness
+        working-directory: xp_epoch/pilot
+        shell: bash
+        run: |
+          set -o pipefail
+          python -u analyse.py out 2>&1 | tee out_log.txt
+          mkdir -p out && mv out_log.txt out/analyse_log.txt
+          for d in work/shard*; do cp $d/idmap.csv.age out/idmap_$(basename $d).csv.age 2>/dev/null || true; cp $d/shard_log.json out/log_$(basename $d).json 2>/dev/null || true; done
+      - name: Publish pilot numbers to xp-epoch (per-source lists sealed)
+        run: |
+          python seal.py xp_epoch/pilot/out/sealed
+          if find xp_epoch/pilot/out/sealed -type f ! -name '*.age' | grep -q .; then echo "unsealed file left"; exit 1; fi
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          git add -f xp_epoch/pilot/out
+          git commit -qm "xp-epoch pilot results (run ${{ github.run_id }})" || exit 0
+          ok=0; for i in 1 2 3 4 5; do git pull -q --rebase origin xp-epoch && git push -q origin HEAD:xp-epoch && { ok=1; break; }; sleep 15; done
+          [ "$ok" = 1 ]
