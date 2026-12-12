@@ -15,6 +15,7 @@ from common import vizier, col, retry, UA, KIC8462852
 
 TEFF0, R0, LOGG0 = 6584.0, 1.699, 4.124
 N_TYCHO = 971
+NSHARD = 4          # run 2 at a time (max-parallel 2)
 
 
 MAST_KIC = "https://archive.stsci.edu/kepler/kic10/search.php"
@@ -153,7 +154,7 @@ def main():
     if a.probe:
         allt = pd.concat([allt[allt["sample"] == s].head(n) for s, n in
                           [("kic8462852", 1), ("kepler_lund", 4), ("kepler_hip", 2), ("tycho_f3", 5)]], ignore_index=True)
-    allt = assign_shards(allt, 2)
+    allt = assign_shards(allt, NSHARD)
     allt[["name", "sample", "shard", "ra", "dec", "mag"] + [c for c in ["teff", "logg", "rad", "sptype"] if c in allt]].to_csv(a.out, index=False)
 
 

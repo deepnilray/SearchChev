@@ -34,7 +34,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        shard: [0, 1]
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -46,7 +46,7 @@ jobs:
         run: |
           MODE=$(python -c "import json;print(json.load(open('century/trigger/run.json'))['mode'])")
           MIN=330; [ "$MODE" = probe ] && MIN=60
-          python century/fetch.py targets.csv ${{ matrix.shard }} 2 shard${{ matrix.shard }}.pkl.gz $MIN
+          python century/fetch.py targets.csv ${{ matrix.shard }} 4 shard${{ matrix.shard }}.pkl.gz $MIN
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: "lcs-${{ matrix.shard }}", path: "shard*.pkl.gz", retention-days: 7, if-no-files-found: ignore}

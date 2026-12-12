@@ -1,1 +1,1 @@
-{"mode": "probe", "try": 7, "note": "probe = 12 targets to test the data path; phase1 = full Lund/Hippke samples + KIC 8462852"}
+{"mode": "phase1", "try": 8, "note": "phase1 = Lund/Hippke KIC samples + 971 Tycho F3 stars + KIC 8462852, 4 shards run 2 at a time"}

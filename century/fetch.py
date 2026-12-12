@@ -98,8 +98,8 @@ def dasch_star(c, row):
 
 
 def field_for(c, tgt, cache, stats):
-    hint, half = (tgt.mag, 1.8) if np.isfinite(tgt.mag) else (10.5, 3.0)
-    for rdeg in (1.0, 2.0):
+    hint, half = (tgt.mag, 1.5) if np.isfinite(tgt.mag) else (10.5, 2.5)
+    for rdeg in (0.5, 1.0, 2.0):   # dense fields (Kepler) answer at 0.5 deg; big cones time out there
         g = gaia_cone(tgt.ra, tgt.dec, rdeg, hint - half, hint + half)
         if g.empty: continue
         d = sep_deg(tgt.ra, tgt.dec, g.ra.values, g.dec.values)
@@ -110,7 +110,7 @@ def field_for(c, tgt, cache, stats):
         ens = g[(g.source_id != trow.source_id) & (np.abs(g.phot_g_mean_mag - trow.phot_g_mean_mag) <= DG_ENS)
                 & (np.abs(g.bp_rp - trow.bp_rp) <= DC_ENS) & (g.ruwe < 1.4) & (g.phot_variable_flag != "VARIABLE")
                 & (g.sep * 3600 > 30)]
-        if len(ens) >= 25 or rdeg == 2.0: break
+        if len(ens) >= 40 or rdeg == 2.0: break
     else:
         return None, "no_gaia"
     rank = ((ens.phot_g_mean_mag - trow.phot_g_mean_mag) / DG_TWIN) ** 2 + ((ens.bp_rp - trow.bp_rp) / DC_TWIN) ** 2 + (ens.sep / 1.0) ** 2

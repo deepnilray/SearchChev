@@ -51,7 +51,7 @@ def tap(query, services=TAPS, timeout=300, maxrec=None):
                 d = pd.read_csv(io.StringIO(r.text))
                 if len(d) >= (maxrec or MAXREC): raise ValueError(f"TAP answer truncated at {len(d)} rows")
                 return d
-            return retry(go, tries=3)
+            return retry(go, tries=4, d=20.0)
         except Exception as e:
             last = e; print("TAP", url, "failed:", repr(e)[:300], flush=True)
     raise RuntimeError(f"TAP failed on all services: {last!r}")
