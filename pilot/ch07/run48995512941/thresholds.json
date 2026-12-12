@@ -1,0 +1,13 @@
+{
+ "channel": 7,
+ "snr_thr": 12.949903714137955,
+ "dev_prefilter_rate": 0.24965411955536473,
+ "dev_n_bls": 192,
+ "quantile_level": 0.9959944582457482,
+ "dev_tiles": [
+  6056,
+  5455
+ ],
+ "code_sha": "0ffd084a96a91192",
+ "hash": "3f3c9be97776eb3d"
+}
