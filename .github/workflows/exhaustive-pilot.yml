@@ -1,0 +1,55 @@
+name: exhaustive-pilot
+# Pilot + pass/stop gate for the exhaustive search channels 7 (box least squares) and 8 (aperiodic statistics).
+# Gates: exhaustive/PILOT_GATES.md. Starts on a push to dr4-engine that touches exhaustive/PILOT. Two runners at most.
+# Results go to branch exhaustive-results under pilot/ch0N/run<id>/; hits and injections are sealed with seal.py.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["exhaustive/PILOT"]
+concurrency: {group: exhaustive-pilot, cancel-in-progress: false}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt pytest
+      - run: python -m pytest -q exhaustive/tests
+  pilot:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: {contents: write}
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        channel: [7, 8]
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - name: Pilot
+        env: {GAIA_RELEASE: dr4, PYTHONUNBUFFERED: "1"}
+        run: python exhaustive/pilot.py --channel ${{ matrix.channel }} --out out --workers 4 --budget-min 290
+      - name: Publish to exhaustive-results
+        if: always()
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          D=pilot/ch0${{ matrix.channel }}/run${{ github.run_id }}
+          URL="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          mkdir -p stage/$D; cp out/* stage/$D/ 2>/dev/null || true
+          # aggregate files stay readable; star-level files are sealed
+          python seal.py --files stage/$D/candidates_raw.csv stage/$D/candidates_lc.npz stage/$D/injections.csv
+          for i in 1 2 3 4 5 6; do
+            rm -rf pub; git clone -q --depth 1 --branch exhaustive-results "$URL" pub 2>/dev/null || { mkdir pub && cd pub && git init -q && git checkout -q -b exhaustive-results && git remote add origin "$URL" && cd ..; }
+            mkdir -p pub/$D; cp stage/$D/* pub/$D/
+            cd pub; git add -A
+            git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "exhaustive pilot ch${{ matrix.channel }} run ${{ github.run_id }}" || exit 0
+            git push -q origin HEAD:exhaustive-results && exit 0; cd ..; sleep $((RANDOM % 20 + 5))
+          done; exit 1

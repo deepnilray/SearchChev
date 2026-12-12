@@ -36,8 +36,8 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 | 5a | Century-scale, whole sky | DASCH plate sky | 9-14.5 | trends, single episodes, large scatter 1880-1990 | DASCH DR7 + DR4 | **BLOCKED**: v2 rule frozen (11 Dec), full run held by `ops/advance.py` | `dasch/`, results `dasch-results` | injection run 48756556268 | - |
 | 5b | Century-scale, Gaia comparison | KIC field, F3 IV/V stars | <= 12 for the gate | fades/brightenings, steps | DASCH DR7 vs Gaia | RUNNING (Phase 1, run 48967380885) | `century`, results `century-results` | 0.2 mag at >= 50%, false alarms <= 0.002 | - |
 | 6 | X-ray selected | eRASS1 (German half), ZTF dec > -30 | Gaia counterparts | CVs, AM CVn, polars: periods 0.5-100 c/d, eclipses, flicker, outbursts | eRASS1 + ZTF + DR4 epochs | **BLOCKED**: frozen, full run held by `ops/advance.py` | `xray/`, results `xray-results` | known-CV + injection validation | - |
-| 7 | Eclipsing binaries the periodogram misses (BLS) | as 1 first | 13-18.5 | detached EBs: narrow/shallow eclipses, long periods | ZTF DR23 r (+ g) | PLANNED (first pair) | `exhaustive/ch07_bls` | pilot + gate | - |
-| 8 | Aperiodic variability | as 1 first | 13-18.5 | dippers, outbursts, YSO/accretion, slow trends, single events | ZTF DR23 r (+ g) | PLANNED (first pair) | `exhaustive/ch08_aperiodic` | pilot + gate | - |
+| 7 | Eclipsing binaries the periodogram misses (BLS) | as 1 first | 13-18.5 | detached EBs: narrow/shallow eclipses, long periods | ZTF DR23 r (+ g) | RUNNING: pilot on 2 dev + 2 sealed tiles (workflow `exhaustive-pilot`) | `exhaustive/ch07_bls.py`, results `exhaustive-results` | gates in `exhaustive/PILOT_GATES.md` | - |
+| 8 | Aperiodic variability | as 1 first | 13-18.5 | dippers, outbursts, YSO/accretion, slow trends, single events | ZTF DR23 r (+ g) | RUNNING: pilot on 2 dev + 2 sealed tiles (workflow `exhaustive-pilot`) | `exhaustive/ch08_aperiodic.py`, results `exhaustive-results` | gates in `exhaustive/PILOT_GATES.md` | - |
 | 9 | Long periods > 500 d | north first | 13-18.5 | periods 500-3000 d | ZTF + DR4 epochs + NEOWISE + ASAS-SN g/V | PLANNED | `exhaustive/ch09_long` | - | - |
 | 10 | Short periods < 1 h | ZTF high-cadence fields; DR4 per-CCD all sky | 13-19 | 2-60 min | ZTF + DR4 `epoch_photometry_ccd` (public per arXiv:2612.06191) | PLANNED (`uc_wd.py` already covers white dwarfs only) | `exhaustive/ch10_short` | - | - |
 | 11 | Bright stars where ZTF saturates | all sky | < 13 | periodic and aperiodic | ASAS-SN Sky Patrol, TESS | PLANNED | `exhaustive/ch11_bright` | - | - |
@@ -101,5 +101,6 @@ channels found each star. No emails, posts or submissions, and no star is called
 channel that found it, its verdict and the evidence file.
 
 ## Log (newest first)
+- 2026-12-12: channels 7 and 8 pilot code, unit tests and gates written; independent error-only review found 8 errors, all fixed (`exhaustive/REVIEW.md`); pilot launched on 2 runners (2 SearchChev jobs running, none queued at launch).
 - 2026-12-12: plan written. Channel 1 marked DONE with 0 NEW; coverage finding recorded (channel 1 searched U0 only);
   branch `plane` found missing, so channel 2 is PLANNED, not running.
