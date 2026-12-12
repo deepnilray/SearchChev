@@ -1,0 +1,289 @@
+
+===== CDN listings =====
+   no links parsed; raw listing head:
+ <?xml version="1.0" encoding="UTF-8"?><Error><Code>NoSuchKey</Code><Message></Message><BucketName>gaia-dr4</BucketName><RequestId>tx00000e95faf6eec72449a-006b1d515f-cb7a97e-prg</RequestId><HostId>cb7a97e-prg-eu-1</HostId></Error>
+https://gaia-dr4.eu-1.cdn77-storage.com/Gaia/gdr4/ -> HTTP 404, 229 bytes, 0 links
+XP-epoch-like paths: []
+[CDN listings: 0.6 s]
+
+===== CDN index files =====
+[CDN index files: 0.0 s]
+
+===== ESA TAP: DR4 tables =====
+table_name,description
+gaiadr4.gaia_crf4,"This is the defining table of the Gaia Celestial Reference Frame 4 (Gaia CRF4). It contains information about the QSO candidates considered for Gaia CRF4, plus a flag for each source indicating whether it is an actual member of Gaia CRF4, as well as a category indicating QSO sub-populations to which the source belongs. In addition, cross-match information to other catalogues is given. "
+gaiadr4.nearest_stars_dynamics,Enhanced astrometric model parameters of stars within 10 pc.
+gaiadr4.vari_rrlyrae,This table describes the RR Lyrae stars.
+gaiadr4.ap_emission,"This table contains the astrophysical properties of emission-line stars, active stars, and pre-main sequence mass-accreting stars, as derived by the ESP-CS and ESP-ELS modules from the Apsis processing chain. These properties comprise H-alpha emission and Ca triplet chromospheric emission, classification of emission-line stars, and astrophysical parameters of pre-main sequence mass accreting stars."
+gaiadr4.alerts_mixedin_sourceids,"Some photometric science alerts mix transits from their primary source and other sources in the catalogue. This is done when those sources are believed to be associated with a single, astrophysical source."
+gaiadr4.all_source_astrometry,"This table contains the astrometric parameters obtained for nearly all sources occurring in DR4. The sole exceptions are the sources only recognized in the special crowded-fields processing (see the crowded field source and related tables), and the sources only recognized in the special Source Environment Analysis (SEApipe).   "
+gaiadr4.all_source_flags,This table compiles flags of interest for each source published in the Gaia catalogue. It allows in particular to perform cuts in queries targetting the products served through the DataLink protocol (e.g. spectra or epoch data).
+gaiadr4.all_source_match,Global cross-match table between the main catalogue superset of all sources and the individual sets from the special Source Environment Analysis (SEA) and Crowded Field (CF) pipelines.
+gaiadr4.all_source_photometry,"This table contains the photometry in the G and, where applicable, BP and/or RP band information for all the sources published in the Gaia catalogue. This photometry is generated exclusively by the PhotPipe module (ADD REF). "
+gaiadr4.all_source_rvs,"This table contains information derived from the Radial Velocity Spectrometer (RVS), including radial velocities, spectral line broadening, GRVS magnitude and related parameters, along with various flags and ancillary data."
+gaiadr4.ap_chem,This table contains the abundances of chemical elements of stars derived from mean RVS spectra by GSP-Spec as part of the Apsis processing chain.
+gaiadr4.ap_class,"This table contains the classification probabilities and parameters of sources derived by DSC, OA, and UCA from the Apsis processing chain."
+gaiadr4.ap_class_ir,This table contains the classification probabilities and parameters of sources derived by DSC from the Apsis processing chain by combining Gaia data with infrared photometry.
+gaiadr4.ap_hot,"This table contains the astrophysical parameters of hot stars derived by the ESP-HS module as part of the Apsis processing chain. The parameters are derived from mean XP spectra, and when available, combined with the mean RVS spectra.  "
+gaiadr4.ap_rvs,This table contains the astrophysical parameters of stars derived from mean RVS spectra by GSP-Spec and FLAME as part of the Apsis processing chain.
+gaiadr4.ap_rvs_epoch,"This table contains the astrophysical parameters, and in some cases the abundances, derived from the epoch RVS spectra for RRLyrae and Cepheids by GSP-Spec as part of the Apsis processing chain.  "
+gaiadr4.ap_xp,"This table contains the astrophysical parameters of stars derived from mean XP spectra by ESP-UCD, ESP-ELS, GSP-Phot, and FLAME as part of the Apsis processing chain."
+gaiadr4.ap_xp_epoch,This table contains the astrophysical parameters derived from the epoch RP spectra for ultra-cool dwarfs by ESP-UCD as part of the Apsis processing chain.
+gaiadr4.ap_xp_supp,"This table contains the astrophysical parameters of stars derived from mean XP spectra by GSP-Phot as part of the Apsis processing chain. Each source has been analysed with three different stellar librarires (MARCS, A, and OB), and all of these results are published in this table."
+gaiadr4.asteroid_family_proper_elements,"Table containing the proper elements for Main Belt objects with observations in Gaia DR4. "
+gaiadr4.astrometric_satellite_detections,Detection of periodic signals (wobble) in the astrometric residuals for the minor planets in the astrometric satellite physical model table. The derived data for each time window of maximum 10 days are provided. The table contains parameters estimates for some known binary asteroids.
+gaiadr4.astrometric_satellite_phys_model,"List of candidate binary minor planets as detected by the analysis of orbital fit residuals. The table provides the derived physical parameters. There can be multiple entries for the same object when different solutions of equivalent significance are found. "
+gaiadr4.bam_observation,"This table provides the original data from the Basic-Angle Monitor (BAM), i.e. from the on-board metrology interferometer designed to continually measure the variations of the effective angle between the viewing directions of the two Gaia fields of view. Specifically, the table provides the BAM interference patterns, i.e. the BAM CCD images, along with some datation parameters."
+gaiadr4.bh_two_body_orbit,This table gives detailed information on all the dormant black holes and candidates presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: Dormant Black Holes Discovered in Binaries.
+gaiadr4.bright_source_astrometry,"This table contains the astrometric parameters obtained for 49 of the 51 brightest stellar sources in the sky. They are derived from Gaia observations taken in a special mode that was designed only after Gaia's launch, and was introduced into the on-board operational scheme on Dec 6, 2017, i.e. about 2.4 years after the start of Gaia's science operations. Within the mission time range entering Gaia DR4, this special mode was active for three time intervals distributed over 25 months, but covering only 13 months of time in total."
+gaiadr4.commanded_scan_law,"This table provides a representation of the Gaia scanning law over the 66 month time period covered by the Gaia Data Release 4 including the Ecliptic Pole Scanning at the beginning of the mission. Note that this is the commanded attitude of the spacecraft, the actual attitude could deviate from it by up to about 30 arcsec. "
+gaiadr4.crowded_field_coverage_map,Coverage map for one crowded field region.
+gaiadr4.crowded_field_image_summary,"This table contains metadata for the electronically de-biased and astrometrically calibrated crowded-field images (also known as SIF CF images) published as FITS files. "
+gaiadr4.crowded_field_source,"Sources created with the crowded-field image analysis pipeline. "
+gaiadr4.crowded_field_source_environment_match,A cross-match table between the individual source lists coming from the Crowded Field and Source Environment analysis pipelines.
+gaiadr4.dr3_neighbourhood,This table is intended to help in the identification of which sources in Gaia E/DR3 and DR4 data releases correspond to the same astrophysical object. It provides proximity (separation corrected by proper motion) and photometric (G~magnitude difference) similarity proxies.
+gaiadr4.frame_rotator_source,"Sources used to compute the Gaia reference frame. "
+gaiadr4.gaia_crf4_external_names,"This table contains the full cross-match information for the Gaia-CRF4 sources. The Gaia-CRF4 sources were selected from the cross-matches with external QSO catalogues. "
+gaiadr4.gaia_exoplanet_candidates,"This table contains the full list of Gaia exoplanet candidates, from astrometry, radial velocity and photometry. "
+gaiadr4.gaia_gap,"This table lists all time intervals excluded from the astrometric, photometric and/or spectroscopic data processing of the Gaia observations. Gaps are time periods where such observations have been ignored in the various processing pipelines. Each of those pipelines might have separate gaps."
+gaiadr4.gaia_source,"This table has an entry for each source observed by Gaia which is considered to have both high-quality astrometry and high-quality photometry from at least one module of the Gaia Data Processing and Analysis Consortium (DPAC). "
+gaiadr4.gaia_source_environment,"This table contains the astrometry, photometry, and related information for sources detected in the surrounding of sources in the main Gaia source catalogue by the SEAPipe processing."
+gaiadr4.gaia_source_simulation,Table of sources realised according to the Gaia Object Generator (GOG) simulation. Observed attributes are given with simulated observational uncertainties.
+gaiadr4.galaxy_candidates,"This table contains parameters derived from various modules dedicated to the classification and characterisation of sources considered as galaxy candidates. "
+gaiadr4.galaxy_morphology_input_list,This table provides the list of input catalogues that have been used to select any given source for which morphological analysis parameters are provided in the Galaxy candidates table.
+gaiadr4.gbms,The catalogue produced by the GDR4 Performance Verification Paper `The bottom of the main sequence.
+gaiadr4.gbms_multiples,List of multiple sources in the Gaia Bottom of the Main Sequence catalogue.
+gaiadr4.gbms_selection_function,"Selection function of the Gaia Bottom of the Main Sequence catalogue. "
+gaiadr4.gbot_observation,Ground-based position measurements of the Gaia satellite taken by the GBOT project for the purpose of Gaia orbit reconstruction.
+gaiadr4.grav_lens_combination,This table contains the information relevant at the level of a gravitational lens multiplet system analysed around the lensed source identified in the gravitational lens observation table.
+gaiadr4.grav_lens_component,This table contains the sources identified as possible gravitational lens candidates based on an analysis of the observations in the neighbourhood of a list of sources selected from a compilation of quasar candidates. Information about the catalogues from which these quasars proceed is given in the table of lens catalogue names.
+gaiadr4.grav_lens_observation,This table contains the observations associated with the components found in the lens candidates table.
+gaiadr4.grav_lens_outlier,This table contains the individual observations that have been discarded from the analysis of the gravitational lenses around the list of sources tabulated in the lens candidate table. These are observations that could not be associated with any of the components assigned to the source of interest.
+gaiadr4.grav_lens_redshift,This table contains quasar and galaxy redshifts computed on the gravitational lens input list (containing quasars and lens components) given in the corresponding gravitational lens component table.
+gaiadr4.gum_galaxy,"Table of simulated unresolved galaxies according to the Gaia Universal Model Simulation (GUMS). True values of the intrinsic simulated quantities (astrometry, photometry and physical parameters) for the sources generated by GOG using the Universe Model are given. No errors are added."
+gaiadr4.gum_mw,"Table of simulated galactic stars according to the Gaia Universal Model Simulation (GUMS). True values of the intrinsic simulated quantities (astrometry, photometry and physical parameters) for the sources generated by GOG using the Universe Model are given. No errors are added."
+gaiadr4.gum_qso,"Table of simulated QSOs according to the Gaia Universal Model Simulation (GUMS). True values of the intrinsic simulated quantities (astrometry, photometry and physical parameters) for the sources generated by GOG using the Universe Model are given. No errors are added."
+gaiadr4.gum_sn,"Table of simulated supernovae according to the Gaia Universal Model Simulation (GUMS). True values of the intrinsic simulated quantities (astrometry, photometry and physical parameters) for the sources generated by GOG using the Universe Model are given. No errors are added."
+gaiadr4.interstellar_medium_params,"This table contains the diffuse interstellar band parameters derived from stacked RVS spectra by the DIB-Spec module as part of the Apsis processing chain. The parameters are derived for each 3D bin, classified by central Galactic longitude, central Galactic latitude, and distance."
+gaiadr4.interstellar_medium_spectra,"This table contains the stacked interstellar medium RVS spectra derived by DIB-Spec as part of the Apsis processing chain. The spectra are derived for each 3D bin, classified by central Galactic longitude, central Galactic latitude, and distance."
+gaiadr4.lmc_smc_members,Stellar parameters for LMC and SMC member stars in Gaia DR4.
+gaiadr4.m31_m33_members,Stellar parameters for M31 and M33 member stars Gaia DR4.
+gaiadr4.nss_acceleration_astro,"This table contains non-single-star astrometric models for sources having a non-linear proper motion which is compatible with an acceleration solution. "
+gaiadr4.nss_acceleration_astro_supp,"This table contains supplementary sources having a non-linear proper motion, that were detected as missing from the main catalogue table for these items."
+gaiadr4.nss_masses,Table of masses derived from the non-single stars (NSS) solutions with orbital parameters.
+gaiadr4.nss_masses_supp,"This table contains supplementary masses derived from the non-single stars (NSS) solutions, that were detected as missing from the main catalogue table for these items."
+gaiadr4.nss_multiple_orbits,"This table contains non-single-star orbital models for sources compatible with solutions having more than two bodies. "
+gaiadr4.nss_multiple_orbits_supp,"This table contains supplementary sources with solutions having more than two bodies, that were detected as missing from the main catalogue table for these items."
+gaiadr4.nss_multiplicity,"In DR4 processing of resolved pairs, a given source may be involved in more than one pair (with a maximum 20 in a radius of 4 arcsec) in crowded fields (e.g. the Galactic bulge, Magellanic Clouds, open and globular clusters etc). This table list all pairs involving a given source, information that is of interest in the context of stellar multiplicity studies for instance. This table also draws the attention of the user to the existence of different sets of astrometric parameters for a given source whose consistency will not be checked within the framework of DR4. The table described here may thus be used to help the users to check the consistency between astrometric solutions of triplets like AB, BC and AC. Consistency checks for higher multiplicity may be, however, more complex to perform."
+gaiadr4.nss_non_linear_spectro,"This table contains non-single-star orbital models for spectroscopic binaries compatible with a trend. "
+gaiadr4.nss_resolved_pair,"This table contains non-single-star astrometric models for resolved pairs of sources being physically bound (in contrast with chance alignment pairs). "
+gaiadr4.nss_resolved_pair_supp,"This table contains supplementary resolved pairs of sources being physically bound, that were detected as missing from the main catalogue table for these items."
+gaiadr4.nss_two_body_orbit,"This table contains non-single-star orbital models for sources compatible with an orbital two-body solution. This covers astrometric binaries, spectroscopic binaries, eclipsing binaries and certain combinations thereof. "
+gaiadr4.nss_two_body_orbit_supp,"This table contains supplementary sources having an orbital two-body solution, that were detected as missing from the main catalogue table for these items."
+gaiadr4.nss_vim_fl,"This table contains non-single-star models for sources compatible with an Variability Induced Mover (VIM) solution. "
+gaiadr4.oa_neuron_information,"This is the table hosting the content of a Self-Organised Map calculated from a dataset composed of outliers processed by the Apsis OA module, using normalised BP/RP spectra as input. Each entry corresponds to parameters estimated for one particular neuron of the map."
+gaiadr4.oa_neuron_xp_spectra,This is the table hosting the prototype BP/RP spectrum corresponding to each of the neurons of the Self-Organised Map produced by the Apsis module OA. It is a flat table where each row represents the spectral information at a specific wavelength for a given neuron.
+gaiadr4.onboard_detection_rvs,"This table is derived from the Auxiliary Science Data 7 (ASD7) telemetry packets, a.k.a. object logs, for the RVS data. It contains all RVS observations, regardless of whether the data got deleted on board, got lost in transmission to the ground, or otherwise. This table is the only record of the lost and/or unused observations."
+gaiadr4.onboard_sso_af_detection,"Astrometric data of solar system objects, extracted from the onboard detection table for AF/XP, and completed with the information required to exploit them. The epoch astrometry presented here is based on a preliminary attitude, whose uncertainty dominates the measurement errors. Special cases: Pluto/Charon and Kalliope/linus are separately identified at IAU number 134340 and 22; bundles for unmatched sources have empty denomination and their number does not correspond to the MPC convention."
+gaiadr4.optical_pair,"This table contains pairs of sources analysed in the context of the resolved binary pipeline, and for which a best astrometric solution corresponds to that of two chance alignment sources."
+gaiadr4.qso_candidates,"This table contains parameters derived from various modules dedicated to the classification and characterisation of sources considered as QSO candidates. Together with those, the QSOs used to define the Gaia-CRF4 are also listed in this table. "
+gaiadr4.qso_morphology_input_list,"This table provides the list of input catalogues that have been used to select those sources for which morphological analysis was performed. Note, however, that not all of these sources will end up with morphological parameters in the QSO candidates table."
+gaiadr4.resolved_pair_orbit,"Orbital parameters of resolved pairs derived in the Gaia DR4 mass--luminosity relation performance verification paper. "
+gaiadr4.rv_combined_orbital_solutions,"This table gives detailed information on all the RvCombined orbital solutions obtained for a selected subsample of known planetary systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplanet Candidate Catalogue. The RvCombined solutions are obtained fitting Gaia epoch astrometry in combination with public archival RV data of known systems, as presented in the auxiliary ground-based RV data and solutions for Gaia DR4 NSS processing table."
+gaiadr4.rv_constrained_multiple_systems,This table gives detailed information on all the RvConstrained orbital solutions obtained for known multi-planet systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplanet Candidate Catalogue.
+gaiadr4.rv_constrained_single_systems,This table gives detailed information on all the RvConstrained orbital solutions obtained for known single-planet systems presented in the Gaia DR4 performance verification paper `Gaia Data Release 4: the Exoplanet Candidate Catalogue.
+gaiadr4.rvs_transit_description,This table provides metadata for each RVS transit at the individual CCD level. It includes flags and timestamps that describe the status and processing outcomes of each CCD spectrum within the transit.
+gaiadr4.rvs_two_body_orbit,"This table stores the binary solutions derived from the analysis performed by the Line Integral Analysis (LIA) modules. "
+gaiadr4.science_alerts,"Table containing all Gaia Photometric Science Alerts triggered in the 
+[ESA TAP: DR4 tables: 15.1 s]
+
+===== ESA TAP: columns of xp_epoch / short-timescale / ccd tables =====
+table_name,column_name,datatype,unit
+gaiadr4.vari_short_timescale,variogram_char_timescales,float,d
+gaiadr4.vari_short_timescale,variogram_values,double,mag**2
+gaiadr4.crowded_field_image_summary,region_name,char,
+gaiadr4.crowded_field_image_summary,image_boundaries_dec,float,deg
+gaiadr4.crowded_field_source,designation,char,
+gaiadr4.crowded_field_source_environment_match,winner,char,
+gaiadr4.crowded_field_coverage_map,region_name,char,
+gaiadr4.crowded_field_image_summary,image_boundaries_ra,float,deg
+gaiadr4.crowded_field_source_environment_match,rule,char,
+gaiadr4.crowded_field_source,region_name,char,
+gaiadr4.crowded_field_source,ref_epoch,double,yr
+gaiadr4.crowded_field_source,l,double,deg
+gaiadr4.crowded_field_source,b,double,deg
+gaiadr4.crowded_field_source,pmra,double,mas.yr**-1
+gaiadr4.crowded_field_source,pmdec,double,mas.yr**-1
+gaiadr4.crowded_field_source,ra_error,float,mas
+gaiadr4.crowded_field_image_summary,gain,float,adu.'electron'**-1
+gaiadr4.crowded_field_source,dec_error,float,mas
+gaiadr4.crowded_field_source,ecl_lat,double,deg
+gaiadr4.crowded_field_source,ecl_lon,double,deg
+gaiadr4.crowded_field_source,pmdec_error,float,mas.yr**-1
+gaiadr4.crowded_field_source,pmra_error,float,mas.yr**-1
+gaiadr4.crowded_field_source,dec,double,deg
+gaiadr4.crowded_field_source,ra,double,deg
+gaiadr4.crowded_field_source,ipd_gof_harmonic_amplitude,float,
+gaiadr4.crowded_field_source,pseudocolour_error,float,um**-1
+gaiadr4.crowded_field_source,is_spurious,boolean,
+gaiadr4.crowded_field_source,scan_direction_strength_k1,float,
+gaiadr4.crowded_field_source,astrometric_n_good_obs_al,short,
+gaiadr4.crowded_field_source,scan_direction_mean_k1,float,deg
+gaiadr4.vari_short_timescale,variogram_num_points,short,
+gaiadr4.vari_short_timescale,frequency,double,d**-1
+gaiadr4.vari_short_timescale,amplitude_estimate,float,mag
+gaiadr4.vari_short_timescale,mean_of_fov_abbe_values,float,
+gaiadr4.vari_short_timescale,source_id,long,
+gaiadr4.vari_short_timescale,number_of_fov_transits,short,
+gaiadr4.vari_short_timescale,solution_id,long,
+gaiadr4.ap_xp_epoch,ew_espucd_halpha_uncertainty,float,nm
+gaiadr4.ap_xp_epoch,solution_id,long,
+gaiadr4.ap_xp_epoch,observation_time,double,d
+gaiadr4.ap_xp_epoch,transit_id,long,
+gaiadr4.ap_xp_epoch,teff_espucd,float,K
+gaiadr4.crowded_field_coverage_map,n_scans,short,
+gaiadr4.crowded_field_coverage_map,healpix_level,short,
+gaiadr4.crowded_field_coverage_map,solution_id,long,
+gaiadr4.crowded_field_coverage_map,healpix_id,int,
+gaiadr4.crowded_field_image_summary,image_width,int,
+gaiadr4.crowded_field_image_summary,image_id,long,
+gaiadr4.crowded_field_image_summary,image_centre_dec,float,deg
+gaiadr4.crowded_field_image_summary,image_centre_ra,float,deg
+gaiadr4.crowded_field_image_summary,ccd_row,short,
+gaiadr4.crowded_field_image_summary,image_length,int,
+gaiadr4.crowded_field_source,phot_g_flux_third_quartile,float,'electron'.s**-1
+gaiadr4.crowded_field_source,astrometric_params,short,
+gaiadr4.crowded_field_source,astrometric_n_obs_al,short,
+gaiadr4.crowded_field_source,astrometric_gof_al,float,
+gaiadr4.crowded_field_source,dec_parallax_corr,float,
+gaiadr4.crowded_field_source,scan_direction_strength_k3,float,
+gaiadr4.crowded_field_source,phot_proc_mode,short,
+gaiadr4.crowded_field_source,parallax_pseudocolour_corr,float,
+gaiadr4.crowded_field_source,scan_direction_mean_k4,float,deg
+gaiadr4.crowded_field_source,ra_pmdec_corr,float,
+gaiadr4.crowded_field_source,phot_g_flux_skewness,float,
+gaiadr4.crowded_field_source,phot_g_n_obs,short,
+gaiadr4.crowded_field_source,has_epoch_photometry,boolean,
+gaiadr4.crowded_field_source,phot_g_flux_max,float,'electron'.s**-1
+gaiadr4.crowded_field_source,phot_g_flux_first_quartile,float,'electron'.s**-1
+gaiadr4.crowded_field_source,solution_id,long,
+gaiadr4.crowded_field_source,astrometric_matched_transits,short,
+gaiadr4.crowded_field_source,scan_direction_mean_k2,float,deg
+gaiadr4.crowded_field_source,astrometric_n_obs_ac,short,
+gaiadr4.crowded_field_source,dec_pmra_corr,float,
+gaiadr4.crowded_field_source,phot_g_flux_kurtosis,float,
+gaiadr4.crowded_field_source,matched_transits,short,
+gaiadr4.crowded_field_source,astrometric_sigma5d_max,float,mas
+gaiadr4.crowded_field_source,phot_g_mean_flux,double,'electron'.s**-1
+gaiadr4.crowded_field_source,pmra_pseudocolour_corr,float,
+gaiadr4.crowded_field_source,pmra_pmdec_corr,float,
+gaiadr4.crowded_field_source,phot_g_flux_min,float,'electron'.s**-1
+gaiadr4.crowded_field_source,phot_g_mean_flux_over_error,float,
+gaiadr4.crowded_field_source,parallax_pmdec_corr,float,
+gaiadr4.crowded_field_source_environment_match,astrometric_error_ratio,float,
+gaiadr4.crowded_field_source_environment_match,both_in_gaia_source,boolean,
+gaiadr4.crowded_field_source_environment_match,separation,float,mas
+gaiadr4.ap_xp_epoch,ew_espucd_halpha,float,nm
+gaiadr4.ap_xp_epoch,flags_espucd,int,
+gaiadr4.ap_xp_epoch,source_id,long,
+gaiadr4.ap_xp_epoch,teff_espucd_uncertainty,float,K
+gaiadr4.crowded_field_image_summary,fov,short,
+gaiadr4.crowded_field_image_summary,image_end_time,double,d
+gaiadr4.crowded_field_image_summary,image_start_time,double,d
+gaiadr4.crowded_field_image_summary,scan_angle,float,deg
+gaiadr4.crowded_field_image_summary,solution_id,long,
+gaiadr4.crowded_field_image_summary,tdn,float,'electron'
+gaiadr4.crowded_field_source,astrometric_chi2_al,float,
+gaiadr4.crowded_field_source,astrometric_duplicate_source_id,long,
+gaiadr4.crowded_field_source,astrometric_excess_noise,float,mas
+gaiadr4.crowded_field_source,astrometric_primary_flag,boolean,
+gaiadr4.crowded_field_source,astro_pipeline,short,
+gaiadr4.crowded_field_source,dec_pmdec_corr,float,
+gaiadr4.crowded_field_source,dec_pseudocolour_corr,float,
+gaiadr4.crowded_field_source,has_epoch_astrometry,boolean,
+gaiadr4.crowded_field_source,ipd_gof_harmonic_phase,float,deg
+gaiadr4.crowded_field_source,nu_eff_used_in_astrometry,float,um**-1
+gaiadr4.crowded_field_source,parallax_over_error,float,
+gaiadr4.crowded_field_source,parallax_pmra_corr,float,
+gaiadr4.crowded_field_source,phot_g_flux_mad,float,'electron'.s**-1
+gaiadr4.crowded_field_source,phot_g_flux_median,float,'electron'.s**-1
+gaiadr4.crowded_field_source,phot_g_flux_uwv,double,
+gaiadr4.crowded_field_source,phot_g_mean_flux_error,float,'electron'.s**-1
+gaiadr4.crowded_field_source,pm,float,mas.yr**-1
+gaiadr4.crowded_field_source,pmdec_pseudocolour_corr,float,
+gaiadr4.crowded_field_source,pseudocolour,float,um**-1
+gaiadr4.crowded_field_source,ra_dec_corr,float,
+gaiadr4.crowded_field_source,ra_parallax_corr,float,
+gaiadr4.crowded_field_source,ra_pmra_corr,float,
+gaiadr4.crowded_field_source,ra_pseudocolour_corr,float,
+gaiadr4.crowded_field_source,scan_direction_mean_k3,float,deg
+gaiadr4.crowded_field_source,scan_direction_strength_k2,float,
+gaiadr4.crowded_field_source,scan_direction_strength_k4,float,
+gaiadr4.crowded_field_source,visibility_periods_used,short,
+gaiadr4.crowded_field_source_environment_match,cf_source_id,long,
+gaiadr4.crowded_field_source_environment_match,sea_source_id,long,
+gaiadr4.crowded_field_source,matched,boolean,
+gaiadr4.crowded_field_source,n_scans,short,
+gaiadr4.crowded_field_source,parallax,double,mas
+gaiadr4.crowded_field_source,parallax_error,float,mas
+gaiadr4.crowded_field_source,phot_g_mean_mag,float,mag
+gaiadr4.crowded_field_source,source_id,long,
+
+[ESA TAP: columns of xp_epoch / short-timescale / ccd tables: 14.6 s]
+
+===== ESA DataLink: products for one source and XP epoch download test =====
+no source id
+[ESA DataLink: products for one source and XP epoch download test: 0.0 s]
+
+===== ARI TAP: DR4 XP tables =====
+https://gaia.ari.uni-heidelberg.de/tap 500
+<!doctype html><html lang="en"><head><title>HTTP Status 500 – Internal Server Error</title><style type="text/css">body {font-family:Tahoma,Arial,sans-serif;} h1, h2, h3, b {color:white;background-color:#525D76;} h1 {font-size:22px;} h2 {font-size:16px;} h3 {font-size:14px;} p {font-size:12px;} a {color:black;} .line {height:1px;background-color:#525D76;border:none;}</style></head><body><h1>HTTP Status 500 – Internal Server Error</h1><hr class="line" /><p><b>Type</b> Exception Report</p><p><b>Message</b> Impossible to find the schema of the table &quot;hipparcos&quot;: &quot;excat&quot;!</p><p><b>Description</b> The server encountered an unexpected condition that prevented it from fulfilling the request.</p><p><b>Exception</b></p><pre>jakarta.servlet.ServletException: Impossible to find the schema of the table &quot;hipparcos&quot;: &quot;excat&quot;!
+	tap.config.ConfigurableTAPServlet.init(ConfigurableTAPServlet.java:129)
+	org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:492)
+	org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:83)
+	org.apache.catalina.valves.AbstractAccessLogValve.invoke(AbstractAccessLogValve.java:782)
+	org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341)
+	org.apache.coyote.ajp.AjpProcessor.service(AjpProcessor.java:425)
+	org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63)
+	org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:1272)
+	org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1801)
+	org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52)
+	org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:946)
+	org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:480)
+	org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:57)
+	java.base&#47;java.lang.Thread.run(Thread.java:1583)
+</pre><p><b>Note</b> The full stack trace of the root cause is available in the server logs.</p><hr class="line" /><h3>Apache Tomcat/11.0.22 (Debian)</h3></body></html>
+[ARI TAP: DR4 XP tables: 3.2 s]
+
+===== ESA TAP: sources with G < 15 (and < 13, < 14) =====
+phase ERROR: <VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Cannot parse query 'SELECT SUM(CASE WHEN phot_g_mean_mag &lt; 13 THEN 1 ELSE 0 END) AS n13, SUM(CASE WHEN phot_g_mean_mag &lt; 14 THEN 1 ELSE 0 END) AS n14, COUNT(*) AS n15 FROM gaiadr4.gaia_source WHERE phot_g_mean_mag &lt; 15' for job '34ee0fef-f633-11f1-8544-bc97e148b76b-O': Encountered " &lt;REGULAR_IDENTIFIER> "WHEN "" at line 1, column 17.
+Was expecting one of:
+    ")" ...
+    "." ...
+    "." ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")" ...
+    ")
+[ESA TAP: sources with G < 15 (and < 13, < 14): 15.1 s]
