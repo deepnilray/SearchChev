@@ -2,6 +2,9 @@ name: sf-dr4
 # Gaia DR4 selection function (plan frozen in sf_dr4/FROZEN.md). One runner. Reads branches sf-rerun (frozen detector
 # rows, 280 partitions) and scope-sf (SCoPe reference); writes sf_dr4/ outputs to branch sf-dr4-results.
 on:
+  push:                      # workflow_dispatch needs the file on main, which this branch never touches
+    branches: [dr4-engine]
+    paths: ["sf_dr4/RUN"]
   workflow_dispatch:
 concurrency: {group: sf-dr4, cancel-in-progress: false}
 jobs:
