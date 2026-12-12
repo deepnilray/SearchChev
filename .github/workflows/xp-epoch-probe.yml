@@ -3,7 +3,7 @@ name: xp-epoch-probe
 on:
   push:
     branches: [xp-epoch]
-    paths: ["xp_epoch/phase0/RUN", "xp_epoch/phase0/RUN2", "xp_epoch/phase0/RUN3"]
+    paths: ["xp_epoch/phase0/RUN", "xp_epoch/phase0/RUN2", "xp_epoch/phase0/RUN3", "xp_epoch/phase0/RUN4"]
 concurrency: {group: xp-epoch-probe, cancel-in-progress: false}
 jobs:
   probe:
@@ -20,7 +20,7 @@ jobs:
         working-directory: xp_epoch/phase0
         run: |
           D="$(git diff --name-only ${{ github.event.before }} ${{ github.sha }})"
-          if [[ "$D" == *xp_epoch/phase0/RUN3* ]]; then P=probe3; elif [[ "$D" == *xp_epoch/phase0/RUN2* ]]; then P=probe2; else P=probe; fi
+          if [[ "$D" == *xp_epoch/phase0/RUN4* ]]; then P=probe4; elif [[ "$D" == *xp_epoch/phase0/RUN3* ]]; then P=probe3; elif [[ "$D" == *xp_epoch/phase0/RUN2* ]]; then P=probe2; else P=probe; fi
           echo "P=$P" >> "$GITHUB_ENV"
           timeout 35m python -u $P.py | tee ${P}_report.txt || true
       - name: Publish report to xp-epoch
