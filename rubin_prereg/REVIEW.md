@@ -27,3 +27,9 @@ motion; Wilson intervals; visit_times; score aggregation; control pairing; ident
 | - | median r = 20.5 fell outside the last bin | Fixed |
 
 After the fixes: 13 unit tests pass locally; they run again in Actions before the build.
+
+## After the first Actions run (2026-12-12)
+- build.py crashed on every tile: 1,065 SearchChev catalogue rows have no position, and NaN coordinates break the
+  sky match. Fixed: position match where there is one, identical source_id otherwise. Checked with a synthetic
+  tile run end to end through build.process_tile and merge.main (mocked Gaia and ZTF inputs).
+- The footprint probe returned a failure; its summary is now printed in the job log.

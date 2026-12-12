@@ -27,6 +27,7 @@ jobs:
       - run: pip install -q $PIP
       - run: python rubin_prereg/footprint.py footprint.json || true
       - run: test -f footprint.json || echo '{"status":"fail","note":"script crashed"}' > footprint.json
+      - run: python -c "import json;d=json.load(open('footprint.json'));d.pop('pixels',None);print(json.dumps(d)[:4000])"
       - uses: actions/upload-artifact@v4
         with: {name: footprint, path: footprint.json}
   build:

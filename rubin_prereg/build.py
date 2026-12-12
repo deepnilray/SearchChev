@@ -155,11 +155,20 @@ def process_tile(tile, sc):
     gc = SkyCoord(g.ra.values * u.deg, g.dec.values * u.deg)
     # SearchChev stars in this tile (matched to their DR4 counterpart at 1")
     g["searchchev"], g["p_start"] = False, np.nan
-    if len(sc):
-        s = SkyCoord(sc.ra.values * u.deg, sc.dec.values * u.deg)
+    # match by position where the catalogue has one, else by identical source_id (DR3 ids mostly persist in DR4)
+    pairs = []
+    sp = sc[sc.ra.notna() & sc.dec.notna()]
+    if len(sp) and len(g):
+        s = SkyCoord(sp.ra.values * u.deg, sp.dec.values * u.deg)
         i, d2, _ = s.match_to_catalog_sky(gc)
-        for j in np.where(d2.arcsec <= 1.0)[0]:
-            k = int(i[j])
+        pairs += [(int(i[j]), sc.index.get_loc(sp.index[j])) for j in np.where(d2.arcsec <= 1.0)[0]]
+    pos = {sid: k for k, sid in enumerate(g.source_id.to_numpy())}
+    for j in np.flatnonzero(sc.ra.isna().to_numpy()):
+        k = pos.get(int(sc.source_id.iat[j]))
+        if k is not None:
+            pairs.append((k, j))
+    if pairs:
+        for k, j in pairs:
             g.loc[g.index[k], "searchchev"] = True
             g.loc[g.index[k], "p_start"] = float(sc.P.iat[j])
             if g.cls.iat[k] is None:
