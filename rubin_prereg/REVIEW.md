@@ -33,3 +33,7 @@ After the fixes: 13 unit tests pass locally; they run again in Actions before th
   sky match. Fixed: position match where there is one, identical source_id otherwise. Checked with a synthetic
   tile run end to end through build.process_tile and merge.main (mocked Gaia and ZTF inputs).
 - The footprint probe returned a failure; its summary is now printed in the job log.
+- First full build: 2,411 variables, 2,400 controls, 80 tiles. The ECL timing factor came out 19 because 508 of
+  1,639 eclipsing binaries switched period alias between the early and the full fit and noisy folds (theta > 0.25)
+  had large shifts; no ECL event qualified. Added the eligibility cut in merge.py (period agreement 0.1 %,
+  theta <= 0.25) and recalibrated on eligible stars only. ZTF data only; no alert was read.

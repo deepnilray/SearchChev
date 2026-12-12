@@ -12,6 +12,7 @@ sys.path.insert(0, HERE)
 import core as C
 
 SEED = 20261212
+P_AGREE, THETA_MAX = 1e-3, 0.25        # eligibility (set after the ZTF back-test, before any alert was read)
 
 
 def cat(d, kind):
@@ -48,7 +49,17 @@ def main(src, out):
         ct = pd.DataFrame(columns=["star_id", "ra", "dec", "tile", "median_r"])
     st = st.drop_duplicates("star_id").sort_values("star_id")
     ct = ct[~ct.star_id.isin(st.star_id)].drop_duplicates("star_id").sort_values("star_id")
-    # per-class calibration from the back-test; classes with < 20 tests take the largest factor measured
+    # eligible (predictable) star: it has a back-test, the period fitted on the early data alone agrees with the
+    # full-data period to 0.1 % (no alias switch), and the fold is clean (PDM theta <= THETA_MAX). Only eligible
+    # stars calibrate the timing and only their events can qualify; the others stay listed with eligible = False.
+    if len(bt):
+        pe = bt[["star_id", "P"]].rename(columns={"P": "P_early"})
+        st = st.drop(columns=["P_early"], errors="ignore").merge(pe, on="star_id", how="left")
+    else:
+        st["P_early"] = np.nan
+    st["eligible"] = ((np.abs(st.P_early / st.P - 1) <= P_AGREE) & (st.theta <= THETA_MAX)).fillna(False).astype(bool)
+    bt = bt[bt.star_id.isin(st.star_id[st.eligible])] if len(bt) else bt
+    # per-class calibration from the eligible back-tests; classes with < 20 take the largest factor measured
     cal = {k: C.calibration_factor(g.z) for k, g in bt.groupby("cls")} if len(bt) else {}
     measured = [v for v in cal.values() if np.isfinite(v)]
     fallback = max(measured) if measured else 3.0
@@ -57,6 +68,7 @@ def main(src, out):
                    frac_abs_z_lt_2=float(np.mean(np.abs(g.z) < 2)), median_abs_z=float(np.median(np.abs(g.z))))
            for k, g in bt.groupby("cls")} if len(bt) else {}
     ev = C.finalize_events(ev, calib).sort_values(["star_id", "t_center_tai"])
+    ev["qualified"] = ev["qualified"] & ev.star_id.isin(st.star_id[st.eligible])
     ev.insert(0, "event_id", [f"E{i:06d}" for i in range(len(ev))])
     b, beta = galactic_ecliptic(st.ra, st.dec)
     st["gal_b"], st["ecl_lat"] = b, beta
@@ -90,6 +102,7 @@ def main(src, out):
     json.dump(dict(calibration_factor=calib, measured=cal, backtest_coverage=cov), open(os.path.join(out, "calibration.json"), "w"), indent=1)
     logs = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(src, "log_shard*.json")))]
     summ = dict(stars=int(len(st)), stars_by_class=st.cls.value_counts().to_dict(),
+                eligible_stars=int(st.eligible.sum()), eligible_by_class=st[st.eligible].cls.value_counts().to_dict(),
                 searchchev_stars=int(st.searchchev.sum()) if len(st) else 0,
                 searchchev_period_recovered=known_recovery(st),
                 events=int(len(ev)), qualified_events=int(ev.qualified.sum()),

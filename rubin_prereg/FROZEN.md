@@ -36,12 +36,16 @@ right sign, and how does that compare with the rate at which constant stars show
   the faint extreme (eclipse or minimum) for ECL, the bright extreme (maximum) for RR, both for LPV and PER.
 - Event centre time: model extreme phase, propagated with the fit covariance; heliocentric to geocentric at
   Cerro Pachon. Timing sigma = f_class x sqrt(sigma_fit^2 + floor^2), floor = max(0.002 P, 60 s).
-- f_class is fixed by a back-test on ZTF alone: refit on all but the last 730 days, then measure the time shift
+- f_class is fixed by a back-test on ZTF alone (eligible stars only): refit on all but the last 730 days, then measure the time shift
   of the last 365 days (1 to 2 years of extrapolation, as for the real predictions); shifts whose fit is not
   constrained are dropped. f is set so that 90 % of |z| lie within 1.645 sigma, never below 1; classes with < 20
   tests take the largest measured f, and if no class has 20 tests f = 3. Values are in `calibration.json`.
 - Window = centre +/- (duration/2 + 3 sigma).
-- Qualified event: duration > 0, sigma <= 0.25 x duration, |predicted delta m (r)| >= 0.10 mag. Only qualified
+- Eligible star: it has a back-test, the period fitted on the early data alone agrees with the full-data period
+  to 0.1 %, and its fold has PDM theta <= 0.25. Only eligible stars set f_class and only their events can qualify;
+  the rest stay listed with eligible = False. (These two cuts were chosen after looking at the ZTF back-test, where
+  alias switches and noisy folds gave a 19x ECL factor, and before any Rubin alert was read.)
+- Qualified event: eligible star, duration > 0, sigma <= 0.25 x duration, |predicted delta m (r)| >= 0.10 mag. Only qualified
   events enter the headline numbers; all events are listed.
 
 ## How an event is scored
