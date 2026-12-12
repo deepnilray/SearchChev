@@ -1,0 +1,79 @@
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:37: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(ref, axis=1); mad = 1.4826 * np.nanmedian(np.abs(ref - med[:, None]), axis=1)
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:38: RuntimeWarning: divide by zero encountered in divide
+  return (v - med) / mad
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:53: RuntimeWarning: All-NaN slice encountered
+  prof = np.nanmedian(np.vstack(rows.ratio.to_numpy()).astype(float), axis=0)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:95: RuntimeWarning: All-NaN slice encountered
+  ref = R[nn[j], w]; med = np.nanmedian(ref); mad = 1.4826 * np.nanmedian(np.abs(ref - med))
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:96: RuntimeWarning: divide by zero encountered in scalar divide
+  zc = (Ri[r][c] - med) / mad
+{
+ "n": {
+  "pool": 16355,
+  "be": 1960,
+  "matched": 1075
+ },
+ "halpha_sample_all": 76,
+ "halpha_sample_from_be_half0": 76,
+ "halpha_sample_from_be_half1": 76,
+ "be_flatG": {
+  "det": {
+   "n": 414,
+   "k": 26,
+   "frac": 0.0628
+  },
+  "halpha": {
+   "n": 414,
+   "k": 9,
+   "frac": 0.0217
+  },
+  "shape": {
+   "n": 414,
+   "k": 11,
+   "frac": 0.0266
+  },
+  "any": {
+   "n": 414,
+   "k": 23,
+   "frac": 0.0556
+  }
+ },
+ "far_matched": {
+  "det": {
+   "n": 1075,
+   "k": 28,
+   "frac": 0.026
+  },
+  "halpha": {
+   "n": 1075,
+   "k": 15,
+   "frac": 0.014
+  },
+  "shape": {
+   "n": 1075,
+   "k": 13,
+   "frac": 0.0121
+  },
+  "any": {
+   "n": 1075,
+   "k": 27,
+   "frac": 0.0251
+  }
+ },
+ "completeness_at_halpha": {
+  "0.03": 0.017,
+  "0.1": 0.02,
+  "0.3": 0.291,
+  "1.0": 0.475,
+  "3.0": 0.757
+ },
+ "pass": {
+  "far_le_1pct": false,
+  "completeness_ge_50pct_at_amp1": false,
+  "be_flatG_recovery_ge_10pct": false
+ },
+ "pilot_passes": false
+}
