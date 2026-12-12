@@ -19,7 +19,7 @@ jobs:
         run: |
           RUN=$(head -1 rubin_prereg/MERGE_FROM_RUN | tr -dc 0-9)
           gh run download "$RUN" -R "${{ github.repository }}" -p 'shard*' -D dl
-          gh run download "$RUN" -R "${{ github.repository }}" -n footprint -D rubin_prereg/build_output
+          gh run download "$RUN" -R "${{ github.repository }}" -n footprint -D fpdl; mkdir -p rubin_prereg/build_output; cp -f fpdl/footprint.json rubin_prereg/build_output/
           mkdir -p shards; find dl -type f -exec cp {} shards/ \;
           ls -la shards rubin_prereg/build_output
       - run: python rubin_prereg/merge.py shards rubin_prereg/build_output
