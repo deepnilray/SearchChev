@@ -19,16 +19,16 @@ jobs:
         run: |
           RUN=$(tr -dc 0-9 < rubin_prereg/MERGE_FROM_RUN)
           gh run download "$RUN" -R "${{ github.repository }}" -p 'shard*' -D dl
-          gh run download "$RUN" -R "${{ github.repository }}" -n footprint -D rubin_prereg/out
+          gh run download "$RUN" -R "${{ github.repository }}" -n footprint -D rubin_prereg/build_output
           mkdir -p shards; find dl -type f -exec cp {} shards/ \;
-          ls -la shards rubin_prereg/out
-      - run: python rubin_prereg/merge.py shards rubin_prereg/out
+          ls -la shards rubin_prereg/build_output
+      - run: python rubin_prereg/merge.py shards rubin_prereg/build_output
       - run: |
-          cp shards/log_shard*.json rubin_prereg/out/
-          cd rubin_prereg/out
+          cp shards/log_shard*.json rubin_prereg/build_output/
+          cd rubin_prereg/build_output
           for f in *.csv; do if [ $(stat -c%s "$f") -gt 40000000 ]; then gzip -9 -n "$f"; fi; done
           ls -la
       - run: |
           git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
-          git add rubin_prereg/out; git commit -qm "Rubin pre-registration: prediction and control lists (build output)" || exit 0
+          git add rubin_prereg/build_output; git commit -qm "Rubin pre-registration: prediction and control lists (build output)" || exit 0
           for i in 1 2 3 4 5; do git pull -q --rebase origin rubin-prereg && git push -q origin HEAD:rubin-prereg && break; sleep 15; done
