@@ -1,0 +1,34 @@
+name: rubin-prereg-merge
+on:
+  push:
+    branches: [rubin-prereg]
+    paths: ["rubin_prereg/MERGE_FROM_RUN"]
+concurrency: {group: rubin-prereg-merge, cancel-in-progress: false}
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: write, actions: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: rubin-prereg}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          RUN=$(tr -dc 0-9 < rubin_prereg/MERGE_FROM_RUN)
+          gh run download "$RUN" -R "${{ github.repository }}" -p 'shard*' -D dl
+          gh run download "$RUN" -R "${{ github.repository }}" -n footprint -D rubin_prereg/out
+          mkdir -p shards; find dl -type f -exec cp {} shards/ \;
+          ls -la shards rubin_prereg/out
+      - run: python rubin_prereg/merge.py shards rubin_prereg/out
+      - run: |
+          cp shards/log_shard*.json rubin_prereg/out/
+          cd rubin_prereg/out
+          for f in *.csv; do if [ $(stat -c%s "$f") -gt 40000000 ]; then gzip -9 -n "$f"; fi; done
+          ls -la
+      - run: |
+          git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
+          git add rubin_prereg/out; git commit -qm "Rubin pre-registration: prediction and control lists (build output)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin rubin-prereg && git push -q origin HEAD:rubin-prereg && break; sleep 15; done

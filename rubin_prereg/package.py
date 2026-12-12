@@ -19,8 +19,11 @@ def sha(p):
 
 def main(out, dest):
     os.makedirs(os.path.join(dest, "tests"), exist_ok=True)
-    for f in DATA:
-        shutil.copy(os.path.join(out, f), os.path.join(dest, f))
+    for f in DATA:                                   # large CSVs are deposited gzipped (gzip -9 -n)
+        src = os.path.join(out, f)
+        if not os.path.exists(src):
+            src, f = src + ".gz", f + ".gz"
+        shutil.copy(src, os.path.join(dest, f))
     for f in CODE:
         shutil.copy(os.path.join(HERE, f), os.path.join(dest, f))
     s = json.load(open(os.path.join(out, "build_summary.json")))
@@ -59,7 +62,7 @@ ZTF data alone: {calt}. Footprint from ALeRCE LSST aggregates: {'used' if any(s[
 - SHA256SUMS: hashes of every file above.
 
 ## Scoring
-After 2027-02-18: python fetch_alerts.py . CACHE; python fetch_alerts.py . CACHE --merge; python score.py . CACHE RESULTS.
+Uncompress any .csv.gz file first (gunzip -k). After 2027-02-18: python fetch_alerts.py . CACHE; python fetch_alerts.py . CACHE --merge; python score.py . CACHE RESULTS.
 Primary result: C_observed excluding LPV, with a Wilson 95 % interval, against the control chance-catch rate.
 """
     open(os.path.join(dest, "README.md"), "w").write(readme)
