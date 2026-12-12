@@ -1,0 +1,81 @@
+name: century-search
+# Century-scale brightness changes: DASCH plates vs Gaia (SearchChev, branch `century`). Triggered only by a push to branch
+# `century` that changes century/trigger/run.json. At most 2 runners at once. Results go to branch century-results;
+# per-star tables are sealed with seal.py before they are pushed.
+on:
+  push:
+    branches: [century]
+    paths: ["century/trigger/run.json"]
+concurrency:
+  group: century-search
+  cancel-in-progress: false
+jobs:
+  tests-and-samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: dasch/requirements.txt}
+      - run: pip install -r dasch/requirements.txt matplotlib pytest
+      - run: python -m pytest -q century/tests dasch/tests
+      - name: Build target samples
+        run: |
+          MODE=$(python -c "import json;print(json.load(open('century/trigger/run.json'))['mode'])")
+          if [ "$MODE" = probe ]; then python century/samples.py targets.csv --probe; else python century/samples.py targets.csv; fi
+          python -c "import pandas as p;t=p.read_csv('targets.csv');print(t.groupby(['sample','shard']).size())"
+      - uses: actions/upload-artifact@v4
+        with: {name: targets, path: targets.csv, retention-days: 90}
+  fetch:
+    needs: tests-and-samples
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        shard: [0, 1]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: dasch/requirements.txt}
+      - run: pip install -r dasch/requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: targets}
+      - name: Fetch DASCH light curves and Gaia fields
+        run: |
+          MODE=$(python -c "import json;print(json.load(open('century/trigger/run.json'))['mode'])")
+          MIN=330; [ "$MODE" = probe ] && MIN=60
+          python century/fetch.py targets.csv ${{ matrix.shard }} 2 shard${{ matrix.shard }}.pkl.gz $MIN
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "lcs-${{ matrix.shard }}", path: "shard*.pkl.gz", retention-days: 7, if-no-files-found: ignore}
+  model:
+    needs: fetch
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: dasch/requirements.txt}
+      - run: pip install -r dasch/requirements.txt matplotlib
+      - uses: actions/download-artifact@v4
+        with: {pattern: "lcs-*", merge-multiple: true}
+      - name: Model, injection-recovery and gate
+        run: |
+          ls -la shard*.pkl.gz
+          python century/model.py out shard*.pkl.gz
+      - name: Seal per-star tables and publish
+        if: always()
+        env:
+          TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          [ -d out ] || exit 0
+          MODE=$(python -c "import json;print(json.load(open('century/trigger/run.json'))['mode'])")
+          python seal.py --files out/stars_phase1.csv
+          ls out
+          ./century/push_result.sh out ${MODE}/run_${GITHUB_RUN_ID}

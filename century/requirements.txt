@@ -1,0 +1,3 @@
+-r ../dasch/requirements.txt
+matplotlib
+pytest

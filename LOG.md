@@ -74,3 +74,8 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
   realsky gate skipped: it would set dr4bulk PHASE=search with max-parallel 3, DASCH mode full, and create xray/RUN.
   Later calls bump dr4bulk `serial` and DASCH `generation` when no run is active, stop bumping DASCH if a generation
   adds no pixels, and create xray/FINAL after a successful xray-run. Meant to be run every 6 h until all are done.
+
+## 2026-12-12 — century search (branch `century`), Phase 1 code
+New directory century/ (PLAN.md pre-registers the Phase 1 design and gate). dasch/ is imported, not edited. Independent
+error-only review done (century/REVIEW.md: 7 definite errors fixed). Workflow century.yml runs only on pushes to branch
+`century` that change century/trigger/run.json, max 2 runners; results to branch century-results, star tables sealed.
