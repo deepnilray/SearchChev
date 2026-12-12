@@ -9,16 +9,19 @@ import numpy as np
 import pandas as pd
 from astropy.coordinates import SkyCoord
 import astropy.units as u
-from common import vizier, col, KIC8462852
+from common import vizier, tap, TAPVIZ, col, KIC8462852
 
 TEFF0, R0, LOGG0 = 6584.0, 1.699, 4.124
 
 
 def kic_rows(teff_lo, teff_hi):
-    d = vizier("V/133/kic", {"Teff": f"{teff_lo}..{teff_hi}"})
+    # KIC has 13 M rows and Teff is not indexed: the asu-tsv service returns no rows, so use TAPVizieR (ADQL)
+    d = tap(f'SELECT * FROM "V/133/kic" WHERE Teff BETWEEN {teff_lo} AND {teff_hi}', services=TAPVIZ, timeout=900,
+            maxrec=3_000_000)
+    print("KIC columns:", list(d.columns), len(d), "rows", flush=True)
     out = pd.DataFrame(dict(name="KIC" + d[col(d, "KIC")].astype(int).astype(str), ra=d[col(d, "RAJ2000", "_RAJ2000")],
-                            dec=d[col(d, "DEJ2000", "_DEJ2000")], mag=d[col(d, "kepmag", "Kpmag")],
-                            teff=d[col(d, "Teff")], logg=d[col(d, "log(g)", "logg")], rad=d[col(d, "R", "Rad")]))
+                            dec=d[col(d, "DEJ2000", "_DEJ2000")], mag=d[col(d, "kepmag", "Kpmag", "KPmag", "kmag")],
+                            teff=d[col(d, "Teff")], logg=d[col(d, "log(g)", "logg", "log_g_")], rad=d[col(d, "R", "Rad", "R_")]))
     return out.dropna(subset=["ra", "dec"])
 
 
@@ -71,6 +74,11 @@ def assign_shards(T, nshard):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--probe", action="store_true")
     a = ap.parse_args()
+    errs = []
+    try:
+        if errs: raise errs[0]
+    except Exception as e:
+        errs.append(e); print("Tycho F3 sample failed:", repr(e)[:1500], flush=True)
     k1 = kic_rows(6484, 6684)
     lund = k1[(k1.rad.between(0.95 * R0, 1.05 * R0)) & (k1.logg.between(0.9 * LOGG0, 1.1 * LOGG0))].copy()
     lund["sample"] = "kepler_lund"
@@ -78,7 +86,7 @@ def main():
     sep = SkyCoord(k2.ra.values * u.deg, k2.dec.values * u.deg).separation(
         SkyCoord(KIC8462852["ra"] * u.deg, KIC8462852["dec"] * u.deg)).deg
     hip = k2[(sep < 3) & k2.mag.between(11.5, 12.2) & k2.logg.between(3.8, 4.2)].copy(); hip["sample"] = "kepler_hip"
-    ty = tycho_f3(); ty["sample"] = "tycho_f3"
+    if errs: raise errs[0]
     kic = pd.DataFrame([dict(KIC8462852, sample="kic8462852")])
     lund = lund[lund.name != "KIC8462852"]; hip = hip[hip.name != "KIC8462852"]
     allt = pd.concat([kic, lund, hip, ty], ignore_index=True)

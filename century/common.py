@@ -34,23 +34,26 @@ def retry(fn, tries=5, d=3.0):
 MAXREC = 200000
 
 
-def tap(query, services=TAPS, timeout=300):
+TAPVIZ = ["https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync"]
+
+
+def tap(query, services=TAPS, timeout=300, maxrec=None):
     """Synchronous ADQL query, ESA archive first, ARI mirror second. Returns a DataFrame (may be empty)."""
     last = None
     for url in services:
         try:
             def go():
                 r = requests.post(url, data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": query,
-                                             "MAXREC": str(MAXREC)},
+                                             "MAXREC": str(maxrec or MAXREC)},
                                   timeout=timeout, headers=UA)
                 r.raise_for_status()
                 if not r.text.strip() or r.text.lstrip().startswith("<"): raise ValueError("non-CSV answer " + r.text[:200])
                 d = pd.read_csv(io.StringIO(r.text))
-                if len(d) >= MAXREC: raise ValueError(f"TAP answer truncated at {len(d)} rows")
+                if len(d) >= (maxrec or MAXREC): raise ValueError(f"TAP answer truncated at {len(d)} rows")
                 return d
             return retry(go, tries=3)
         except Exception as e:
-            last = e
+            last = e; print("TAP", url, "failed:", repr(e)[:300], flush=True)
     raise RuntimeError(f"TAP failed on all services: {last!r}")
 
 
