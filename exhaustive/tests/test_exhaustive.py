@@ -1,7 +1,7 @@
 import os, sys
 import numpy as np, pandas as pd
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from common import u_state, is_alias, pilot_tiles, clean
+from common import u_state, is_alias, pilot_tiles, clean, ROOT
 import ch07_bls as c7
 import ch08_aperiodic as c8
 
@@ -91,3 +91,19 @@ def test_injections_all_kinds():
 def test_clean_sorts_and_floors():
     t, m, e = clean([3, 1, 2, np.nan], [1, 2, 3, 4], [0.001, 0.001, 0.001, 0.001])
     assert list(t) == [1, 2, 3] and np.all(e > 0.005)
+
+
+def test_lunar_alias_cut_same_everywhere():
+    """Deviation 2026-12-12: one lunar-alias list in lunar_alias.py, dr4bulk.py and xray/common.py."""
+    import importlib.util, lunar_alias as L
+    def load(name, path):
+        spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m); return m
+    d4 = load("dr4bulk_mod", "dr4bulk/dr4bulk.py")
+    sys.path.insert(0, os.path.join(ROOT, "xray")); xc = load("xray_common", "xray/common.py")
+    assert np.allclose(L.ALIASES, d4.LUNAR_ALIASES) and np.allclose(L.ALIASES, xc.LUNAR_ALIASES)
+    for p in (1.0350, 1.0351, 0.5175, 0.3450, 2.0701, 3.1052, 29.53, 14.765, 9.8435, 59.06, 88.59, 1.0351 * 1.004):
+        assert L.lunar_alias(p) and is_alias(p) and d4.alias_flag(1 / p) != "" and xc.is_alias(1 / p), p
+    for p in (3.7, 0.37, 12.3, 1.0351 * 1.006, 45.0, float("nan"), -1.0035):
+        assert not L.lunar_alias(p), p
+    assert d4.alias_flag(1 / 1.0351) == "lunar" and d4.alias_flag(1.0) == "1d"

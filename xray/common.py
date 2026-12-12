@@ -86,9 +86,16 @@ def ls_period(t, y, dy, fmin=0.5, fmax=100.0, oversample=5):
     return float(f[i]), float(p[i]), fap, peaks
 
 
+LUNAR_ALIASES = tuple(sorted({b * k for b in (1 / (1 - 1 / 29.530589), 29.530589) for k in (1, 2, 3)} |
+                             {b / k for b in (1 / (1 - 1 / 29.530589), 29.530589) for k in (1, 2, 3)}))   # days; same list as ../lunar_alias.py
+def lunar_alias(period):
+    """Deviation 2026-12-12: period (days) within 0.5% of 1.0351 d or 29.53 d, or their harmonics P/n, n*P for n = 2, 3."""
+    return bool(np.isfinite(period) and period > 0 and any(abs(period - a) / a < 0.005 for a in LUNAR_ALIASES))
+
+
 def is_alias(f):
-    """Within 0.01 c/d of an integer (one-day ground-based alias) or <0.02 c/d."""
-    return abs(f - round(f)) < 0.01 and round(f) >= 1
+    """Within 0.01 c/d of an integer (one-day ground-based alias), or a lunar alias (deviation 2026-12-12)."""
+    return (abs(f - round(f)) < 0.01 and round(f) >= 1) or (f > 0 and lunar_alias(1 / f))
 
 
 def period_match(p_found, p_true, tol=0.01):

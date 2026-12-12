@@ -12,3 +12,10 @@ Reviewer: one independent agent with no stake in the results, reading code only.
 | 6 | `features` and `periodic_flag` unguarded in the main process | wrapped; a failure gives ch1_shortcut False / periodic None |
 | 7 | an all-NaN statistic in a reference bin produced NaN z that sorted first, breaking "two statistics agree" | empty statistics skipped; NaN z set to -inf before sorting |
 | 8 | empty injection or reference frames crashed | frames built with explicit columns; empty dev reference stops with a reason |
+
+## Review 2: lunar-alias cut (deviation 1, 12 Dec 2026)
+
+Independent error-only review of the cut in `lunar_alias.py`, `exhaustive/`, `realsky.py`, `dr4bulk/` and `xray/`: no blocking
+bugs. One gap fixed: the channel 7 and 8 `code_sha` now also hashes `lunar_alias.py`. Checked: the three alias lists agree, every
+test case holds, old alias assertions still hold, `deviation_code_sha` 3be0c20f3e78b7ee matches `dr4bulk.py` + `events.py`.
+The realsky short-period channel (20 min to 2.4 h) can never hit the cut, since the shortest lunar alias is 0.345 d.

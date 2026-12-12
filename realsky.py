@@ -14,6 +14,7 @@ import argparse, hashlib, json, math, os, sys, time
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lunar_alias import lunar_alias   # deviation 2026-12-12: lunar-alias cut
 from eulerattack import features, SHAPE_FEATURES, hanley_se, wilson_upper, GATE, magnitude_match, fit
 
 HATS = "ipac-irsa-ztf/contributed/dr23/lc/hats/ztf_dr23_lc-hats"
@@ -470,6 +471,8 @@ def run_search(a):
             lc = pd.DataFrame(dict(mjd=zz.t.iat[zi], mag=zz.m.iat[zi], magerr=zz.e.iat[zi]))
             ecl = f["ecl_pass"] and not f["ls_pass"]
             per = float(f["ecl_period"] if ecl else f["period"])
+            if lunar_alias(per):   # deviation 2026-12-12: lunar-alias cut (EXHAUSTIVE.md log)
+                continue
             tc = (temporal_consistency_ecl if ecl else temporal_consistency_lc)(lc, per)
             if not tc["confirmed"]:
                 continue
@@ -493,7 +496,7 @@ def run_search(a):
                 sp = pool.map(short_period, [(zz.t.iat[zi], zz.m.iat[zi], zz.e.iat[zi],
                                              f["period"] if f["log_fap"] < -5 else None) for r, zi, f in sel], chunksize=10)
             for (r, zi, _), f in zip(sel, sp):
-                if not f:
+                if not f or lunar_alias(f["period"]):   # deviation 2026-12-12: lunar-alias cut
                     continue
                 rec = dict(source_id=int(r.source_id), ra=r.ra, dec=r.dec, G=r.phot_g_mean_mag, bp_rp=r.bp_rp,
                            ztf_objectid=int(zz.objectid.iat[zi]), score=np.nan, channel="short", period=f["period"],

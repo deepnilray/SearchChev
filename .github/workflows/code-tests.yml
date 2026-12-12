@@ -4,7 +4,7 @@ name: code-tests
 on:
   push:
     branches: [dr4-engine]
-    paths: ["dasch/**.py", "dasch/FROZEN.md", "dasch/requirements.txt", "dr4bulk/**.py", "xray/**.py", "xray/FROZEN.md", ".github/workflows/code-tests.yml"]
+    paths: ["dasch/**.py", "dasch/FROZEN.md", "dasch/requirements.txt", "dr4bulk/**.py", "xray/**.py", "xray/FROZEN.md", "exhaustive/**.py", "lunar_alias.py", "realsky.py", ".github/workflows/code-tests.yml"]
 concurrency:
   group: code-tests
   cancel-in-progress: false
@@ -27,3 +27,9 @@ jobs:
       - name: xray
         if: always()
         run: python -m pytest -q xray/tests
+      - name: exhaustive (incl. lunar-alias cut in every detector)
+        if: always()
+        run: python -m pytest -q exhaustive/tests
+      - name: realsky imports with the lunar cut
+        if: always()
+        run: python -c "import realsky, lunar_alias; assert realsky.lunar_alias(1.0351)"

@@ -12,6 +12,7 @@ import numpy as np, pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
+from lunar_alias import lunar_alias   # deviation 2026-12-12: lunar-alias cut (EXHAUSTIVE.md log)
 os.environ.setdefault("GAIA_RELEASE", "dr4")
 
 PILOT_SEED = 20261212
@@ -92,7 +93,7 @@ def is_alias(period, tol=0.005):
     base = [1.0, 0.5, 1 / 3, 2.0, 1 / (1 - 1 / LUNAR), 1 / (1 + 1 / LUNAR), 1 / (1 - 1 / YEAR), 1 / (1 + 1 / YEAR),
             LUNAR, LUNAR / 2, YEAR, YEAR / 2]
     base += [b / 2 for b in base[4:8]] + [2 * b for b in base[4:8]]
-    return any(abs(period - b) / b < tol for b in base)
+    return any(abs(period - b) / b < tol for b in base) or lunar_alias(period)
 
 
 def file_sha(paths):

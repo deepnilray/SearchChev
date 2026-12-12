@@ -128,9 +128,16 @@ def complete_boundaries(fn, ep, st):
     return out.sort_values("source_id", kind="mergesort").reset_index(drop=True)
 
 # ---------------------------------------------------------------- alias handling
+LUNAR_ALIASES = tuple(sorted({b * k for b in (1 / (1 - 1 / 29.530589), 29.530589) for k in (1, 2, 3)} |
+                             {b / k for b in (1 / (1 - 1 / 29.530589), 29.530589) for k in (1, 2, 3)}))   # days; same list as ../lunar_alias.py
+def lunar_alias(period):
+    """Deviation 2026-12-12: period (days) within 0.5% of 1.0351 d or 29.53 d, or their harmonics P/n, n*P for n = 2, 3."""
+    return bool(np.isfinite(period) and period > 0 and any(abs(period - a) / a < 0.005 for a in LUNAR_ALIASES))
 ALIAS_BASE = {"1d": 1.0, "6h": 4.0, "1yr": 1 / 365.25, "63d": 1 / 63.0}
 def alias_flag(f):
-    """name of the sampling frequency f is within 2% of (or a low harmonic / sub-harmonic of), else ''."""
+    """name of the sampling frequency f is within 2% of (or a low harmonic / sub-harmonic of), else ''.
+    'lunar' (deviation 2026-12-12) is checked first."""
+    if f > 0 and lunar_alias(1 / f): return "lunar"
     for name, f0 in ALIAS_BASE.items():
         if abs(f / f0 - 1) < 0.02: return name
         for k in (2, 3, 4):

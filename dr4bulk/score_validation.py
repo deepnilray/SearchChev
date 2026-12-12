@@ -7,6 +7,7 @@ ratio to VSX is 1 (exact), 1/2 (half; usual for eclipsing binaries) or 2 (double
 import os, sys, glob, json, subprocess
 import numpy as np, pandas as pd
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE); import dr4bulk as d4   # lunar_alias, so stored validation outputs are re-scored with the cut
 src, out = sys.argv[1], sys.argv[2]; os.makedirs(out, exist_ok=True)
 fs = sorted(glob.glob(os.path.join(src, "*", "vsx_matches.csv.gz")))
 M = pd.concat([pd.read_csv(f).assign(fid=os.path.basename(os.path.dirname(f))) for f in fs], ignore_index=True)
@@ -26,7 +27,7 @@ M["group"] = M.vsx_type.map(group)
 M["clean"] = (M.ruwe < 1.4) & ~(M.nb_g_5as < M.phot_g_mean_mag + 1)
 M["gaia_dr3_name"] = M.vsx_name.str.startswith("Gaia DR3")
 M["pass_prefilter"] = M.passed.astype(bool)
-M["pass_cuts"] = (M.passed.astype(bool) & (M.fap < 1e-10) & (M.amp > 0.05) & (M.gmed >= 12) & (M.gmed <= 19) & (M.alias.fillna("") == ""))
+M["pass_cuts"] = (M.passed.astype(bool) & (M.fap < 1e-10) & (M.amp > 0.05) & (M.gmed >= 12) & (M.gmed <= 19) & (M.alias.fillna("") == "") & ~M.period.map(d4.lunar_alias))   # lunar: deviation 2026-12-12
 q = M.period / M.vsx_period
 M["match"] = np.where(~M.pass_cuts, "", np.where((q - 1).abs() < .015, "exact", np.where((q - .5).abs() < .008, "half", np.where((q - 2).abs() < .03, "double", "wrong"))))
 M["recovered"] = M.match.isin(["exact", "half", "double"])

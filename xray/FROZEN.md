@@ -15,6 +15,13 @@ outburst = >= 3 points more than 1 mag above the median and 1st-percentile brigh
 eclipse = periodic and folded dip > max(0.3 mag, 5 x median error) in <= 5 of 25 phase bins; flicker = short-timescale (<0.03 d) scatter ratio > 1.8.
 Raw candidate = any light-curve flag, or criteria W and X together. Verdict: KNOWN if any prior-art hit (catalogue cone 3", SIMBAD 5", Gaia DR4 variability table, ZVAR period match), UNVERIFIED if a service failed and nothing was found, else NEW.
 
+## Deviations
+
+- 12 Dec 2026 (requested by Deepnil): lunar-alias cut. `common.is_alias` now also flags frequencies whose period is within 0.5% of
+  1.0351 d (lunar-synodic alias of one day) or 29.53 d, or their harmonics P/2, P/3, 2P, 3P, so such stars lose the periodic flag.
+  Reason: 4 UNVERIFIED hits of the DR4 real-sky search sat at P near 1.035 d. The cut only removes candidates. The full run had not
+  started when this was made, so no results are affected.
+
 ## Constants (parsed by the test-suite)
 
 DET_LIKE_MIN = 8.0

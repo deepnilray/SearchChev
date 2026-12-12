@@ -17,6 +17,7 @@ def test_alias_flags():
     assert d.alias_flag(4.0) != "" and d.alias_flag(1 / 365.25) == "1yr" and d.alias_flag(1 / 63.0) == "63d"
     assert d.alias_flag(2.0) == "1dx2"           # first harmonic of one day
     assert d.alias_flag(3.37) == "" and d.alias_flag(0.37) == ""
+    assert d.alias_flag(1 / 1.0351) == "lunar" and d.alias_flag(1 / 29.53) == "lunar"   # deviation 2026-12-12
 
 def test_region_range_nesting():
     lo, hi = d.region_range("data/region=000/sector_001/x.parquet")

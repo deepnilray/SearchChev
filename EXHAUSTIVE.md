@@ -36,7 +36,7 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 
 | # | Channel | Sky | G range | Variability | Data | Status | Branch / folder | Gate | Hits and verdicts |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | Periodic, isolated, north | dec >= -25, \|b\| >= 15 | 13-18.5 | periodic, 0.02-100 d (Lomb-Scargle + classifier) | ZTF DR23 r + DR4 (U0 only, see finding) | **DONE** (5233/5233 tiles, run 48946382853) | `realsky.py`, results `realsky-dr4-results` | frozen detector, sealed AUC 0.954, FPR 0.23% | 89 PASS: 30 neighbour-rejected, 19 KNOWN_PERIOD, 36 KNOWN_OTHER_PERIOD, 4 UNVERIFIED (P = 1.035 d lunar alias), **0 NEW** |
+| 1 | Periodic, isolated, north | dec >= -25, \|b\| >= 15 | 13-18.5 | periodic, 0.02-100 d (Lomb-Scargle + classifier) | ZTF DR23 r + DR4 (U0 only, see finding) | **DONE** (5233/5233 tiles, run 48946382853) | `realsky.py`, results `realsky-dr4-results` | frozen detector, sealed AUC 0.954, FPR 0.23% | 89 PASS: 30 neighbour-rejected, 19 KNOWN_PERIOD, 36 KNOWN_OTHER_PERIOD, 4 UNVERIFIED (P = 1.035 d lunar alias; removed by the lunar-alias cut, deviation 1), **0 NEW** |
 | 1b | Periodic, isolated, north, **U1 + U2** | as 1 | 13-18.5 | as 1 | ZTF DR23 r + DR4 | PLANNED (queued after the first pair) | `exhaustive/` | pilot + gate (same frozen detector, new target population) | - |
 | 2 | Galactic plane, faint, crowded | \|b\| < 15; and G 18.5-20.5 anywhere; stars with neighbours | 13-20.5 | periodic | ZTF DR23 + DR4 | **PLANNED** (no branch `plane` exists on the remote, 12 Dec; nothing built yet) | `plane` (to create) | - | - |
 | 3 | South, DR4 epoch photometry alone | dec < -30 | 12-19 | periodic 0.02-20 d; dips, steps, impacts, anomalies | DR4 bulk EpochPhotometry (16,027 files) | **BLOCKED**: validation done (run 48776739103), search phase held by `ops/advance.py` until runners free up | `dr4bulk/`, results `dr4bulk-results` | validation passed (table below) | - |
@@ -109,6 +109,28 @@ channels found each star. No emails, posts or submissions, and no star is called
 channel that found it, its verdict and the evidence file.
 
 ## Log (newest first)
+
+- 2026-12-12, **Deviation 1 (all channels): lunar-alias cut**, requested by Deepnil. Every frozen period detector now rejects periods
+  within 0.5% of 1.0351 d (the lunar-synodic alias of one day, 1/(1 - 1/29.530589)) or 29.53 d, or their harmonics P/2, P/3, 2P, 3P
+  (0.345, 0.518, 1.035, 2.070, 3.105, 9.84, 14.77, 29.53, 59.06, 88.59 d). One list in `lunar_alias.py`, copied into the two
+  detectors that are hashed on their own and checked equal by `exhaustive/tests` (`test_lunar_alias_cut_same_everywhere`).
+  Reason: channel 1's 4 UNVERIFIED hits all sit at P = 1.0350-1.0351 d. The cut only ever removes stars.
+  - Channels 1 and 1b (`realsky.py run_search`): periodic, eclipse and short-period hits at a lunar period are skipped. Channel 1
+    already finished with the old code: applied after the fact, its 4 UNVERIFIED 1.035 d hits drop out and the verdict stays 0 NEW
+    (the other 85 were already KNOWN or neighbour-rejected; how many of those 85 also sit on lunar periods needs the sealed
+    dossiers and is counted when channel 1b runs). 1b starts with the cut.
+  - Channels 3 and 12 (`dr4bulk/dr4bulk.py alias_flag`, label `lunar`): new `deviation_code_sha: 3be0c20f3e78b7ee` in
+    `dr4bulk/FROZEN.md`. The validation phase is re-scored with `score_validation.py` (same cut) before the search phase; the
+    search phase stays held by `ops/advance.py`.
+  - Channel 6 (`xray/common.py is_alias`): deviation noted in `xray/FROZEN.md`; the full run had not started.
+  - Channels 7 and 8 (`exhaustive/common.py is_alias`; channel 8 rejects a score-passing star that is strongly periodic at a lunar
+    period, in pass rate, false-alarm rate and known recovery alike). Pilot run 48995512941 started before this change, with
+    the older alias list (1.035 d, 1.035/2, 2x1.035, 29.53 d and 29.53/2 only, and no lunar check in channel 8). Its gate is
+    recomputed with the cut applied to the stored outputs before anything is frozen.
+  - Not applicable, with reason: channel 4 (xp-epoch) and channels 9-11, 13-19 have no detector yet and get the cut when built;
+    channels 5a/5b (dasch, century) search for century-scale trends with no period search; channel 20 (rubin-prereg) is frozen
+    and is not touched, so the cut is applied downstream when its alerts enter the master list. The master list applies the
+    cut to every channel's periods as a last check.
 - 2026-12-12: channels 7 and 8 pilot code, unit tests and gates written; independent error-only review found 8 errors, all fixed (`exhaustive/REVIEW.md`); pilot launched on 2 runners (2 SearchChev jobs running, none queued at launch).
 - 2026-12-12: plan written. Channel 1 marked DONE with 0 NEW; coverage finding recorded (channel 1 searched U0 only);
   branch `plane` found missing, so channel 2 is PLANNED, not running.

@@ -16,7 +16,7 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import (pilot_tiles, load_tile, targets, constants, known, json_sha, file_sha, binned_rate, ROOT)
+from common import (pilot_tiles, load_tile, targets, constants, known, json_sha, file_sha, binned_rate, ROOT, lunar_alias)
 import ch07_bls as c7
 import ch08_aperiodic as c8
 
@@ -92,7 +92,7 @@ def channel7(a, dev, sealed, cache, scratch, out):
         q = float(np.quantile(snrs, lvl)) if snrs and lvl > 0 else 0.0
         thr = dict(channel=7, snr_thr=max(q, SNR_FLOOR), dev_prefilter_rate=pf_rate, dev_n_bls=len(snrs),
                    quantile_level=lvl, dev_tiles=[t["id"] for t in dev],
-                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch07_bls.py", "common.py", "pilot.py")]))
+                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch07_bls.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")]))
         thr["hash"] = json_sha(thr); json.dump(thr, open(os.path.join(out, "thresholds.json"), "w"), indent=1)
         log("frozen thresholds", thr)
         T = thr["snr_thr"]
@@ -198,6 +198,17 @@ def _periodic(t, m, e):
         return (None, np.nan)
 
 
+def lunar_pass(passed, df):
+    """Deviation 2026-12-12 (EXHAUSTIVE.md log): a star that passes the score but is strongly periodic (periodic_flag)
+    at a lunar-alias period is rejected.  The periodogram runs only on stars that passed the score."""
+    out = passed.copy()
+    for i in passed.index[passed.values]:
+        flag, p = _periodic(df.t[i], df.m[i], df.e[i])
+        if flag and lunar_alias(p):
+            out[i] = False
+    return out
+
+
 def stat_frame(df, pool):
     res = pool.map(_stats_job, list(zip(df.t.values, df.m.values, df.e.values)), chunksize=50)
     keep = [i for i, r in enumerate(res) if r]
@@ -218,7 +229,7 @@ def channel8(a, dev, sealed, cache, scratch, out):
         table = c8.reference_table(ref)
         T = c8.threshold([c8.score(r, table) for r in ref.to_dict("records")])
         thr = dict(channel=8, score_thr=T, table=table, dev_constants=len(ref), dev_tiles=[t["id"] for t in dev],
-                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch08_aperiodic.py", "common.py", "pilot.py")]))
+                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch08_aperiodic.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")]))
         thr["hash"] = json_sha(thr); json.dump(thr, open(os.path.join(out, "thresholds.json"), "w"), indent=1)
         log("frozen threshold", T, thr["hash"])
         hits, inj_rows, fp, nc, kn_rows, cls_counts = [], [], 0, 0, [], {}
@@ -228,7 +239,7 @@ def channel8(a, dev, sealed, cache, scratch, out):
                 cls_counts[c] = cls_counts.get(c, 0) + int(n)
             tg = stat_frame(targets(d), pool)
             tg["score"] = [c8.score(r, table) for r in tg.to_dict("records")]
-            tg["pass"] = tg.score >= T
+            tg["pass"] = lunar_pass(tg.score >= T, tg)
             cst = set(constants(d).source_id.values)
             c = tg[tg.source_id.isin(cst)]; fp += int(c["pass"].sum()); nc += len(c)
             hh = tg[tg["pass"]].copy()
@@ -236,7 +247,7 @@ def channel8(a, dev, sealed, cache, scratch, out):
             hh["periodic"] = [p[0] for p in per]; hh["ls_period"] = [p[1] for p in per]
             hits.append(hh)
             kn = stat_frame(known(d, GATES[8]["known_classes"]), pool)
-            kp = [c8.score(r, table) >= T for r in kn.to_dict("records")]
+            kp = list(lunar_pass(pd.Series([c8.score(r, table) >= T for r in kn.to_dict("records")], index=kn.index, dtype=bool), kn))
             kn_rows.append(dict(tile=tile["id"], n=len(kn), passed=int(np.sum(kp))))
             cpick = constants(d)
             for kind in c8.KINDS:

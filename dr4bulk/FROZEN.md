@@ -4,6 +4,13 @@
 `deviation_code_sha:` line with the date and the reason, and a re-run of the validation phase.
 
 frozen_code_sha: 3e9d3de055e711b1
+deviation_code_sha: 3be0c20f3e78b7ee
+(Deviation 1, 12 Dec 2026, requested by Deepnil: lunar-alias cut. `alias_flag` now returns `lunar` for periods within 0.5% of
+1.0351 d (the lunar-synodic alias of one day) or 29.53 d, or their harmonics P/2, P/3, 2P, 3P; `lc_cuts` rejects them like any other
+alias. Reason: the DR4 real-sky search left 4 UNVERIFIED hits at P = 1.0350-1.0351 d. The cut only removes stars. Validation:
+the per-source analysis is unchanged and the cut acts only on the stored period, so the validation phase is re-scored with
+`score_validation.py` (which now applies the same cut) on the stored validation outputs before the search phase starts; the search
+phase itself stays held by `ops/advance.py`.)
 (sha256 of `dr4bulk.py` + `events.py`, first 16 hex; `runner.py` refuses the search phase unless this hash, or a later
 deviation_code_sha, matches the code.)
 
