@@ -86,16 +86,14 @@ def ls_period(t, y, dy, fmin=0.5, fmax=100.0, oversample=5):
     return float(f[i]), float(p[i]), fap, peaks
 
 
-LUNAR_ALIASES = tuple(sorted({b * k for b in (1 / (1 - 1 / 29.530589), 29.530589) for k in (1, 2, 3)} |
-                             {b / k for b in (1 / (1 - 1 / 29.530589), 29.530589) for k in (1, 2, 3)}))   # days; same list as ../lunar_alias.py
-def lunar_alias(period):
-    """Deviation 2026-12-12: period (days) within 0.5% of 1.0351 d or 29.53 d, or their harmonics P/n, n*P for n = 2, 3."""
-    return bool(np.isfinite(period) and period > 0 and any(abs(period - a) / a < 0.005 for a in LUNAR_ALIASES))
+import sys as _sys
+_sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from lunar_alias import lunar_class, lunar_verdict, GAIA_MJD_OFFSET   # deviations 1-2 (FROZEN.md)
 
 
 def is_alias(f):
-    """Within 0.01 c/d of an integer (one-day ground-based alias), or a lunar alias (deviation 2026-12-12)."""
-    return (abs(f - round(f)) < 0.01 and round(f) >= 1) or (f > 0 and lunar_alias(1 / f))
+    """Within 0.01 c/d of an integer (one-day ground-based alias), or a hard lunar window (deviations 1-2)."""
+    return (abs(f - round(f)) < 0.01 and round(f) >= 1) or (f > 0 and lunar_class(1 / f) == "HARD")
 
 
 def period_match(p_found, p_true, tol=0.01):
@@ -110,8 +108,9 @@ def nightly(t, y, e):
     return df.t.values, df.y.values
 
 
-def lc_metrics(t, y, e, fmin=0.5, fmax=100.0):
-    """Variability metrics of one (single-band) light curve. Time in days, mag."""
+def lc_metrics(t, y, e, fmin=0.5, fmax=100.0, mjd_offset=0.0):
+    """Variability metrics of one (single-band) light curve. Time in days, mag.  t + mjd_offset is MJD or JD (ZTF via
+    ztfbatch is JD, converted inside lunar_alias; Gaia epochs need GAIA_MJD_OFFSET); used only by the lunar-phase test."""
     t, y, e = map(np.asarray, (t, y, e)); ok = np.isfinite(t) & np.isfinite(y) & np.isfinite(e) & (e > 0)
     t, y, e = t[ok], y[ok], e[ok]
     r = dict(n=len(t))
@@ -124,7 +123,9 @@ def lc_metrics(t, y, e, fmin=0.5, fmax=100.0):
              chi2r=float(np.mean(((y - med) / e) ** 2)), n_bright=int(np.sum((y < med - 1.0) & (e < 0.2))), bright_amp=float(med - np.percentile(y, 1)), fade_amp=float(np.percentile(y, 99) - med))
     # periodogram
     f, pw, fap, pk = ls_period(t, y, e, fmin, fmax)
-    r.update(f_best=f, period_d=1 / f, ls_power=pw, ls_fap=fap, alias=bool(is_alias(f)), peaks=";".join(f"{q:.5f}" for q in pk))
+    lun = lunar_verdict(1 / f, t + mjd_offset, y, e)[0] if f > 0 else ""   # deviation 2: failed lunar harmonics count as aliases
+    r.update(f_best=f, period_d=1 / f, ls_power=pw, ls_fap=fap, alias=bool(is_alias(f) or lun == "LUNAR_HARMONIC_REJECTED"),
+             lunar=lun, peaks=";".join(f"{q:.5f}" for q in pk))
     # fold at best period and 2x: eclipse metric (narrow dip relative to scatter)
     best = 0.0
     for P in (1 / f, 2 / f):

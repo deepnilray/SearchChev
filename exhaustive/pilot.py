@@ -16,7 +16,7 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import (pilot_tiles, load_tile, targets, constants, known, json_sha, file_sha, binned_rate, ROOT, lunar_alias)
+from common import (pilot_tiles, load_tile, targets, constants, known, json_sha, file_sha, binned_rate, ROOT, lunar_reject)
 import ch07_bls as c7
 import ch08_aperiodic as c8
 
@@ -199,12 +199,13 @@ def _periodic(t, m, e):
 
 
 def lunar_pass(passed, df):
-    """Deviation 2026-12-12 (EXHAUSTIVE.md log): a star that passes the score but is strongly periodic (periodic_flag)
-    at a lunar-alias period is rejected.  The periodogram runs only on stars that passed the score."""
+    """Deviations 1-2 (EXHAUSTIVE.md log): a star that passes the score but is strongly periodic (periodic_flag) at a
+    hard lunar window, or at a lunar harmonic that fails the lunar-phase test, is rejected.  The periodogram runs only
+    on stars that passed the score."""
     out = passed.copy()
     for i in passed.index[passed.values]:
         flag, p = _periodic(df.t[i], df.m[i], df.e[i])
-        if flag and lunar_alias(p):
+        if flag and lunar_reject(p, df.t[i], df.m[i], df.e[i]):
             out[i] = False
     return out
 

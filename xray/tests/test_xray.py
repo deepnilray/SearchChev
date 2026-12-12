@@ -41,7 +41,7 @@ def test_period_match_harmonics():
 
 def test_alias():
     assert C.is_alias(1.003) and C.is_alias(2.0) and not C.is_alias(7.31)
-    assert C.is_alias(1 / 1.0351) and C.is_alias(1 / 0.5175)   # lunar cut, deviation 2026-12-12
+    assert C.is_alias(1 / 1.0351) and C.is_alias(1 / 0.9673) and not C.is_alias(1 / 0.5175)   # deviation 2: hard lunar windows only
 
 
 def test_outburst_flag():

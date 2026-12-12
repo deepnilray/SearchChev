@@ -11,6 +11,14 @@ alias. Reason: the DR4 real-sky search left 4 UNVERIFIED hits at P = 1.0350-1.03
 the per-source analysis is unchanged and the cut acts only on the stored period, so the validation phase is re-scored with
 `score_validation.py` (which now applies the same cut) on the stored validation outputs before the search phase starts; the search
 phase itself stays held by `ops/advance.py`.)
+deviation_code_sha: 1a2e7801df8c050d
+(Deviation 2, 12 Dec 2026, requested by Deepnil, replaces deviation 1's rule: only 1.0351 d, 0.9673 d and 29.53 d (+-0.5%) are
+hard aliases (`alias_flag` label `lunar`). Their halves, thirds, doubles and triples are flagged `LUNAR_HARMONIC` in the new
+`lunar` column and kept, unless the light curve's squared residuals, divided by the epoch errors, correlate with lunar illumination (Spearman >= 0.3,
+p < 0.01, >= 30 epochs; Gaia times converted to MJD with +55197.0), then `lunar_harmonic`. The rule is a byte-for-byte copy
+of `../lunar_alias.py`. Gaia sees no moonlight, so for this survey the hard windows only cost real stars (0.29% of log period,
+0.04% of frequency, 0.02-20 d) and the harmonic test should never fire. Because the harmonic test needs the light curves,
+the validation phase must be re-run, not just re-scored, before the search phase; that search stays held by `ops/advance.py`.)
 (sha256 of `dr4bulk.py` + `events.py`, first 16 hex; `runner.py` refuses the search phase unless this hash, or a later
 deviation_code_sha, matches the code.)
 

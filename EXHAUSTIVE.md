@@ -57,7 +57,7 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 | 17 | Other surveys as independent detectors | per survey | per survey | periodic, long-period, large amplitude | CRTS DR2, ATLAS (if public), Pan-STARRS DR2, Kepler/K2, TESS FFI | PLANNED | `exhaustive/ch17_surveys` | - | - |
 | 18 | Dense fields | bulge, LMC/SMC, cluster cores | any | any | OGLE, KMTNet, Clement checked first; search only outside their reach | PLANNED | `exhaustive/ch18_dense` | - | - |
 | 19 | Spectroscopic-only variability | all sky | G_RVS <= 13ish | RV variables, line-profile variables | DR4 epoch RVs, RVS epoch spectra (check DR4 NSS and RV-variability tables first) | PLANNED | `exhaustive/ch19_rv` | - | - |
-| 20 | Rubin public alerts | Rubin footprint | Rubin range | repeat alerts on DR4-unflagged stars | Rubin alert stream | **BLOCKED** for new work: the `rubin-prereg` pre-registration is frozen and waits for Deepnil's Zenodo upload; channel 20 will read its outputs only, never its frozen files | `rubin-prereg` | its own frozen rules | - |
+| 20 | Rubin public alerts | Rubin footprint | Rubin range | repeat alerts on DR4-unflagged stars | Rubin alert stream | **BLOCKED** for new work: the `rubin-prereg` pre-registration is frozen and waits for Deepnil's Zenodo upload; channel 20 will read its outputs only, never its frozen files; any lunar cut is a post-hoc deviation, reported with and without it | `rubin-prereg` | its own frozen rules | - |
 
 ## Detection limits from injection tests (filled as each channel passes its gate)
 
@@ -67,6 +67,24 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 | 3 | Sinusoids 94.6% at the injected period (65.7% at <= 0.05 mag; 96-98% above); eclipses 67.5%; single dips 27.4% (52.5% for dips > 30 d, 0-2% for 5-30 d); steps 0.3-1.0 mag 100%; known VSX periodics 50.9% (RR Lyrae 78.5%, EBs 52.9%, rotational 13.4%; periods 1-5 d 12.1%, 5-20 d 5.4%). |
 | 5a | v2 trend rule chosen by injection run 48756556268 at false-alarm rate <= 0.005 (numbers in `dasch/FROZEN.md`). |
 | 5b, 6, 7-20 | not yet measured. |
+
+## Selection function: period space removed by the lunar rule (deviation 2)
+
+Only the three hard windows (1.0351 d, 0.9673 d, 29.53 d, each +-0.5%) remove period space outright. The 12 harmonic
+windows (0.322, 0.345, 0.484, 0.518, 1.934, 2.070, 2.902, 3.105, 9.84, 14.77, 59.06, 88.59 d) remove nothing by
+construction: a star there is kept with the flag LUNAR_HARMONIC and is removed only if its own light curve fails the
+lunar-phase test, so their cost is measured per channel by the known-variable recovery and injection tests, not here.
+
+| Channel | Searched periods | Hard windows remove, share of log-period range | share of frequency range |
+|---|---|---|---|
+| 1, 1b (`realsky.py`) | 0.02-100 d | 0.35% | 0.041% |
+| 3, 12 (`dr4bulk/`) | 0.02-20 d | 0.29% | 0.040% |
+| 6 (`xray/`, ZTF 0.5-100 c/d) | 0.01-2 d | 0.38% | 0.020% |
+| 7 (box search) | 0.2-150 d | 0.45% | 0.41% |
+| 8 (periodicity check) | 0.05-200 d | 0.36% | 0.10% |
+
+Log-period share fits the grids that are geometric in period (channel 7); frequency share fits the uniform-frequency
+Lomb-Scargle grids (channels 1, 3, 6, 8).
 
 ## Coverage map
 
@@ -109,6 +127,28 @@ channels found each star. No emails, posts or submissions, and no star is called
 channel that found it, its verdict and the evidence file.
 
 ## Log (newest first)
+
+- 2026-12-12, **Deviation 2 (all channels): lunar rule refined**, requested by Deepnil before any channel runs on new
+  data; replaces deviation 1's blanket cut. Preregistered in `lunar_alias.py` before use:
+  - Hard reject only within 0.5% of 1.0351 d, 0.9673 d and 29.53 d.
+  - Halves, thirds, doubles and triples of those three are flagged LUNAR_HARMONIC and kept. One is rejected only when
+    the Spearman correlation between its squared residuals divided by the photometric errors (from the phase-folded median
+    model at that period) and the
+    Moon's illuminated fraction is >= 0.3 with p < 0.01 on >= 30 points. Reason: the 0.345 d window overlaps real RRc and
+    delta Scuti periods. Dividing by the errors keeps faint stars whose stated errors already grow with moonlit sky; only
+    scatter beyond the stated errors counts.
+  - Wired into `realsky.py` (1, 1b), `exhaustive/` (7, 8), `dr4bulk/` (3, 12, new `deviation_code_sha`) and `xray/` (6).
+    Hits now carry `lunar`, `lunar_rho`, `lunar_p`.
+  - Unit tests: a real Gaia DR3 RRc in the 0.345 d window with its ZTF light curve must survive; on the same epochs, a
+    constant star whose scatter grows with moonlight beyond its errors must be rejected (`exhaustive/tests`, fixture built on GitHub by
+    `make_lunar_fixture.py`).
+  - Effect on finished work: channel 1's 4 hits at 1.035 d stay removed (hard window). Pilot run 48995512941 started
+    before both deviations; its gate is recomputed with this rule before anything is frozen.
+  - Gaia-only channels (3, 12): Gaia sees no moonlight and has no daily sampling, so there the hard windows can only
+    remove real stars and the harmonic test should never fire; kept as requested, with the cost in the table above.
+  - Channel 20 (Rubin): no lunar cut is part of its preregistration and its frozen files are not touched. Any lunar cut
+    on channel 20 is recorded only as a post-hoc deviation from the preregistration, and its results are reported both
+    with and without the cut.
 
 - 2026-12-12, **Deviation 1 (all channels): lunar-alias cut**, requested by Deepnil. Every frozen period detector now rejects periods
   within 0.5% of 1.0351 d (the lunar-synodic alias of one day, 1/(1 - 1/29.530589)) or 29.53 d, or their harmonics P/2, P/3, 2P, 3P

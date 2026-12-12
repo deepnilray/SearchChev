@@ -9,7 +9,7 @@ between 0.5 and 30 d. Narrow or shallow eclipses leave the IQR unchanged and nee
      duration < MAX_QDUR of the period.
 """
 import numpy as np
-from common import clean, is_alias
+from common import clean, is_alias, lunar_verdict
 
 PMIN, PMAX = 0.2, 150.0
 DURATIONS = np.array([0.04, 0.08, 0.16, 0.32])     # days
@@ -74,15 +74,17 @@ def bls(t, m, e):
     snr, P, dur, t0, depth = best
     ph = ((t - t0 + 0.5 * P) % P) - 0.5 * P
     inn = np.abs(ph) < 0.5 * dur
+    lun, lt = lunar_verdict(P, t, m, e)              # deviation 2: harmonic windows tested on this light curve
     return dict(period=P, duration=dur, t0=t0, snr=snr, depth=depth,
-                n_in=int(inn.sum()), nights_in=int(len(np.unique(np.floor(t[inn])))), n_freq=len(f))
+                n_in=int(inn.sum()), nights_in=int(len(np.unique(np.floor(t[inn])))), n_freq=len(f),
+                lunar=lun, lunar_rho=lt.get("lunar_rho", np.nan), lunar_p=lt.get("lunar_p", np.nan))
 
 
 def passes(res, snr_thr):
     if res is None or "error" in res or not np.isfinite(res.get("period", np.nan)):
         return False
     return bool(res["snr"] >= snr_thr and res["n_in"] >= MIN_IN and res["nights_in"] >= MIN_NIGHTS
-                and res["duration"] < MAX_QDUR * res["period"] and not is_alias(res["period"]))
+                and res["duration"] < MAX_QDUR * res["period"] and not is_alias(res["period"]) and res.get("lunar", "") != "LUNAR_HARMONIC_REJECTED")
 
 
 def period_match(found, true, tol=0.01):

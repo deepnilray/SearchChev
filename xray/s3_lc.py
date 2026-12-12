@@ -61,7 +61,7 @@ def analyse(df, log=print):
     for s, r in rows.items():
         r["dr4_status"] = st if st != "ok" else ("ok" if s in ep else "no_dr4_epochs")
         if s in ep:
-            t, y, e = ep[s]; m = C.lc_metrics(t, y, e, fmax=50.0)
+            t, y, e = ep[s]; m = C.lc_metrics(t, y, e, fmax=50.0, mjd_offset=C.GAIA_MJD_OFFSET)
             r.update({f"d4_{k}": v for k, v in m.items()}); r["d4_flags"] = ";".join(C.lc_flags(m, "dr4"))
     O = pd.DataFrame(list(rows.values()))
     return O, errs

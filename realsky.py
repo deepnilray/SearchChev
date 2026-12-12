@@ -14,7 +14,10 @@ import argparse, hashlib, json, math, os, sys, time
 import numpy as np, pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lunar_alias import lunar_alias   # deviation 2026-12-12: lunar-alias cut
+from lunar_alias import lunar_verdict   # deviations 1-2: lunar-alias rule (EXHAUSTIVE.md log)
+HIT_COLS = ["source_id", "ra", "dec", "G", "bp_rp", "ztf_objectid", "score", "channel", "period", "tile", "amp", "amp_over_err",
+            "log_fap", "ecl_snr", "ecl_depth", "n", "span", "mean_mag", "skew", "early_period", "late_period", "lunar",
+            "lunar_rho", "lunar_p", "prior_art", "neighbour_30as", "status"]
 from eulerattack import features, SHAPE_FEATURES, hanley_se, wilson_upper, GATE, magnitude_match, fit
 
 HATS = "ipac-irsa-ztf/contributed/dr23/lc/hats/ztf_dr23_lc-hats"
@@ -471,7 +474,8 @@ def run_search(a):
             lc = pd.DataFrame(dict(mjd=zz.t.iat[zi], mag=zz.m.iat[zi], magerr=zz.e.iat[zi]))
             ecl = f["ecl_pass"] and not f["ls_pass"]
             per = float(f["ecl_period"] if ecl else f["period"])
-            if lunar_alias(per):   # deviation 2026-12-12: lunar-alias cut (EXHAUSTIVE.md log)
+            lun, lt = lunar_verdict(per, lc.mjd.values, lc.mag.values, lc.magerr.values)   # deviation 2: hard windows and failed harmonics out
+            if lun in ("LUNAR_HARD", "LUNAR_HARMONIC_REJECTED"):
                 continue
             tc = (temporal_consistency_ecl if ecl else temporal_consistency_lc)(lc, per)
             if not tc["confirmed"]:
@@ -480,7 +484,8 @@ def run_search(a):
                        ztf_objectid=int(zz.objectid.iat[zi]), score=s, channel="eclipse" if ecl else "periodic",
                        period=per, tile=tile["id"], **{k2: f[k2] for k2 in ("amp", "amp_over_err", "log_fap",
                        "ecl_snr", "ecl_depth", "n", "span", "mean_mag", "skew")},
-                       early_period=tc["early_period"], late_period=tc["late_period"])
+                       early_period=tc["early_period"], late_period=tc["late_period"],
+                       lunar=lun, lunar_rho=lt.get("lunar_rho", np.nan), lunar_p=lt.get("lunar_p", np.nan))
             pa = prior_art(float(r.ra), float(r.dec), 5)
             nb = {}   # 30-arcsec neighbour check runs later, in dossier.py, for vetted stars only
             rec["prior_art"] = ";".join(sorted(pa)); rec["neighbour_30as"] = ";".join(sorted(nb))
@@ -496,12 +501,16 @@ def run_search(a):
                 sp = pool.map(short_period, [(zz.t.iat[zi], zz.m.iat[zi], zz.e.iat[zi],
                                              f["period"] if f["log_fap"] < -5 else None) for r, zi, f in sel], chunksize=10)
             for (r, zi, _), f in zip(sel, sp):
-                if not f or lunar_alias(f["period"]):   # deviation 2026-12-12: lunar-alias cut
+                if not f:
+                    continue
+                lun, lt = lunar_verdict(f["period"], zz.t.iat[zi], zz.m.iat[zi], zz.e.iat[zi])   # deviation 2
+                if lun in ("LUNAR_HARD", "LUNAR_HARMONIC_REJECTED"):
                     continue
                 rec = dict(source_id=int(r.source_id), ra=r.ra, dec=r.dec, G=r.phot_g_mean_mag, bp_rp=r.bp_rp,
                            ztf_objectid=int(zz.objectid.iat[zi]), score=np.nan, channel="short", period=f["period"],
                            tile=tile["id"], amp=f["amp"], amp_over_err=f["amp_over_err"], log_fap=f["log_fap"],
-                           n=f["n"], span=f["span"], mean_mag=f["mean_mag"])
+                           n=f["n"], span=f["span"], mean_mag=f["mean_mag"], lunar=lun,
+                           lunar_rho=lt.get("lunar_rho", np.nan), lunar_p=lt.get("lunar_p", np.nan))
                 pa = prior_art(float(r.ra), float(r.dec), 5); nb = {}
                 rec["prior_art"] = ";".join(sorted(pa)); rec["neighbour_30as"] = ";".join(sorted(nb))
                 weak = {"GaiaDR2_LAV_Mowlavi2021", "TESS_10k_unvetted", "YSO_Delfini2025"}
@@ -509,7 +518,9 @@ def run_search(a):
                                  "KNOWN" if set(pa) - weak else "NEW_CANDIDATE")
                 rows.append(rec)
         if rows:
-            pd.DataFrame(rows).to_csv(out_p, mode="a", header=not os.path.exists(out_p), index=False)
+            H = pd.DataFrame(rows)   # one fixed column order across tiles and channels (append mode writes no header)
+            cols = list(pd.read_csv(out_p, nrows=0).columns) if os.path.exists(out_p) else HIT_COLS + [c for c in H.columns if c not in HIT_COLS]
+            H.reindex(columns=cols).to_csv(out_p, mode="a", header=not os.path.exists(out_p), index=False)
         st["done"].append(tile["id"]); st["scanned"] += len(tgt); st["scored"] += len(jobs)
         json.dump(st, open(st_p, "w"))
         os.remove(os.path.join(a.scratch, f"ztf_{tile['id']}.pkl"))

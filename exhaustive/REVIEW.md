@@ -19,3 +19,13 @@ Independent error-only review of the cut in `lunar_alias.py`, `exhaustive/`, `re
 bugs. One gap fixed: the channel 7 and 8 `code_sha` now also hashes `lunar_alias.py`. Checked: the three alias lists agree, every
 test case holds, old alias assertions still hold, `deviation_code_sha` 3be0c20f3e78b7ee matches `dr4bulk.py` + `events.py`.
 The realsky short-period channel (20 min to 2.4 h) can never hit the cut, since the shortest lunar alias is 0.345 d.
+
+## Review 3: lunar rule refined (deviation 2, 12 Dec 2026)
+
+Independent error-only review. Fixed: the code-tests step still called the old function; xray ZTF times are JD (now
+converted inside `lunar_alias`); the fixture workflow now runs the lunar tests before it commits; residuals are divided
+by the photometric errors so faint stars whose stated errors grow with moonlight are not rejected; `realsky.py` writes
+hits in one fixed column order; the fixture builder skips a star whose light curve fails to download. Checked: copy block
+and hash, statistics edge cases, test cases (artefact rejected at every n >= 150 in 200 simulated seeds, lowest rho 0.32;
+moon-independent noise never above rho 0.23).
+

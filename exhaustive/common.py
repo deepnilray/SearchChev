@@ -12,7 +12,7 @@ import numpy as np, pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from lunar_alias import lunar_alias   # deviation 2026-12-12: lunar-alias cut (EXHAUSTIVE.md log)
+from lunar_alias import lunar_class, lunar_verdict, lunar_reject   # deviations 1-2 (EXHAUSTIVE.md log)
 os.environ.setdefault("GAIA_RELEASE", "dr4")
 
 PILOT_SEED = 20261212
@@ -88,12 +88,11 @@ def clean(t, m, e):
 
 
 def is_alias(period, tol=0.005):
-    """Sampling aliases of ZTF: 1 d and its harmonics, the lunar-synodic aliases of 1 d (1.0350 d etc.),
-    the lunar month and the year, with halves and doubles."""
-    base = [1.0, 0.5, 1 / 3, 2.0, 1 / (1 - 1 / LUNAR), 1 / (1 + 1 / LUNAR), 1 / (1 - 1 / YEAR), 1 / (1 + 1 / YEAR),
-            LUNAR, LUNAR / 2, YEAR, YEAR / 2]
-    base += [b / 2 for b in base[4:8]] + [2 * b for b in base[4:8]]
-    return any(abs(period - b) / b < tol for b in base) or lunar_alias(period)
+    """Hard sampling aliases of ZTF: 1 d and its harmonics, the year with its halves/doubles, and (deviation 2) the
+    three hard lunar windows 1.0351 d, 0.9673 d, 29.53 d.  Lunar harmonics are not hard: see lunar_alias.lunar_verdict."""
+    base = [1.0, 0.5, 1 / 3, 2.0, 1 / (1 - 1 / YEAR), 1 / (1 + 1 / YEAR), YEAR, YEAR / 2]
+    base += [b / 2 for b in base[4:6]] + [2 * b for b in base[4:6]]
+    return any(abs(period - b) / b < tol for b in base) or lunar_class(period) == "HARD"
 
 
 def file_sha(paths):

@@ -22,3 +22,12 @@ Hits with a Lomb-Scargle log FAP <= -10 are reported as periodic and handed to t
 
 A STOP is reported with its reasons; nothing is rerun with changed thresholds without a logged deviation.
 No pilot hit is called new; pilot hits go through the full vetting and prior-art chain with the full run.
+
+## Deviations
+
+- 12 Dec 2026, deviations 1 and 2 (EXHAUSTIVE.md log): lunar rule. Hard windows 1.0351 d, 0.9673 d, 29.53 d (+-0.5%) are
+  aliases; their halves, thirds, doubles and triples are flagged LUNAR_HARMONIC and rejected only if they fail the
+  preregistered lunar-phase test (squared residuals over errors vs lunar illumination: Spearman >= 0.3, p < 0.01, >= 30 points). Channel 7 applies it to the box-search period,
+  channel 8 to stars that pass the score and are strongly periodic. Pilot run 48995512941 ran on the code before both
+  deviations; its gate is recomputed with this rule before thresholds are frozen.
+

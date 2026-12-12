@@ -93,17 +93,56 @@ def test_clean_sorts_and_floors():
     assert list(t) == [1, 2, 3] and np.all(e > 0.005)
 
 
-def test_lunar_alias_cut_same_everywhere():
-    """Deviation 2026-12-12: one lunar-alias list in lunar_alias.py, dr4bulk.py and xray/common.py."""
+def test_lunar_rule_same_everywhere():
+    """Deviations 1-2: one rule.  dr4bulk.py carries a byte-for-byte copy of lunar_alias.py's block; xray imports it."""
     import importlib.util, lunar_alias as L
+    src = open(os.path.join(ROOT, "lunar_alias.py")).read(); d4src = open(os.path.join(ROOT, "dr4bulk", "dr4bulk.py")).read()
+    cut = lambda s: s[s.index("# >>> LUNAR COPY BEGIN"):s.index("# <<< LUNAR COPY END")]
+    assert cut(src) == cut(d4src)
     def load(name, path):
         spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m); return m
-    d4 = load("dr4bulk_mod", "dr4bulk/dr4bulk.py")
-    sys.path.insert(0, os.path.join(ROOT, "xray")); xc = load("xray_common", "xray/common.py")
-    assert np.allclose(L.ALIASES, d4.LUNAR_ALIASES) and np.allclose(L.ALIASES, xc.LUNAR_ALIASES)
-    for p in (1.0350, 1.0351, 0.5175, 0.3450, 2.0701, 3.1052, 29.53, 14.765, 9.8435, 59.06, 88.59, 1.0351 * 1.004):
-        assert L.lunar_alias(p) and is_alias(p) and d4.alias_flag(1 / p) != "" and xc.is_alias(1 / p), p
-    for p in (3.7, 0.37, 12.3, 1.0351 * 1.006, 45.0, float("nan"), -1.0035):
-        assert not L.lunar_alias(p), p
-    assert d4.alias_flag(1 / 1.0351) == "lunar" and d4.alias_flag(1.0) == "1d"
+    d4 = load("dr4bulk_mod", "dr4bulk/dr4bulk.py"); xc = load("xray_common", "xray/common.py")
+    for p in (1.0350, 1.0351, 0.9673, 29.53, 29.6, 1.0351 * 1.004):           # hard windows: rejected everywhere
+        assert L.lunar_class(p) == "HARD" and is_alias(p) and d4.alias_flag(1 / p) == "lunar" and xc.is_alias(1 / p), p
+    for p in (0.3450, 0.5175, 0.3224, 0.4836, 2.0701, 1.9345, 3.1052, 9.8435, 14.765, 59.06, 88.59):   # harmonics: flagged, not hard
+        assert L.lunar_class(p) == "HARMONIC" and not is_alias(p) and d4.alias_flag(1 / p) == "" and not xc.is_alias(1 / p), p
+        assert L.lunar_verdict(p)[0] == "LUNAR_HARMONIC" and not L.lunar_reject(p)
+    for p in (3.7, 0.37, 12.3, 1.0351 * 1.006, 45.0, float("nan"), -1.0035, 1.0):
+        assert L.lunar_class(p) == "", p
+    assert d4.alias_flag(1.0) == "1d" and is_alias(1.0)
+
+
+def _rrc():
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+    import json
+    return pd.read_csv(os.path.join(d, "lunar_rrc.csv")), json.load(open(os.path.join(d, "lunar_rrc.json")))
+
+
+def test_lunar_real_rrc_near_0345_survives():
+    """Real star: a Gaia DR3 RRc in the 0.345 d window with its ZTF r light curve (make_lunar_fixture.py)."""
+    import lunar_alias as L
+    lc, meta = _rrc()
+    p = meta["ztf_ls_period"]
+    assert L.lunar_class(p) == "HARMONIC" and abs(p / meta["gaia_dr3_p1_o"] - 1) < 0.002
+    v, r = L.lunar_verdict(p, lc.mjd.values, lc.mag.values, lc.magerr.values)
+    assert v == "LUNAR_HARMONIC" and not L.lunar_reject(p, lc.mjd.values, lc.mag.values, lc.magerr.values), r
+    assert not is_alias(p)
+
+
+def test_lunar_artefact_rejected():
+    """Artefact: on the same real ZTF epochs, a constant star whose scatter grows with moonlight beyond its stated
+    errors, tested at the 0.345 d harmonic, must be rejected.  A faint star whose stated errors grow with the moonlight
+    exactly as its scatter does must be kept, and so must moon-independent noise."""
+    import lunar_alias as L
+    lc, _ = _rrc()
+    t = lc.mjd.values; rng = np.random.default_rng(345)
+    s = 0.01 + 0.08 * L.lunar_illumination(t); flat = np.full(len(t), 0.02)
+    m = 17.0 + rng.normal(0, 1, len(t)) * s
+    v, r = L.lunar_verdict(0.3450, t, m, flat)
+    assert v == "LUNAR_HARMONIC_REJECTED" and r["lunar_rho"] >= L.LUNAR_R_MIN and r["lunar_p"] < L.LUNAR_P_MAX, r
+    assert L.lunar_reject(0.3450, t, m, flat) and L.lunar_reject(1.0351, t, m, flat)
+    assert L.lunar_verdict(0.3450, t, m, s)[0] == "LUNAR_HARMONIC"                # honest errors: kept
+    m0 = 17.0 + rng.normal(0, 0.03, len(t))                                       # moon-independent noise: kept
+    assert L.lunar_verdict(0.3450, t, m0, flat)[0] == "LUNAR_HARMONIC"
+    assert np.allclose(L.lunar_illumination(t + 2400000.5), L.lunar_illumination(t))   # JD input converted

@@ -1,0 +1,26 @@
+name: lunar-fixture
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["exhaustive/LUNAR_FIXTURE"]
+concurrency: {group: lunar-fixture, cancel-in-progress: false}
+permissions: {contents: write}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas astropy requests scipy pytest
+      - run: python exhaustive/make_lunar_fixture.py
+      - name: lunar unit tests on the new fixture (must pass before it is committed)
+        run: python -m pytest -q exhaustive/tests -k lunar
+      - name: commit fixture to dr4-engine
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add exhaustive/tests/data/lunar_rrc.csv exhaustive/tests/data/lunar_rrc.json
+          git commit -m "Lunar-alias test fixture: real RRc in the 0.345 d window (run ${GITHUB_RUN_ID})"
+          for k in 1 2 3 4; do git pull -q --rebase origin dr4-engine && git push -q origin HEAD:dr4-engine && exit 0; sleep $((10*k)); done; exit 1
