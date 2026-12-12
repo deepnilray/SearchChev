@@ -1,0 +1,105 @@
+# EXHAUSTIVE.md: every route to variable stars that Gaia DR4 left unflagged
+
+Master plan for the exhaustive search. One row per search channel; updated after every step.
+Started 12 Dec 2026. Branch `dr4-engine`. QUALITY.md applies in full to every channel.
+
+**What "exhaustive" means here.** Every public route listed below is tried, and each channel's completeness is
+measured by injection and known-variable recovery. It cannot mean that no variable star anywhere is missed: each
+channel has detection limits (amplitude, period, magnitude, cadence), stated in its row, and stars below every
+channel's limits stay undetected. The write-up must say this plainly.
+
+**What "DR4-unflagged" means.** Gaia DR4 publishes three different states for a star that is not a catalogued variable,
+and they are tracked separately because they are different populations:
+- **U0, not processed:** no row in `gaiadr4.vari_summary` and `phot_variable_flag` empty. DR4 never assessed it.
+- **U1, processed, not variable:** a `vari_summary` row and `phot_variable_flag` = `NON_VARIABLE` or empty.
+- **U2, possible:** `phot_variable_flag` = `POSSIBLE`.
+Every new channel records which of U0, U1, U2 each target belongs to.
+
+> **Coverage finding (12 Dec 2026).** Channel 1 searched only **U0** stars: `realsky.py` keeps targets with
+> `vari_id IS NULL` (no `vari_summary` row) and flag not VARIABLE, the DR3 rule carried over to DR4. In DR4,
+> `vari_summary` holds 403 million processed sources, so the U1 and U2 stars that DR4 assessed and did not flag were
+> never searched by channel 1, in any sky region. Channel 1b below closes this. Channel 13 (stars DR4 could not assess)
+> is therefore already covered by channel 1 in the north at |b| >= 15 and G 13-18.5.
+
+## Status table
+
+Status: DONE, RUNNING, PLANNED, BLOCKED (with the reason). Hits are PASS hits after the channel's own gate and vetting;
+verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
+
+| # | Channel | Sky | G range | Variability | Data | Status | Branch / folder | Gate | Hits and verdicts |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Periodic, isolated, north | dec >= -25, \|b\| >= 15 | 13-18.5 | periodic, 0.02-100 d (Lomb-Scargle + classifier) | ZTF DR23 r + DR4 (U0 only, see finding) | **DONE** (5233/5233 tiles, run 48946382853) | `realsky.py`, results `realsky-dr4-results` | frozen detector, sealed AUC 0.954, FPR 0.23% | 89 PASS: 30 neighbour-rejected, 19 KNOWN_PERIOD, 36 KNOWN_OTHER_PERIOD, 4 UNVERIFIED (P = 1.035 d lunar alias), **0 NEW** |
+| 1b | Periodic, isolated, north, **U1 + U2** | as 1 | 13-18.5 | as 1 | ZTF DR23 r + DR4 | PLANNED (queued after the first pair) | `exhaustive/` | pilot + gate (same frozen detector, new target population) | - |
+| 2 | Galactic plane, faint, crowded | \|b\| < 15; and G 18.5-20.5 anywhere; stars with neighbours | 13-20.5 | periodic | ZTF DR23 + DR4 | **PLANNED** (no branch `plane` exists on the remote, 12 Dec; nothing built yet) | `plane` (to create) | - | - |
+| 3 | South, DR4 epoch photometry alone | dec < -30 | 12-19 | periodic 0.02-20 d; dips, steps, impacts, anomalies | DR4 bulk EpochPhotometry (16,027 files) | **BLOCKED**: validation done (run 48776739103), search phase held by `ops/advance.py` until runners free up | `dr4bulk/`, results `dr4bulk-results` | validation passed (table below) | - |
+| 4 | Colour-only variables | all sky | < 15 | spectral change at constant G | DR4 epoch XP spectra (golden sample, 7.2 TB) | RUNNING (Phase 0 passed 12 Dec; Phase 1 pilot next) | `xp-epoch` | Phase 1 gate to be frozen | - |
+| 5a | Century-scale, whole sky | DASCH plate sky | 9-14.5 | trends, single episodes, large scatter 1880-1990 | DASCH DR7 + DR4 | **BLOCKED**: v2 rule frozen (11 Dec), full run held by `ops/advance.py` | `dasch/`, results `dasch-results` | injection run 48756556268 | - |
+| 5b | Century-scale, Gaia comparison | KIC field, F3 IV/V stars | <= 12 for the gate | fades/brightenings, steps | DASCH DR7 vs Gaia | RUNNING (Phase 1, run 48967380885) | `century`, results `century-results` | 0.2 mag at >= 50%, false alarms <= 0.002 | - |
+| 6 | X-ray selected | eRASS1 (German half), ZTF dec > -30 | Gaia counterparts | CVs, AM CVn, polars: periods 0.5-100 c/d, eclipses, flicker, outbursts | eRASS1 + ZTF + DR4 epochs | **BLOCKED**: frozen, full run held by `ops/advance.py` | `xray/`, results `xray-results` | known-CV + injection validation | - |
+| 7 | Eclipsing binaries the periodogram misses (BLS) | as 1 first | 13-18.5 | detached EBs: narrow/shallow eclipses, long periods | ZTF DR23 r (+ g) | PLANNED (first pair) | `exhaustive/ch07_bls` | pilot + gate | - |
+| 8 | Aperiodic variability | as 1 first | 13-18.5 | dippers, outbursts, YSO/accretion, slow trends, single events | ZTF DR23 r (+ g) | PLANNED (first pair) | `exhaustive/ch08_aperiodic` | pilot + gate | - |
+| 9 | Long periods > 500 d | north first | 13-18.5 | periods 500-3000 d | ZTF + DR4 epochs + NEOWISE + ASAS-SN g/V | PLANNED | `exhaustive/ch09_long` | - | - |
+| 10 | Short periods < 1 h | ZTF high-cadence fields; DR4 per-CCD all sky | 13-19 | 2-60 min | ZTF + DR4 `epoch_photometry_ccd` (public per arXiv:2612.06191) | PLANNED (`uc_wd.py` already covers white dwarfs only) | `exhaustive/ch10_short` | - | - |
+| 11 | Bright stars where ZTF saturates | all sky | < 13 | periodic and aperiodic | ASAS-SN Sky Patrol, TESS | PLANNED | `exhaustive/ch11_bright` | - | - |
+| 12 | DR4 light curves in the north, without ZTF | as 1 | 13-18.5 | as 1 | DR4 EpochPhotometry | PLANNED (reuses the `dr4bulk/` frozen detector) | `exhaustive/ch12_dr4north` | - | - |
+| 13 | Stars DR4 could not assess (U0) | north, \|b\| >= 15 | 13-18.5 | periodic | ZTF + DR4 | **DONE inside channel 1** (finding above); plane and faint parts go with channel 2 | - | - | see channel 1 |
+| 14 | Sources Gaia handles badly | north | 13-20.5 | any | ZTF objects with no clean DR4 counterpart (duplicates, 2-parameter, missing) | PLANNED | `exhaustive/ch14_badgaia` | - | - |
+| 15 | AI anomaly scoring | as 1 | 13-18.5 | odd shapes | ZTF DR23; isolation forest + small autoencoder (CPU) | PLANNED | `exhaustive/ch15_anomaly` | - | - |
+| 16 | Infrared-only variability | all sky | any | W1/W2 variability | NEOWISE; every hit checked against VarWISE (Paz et al. 2026, arXiv:2605.19059) | PLANNED | `exhaustive/ch16_ir` | - | - |
+| 17 | Other surveys as independent detectors | per survey | per survey | periodic, long-period, large amplitude | CRTS DR2, ATLAS (if public), Pan-STARRS DR2, Kepler/K2, TESS FFI | PLANNED | `exhaustive/ch17_surveys` | - | - |
+| 18 | Dense fields | bulge, LMC/SMC, cluster cores | any | any | OGLE, KMTNet, Clement checked first; search only outside their reach | PLANNED | `exhaustive/ch18_dense` | - | - |
+| 19 | Spectroscopic-only variability | all sky | G_RVS <= 13ish | RV variables, line-profile variables | DR4 epoch RVs, RVS epoch spectra (check DR4 NSS and RV-variability tables first) | PLANNED | `exhaustive/ch19_rv` | - | - |
+| 20 | Rubin public alerts | Rubin footprint | Rubin range | repeat alerts on DR4-unflagged stars | Rubin alert stream | **BLOCKED** for new work: the `rubin-prereg` pre-registration is frozen and waits for Deepnil's Zenodo upload; channel 20 will read its outputs only, never its frozen files | `rubin-prereg` | its own frozen rules | - |
+
+## Detection limits from injection tests (filled as each channel passes its gate)
+
+| # | Limits measured |
+|---|---|
+| 1 | Sealed validation: recovers 63% of sealed Gaia variables at FPR 0.23% (DR3 build; ZTF r, >= 60 epochs). |
+| 3 | Sinusoids 94.6% at the injected period (65.7% at <= 0.05 mag; 96-98% above); eclipses 67.5%; single dips 27.4% (52.5% for dips > 30 d, 0-2% for 5-30 d); steps 0.3-1.0 mag 100%; known VSX periodics 50.9% (RR Lyrae 78.5%, EBs 52.9%, rotational 13.4%; periods 1-5 d 12.1%, 5-20 d 5.4%). |
+| 5a | v2 trend rule chosen by injection run 48756556268 at false-alarm rate <= 0.005 (numbers in `dasch/FROZEN.md`). |
+| 5b, 6, 7-20 | not yet measured. |
+
+## Coverage map
+
+Rows: sky region. Columns: G range. Each cell lists the variability types covered and by which channel
+(P = periodic 0.02-100 d, E = eclipsing with narrow eclipses, A = aperiodic/events, L = long period > 500 d,
+S = short period < 1 h, C = century-scale, X = colour-only, R = RV-only). **Bold dash = not covered by any channel yet.**
+
+| Sky region | G < 13 | G 13-18.5 | G 18.5-20.5 |
+|---|---|---|---|
+| North, dec >= -25, \|b\| >= 15 | C (5a, 5b, G >= 9); X (4); others **-** (11 planned) | P on U0 (1); everything else **-** (1b, 7, 8, 9, 10, 12, 14, 15, 16 planned) | **-** (2 planned) |
+| Band -30 <= dec < -25, \|b\| >= 15 | C (5a); X (4); others **-** | **-**: outside channel 1 (dec >= -25) and channel 3 (dec < -30); ZTF reaches dec -30, so channels 1b/7/8 will include it | **-** |
+| South, dec < -30 | C (5a); X (4); P/E/A from DR4 at G >= 12 (3, blocked) | P, E, A from DR4 alone (3, blocked) | P, E, A to G 19 (3, blocked); 19-20.5 **-** |
+| Galactic plane, \|b\| < 15 | C (5a); X (4); others **-** | **-** (2 planned) | **-** (2 planned) |
+| Dense fields (bulge, Clouds, cluster cores) | **-** (18 planned) | **-** (18 planned) | **-** (18 planned) |
+| X-ray sources, dec > -30 | P, E, A for accretors (6, blocked) | as left | as left |
+| Rubin footprint | - | alerts (20, blocked) | alerts (20, blocked) |
+
+Gaps not tied to one cell: U1/U2 stars everywhere (1b); stars with a neighbour within 3 arcsec everywhere (2);
+infrared-only variables (16); RV-only variables (19).
+
+## Order of work and runner budget
+
+1. First pair (built now): channels **7** and **8**, on ZTF DR23 r light curves of DR4-unflagged stars (U0, U1, U2
+   recorded), pilot on sealed sample tiles. ZTF light curves were not stored by channel 1 (only hits were), so each
+   pilot reads the IRSA HATS parquet again, anonymously from S3.
+2. Then 1b, 12, 13 (done), 15; then 11 and 9; then 10, 14 and 16; then 17-20; then 2 at full scale.
+At most 2 new channels at a time. Runner budget: account limit 20; `ops/advance.py` reserves 7 for channels 3, 5a and 6
+and 2 stay free, so new channels use at most 2 runners each, and never start while any SearchChev job is queued.
+
+## Rules for every channel
+Pilot on a small sealed sky sample with known-variable recovery, injection test and false-alarm rate on matched
+constant stars; pass/stop gate before any full run; thresholds frozen in the channel's FROZEN.md with a hash;
+independent error-only code review before any run; unit tests; raw and checked files kept apart; candidates sealed with
+`python seal.py DIR`; contamination test (reject a hit a neighbour can explain); prior-art check with `priorart/`
+(DR4-to-DR3 mapping via `prep_dr4hits.py`, SCoPe matched by position); one deduplicated master list recording which
+channels found each star. No emails, posts or submissions, and no star is called a discovery until Deepnil has looked at it.
+
+## Master list
+`exhaustive/master_list.csv` (to be created once the first channel passes its gate): one row per star, columns for every
+channel that found it, its verdict and the evidence file.
+
+## Log (newest first)
+- 2026-12-12: plan written. Channel 1 marked DONE with 0 NEW; coverage finding recorded (channel 1 searched U0 only);
+  branch `plane` found missing, so channel 2 is PLANNED, not running.
