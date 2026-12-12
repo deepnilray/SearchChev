@@ -1,0 +1,30 @@
+{
+ "status": "fail",
+ "created_utc": "2026-12-12T11:16:50.261",
+ "lookback_d": 30.0,
+ "tries": [
+  {
+   "kw": {
+    "order_by": "lastmjd",
+    "order_mode": "DESC"
+   },
+   "error": "APIError()"
+  },
+  {
+   "kw": {
+    "lastmjd": "[np.float64(61356.470026168274), np.float64(61387.470026168274)]"
+   },
+   "error": "APIError()"
+  },
+  {
+   "kw": {
+    "firstmjd": "[np.float64(61356.470026168274), np.float64(61387.470026168274)]"
+   },
+   "error": "APIError()"
+  },
+  {
+   "kw": {},
+   "error": "APIError()"
+  }
+ ]
+}
