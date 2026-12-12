@@ -17,7 +17,7 @@ jobs:
       - run: pip install -q numpy pandas scipy astropy
       - env: {GH_TOKEN: "${{ github.token }}"}
         run: |
-          RUN=$(tr -dc 0-9 < rubin_prereg/MERGE_FROM_RUN)
+          RUN=$(head -1 rubin_prereg/MERGE_FROM_RUN | tr -dc 0-9)
           gh run download "$RUN" -R "${{ github.repository }}" -p 'shard*' -D dl
           gh run download "$RUN" -R "${{ github.repository }}" -n footprint -D rubin_prereg/build_output
           mkdir -p shards; find dl -type f -exec cp {} shards/ \;
