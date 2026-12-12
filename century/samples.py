@@ -14,10 +14,11 @@ import requests
 from common import vizier, col, retry, UA, KIC8462852
 
 TEFF0, R0, LOGG0 = 6584.0, 1.699, 4.124
+N_TYCHO = 971
 
 
 MAST_KIC = "https://archive.stsci.edu/kepler/kic10/search.php"
-KIC_COLS = "kic_kepler_id,kic_degree_ra,kic_dec,kic_kepmag,kic_teff,kic_logg,kic_radius"
+KIC_COLS = "kic_kepler_id,kic_degree_ra,kic_dec,kic_kepmag,kic_gmag,kic_teff,kic_logg,kic_radius"
 
 
 def _kic_mast(teff_lo, teff_hi):
@@ -37,7 +38,7 @@ def _kic_mast(teff_lo, teff_hi):
         ren = {}
         for c in d.columns:
             lc = c.lower()
-            for key, new in (("kepler_id", "KIC"), ("kepler id", "KIC"), ("ra", "RAJ2000"), ("dec", "DEJ2000"),
+            for key, new in (("gmag", "gmag"), ("g mag", "gmag"), ("kepler_id", "KIC"), ("kepler id", "KIC"), ("ra", "RAJ2000"), ("dec", "DEJ2000"),
                              ("kepmag", "kepmag"), ("kepler mag", "kepmag"), ("teff", "Teff"), ("logg", "logg"), ("log g", "logg"),
                              ("radius", "R")):
                 if key in lc and new not in ren.values():
@@ -68,7 +69,8 @@ def kic_rows(teff_lo, teff_hi):
     print(f"KIC {teff_lo}-{teff_hi} K from {src}: {len(d)} rows, columns {list(d.columns)}", flush=True)
     out = pd.DataFrame(dict(name="KIC" + d[col(d, "KIC")].astype(int).astype(str), ra=d[col(d, "RAJ2000", "_RAJ2000")],
                             dec=d[col(d, "DEJ2000", "_DEJ2000")], mag=d[col(d, "kepmag", "Kpmag", "KPmag", "kmag")],
-                            teff=d[col(d, "Teff")], logg=d[col(d, "log(g)", "logg")], rad=d[col(d, "R", "Rad")]))
+                            teff=d[col(d, "Teff")], logg=d[col(d, "log(g)", "logg")], rad=d[col(d, "R", "Rad")],
+                            gmag=d[col(d, "gmag", "gmag_")] if any(c.lower() == "gmag" for c in d.columns) else np.nan))
     return out.dropna(subset=["ra", "dec"])
 
 
@@ -129,12 +131,20 @@ def main():
         errs.append(e); print("Tycho F3 sample failed:", repr(e)[:1500], flush=True)
     k1 = kic_rows(6484, 6684)
     lund = k1[(k1.rad.between(0.95 * R0, 1.05 * R0)) & (k1.logg.between(0.9 * LOGG0, 1.1 * LOGG0))].copy()
+    # Hippke et al. 2016 sec. 3.2 used the same cuts with 9 < g < 14 (513 stars); Lund et al. got 559 light curves
+    gm = lund.gmag if lund.gmag.notna().any() else lund.mag + 0.3
+    lund = lund[gm.between(9.0, 14.0)].copy()
     lund["sample"] = "kepler_lund"
     k2 = kic_rows(6700, 6900)
     sep = SkyCoord(k2.ra.values * u.deg, k2.dec.values * u.deg).separation(
         SkyCoord(KIC8462852["ra"] * u.deg, KIC8462852["dec"] * u.deg)).deg
     hip = k2[(sep < 3) & k2.mag.between(11.5, 12.2) & k2.logg.between(3.8, 4.2)].copy(); hip["sample"] = "kepler_hip"
+    print("kepler_hip funnel: within 3 deg", int((sep < 3).sum()), "| + Kp 11.5-12.2", int(((sep < 3) & k2.mag.between(11.5, 12.2)).sum()),
+          "| + logg 3.8-4.2", len(hip), flush=True)
     if errs: raise errs[0]
+    if len(ty) > N_TYCHO:   # DASCH now covers more sky than in 2016: a fixed random subset of Lund et al.'s size (971)
+        print(f"tycho_f3: {len(ty)} stars, keeping a fixed random {N_TYCHO}", flush=True)
+        ty = ty.sample(N_TYCHO, random_state=971).reset_index(drop=True)
     kic = pd.DataFrame([dict(KIC8462852, sample="kic8462852")])
     lund = lund[lund.name != "KIC8462852"]; hip = hip[hip.name != "KIC8462852"]
     allt = pd.concat([kic, lund, hip, ty], ignore_index=True)

@@ -15,6 +15,10 @@ Thresholds for the all-sky run (Phase 3) will be frozen in `century/FROZEN.md` w
 - Targets: KIC 8462852; the Lund et al. KIC "twin" sample (Teff 6584 +/- 100 K, R 1.699 +/- 5 %, log g 4.124 +/- 10 %);
   the Hippke et al. sample (Teff 6700-6900 K, Kp 11.5-12.2, log g 3.8-4.2, within 3 deg of KIC 8462852); the Lund et al.
   Tycho-2 F3 IV/V stars at |b| >= 30 deg (Tycho-2 spectral types, III/231).
+- Sample notes (12 Dec, from the first data pulls, before any light curve): the original KIC comes from MAST kic10
+  (CDS is unreachable from GitHub runners). The Lund/Hippke KIC cuts give ~5,500 stars without a magnitude limit, so
+  Hippke et al.'s 9 < g < 14 is applied (they had 513). The Tycho F3 list has ~2,500 stars at |b| >= 30 deg now that
+  DASCH covers more sky; a fixed random subset of 971 (Lund et al.'s number) is used.
 - For each target a field ensemble of up to 20 Gaia DR3 stars within 1 deg (2 deg if sparse): |dG| <= 1,
   |d(BP-RP)| <= 0.3, RUWE < 1.4, not flagged variable in DR3, >30" from the target, each with >= 60 frozen-clean DASCH
   points. Twins: ensemble members with |dG| <= 0.5 and |d(BP-RP)| <= 0.2. All ensemble members are also scored, as
