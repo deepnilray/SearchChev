@@ -3,7 +3,7 @@ name: xp-epoch-probe
 on:
   push:
     branches: [xp-epoch]
-    paths: ["xp_epoch/phase0/RUN"]
+    paths: ["xp_epoch/phase0/RUN", "xp_epoch/phase0/RUN2"]
 concurrency: {group: xp-epoch-probe, cancel-in-progress: false}
 jobs:
   probe:
@@ -12,18 +12,21 @@ jobs:
     permissions: {contents: write}
     steps:
       - uses: actions/checkout@v4
-        with: {ref: xp-epoch}
+        with: {ref: "${{ github.sha }}", fetch-depth: 0}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q requests pyarrow fsspec aiohttp pandas
+      - run: pip install -q requests pyarrow fsspec aiohttp pandas astropy
       - name: Probe
         working-directory: xp_epoch/phase0
-        run: timeout 40m python -u probe.py | tee probe_report.txt || true
+        run: |
+          if [[ "$(git diff --name-only ${{ github.event.before }} ${{ github.sha }})" == *xp_epoch/phase0/RUN2* ]]; then P=probe2; else P=probe; fi
+          echo "P=$P" >> "$GITHUB_ENV"
+          timeout 35m python -u $P.py | tee ${P}_report.txt || true
       - name: Publish report to xp-epoch
         run: |
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          git add xp_epoch/phase0/probe_report.txt
+          git add xp_epoch/phase0/${P}_report.txt
           git commit -qm "xp-epoch phase 0 probe report" || exit 0
           ok=0; for i in 1 2 3 4 5; do git pull -q --rebase origin xp-epoch && git push -q origin HEAD:xp-epoch && { ok=1; break; }; sleep 15; done
           [ "$ok" = 1 ]
