@@ -1,0 +1,285 @@
+
+===== Golden-sample products: file counts, total size, one file =====
+
+XpEpochSpectrumGoldenSample: HTTP 200, files 23173, total 7213.58 GB, head [['./data/region=000/sector_001/XpEpochSpectrumGoldenSample_000_001_001.parquet', '327825291'], ['./data/region=000/sector_001/XpEpochSpectrumGoldenSample_000_001_002.parquet', '327034823']]
+solution_id: int64 not null
+source_id: int64
+transit_id: int64
+bp_obs_time: double
+bp_pseudo_wavelength: list<element: float not null>
+  child 0, element: float not null
+bp_flux: list<element: float not null>
+  child 0, element: float not null
+bp_flux_error: list<element: float not null>
+  child 0, element: float not null
+bp_gate: int32
+bp_ac_window_centre: float
+bp_ac_ce: float
+bp_ac_rate: float
+bp_masked_samples: list<element: int32 not null>
+  child 0, element: int32 not null
+rp_obs_time: double
+rp_pseudo_wavelength: list<element: float not null>
+  child 0, element: float not null
+rp_flux: list<element: float not null>
+  child 0, element: float not null
+rp_flux_error: list<element: float not null>
+  child 0, element: float not null
+rp_gate: int32
+rp_ac_window_centre: float
+rp_ac_ce: float
+rp_ac_rate: float
+rp_masked_samples: list<element: int32 not null>
+  child 0, element: int32 not null
+window_class: int32
+bp_ccd_info_flags: int32
+bp_ccd_proc_flags: int32
+rp_ccd_info_flags: int32
+rp_ccd_proc_flags: int32
+-- schema metadata --
+parquet.avro.schema: '{"type":"record","name":"XpEpochSpectrumImpl","name' + 2384
+writer.model.name: 'avro'
+IVOA.VOTable-Parquet.version: '1.0'
+IVOA.VOTable-Parquet.content: '<?xml version="1.0" encoding="UTF-8"?>
+<VO' + 9106
+file data/region=000/sector_001/XpEpochSpectrumGoldenSample_000_001_001.parquet rows 309686 row groups 3 bytes 327825291
+  solution_id = 4545785689505005569
+  source_id = 38655544960
+  transit_id = 17285484672364706
+  bp_obs_time = 1709.4462061830623
+  bp_pseudo_wavelength: array, length min -1 median 60.0 max 60, first values [np.float32(3.695), np.float32(4.679), np.float32(5.663), np.float32(6.645), np.float32(7.629)]
+  bp_flux: array, length min -1 median 60.0 max 60, first values [np.float32(11.024919), np.float32(17.54845), np.float32(13.82073), np.float32(11.956873), np.float32(19.412338)]
+  bp_flux_error: array, length min -1 median 60.0 max 60, first values [np.float32(2.5968006), np.float32(2.871548), np.float32(2.7179518), np.float32(2.6378026), np.float32(2.9453444)]
+  bp_gate = 4
+  bp_ac_window_centre = 127.5
+  bp_ac_ce = 0.6344153881072998
+  bp_ac_rate = -0.7549086213111877
+  bp_masked_samples: array, length min -1 median 0.0 max 60, first values []
+  rp_obs_time = 1709.4462935646823
+  rp_pseudo_wavelength: array, length min -1 median 60.0 max 60, first values [np.float32(-2.511), np.float32(-1.527), np.float32(-0.543), np.float32(0.441), np.float32(1.425)]
+  rp_flux: array, length min -1 median 60.0 max 60, first values [np.float32(14.191333), np.float32(11.413347), np.float32(13.265339), np.float32(11.413349), np.float32(16.969322)]
+  rp_flux_error: array, length min -1 median 60.0 max 60, first values [np.float32(2.6617553), np.float32(2.5388792), np.float32(2.6214366), np.float32(2.5388792), np.float32(2.7792048)]
+  rp_gate = 4
+  rp_ac_window_centre = 108.5
+  rp_ac_ce = 0.861279308795929
+  rp_ac_rate = -0.7549086213111877
+  rp_masked_samples: array, length min -1 median 0.0 max 60, first values []
+  window_class = 0
+  bp_ccd_info_flags = 0
+  bp_ccd_proc_flags = 7168
+  rp_ccd_info_flags = 0
+  rp_ccd_proc_flags = 7168
+  sources in rg0 1406, rows/source median 90.0 max 138, bytes/source 94844
+  estimated sources in whole product: 76,057,393
+
+XpEpochCrowdingGoldenSample: HTTP 200, files 1788, total 39.91 GB, head [['./data/region=000/sector_001/XpEpochCrowdingGoldenSample_000_001_001.parquet', '31503943'], ['./data/region=0010/sector_001/XpEpochCrowdingGoldenSample_0010_001_001.parquet', '12219126']]
+solution_id: int64 not null
+source_id: int64
+transit_id: int64
+bp_untreated_contaminating_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+bp_untreated_contaminating_flux: float
+bp_untreated_blending_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+bp_untreated_blending_flux: float
+rp_untreated_contaminating_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+rp_untreated_contaminating_flux: float
+rp_untreated_blending_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+rp_untreated_blending_flux: float
+bp_treated_contaminating_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+bp_treated_contaminating_flux: float
+bp_treated_blending_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+bp_treated_blending_flux: float
+rp_treated_contaminating_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+rp_treated_contaminating_flux: float
+rp_treated_blending_sources: list<element: int64 not null>
+  child 0, element: int64 not null
+rp_treated_blending_flux: float
+bp_proc_flags: int32
+rp_proc_flags: int32
+-- schema metadata --
+parquet.avro.schema: '{"type":"record","name":"XpEpochCrowdingImpl","name' + 2044
+writer.model.name: 'avro'
+IVOA.VOTable-Parquet.version: '1.0'
+IVOA.VOTable-Parquet.content: '<?xml version="1.0" encoding="UTF-8"?>
+<VO' + 8162
+file data/region=000/sector_001/XpEpochCrowdingGoldenSample_000_001_001.parquet rows 1649412 row groups 1 bytes 31503943
+  solution_id = 4545785689505005601
+  source_id = 38655544960
+  transit_id = 56499754817049267
+  bp_untreated_contaminating_sources: array, length min -1 median 0.0 max 40, first values []
+  bp_untreated_contaminating_flux = 0.0
+  bp_untreated_blending_sources: array, length min -1 median 1.0 max 46, first values [np.int64(2032067882412438784)]
+  bp_untreated_blending_flux = nan
+  rp_untreated_contaminating_sources = None
+  rp_untreated_contaminating_flux = nan
+  rp_untreated_blending_sources = None
+  rp_untreated_blending_flux = nan
+  bp_treated_contaminating_sources = None
+  bp_treated_contaminating_flux = nan
+  bp_treated_blending_sources = None
+  bp_treated_blending_flux = nan
+  rp_treated_contaminating_sources = None
+  rp_treated_contaminating_flux = nan
+  rp_treated_blending_sources = None
+  rp_treated_blending_flux = nan
+  bp_proc_flags = 0
+  rp_proc_flags = 0
+  sources in rg0 83970, rows/source median 9.0 max 148, bytes/source 375
+  estimated sources in whole product: 106,372,079
+
+EpochPhotometryCcdGoldenSample: HTTP 200, files 5225, total 1303.01 GB, head [['./data/region=000/sector_001/EpochPhotometryCcdGoldenSample_000_001_001.parquet', '309044638'], ['./data/region=000/sector_001/EpochPhotometryCcdGoldenSample_000_001_002.parquet', '308568190']]
+solution_id: int64 not null
+source_id: int64
+transit_id: int64
+sm_obs_time: double
+sm_flux: float
+sm_flux_error: float
+sm_flux_over_error: float
+sm_mag: float
+af_obs_time: list<element: double not null>
+  child 0, element: double not null
+af_flux: list<element: float not null>
+  child 0, element: float not null
+af_flux_error: list<element: float not null>
+  child 0, element: float not null
+af_flux_over_error: list<element: float not null>
+  child 0, element: float not null
+af_mag: list<element: float not null>
+  child 0, element: float not null
+transit_acq_flags: int32
+ccd_acq_flags: list<element: int32 not null>
+  child 0, element: int32 not null
+transit_proc_flags: int32
+ccd_proc_flags: list<element: int32 not null>
+  child 0, element: int32 not null
+ccd_proc_geom: list<element: int32 not null>
+  child 0, element: int32 not null
+phot_ccd_proc_flags: list<element: int32 not null>
+  child 0, element: int32 not null
+-- schema metadata --
+parquet.avro.schema: '{"type":"record","name":"EpochPhotometryCcdImpl","n' + 1825
+writer.model.name: 'avro'
+IVOA.VOTable-Parquet.version: '1.0'
+IVOA.VOTable-Parquet.content: '<?xml version="1.0" encoding="UTF-8"?>
+<VO' + 7212
+file data/region=000/sector_001/EpochPhotometryCcdGoldenSample_000_001_001.parquet rows 1587344 row groups 3 bytes 309044638
+  solution_id = 4545785689505005588
+  source_id = 38655544960
+  transit_id = 78531195888247760
+  sm_obs_time = 2817.044053280692
+  sm_flux = 38713.34765625
+  sm_flux_error = 120.72061920166016
+  sm_flux_over_error = 320.6854553222656
+  sm_mag = 14.15406322479248
+  af_obs_time: array, length min 9 median 9.0 max 9, first values [np.float64(2817.044111845487), np.float64(2817.0441680562594), np.float64(2817.0442243090006), np.float64(2817.0442805640464), np.float64(2817.0443368201404)]
+  af_flux: array, length min 9 median 9.0 max 9, first values [np.float32(38841.477), np.float32(39060.89), np.float32(38888.0), np.float32(38933.68), np.float32(38872.945)]
+  af_flux_error: array, length min 9 median 9.0 max 9, first values [np.float32(103.518135), np.float32(99.599525), np.float32(98.05296), np.float32(98.91328), np.float32(100.74336)]
+  af_flux_over_error: array, length min 9 median 9.0 max 9, first values [np.float32(375.21423), np.float32(392.17947), np.float32(396.602), np.float32(393.6143), np.float32(385.8611)]
+  af_mag: array, length min 9 median 9.0 max 9, first values [np.float32(14.1504755), np.float32(14.14436), np.float32(14.149177), np.float32(14.147902), np.float32(14.149596)]
+  transit_acq_flags = 8496
+  ccd_acq_flags: array, length min 10 median 10.0 max 10, first values [np.int32(64), np.int32(0), np.int32(64), np.int32(64), np.int32(64)]
+  transit_proc_flags = 564
+  ccd_proc_flags: array, length min 20 median 20.0 max 20, first values [np.int32(512), np.int32(8192), np.int32(0), np.int32(0), np.int32(0)]
+  ccd_proc_geom: array, length min 1 median 1.0 max 10, first values [np.int32(8388)]
+  phot_ccd_proc_flags: array, length min 12 median 12.0 max 12, first values [np.int32(0), np.int32(0), np.int32(0), np.int32(0), np.int32(0)]
+  sources in rg0 8292, rows/source median 84.0 max 138, bytes/source 15903
+  estimated sources in whole product: 81,933,278
+[Golden-sample products: file counts, total size, one file: 14.8 s]
+
+===== ESA DataLink retries =====
+links {'ID': 'Gaia DR4 2208029840633355008'} -> 500
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Could not retrieve data from table dl_auxiliary_schema.join_tap_aux
+</INFO>
+<INFO name="HttpErrorCode" value="500"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
+
+links {'ID': '2208029840633355008'} -> 500
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Could not retrieve data from table dl_auxiliary_schema.join_tap_aux
+</INFO>
+<INFO name="HttpErrorCode" value="500"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
+
+links {'ID': 'Gaia DR4 2208029840633355008', 'RELEASE': 'Gaia DR4'} -> 500
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">
+<RESOURCE type="results">
+<INFO name="QUERY_STATUS" value="ERROR">
+Could not retrieve data from table dl_auxiliary_schema.join_tap_aux
+</INFO>
+<INFO name="HttpErrorCode" value="500"/>
+<INFO name="Action" value="Handling request"/>
+</RESOURCE>
+</VOTABLE>
+
+
+data XP_EPOCH_SPECTRUM -> HTTP 500, 1060 bytes, 1.0 s, type text/html;charset=UTF-8
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<style type="text/css">
+body { background-color: white; color: black; }
+h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }
+ul, ol { margin-left: 2em; margin-top: 0.2em; text-align: justify; }
+li { margin-bottom: 0.2em; margin-top: 0; }
+p, p.listheader { text-align: justify; text-indent: 2%; margin-top: 0; }
+table { border-collapse: collapse; }
+table, th, td { border: 1px solid #909090; }
+th { background-color: #909090; color: white; font-size: 1.1em
+
+data XP_EPOCH -> HTTP 500, 1051 bytes, 1.0 s, type text/html;charset=UTF-8
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<style type="text/css">
+body { background-color: white; color: black; }
+h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }
+ul, ol { margin-left: 2em; margin-top: 0.2em; text-align: justify; }
+li { margin-bottom: 0.2em; margin-top: 0; }
+p, p.listheader { text-align: justify; text-indent: 2%; margin-top: 0; }
+table { border-collapse: collapse; }
+table, th, td { border: 1px solid #909090; }
+th { background-color: #909090; color: white; font-size: 1.1em
+
+data EPOCH_XP -> HTTP 500, 1051 bytes, 1.2 s, type text/html;charset=UTF-8
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<style type="text/css">
+body { background-color: white; color: black; }
+h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }
+ul, ol { margin-left: 2em; margin-top: 0.2em; text-align: justify; }
+li { margin-bottom: 0.2em; margin-top: 0; }
+p, p.listheader { text-align: justify; text-indent: 2%; margin-top: 0; }
+table { border-collapse: collapse; }
+table, th, td { border: 1px solid #909090; }
+th { background-color: #909090; color: white; font-size: 1.1em
+
+data XP_EPOCH_SPECTRUM_CROWDING -> HTTP 500, 1069 bytes, 0.9 s, type text/html;charset=UTF-8
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<style type="text/css">
+body { background-color: white; color: black; }
+h2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }
+ul, ol { margin-left: 2em; margin-top: 0.2em; text-align: justify; }
+li { margin-bottom: 0.2em; margin-top: 0; }
+p, p.listheader { text-align: justify; text-indent: 2%; margin-top: 0; }
+table { border-collapse: collapse; }
+table, th, td { border: 1px solid #909090; }
+th { background-color: #909090; color: white; font-size: 1.1em
+[ESA DataLink retries: 187.0 s]
