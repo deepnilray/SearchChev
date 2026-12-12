@@ -9,19 +9,66 @@ import numpy as np
 import pandas as pd
 from astropy.coordinates import SkyCoord
 import astropy.units as u
-from common import vizier, tap, TAPVIZ, col, KIC8462852
+import io
+import requests
+from common import vizier, col, retry, UA, KIC8462852
 
 TEFF0, R0, LOGG0 = 6584.0, 1.699, 4.124
 
 
+MAST_KIC = "https://archive.stsci.edu/kepler/kic10/search.php"
+KIC_COLS = "kic_kepler_id,kic_degree_ra,kic_dec,kic_kepmag,kic_teff,kic_logg,kic_radius"
+
+
+def _kic_mast(teff_lo, teff_hi):
+    """Original KIC (Brown et al. 2011) from the MAST kic10 search, CSV."""
+    def go():
+        r = requests.get(MAST_KIC, timeout=900, headers=UA, params={
+            "action": "Search", "kic_teff": f"{teff_lo}..{teff_hi}", "outputformat": "CSV", "max_records": "2000000",
+            "selectedColumnsCsv": KIC_COLS, "coordformat": "dec", "verb": "3"})
+        r.raise_for_status()
+        if r.text.lstrip().startswith("<"): raise ValueError("MAST answered HTML: " + r.text[:300])
+        d = pd.read_csv(io.StringIO(r.text), dtype=str)
+        d.columns = [c.strip() for c in d.columns]
+        d = d.apply(lambda x: pd.to_numeric(x.str.strip(), errors="coerce"))
+        idc = [c for c in d.columns if "kepler" in c.lower() and "id" in c.lower()] or [d.columns[0]]
+        d = d[d[idc[0]].notna()]                        # MAST CSV has a second line of data types
+        if d.empty: raise ValueError("MAST returned no rows: " + r.text[:300])
+        ren = {}
+        for c in d.columns:
+            lc = c.lower()
+            for key, new in (("kepler_id", "KIC"), ("kepler id", "KIC"), ("ra", "RAJ2000"), ("dec", "DEJ2000"),
+                             ("kepmag", "kepmag"), ("kepler mag", "kepmag"), ("teff", "Teff"), ("logg", "logg"), ("log g", "logg"),
+                             ("radius", "R")):
+                if key in lc and new not in ren.values():
+                    if key == "ra" and ("radius" in lc or "dec" in lc): continue
+                    ren[c] = new; break
+        return d.rename(columns=ren)
+    return retry(go, tries=3)
+
+
+def _kic_vizier_tiles(teff_lo, teff_hi):
+    """Fallback: VizieR V/133/kic in 2 x 2 deg boxes over the KIC area (a whole-catalogue Teff scan returns no rows)."""
+    parts = []
+    for ra in np.arange(280.0, 302.0, 2.0):
+        for de in np.arange(36.0, 53.0, 2.0):
+            d = vizier("V/133/kic", {"-c": f"{ra:.1f} {de:+.1f}", "-c.bd": "2.0", "Teff": f"{teff_lo}..{teff_hi}"},
+                       allow_empty=True)
+            if len(d): parts.append(d)
+    d = pd.concat(parts, ignore_index=True)
+    return d.drop_duplicates(col(d, "KIC"))
+
+
 def kic_rows(teff_lo, teff_hi):
-    # KIC has 13 M rows and Teff is not indexed: the asu-tsv service returns no rows, so use TAPVizieR (ADQL)
-    d = tap(f'SELECT * FROM "V/133/kic" WHERE Teff BETWEEN {teff_lo} AND {teff_hi}', services=TAPVIZ, timeout=900,
-            maxrec=3_000_000)
-    print("KIC columns:", list(d.columns), len(d), "rows", flush=True)
+    try:
+        d = _kic_mast(teff_lo, teff_hi); src = "MAST kic10"
+    except Exception as e:
+        print("MAST KIC failed:", repr(e)[:500], "- VizieR tiles instead", flush=True)
+        d = _kic_vizier_tiles(teff_lo, teff_hi); src = "VizieR V/133/kic tiles"
+    print(f"KIC {teff_lo}-{teff_hi} K from {src}: {len(d)} rows, columns {list(d.columns)}", flush=True)
     out = pd.DataFrame(dict(name="KIC" + d[col(d, "KIC")].astype(int).astype(str), ra=d[col(d, "RAJ2000", "_RAJ2000")],
                             dec=d[col(d, "DEJ2000", "_DEJ2000")], mag=d[col(d, "kepmag", "Kpmag", "KPmag", "kmag")],
-                            teff=d[col(d, "Teff")], logg=d[col(d, "log(g)", "logg", "log_g_")], rad=d[col(d, "R", "Rad", "R_")]))
+                            teff=d[col(d, "Teff")], logg=d[col(d, "log(g)", "logg")], rad=d[col(d, "R", "Rad")]))
     return out.dropna(subset=["ra", "dec"])
 
 
@@ -76,7 +123,7 @@ def main():
     a = ap.parse_args()
     errs = []
     try:
-        if errs: raise errs[0]
+        ty = tycho_f3(); ty["sample"] = "tycho_f3"
     except Exception as e:
         errs.append(e); print("Tycho F3 sample failed:", repr(e)[:1500], flush=True)
     k1 = kic_rows(6484, 6684)

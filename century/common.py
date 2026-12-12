@@ -57,7 +57,7 @@ def tap(query, services=TAPS, timeout=300, maxrec=None):
     raise RuntimeError(f"TAP failed on all services: {last!r}")
 
 
-def vizier(source, constraints=None, out="**", maxrec=2_000_000, timeout=600):
+def vizier(source, constraints=None, out="**", maxrec=2_000_000, timeout=600, allow_empty=False):
     """VizieR asu-tsv download (all mirrors tried). Returns a DataFrame with VizieR's column names."""
     params = {"-source": source, "-out.max": "unlimited", "-out.add": "_RAJ,_DEJ", "-oc.form": "dec"}
     if out == "**": params["-out.all"] = ""
@@ -69,6 +69,8 @@ def vizier(source, constraints=None, out="**", maxrec=2_000_000, timeout=600):
             r = requests.get(url, params=params, timeout=timeout, headers=UA)
             r.raise_for_status()
             lines = [l for l in r.text.splitlines() if l and not l.startswith("#")]
+            if allow_empty and not lines and "#Column" in r.text and "#***" not in r.text:
+                return pd.DataFrame()
             if len(lines) < 3 or "\t" not in lines[0]:
                 msg = [l for l in r.text.splitlines() if l.startswith("#***") or "rror" in l or "QUERY_STATUS" in l]
                 raise ValueError(f"no table ({len(r.text)} bytes): " + " | ".join(msg)[:600] + " || tail: " + r.text[-300:])
