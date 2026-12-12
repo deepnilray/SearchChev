@@ -14,8 +14,8 @@ right sign, and how does that compare with the rate at which constant stars show
 (TAI = UTC + 37 s). Event windows are cut to this window.
 
 ## Sample (fixed by the build, listed in the deposited CSVs)
-- Sky: HEALPix order-5 tiles of the ZTF DR23 HATS light-curve set with RA 30 to 210 deg, Dec -25 to +5 deg,
-  |b| >= 10 deg, restricted to nside-8 pixels where ALeRCE showed LSST alerts on >= 3 nights in the 30 days before
+- Sky: HEALPix order-5 tiles of the ZTF DR23 HATS light-curve set whose centres have RA 30 to 210 deg,
+  Dec -25 to +5 deg and |b| >= 10 deg (stars near a tile edge can lie up to about 1 deg outside these limits), restricted to nside-8 pixels where ALeRCE showed LSST alerts on >= 3 nights in the 30 days before
   the build (only if >= 20 tiles remain and the paging reached back the full 30 days), shuffled with seed 20261212; the first 80 tiles.
 - Variables: Gaia DR4 sources whose most probable `vari_classifier_result` class maps to ECL (eclipsing),
   RR (RR Lyrae) or LPV (Mira / long-period) with probability >= 0.5, plus SearchChev catalogue stars
@@ -70,6 +70,11 @@ right sign, and how does that compare with the rate at which constant stars show
 ## Expectations stated in advance (direction only)
 - C_observed (excluding LPV) is above the control chance-catch rate.
 - Catch rates rise with |delta m| and fall toward fainter median r.
+
+## Build as run
+GitHub Actions run 48967585779 (build) and the rubin-prereg-merge run of 2026-12-12 on branch rubin-prereg. The
+ALeRCE LSST footprint query returned errors, so tiles were not restricted to the alert footprint; whether each
+event window was observed is decided at scoring time from neutral visit evidence, as above.
 
 ## Data access at scoring
 Alerts are read from the ALeRCE LSST service (`fetch_alerts.py`). That file is an adapter, not a rule: if the

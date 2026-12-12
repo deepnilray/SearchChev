@@ -6,7 +6,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = ["predictions_stars.csv", "predictions_events.csv", "controls.csv", "control_windows.csv", "backtest.csv",
         "calibration.json", "build_summary.json", "footprint.json"]
 CODE = ["core.py", "score.py", "fetch_alerts.py", "build.py", "merge.py", "footprint.py", "package.py",
-        "tests/test_core.py", "FROZEN.md", "REVIEW.md"]
+        "FROZEN.md", "REVIEW.md"]
 
 
 def sha(p):
@@ -18,7 +18,8 @@ def sha(p):
 
 
 def main(out, dest):
-    os.makedirs(os.path.join(dest, "tests"), exist_ok=True)
+    os.makedirs(dest, exist_ok=True)
+    shutil.copy(os.path.join(HERE, "tests", "test_core.py"), os.path.join(dest, "test_core.py"))   # Zenodo is flat
     for f in DATA:                                   # large CSVs are deposited gzipped (gzip -9 -n)
         src = os.path.join(out, f)
         if not os.path.exists(src):
@@ -38,27 +39,28 @@ Author: Deepnil Ray (ORCID 0000-0001-8779-0700). Built 2026-12-12 on GitHub Acti
 before this deposit. The rules are in FROZEN.md; the scoring code is score.py with core.py.
 
 ## What is predicted
-{s['events']} predicted brightness events of {s['stars']} known periodic variables (eclipses, RR Lyrae maxima, long-period
-and other extremes) in Rubin's alert footprint between 2026-12-20 and 2027-02-18 UTC, from Fourier fits to
-ZTF DR23 light curves. {s['qualified_events']} events of {s['stars_with_qualified_event']} stars are qualified (timing
-sigma <= a quarter of the event duration, |delta m| >= 0.10 mag): {cls}. {s['searchchev_stars']} stars come from the
-SearchChev catalogue (doi 10.5281/zenodo.24867256). Control list: {s['controls']} constant stars, scored in
-{s['control_windows']} windows transplanted from paired variables. Timing calibration factors from a back-test on
-ZTF data alone: {calt}. Footprint from ALeRCE LSST aggregates: {'used' if any(s['footprint_used']) else 'not used'}
+{s['events']:,} predicted brightness events of {s['stars']:,} known periodic variables (eclipses, RR Lyrae maxima,
+long-period and other extremes) in 80 sky tiles of the Rubin survey area (RA 30-150 deg, Dec -25 to +5 deg) between
+2026-12-20 and 2027-02-18 UTC, from Fourier fits to ZTF DR23 light curves. {s['eligible_stars']:,} stars pass the
+period-stability and fold-quality cut; {s['qualified_events']:,} events of {s['stars_with_qualified_event']:,} stars are
+qualified (timing sigma <= a quarter of the event duration, |delta m| >= 0.10 mag): {cls}. {s['searchchev_stars']} stars come from the
+SearchChev catalogue (doi 10.5281/zenodo.24867256). Control list: {s['controls']:,} constant stars, scored in
+{s['control_windows']:,} windows transplanted from paired variables. Timing calibration factors from a back-test on
+ZTF data alone: {calt} (LPV and PER have too few eligible tests and take the largest factor). Footprint from ALeRCE LSST aggregates: {'used' if any(s['footprint_used']) else 'not used'}
 ({fp.get('status')}).
 
 ## Files
 - predictions_stars.csv: one row per variable: Gaia DR4 source_id, position, proper motion, class, period P (d),
   tref_hmjd, Fourier coefficients coef_r / coef_g (magnitude = c0 + sum_k a_k cos(2 pi k (t - tref)/P)
   + b_k sin(...), t in ZTF HMJD; core.predict_mag gives the magnitude at a Rubin MJD TAI), ZTF object id.
-- predictions_events.csv: one row per event: event_id, star_id, kind (faint / bright), centre t_center_tai and
+- predictions_events.csv.gz (gzip): one row per event: event_id, star_id, kind (faint / bright), centre t_center_tai and
   window t_lo_tai..t_hi_tai (geocentric MJD TAI), calibrated sigma_t_d, duration_d, predicted dm_r,
   expected_sign of the difference flux, qualified.
-- controls.csv, control_windows.csv: constant stars and the windows they are scored in.
+- controls.csv, control_windows.csv.gz: constant stars and the windows they are scored in.
 - backtest.csv, calibration.json: the timing back-test and the per-class factors.
 - build_summary.json, footprint.json: counts, tiles, and the alert-footprint aggregate used to pick tiles.
 - Code: core.py and score.py (frozen), fetch_alerts.py (scoring-time adapter), build.py, merge.py,
-  footprint.py, package.py, tests/test_core.py. REVIEW.md: independent error review and fixes.
+  footprint.py, package.py, test_core.py (pytest). REVIEW.md: independent error review and fixes.
 - SHA256SUMS: hashes of every file above.
 
 ## Scoring
