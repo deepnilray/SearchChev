@@ -33,7 +33,8 @@ SNAD_URL = "https://snad.space/catalog/snad_catalog.csv"
 SCOPE_DIR = os.environ.get("SCOPE_DIR", os.path.join(HERE, "_scope"))
 SCOPE_BUNDLES = ["01_00", "02_01", "03_02", "04_03", "05_04", "06_05", "07_06", "08_07", "09_08", "10_09", "11_10", "12_11",
                  "13_12", "14_13", "15_14", "16_15", "17_16", "18_17", "19_18", "20_19", "21_20", "22_21", "23_22", "24_23"]
-CONE_ARCSEC = 5.0
+CONE_ARCSEC = 10.0                             # every position match except VSX (12 Dec 2026; was 5)
+VSX_ARCSEC = 5.0                               # VSX (live API and VizieR copy)
 _VIZ_SEM = threading.BoundedSemaphore(6)       # at most 6 simultaneous requests to the VizieR mirrors
 
 
@@ -155,8 +156,9 @@ def make_vizier_source(key):
     cid, pcols, desc, flag_only = CURATED[key]
 
     def fn(s):
-        tabs = vizier_cone(cid, s["ra"], s["dec"], CONE_ARCSEC)
-        return hits_from_tables(tabs, CONE_ARCSEC, pcols), dict(vizier_id=cid, tables=tabs)
+        r = VSX_ARCSEC if key == "VSX_vizier" else CONE_ARCSEC
+        tabs = vizier_cone(cid, s["ra"], s["dec"], r)
+        return hits_from_tables(tabs, r, pcols), dict(vizier_id=cid, tables=tabs)
     return per_star(fn, workers=8)
 
 
@@ -220,7 +222,7 @@ def vsx_fn(s):
             sep = None
         per = to_float(o.get("Period"))
         hits.append(H(f"{o.get('Name')} [{o.get('VariabilityType')}]", [per] if per and per > 0 else [], sep,
-                      needs_match=(sep is None or sep > CONE_ARCSEC), note="VSX entry beyond 5 arcsec counts only if the period matches"))
+                      needs_match=(sep is None or sep > VSX_ARCSEC), note="VSX entry beyond 5 arcsec counts only if the period matches"))
     return hits, j
 
 
@@ -232,7 +234,7 @@ SIMBAD_VAR_IDS = re.compile(r"V\* |ZTFJ|ZTF ?J|ASASSN|ATO J|NSVS|CSS_|WISE J.*va
 def simbad_fn(s):
     q = (f"SELECT b.main_id, b.otype, DISTANCE(POINT('ICRS',b.ra,b.dec),POINT('ICRS',{s['ra']},{s['dec']}))*3600 AS sep, i.ids "
          f"FROM basic AS b JOIN ids AS i ON i.oidref=b.oid WHERE CONTAINS(POINT('ICRS',b.ra,b.dec),"
-         f"CIRCLE('ICRS',{s['ra']},{s['dec']},{10 / 3600}))=1")
+         f"CIRCLE('ICRS',{s['ra']},{s['dec']},{CONE_ARCSEC / 3600}))=1")
     x = http("GET", SIMBAD, tries=4, timeout=90, params=dict(request="doQuery", lang="adql", format="json", query=q))
     j = x.json()
     names = [c["name"] for c in j["metadata"]]
@@ -249,7 +251,7 @@ ALERCE_PERIODIC = {"LPV", "E", "DSCT", "RRL", "CEP", "Periodic-Other"}
 
 
 def alerce_fn(s):
-    a = http("GET", "https://api.alerce.online/ztf/v1/objects/", tries=4, timeout=90, params=dict(ra=s["ra"], dec=s["dec"], radius=3))
+    a = http("GET", "https://api.alerce.online/ztf/v1/objects/", tries=4, timeout=90, params=dict(ra=s["ra"], dec=s["dec"], radius=CONE_ARCSEC))
     hits, raw = [], []
     for it in a.json().get("items", []):
         oid = it["oid"]
@@ -315,7 +317,18 @@ COL_EXCL = re.compile(r"error|ampl|phase|harmonic|power|fap|sde|lk_|^num_|_flag|
 
 
 def tap(url, query, tries=4, timeout=600):
-    """ADQL sync query -> DataFrame of strings. Raises after retries or on an error VOTable."""
+    """ADQL sync query -> DataFrame of strings. A Gaia DR4 query on ARI that fails is repeated on the ESA archive
+    (same gaiadr4 schema). Raises after retries or on an error VOTable."""
+    if url != ARI:
+        return _tap1(url, query, tries, timeout)
+    try:
+        return _tap1(ARI, query, min(tries, 2), timeout)
+    except Exception as e:
+        print(f"  ARI TAP failed ({str(e)[:80]}); repeating on ESA", flush=True)
+        return _tap1(ESA, query, tries, 900)
+
+
+def _tap1(url, query, tries=4, timeout=600):
     last = None
     for k in range(tries):
         try:
@@ -570,6 +583,8 @@ def dr4_map(stars):
     """DR3 source_id -> (list of DR4 ids, how). Matched through gaiadr4.dr3_neighbourhood (never by equal source_id):
     probable_match rows are kept, else the nearest row within 1 arcsec. A star with no neighbourhood row (the DR4 source may
     carry a different id) falls back to every gaiadr4.gaia_source within 1.5 arcsec of its DR3 position and says so."""
+    if all(s.get("dr4_source_id") is not None for s in stars):     # the search ran on DR4: its own DR4 id is used as given
+        return {s["source_id"]: ([int(s["dr4_source_id"])], "given (DR4 id of the search hit)") for s in stars}
     key = ("dr4map", tuple(sorted(s["source_id"] for s in stars)))
     with _TAP_LOCK:
         if key in _TAP_CACHE:
@@ -599,7 +614,7 @@ def gaia_source(kind, release):
     def run(stars):
         try:
             if release == "dr3":
-                url, schema, ids = ESA, "gaiadr3", [s["source_id"] for s in stars]
+                url, schema, ids = ESA, "gaiadr3", [s["source_id"] for s in stars if s.get("has_dr3", True)]
                 id_to_star = {i: i for i in ids}
                 cc = "best_class_name"
             else:
@@ -609,11 +624,12 @@ def gaia_source(kind, release):
                 ids = list(id_to_star)
                 cc = "classifier_name, classifier_best_class_name"
             if not ids:
-                return {s["source_id"]: R([], dict(note="no DR4 counterpart (neighbourhood or 1.5 arcsec position)")) for s in stars}
+                return {s["source_id"]: R([], dict(note=f"no {release.upper()} counterpart")) for s in stars}
             res = (gaia_vari_hits(url, schema, ids, id_to_star) if kind == "vari"
                    else gaia_flag_hits(url, schema, ids, id_to_star, cc))
             return {s["source_id"]: R(res.get(s["source_id"], []),
-                                     dict(dr4_ids=m[s["source_id"]][0], matched_by=m[s["source_id"]][1]) if release == "dr4" else None)
+                                     dict(dr4_ids=m[s["source_id"]][0], matched_by=m[s["source_id"]][1]) if release == "dr4"
+                                     else (None if s.get("has_dr3", True) else dict(note="no DR3 counterpart; DR3 not queried")))
                     for s in stars}
         except Exception as e:
             return all_error(stars, f"{type(e).__name__}: {e}")
@@ -632,7 +648,7 @@ def zvar_source(stars):
         for i in range(0, len(stars), 100):
             chunk = stars[i:i + 100]
             body = dict(positions=[dict(name=str(s["source_id"]), ra=float(s["ra"]), dec=float(s["dec"])) for s in chunk],
-                        radius=2.0, exclude_duplicate_freqs=False)
+                        radius=CONE_ARCSEC, exclude_duplicate_freqs=False)
             res = http("POST", ZVAR_API + "/imdiff/cone_search", tries=5, backoff=20, timeout=600, json=body, headers=Hd).json()
             for s in chunk:
                 srcs = res.get(str(s["source_id"])) or []
@@ -661,8 +677,23 @@ def scope_source(stars):
     except Exception as e:
         return all_error(stars, f"{type(e).__name__}: {e}")
     out = {}
+    # position match only if every bundle index was built with positions (idx.py writes ra/dec only then)
+    has_pos = all({"ra", "dec"} <= set(pd.read_parquet(f).columns)
+                  for f in glob.glob(os.path.join(SCOPE_DIR, "idx_*.parquet")))
     for s in stars:
-        d = S[S.gaia_id == s["source_id"]] if len(S) else S
+        if len(S):
+            by_id = (S.gaia_id == s["source_id"]) if s.get("has_dr3", True) else pd.Series(False, index=S.index)
+            if has_pos:                          # position match too (idx files built with the candidates' ra, dec)
+                near = (S.dec - s["dec"]).abs() < CONE_ARCSEC / 3600
+                sep = pd.Series(float("inf"), index=S.index)
+                sep[near] = [sep_arcsec(s["ra"], s["dec"], a, b) for a, b in zip(S.ra[near], S.dec[near])]
+                by_id = by_id | (sep <= CONE_ARCSEC)
+            d = S[by_id]
+        else:
+            d = S
+        if not s.get("has_dr3", True) and not has_pos:
+            out[s["source_id"]] = R(error="no DR3 id and the SCoPe index carries no positions")
+            continue
         if not len(d):
             out[s["source_id"]] = R([], [])
             continue
@@ -691,15 +722,15 @@ def registry():
         Source("gaia_dr3_vari", "Gaia DR3 every vari_* table with a period or frequency column (discovered from TAP_SCHEMA)", ESA, "exact source_id", gaia_source("vari", "dr3")),
         Source("gaia_dr4_flag", "Gaia DR4 phot_variable_flag / best_class / score, vari_summary membership, vari_classifier_result (flag only); DR4 ids via gaiadr4.dr3_neighbourhood", ARI, "exact id via dr3_neighbourhood", gaia_source("flag", "dr4")),
         Source("gaia_dr4_vari", "Gaia DR4 every vari_* table with a period or frequency column (discovered from TAP_SCHEMA)", ARI, "exact id via dr3_neighbourhood", gaia_source("vari", "dr4")),
-        Source("vsx_live", "AAVSO VSX live API (entries within 5 arcsec count; 5-30 arcsec count only if the period matches)", "https://vsx.aavso.org/index.php?view=api.list", "30 arcsec", per_star(vsx_fn, 4)),
-        Source("simbad", "SIMBAD TAP, variable object types and variable-survey identifiers (flag only)", SIMBAD, "10 arcsec", per_star(simbad_fn, 4)),
-        Source("alerce", "ALeRCE ZTF objects: lc_classifier periodic class (p>=0.5) with Multiband_period / Period_band", "https://api.alerce.online/ztf/v1", "3 arcsec", per_star(alerce_fn, 4)),
-        Source("zvar", "ZVAR DR1 (Graham+2026, arXiv:2611.16166) periodogram periods, API with Deepnil's login (secrets)", ZVAR_API, "2 arcsec", zvar_source),
-        Source("scope", "SCoPe release (Healy+, Zenodo 20057104): all 24 bundles, rows with vnv>=0.5 give periods", "https://zenodo.org/records/20057104", "exact Gaia EDR3 id", scope_source),
-        Source("vanroestel", "van Roestel ZTF eclipsing white dwarfs (local copy data_vanroestel_ewd.csv)", "data_vanroestel_ewd.csv", "5 arcsec", per_star(vanroestel_fn, 4)),
-        Source("snad", "SNAD catalogue (snad.space/catalog/snad_catalog.csv), flag only", SNAD_URL, "5 arcsec", snad_source),
+        Source("vsx_live", "AAVSO VSX live API (entries within 5 arcsec count; 5-30 arcsec count only if the period matches)", "https://vsx.aavso.org/index.php?view=api.list", "5 arcsec (30 with period match)", per_star(vsx_fn, 4)),
+        Source("simbad", "SIMBAD TAP, variable object types and variable-survey identifiers (flag only)", SIMBAD, f"{CONE_ARCSEC:g} arcsec", per_star(simbad_fn, 4)),
+        Source("alerce", "ALeRCE ZTF objects: lc_classifier periodic class (p>=0.5) with Multiband_period / Period_band", "https://api.alerce.online/ztf/v1", f"{CONE_ARCSEC:g} arcsec", per_star(alerce_fn, 4)),
+        Source("zvar", "ZVAR DR1 (Graham+2026, arXiv:2611.16166) periodogram periods, API with Deepnil's login (secrets)", ZVAR_API, f"{CONE_ARCSEC:g} arcsec", zvar_source),
+        Source("scope", "SCoPe release (Healy+, Zenodo 20057104): all 24 bundles, rows with vnv>=0.5 give periods", "https://zenodo.org/records/20057104", f"exact Gaia EDR3 id, or {CONE_ARCSEC:g} arcsec when the idx files carry positions", scope_source),
+        Source("vanroestel", "van Roestel ZTF eclipsing white dwarfs (local copy data_vanroestel_ewd.csv)", "data_vanroestel_ewd.csv", f"{CONE_ARCSEC:g} arcsec", per_star(vanroestel_fn, 4)),
+        Source("snad", "SNAD catalogue (snad.space/catalog/snad_catalog.csv), flag only", SNAD_URL, f"{CONE_ARCSEC:g} arcsec", snad_source),
     ]
     for k, (cid, pc, desc, flag) in CURATED.items():
-        reg.append(Source("viz_" + k, f"VizieR {cid}: {desc}", f"https://vizier.cds.unistra.fr/viz-bin/VizieR?-source={cid}", "5 arcsec", make_vizier_source(k)))
-    reg.append(Source("viz_all_index", "FULL VizieR index (every catalogue with an entry within 5 arcsec); catalogues whose title matches a variability keyword are re-queried and any period column read", INDEX_MIRRORS[0], "5 arcsec", per_star(vizier_all_fn, 3)))
+        reg.append(Source("viz_" + k, f"VizieR {cid}: {desc}", f"https://vizier.cds.unistra.fr/viz-bin/VizieR?-source={cid}", f"{VSX_ARCSEC if k == 'VSX_vizier' else CONE_ARCSEC:g} arcsec", make_vizier_source(k)))
+    reg.append(Source("viz_all_index", "FULL VizieR index (every catalogue with an entry within the cone); catalogues whose title matches a variability keyword are re-queried and any period column read", INDEX_MIRRORS[0], f"{CONE_ARCSEC:g} arcsec", per_star(vizier_all_fn, 3)))
     return reg

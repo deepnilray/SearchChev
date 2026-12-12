@@ -9,7 +9,9 @@ For every priorart/in_<name>.csv (BEFORE file, never modified) it writes
   priorart/out_<name>.meta.json      sha256 of the input, timestamp, counts, failed sources
 and regenerates priorart/SOURCES.md. Inputs whose out_ file already matches their sha256 are skipped unless --force
 (or the first line of priorart/RUN is 'force').
-Input columns: source_id (Gaia DR3), ra, dec, period_d (our period, days); any other columns are carried through."""
+Input columns: source_id (Gaia DR3), ra, dec, period_d (our period, days); optional dr4_source_id (DR4 id used as given
+for the DR4 sources) and has_dr3 (False: no DR3 counterpart, DR3 tables are not queried and SCoPe matches by position
+only); any other columns are carried through."""
 import argparse
 import datetime
 import glob
@@ -101,7 +103,10 @@ def run_one(name, reg, workers):
     path = os.path.join(HERE, f"in_{name}.csv")
     h0 = sha256(path)
     D = read_input(path)
-    stars = [dict(source_id=int(r.source_id), ra=float(r.ra), dec=float(r.dec), period_d=float(r.period_d)) for r in D.itertuples()]
+    stars = [dict(source_id=int(r.source_id), ra=float(r.ra), dec=float(r.dec), period_d=float(r.period_d),
+                  **({"dr4_source_id": int(r.dr4_source_id)} if "dr4_source_id" in D.columns else {}),
+                  **({"has_dr3": str(r.has_dr3).strip().lower() in ("true", "1")} if "has_dr3" in D.columns else {}))
+             for r in D.itertuples()]
     print(f"[{name}] {len(stars)} stars, {len(reg)} sources", flush=True)
 
     def go(src):
@@ -185,8 +190,9 @@ def main():
         print(len(todo), " ".join(todo))
         return
     if a.write_ids:
-        ids = sorted({int(i) for n in todo for i in read_input(os.path.join(HERE, f"in_{n}.csv")).source_id})
-        pd.DataFrame(dict(source_id=ids)).to_csv(a.write_ids, index=False)
+        ids = pd.concat([read_input(os.path.join(HERE, f"in_{n}.csv"))[["source_id", "ra", "dec"]] for n in todo] or
+                        [pd.DataFrame(columns=["source_id", "ra", "dec"])]).drop_duplicates("source_id")
+        ids.to_csv(a.write_ids, index=False)
         print(len(ids), "ids for", todo)
         return
     sources_md(reg)

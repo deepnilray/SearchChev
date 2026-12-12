@@ -14,7 +14,8 @@ for f in sorted(glob.glob(os.path.join(os.path.dirname(__file__), "in_*.csv"))):
     for i in range(0, len(T), 200):
         chunk = T.iloc[i:i + 200]
         body = dict(positions=[dict(name=str(r.source_id), ra=float(r.ra), dec=float(r.dec)) for r in chunk.itertuples()],
-                    radius=2.0, exclude_duplicate_freqs=False)
+                    radius=float(chunk.radius_arcsec.iloc[0]) if "radius_arcsec" in chunk else 2.0,
+                    exclude_duplicate_freqs=False)
         for k in range(6):
             r = requests.post(API + "/imdiff/cone_search", json=body, headers=H, timeout=600)
             if r.ok: res = r.json(); break
