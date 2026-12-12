@@ -1,0 +1,370 @@
+
+===== columns =====
+table_name,column_name,datatype
+gaiadr4.all_source_photometry,phot_proc_flag,short
+gaiadr4.all_source_photometry,colour_params,float
+gaiadr4.all_source_photometry,designation,char
+gaiadr4.all_source_photometry,phot_g_n_cal,int
+gaiadr4.all_source_photometry,bp_g,float
+gaiadr4.all_source_photometry,bp_rp,float
+gaiadr4.all_source_photometry,col_const_prob,float
+gaiadr4.all_source_photometry,correlation_metric_diag_dist,float
+gaiadr4.all_source_photometry,correlation_metric_r,float
+gaiadr4.all_source_photometry,g_rp,float
+gaiadr4.all_source_photometry,in_gaia_source,boolean
+gaiadr4.all_source_photometry,nu_eff,float
+gaiadr4.all_source_photometry,nu_eff_error,float
+gaiadr4.all_source_photometry,num_noisy_ccd,short
+gaiadr4.all_source_photometry,phot_bp_abbe_value,float
+gaiadr4.all_source_photometry,phot_bp_const_prob,float
+gaiadr4.all_source_photometry,phot_bp_flux_kurtosis,float
+gaiadr4.all_source_photometry,phot_bp_flux_skewness,float
+gaiadr4.all_source_photometry,phot_bp_flux_uwv,double
+gaiadr4.all_source_photometry,phot_bp_harmonic_amplitude,float
+gaiadr4.all_source_photometry,phot_bp_harmonic_phase,float
+gaiadr4.all_source_photometry,phot_bp_mean_flux_over_error,float
+gaiadr4.all_source_photometry,phot_bp_mean_mag,float
+gaiadr4.all_source_photometry,phot_bp_n_blended_transits,short
+gaiadr4.all_source_photometry,phot_bp_n_cal,int
+gaiadr4.all_source_photometry,phot_bp_n_contaminated_transits,short
+gaiadr4.all_source_photometry,phot_bp_n_deblended_transits,short
+gaiadr4.all_source_photometry,phot_bp_neg,int
+gaiadr4.all_source_photometry,phot_bp_n_obs,short
+gaiadr4.all_source_photometry,phot_bp_n_outlier,int
+gaiadr4.all_source_photometry,phot_bp_n_reconstructed_transits,short
+gaiadr4.all_source_photometry,phot_bp_n_uncal,int
+gaiadr4.all_source_photometry,phot_bp_proc_flags,short
+gaiadr4.all_source_photometry,phot_bp_stetson_index,float
+gaiadr4.all_source_photometry,phot_g_abbe_value,float
+gaiadr4.all_source_photometry,phot_g_const_prob,float
+gaiadr4.all_source_photometry,phot_g_flux_kurtosis,float
+gaiadr4.all_source_photometry,phot_g_flux_skewness,float
+gaiadr4.all_source_photometry,phot_g_flux_uwv,double
+gaiadr4.all_source_photometry,phot_g_harmonic_amplitude,float
+gaiadr4.all_source_photometry,phot_g_harmonic_phase,float
+gaiadr4.all_source_photometry,phot_g_mean_flux_over_error,float
+gaiadr4.all_source_photometry,phot_g_mean_mag,float
+gaiadr4.all_source_photometry,phot_g_n_obs,short
+gaiadr4.all_source_photometry,phot_g_n_outlier,int
+gaiadr4.all_source_photometry,phot_g_n_uncal,int
+gaiadr4.all_source_photometry,phot_g_proc_flags,short
+gaiadr4.all_source_photometry,phot_g_stetson_index,float
+gaiadr4.all_source_photometry,phot_rp_abbe_value,float
+gaiadr4.all_source_photometry,phot_rp_const_prob,float
+gaiadr4.all_source_photometry,phot_rp_flux_kurtosis,float
+gaiadr4.all_source_photometry,phot_rp_flux_skewness,float
+gaiadr4.all_source_photometry,phot_rp_flux_uwv,double
+gaiadr4.all_source_photometry,phot_rp_harmonic_amplitude,float
+gaiadr4.all_source_photometry,phot_rp_harmonic_phase,float
+gaiadr4.all_source_photometry,phot_rp_mean_flux_over_error,float
+gaiadr4.all_source_photometry,phot_rp_mean_mag,float
+gaiadr4.all_source_photometry,phot_rp_n_blended_transits,short
+gaiadr4.all_source_photometry,phot_rp_n_cal,int
+gaiadr4.all_source_photometry,phot_rp_n_contaminated_transits,short
+gaiadr4.all_source_photometry,phot_rp_n_deblended_transits,short
+gaiadr4.all_source_photometry,phot_rp_neg,int
+gaiadr4.all_source_photometry,phot_rp_n_obs,short
+gaiadr4.all_source_photometry,phot_rp_n_outlier,int
+gaiadr4.all_source_photometry,phot_rp_n_reconstructed_transits,short
+gaiadr4.all_source_photometry,phot_rp_n_uncal,int
+gaiadr4.all_source_photometry,phot_rp_proc_flags,short
+gaiadr4.all_source_photometry,phot_rp_stetson_index,float
+gaiadr4.all_source_photometry,random_index_as,long
+gaiadr4.all_source_photometry,raw_g_mean_mag,float
+gaiadr4.all_source_photometry,solution_id,long
+gaiadr4.all_source_photometry,source_id,long
+gaiadr4.all_source_photometry,unreliable_bp,boolean
+gaiadr4.all_source_photometry,unreliable_g,boolean
+gaiadr4.all_source_photometry,unreliable_rp,boolean
+gaiadr4.all_source_photometry,bp_integrated_spectrum,float
+gaiadr4.all_source_photometry,phot_bp_flux_first_quartile,float
+gaiadr4.all_source_photometry,phot_bp_flux_mad,float
+gaiadr4.all_source_photometry,phot_bp_flux_max,float
+gaiadr4.all_source_photometry,phot_bp_flux_median,float
+gaiadr4.all_source_photometry,phot_bp_flux_min,float
+gaiadr4.all_source_photometry,phot_bp_flux_standard_deviation,float
+gaiadr4.all_source_photometry,phot_bp_flux_third_quartile,float
+gaiadr4.all_source_photometry,phot_bp_mean_flux,double
+gaiadr4.all_source_photometry,phot_bp_mean_flux_error,float
+gaiadr4.all_source_photometry,phot_bp_pc05,float
+gaiadr4.all_source_photometry,phot_bp_pc95,float
+gaiadr4.all_source_photometry,phot_g_flux_first_quartile,float
+gaiadr4.all_source_photometry,phot_g_flux_mad,float
+gaiadr4.all_source_photometry,phot_g_flux_max,float
+gaiadr4.all_source_photometry,phot_g_flux_median,float
+gaiadr4.all_source_photometry,phot_g_flux_min,float
+gaiadr4.all_source_photometry,phot_g_flux_standard_deviation,float
+gaiadr4.all_source_photometry,phot_g_flux_third_quartile,float
+gaiadr4.all_source_photometry,phot_g_mean_flux,double
+gaiadr4.all_source_photometry,phot_g_mean_flux_error,float
+gaiadr4.all_source_photometry,phot_g_pc05,float
+gaiadr4.all_source_photometry,phot_g_pc95,float
+gaiadr4.all_source_photometry,phot_rp_flux_first_quartile,float
+gaiadr4.all_source_photometry,phot_rp_flux_mad,float
+gaiadr4.all_source_photometry,phot_rp_flux_max,float
+gaiadr4.all_source_photometry,phot_rp_flux_median,float
+gaiadr4.all_source_photometry,phot_rp_flux_min,float
+gaiadr4.all_source_photometry,phot_rp_flux_standard_deviation,float
+gaiadr4.all_source_photometry,phot_rp_flux_third_quartile,float
+gaiadr4.all_source_photometry,phot_rp_mean_flux,double
+gaiadr4.all_source_photometry,phot_rp_mean_flux_error,float
+gaiadr4.all_source_photometry,phot_rp_pc05,float
+gaiadr4.all_source_photometry,phot_rp_pc95,float
+gaiadr4.all_source_photometry,rp_integrated_spectrum,float
+gaiadr4.ap_emission,classlabel_espels,char
+gaiadr4.ap_emission,activityindex_input,char
+gaiadr4.ap_emission,classlabel_espels_mode,char
+gaiadr4.ap_emission,flags_espels_classlabel,char
+gaiadr4.ap_emission,classprob_espels_wcstar,float
+gaiadr4.ap_emission,teff_espcs_lower,float
+gaiadr4.ap_emission,classprob_espels_ttauristar,float
+gaiadr4.ap_emission,activityindex_t2_phot,float
+gaiadr4.ap_emission,activityindex_t2_espcs,float
+gaiadr4.ap_emission,activityflux_t1_phot_uncertainty,float
+gaiadr4.ap_emission,activityflux_t3_espcs_uncertainty,float
+gaiadr4.ap_emission,activityindex_t1_spec_uncertainty,float
+gaiadr4.ap_emission,azero_espcs_upper,float
+gaiadr4.ap_emission,activityflux_t2_phot,float
+gaiadr4.ap_emission,activityflux_t2_phot_uncertainty,float
+gaiadr4.ap_emission,activityindex_t1_phot,float
+gaiadr4.ap_emission,activityflux_t2_espcs,float
+gaiadr4.ap_emission,logg_espcs,float
+gaiadr4.ap_emission,activityindex_t1_espcs_uncertainty,float
+gaiadr4.ap_emission,activityflux_t3_spec,float
+gaiadr4.ap_emission,activityindex_t2_phot_uncertainty,float
+gaiadr4.ap_emission,activityflux_t3_phot_uncertainty,float
+gaiadr4.ap_emission,classprob_espels_dmestar,float
+gaiadr4.ap_emission,azero_espcs_lower,float
+gaiadr4.ap_emission,activityflux_t1_espcs,float
+gaiadr4.ap_emission,activityflux_t3_espcs,float
+gaiadr4.ap_emission,activityflux_t2_espcs_uncertainty,float
+gaiadr4.ap_emission,massaccrrate_espcs_lower,float
+gaiadr4.ap_emission,classprob_espels_pne,float
+gaiadr4.ap_emission,accrfillfactor_espcs_lower,float
+gaiadr4.ap_emission,activityindex_t3_espcs,float
+gaiadr4.ap_emission,teff_espcs,float
+gaiadr4.ap_emission,logg_espcs_lower,float
+gaiadr4.ap_emission,massaccrrate_espcs_upper,float
+gaiadr4.ap_emission,activityindex_t3_spec_uncertainty,float
+gaiadr4.ap_emission,activityindex_t3_spec,float
+gaiadr4.ap_emission,activityflux_uncertainty,float
+gaiadr4.ap_emission,accrfillfactor_espcs,float
+gaiadr4.ap_emission,accrfillfactor_espcs_upper,float
+gaiadr4.ap_emission,activityflux,float
+gaiadr4.ap_emission,activityflux_t1_espcs_uncertainty,float
+gaiadr4.ap_emission,activityflux_t1_phot,float
+gaiadr4.ap_emission,activityflux_t1_spec,float
+gaiadr4.ap_emission,activityflux_t1_spec_uncertainty,float
+gaiadr4.ap_emission,activityflux_t2_spec,float
+gaiadr4.ap_emission,activityflux_t2_spec_uncertainty,float
+gaiadr4.ap_emission,activityflux_t3_phot,float
+gaiadr4.ap_emission,activityflux_t3_spec_uncertainty,float
+gaiadr4.ap_emission,activityindex,float
+gaiadr4.ap_emission,activityindex_t1_espcs,float
+gaiadr4.ap_emission,activityindex_t1_phot_uncertainty,float
+gaiadr4.ap_emission,activityindex_t1_spec,float
+gaiadr4.ap_emission,activityindex_t2_espcs_uncertainty,float
+gaiadr4.ap_emission,activityindex_t2_spec,float
+gaiadr4.ap_emission,activityindex_t2_spec_uncertainty,float
+gaiadr4.ap_emission,activityindex_t3_espcs_uncertainty,float
+gaiadr4.ap_emission,activityindex_t3_phot,float
+gaiadr4.ap_emission,activityindex_t3_phot_uncertainty,float
+gaiadr4.ap_emission,activityindex_uncertainty,float
+gaiadr4.ap_emission,azero_espcs,float
+gaiadr4.ap_emission,classprob_espels_bestar,float
+gaiadr4.ap_emission,classprob_espels_herbigstar,float
+gaiadr4.ap_emission,classprob_espels_wnstar,float
+gaiadr4.ap_emission,logg_espcs_upper,float
+gaiadr4.ap_emission,massaccrrate_espcs,float
+gaiadr4.ap_emission,solution_id,long
+gaiadr4.ap_emission,source_id,long
+gaiadr4.ap_emission,teff_espcs_upper,float
+gaiadr4.ap_emission,feh_espcs_lower,float
+gaiadr4.ap_emission,feh_espcs,float
+gaiadr4.ap_emission,feh_espcs_upper,float
+gaiadr4.dr3_neighbourhood,source_id,long
+gaiadr4.dr3_neighbourhood,dr3_source_id,long
+gaiadr4.dr3_neighbourhood,magnitude_difference,float
+gaiadr4.dr3_neighbourhood,angular_distance,float
+gaiadr4.dr3_neighbourhood,proper_motion_propagation,boolean
+gaiadr4.dr3_neighbourhood,probable_match,boolean
+gaiadr4.gaia_source,ra,double
+gaiadr4.gaia_source,ag,float
+gaiadr4.gaia_source,bp_rp,float
+gaiadr4.gaia_source,classprob_dsc_combmod_galaxy,float
+gaiadr4.gaia_source,classprob_dsc_combmod_quasar,float
+gaiadr4.gaia_source,classprob_dsc_combmod_star,float
+gaiadr4.gaia_source,dec,double
+gaiadr4.gaia_source,distance_gspphot,float
+gaiadr4.gaia_source,ebpminrp,float
+gaiadr4.gaia_source,logg,float
+gaiadr4.gaia_source,mh,float
+gaiadr4.gaia_source,parallax,double
+gaiadr4.gaia_source,parallax_error,float
+gaiadr4.gaia_source,phot_g_mean_mag,float
+gaiadr4.gaia_source,radial_velocity,float
+gaiadr4.gaia_source,radial_velocity_error,float
+gaiadr4.gaia_source,ruwe,float
+gaiadr4.gaia_source,source_id,long
+gaiadr4.gaia_source,teff,float
+gaiadr4.gaia_source,tentative_parallax_bias,double
+gaiadr4.gaia_source,unreliable_astrometry,boolean
+gaiadr4.gaia_source,unreliable_g_photometry,boolean
+gaiadr4.gaia_source,healpix_id,char
+gaiadr4.gaia_source,vbroad_origin,char
+gaiadr4.gaia_source,radial_velocity_origin,char
+gaiadr4.gaia_source,phot_variable_best_class,char
+gaiadr4.gaia_source,designation,char
+gaiadr4.gaia_source,g_photometry_origin,char
+gaiadr4.gaia_source,astrometry_origin,char
+gaiadr4.gaia_source,ap_origin,char
+gaiadr4.gaia_source,colour_origin,char
+gaiadr4.gaia_source,extinction_origin,char
+gaiadr4.gaia_source,phot_variable_flag,char
+gaiadr4.gaia_source,ref_epoch,double
+gaiadr4.gaia_source,ecl_lat,double
+gaiadr4.gaia_source,pmra_error,float
+gaiadr4.gaia_source,l,double
+gaiadr4.gaia_source,dec_error,float
+gaiadr4.gaia_source,grvs_mag_error,float
+gaiadr4.gaia_source,vbroad_error,float
+gaiadr4.gaia_source,b,double
+gaiadr4.gaia_source,ecl_lon,double
+gaiadr4.gaia_source,grvs_mag,float
+gaiadr4.gaia_source,pmdec,double
+gaiadr4.gaia_source,pmdec_error,float
+gaiadr4.gaia_source,pmra,double
+gaiadr4.gaia_source,ra_error,float
+gaiadr4.gaia_source,rv_used_in_astrometry,float
+gaiadr4.gaia_source,vbroad,float
+gaiadr4.gaia_source,astrometric_chi2_al,float
+gaiadr4.gaia_source,astrometric_excess_noise,float
+gaiadr4.gaia_source,phot_g_mean_flux_error,float
+gaiadr4.gaia_source,astrometric_matched_transits,short
+gaiadr4.gaia_source,rvs_spec_sig_to_noise,float
+gaiadr4.gaia_source,dec_pmra_corr,float
+gaiadr4.gaia_source,nu_eff_used_in_astrometry,float
+gaiadr4.gaia_source,vbroad_nb_transits,short
+gaiadr4.gaia_source,phot_bp_n_obs,short
+gaiadr4.gaia_source,phot_rp_mean_mag,float
+gaiadr4.gaia_source,rv_single_outlier_probability,float
+gaiadr4.gaia_source,dec_parallax_corr,float
+gaiadr4.gaia_source,healpix29,long
+gaiadr4.gaia_source,winning_source_id_astro,long
+gaiadr4.gaia_source,pmra_pseudocolour_corr,float
+gaiadr4.gaia_source,phot_rp_mean_flux,double
+gaiadr4.gaia_source,astrometric_primary_flag,boolean
+gaiadr4.gaia_source,solution_id,long
+gaiadr4.gaia_source,rv_expected_sig_to_noise,float
+gaiadr4.gaia_source,phot_bp_mean_flux_over_error,float
+gaiadr4.gaia_source,parallax_pmra_corr,float
+gaiadr4.gaia_source,grvs_mag_nb_transits,short
+gaiadr4.gaia_source,external_apparent_grvs,float
+gaiadr4.gaia_source,random_index,long
+gaiadr4.gaia_source,phot_g_mean_flux,double
+gaiadr4.gaia_source,astrometric_n_obs_al,short
+gaiadr4.gaia_source,ra_pmra_corr,float
+gaiadr4.gaia_source,pseudocolour_error,float
+gaiadr4.gaia_source,pmdec_pseudocolour_corr,float
+gaiadr4.gaia_source,fraction_double_lined,float
+gaiadr4.gaia_source,astrometric_n_obs_ac,short
+gaiadr4.gaia_source,phot_g_mean_flux_over_error,float
+gaiadr4.gaia_source,parallax_pmdec_corr,float
+gaiadr4.gaia_source,pm,float
+gaiadr4.gaia_source,phot_bp_mean_mag,float
+gaiadr4.gaia_source,ra_parallax_corr,float
+gaiadr4.gaia_source,phot_rp_mean_flux_over_error,float
+gaiadr4.gaia_source,dec_pmdec_corr,float
+gaiadr4.gaia_source,phot_g_n_obs,short
+gaiadr4.gaia_source,ipd_gof_harmonic_phase,float
+gaiadr4.gaia_source,rv_nb_transits,short
+gaiadr4.gaia_source,phot_variable_score,float
+gaiadr4.gaia_source,astrometric_gof_al,float
+gaiadr4.gaia_source,astrometric_n_good_obs_al,short
+gaiadr4.gaia_source,astrometric_params,short
+gaiadr4.gaia_source,astrometric_sigma5d_max,float
+gaiadr4.gaia_source,blended,short
+gaiadr4.gaia_source,dec_pseudocolour_corr,float
+gaiadr4.gaia_source,external_apparent_grvs_origin,short
+gaiadr4.gaia_source,fraction_emission_lines,float
+gaiadr4.gaia_source,grvs_mag_invalid_reason,short
+gaiadr4.gaia_source,has_systemic_rv,boolean
+gaiadr4.gaia_source,ipd_frac_high_gof,short
+gaiadr4.gaia_source,ipd_frac_multi_peak,short
+gaiadr4.gaia_source,ipd_frac_odd_win,short
+gaiadr4.gaia_source,ipd_gof_harmonic_amplitude,float
+gaiadr4.gaia_source,parallax_over_error,float
+gaiadr4.gaia_source,parallax_pseudocolour_corr,float
+gaiadr4.gaia_source,phot_bp_mean_flux,double
+gaiadr4.gaia_source,phot_bp_mean_flux_error,float
+gaiadr4.gaia_source,phot_proc_flag,short
+gaiadr4.gaia_source,phot_rp_mean_flux_error,float
+gaiadr4.gaia_source,phot_rp_n_obs,short
+gaiadr4.gaia_source,pmra_pmdec_corr,float
+gaiadr4.gaia_source,pseudocolour,float
+gaiadr4.gaia_source,ra_dec_corr,float
+gaiadr4.gaia_source,ra_pmdec_corr,float
+gaiadr4.gaia_source,ra_pseudocolour_corr,float
+gaiadr4.gaia_source,rv_assumed_sb2,boolean
+gaiadr4.gaia_source,rv_invalid_reason,long
+gaiadr4.gaia_source,rv_renormalised_gof,float
+gaiadr4.gaia_source,vbroad_invalid_reason,short
+gaiadr4.gaia_source,visibility_periods_used,short
+gaiadr4.gaia_source,winning_source_id_phot,long
+
+
+===== SIMBAD Be stars =====
+count Be* with Gaia DR3 id: 404 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+   
+404 <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f8fafc">
+  <title>Page unavailable â CDS</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-synthesis: none;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: #f8fafc;
+      color: #172b45;
+    }
+    .topline {
+      height: 5px;
+      background: linear-gradient(90deg, #1c4e83, #3c9db6);
+    }
+    .site-header {
+      padding: 34px clamp(24px, 7vw, 110px);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 700;
+      color: #54718f;
+    }
+    main {
+      width: min(1180px, 100%);
+      margin: auto;
+      padding: 48px clamp(24px, 7vw, 110px) 90px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr);
+      align-items:
