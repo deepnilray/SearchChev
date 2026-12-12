@@ -77,3 +77,29 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
 
 ## 12 Dec 2026, 14:00 UTC: launch held, runners busy
 Verdict: not launched. Realsky run 48946382853 completed and realsky-dr4-results holds 5233/5233 tiles, but SearchChev had 12 jobs running and 14 queued (priorart 48981406772, century-search 48967380885, sf-dr4 48981471103), so the account's 20 runners were full. ops/advance.py now also refuses when any SearchChev job is queued or when running jobs + 7 new would leave fewer than 2 runners free. Run it again once the prior-art and century runs have drained.
+
+## 2026-12-12 — prior-art check of the DR4 real-sky hits; DR4 selection function
+- VERDICT: no NEW star. Of 89 PASS hits: 30 rejected by the neighbour test, 19 KNOWN_PERIOD, 36 KNOWN_OTHER_PERIOD,
+  4 UNVERIFIED, 0 NEW. DR4 selection function (run 48981471103): DR4 flags VARIABLE for 99.6 % (99.5-99.8) of the
+  SCoPe-confirmed ZTF-detected periodic variables; the DR3 control on the same rows gives 76.9 % (paper: 77).
+- Search state: realsky-dr4-results holds 5233/5233 tiles; no realsky run queued or in progress (last 48946382853, success).
+- Hits: 89 PASS rows in 50 sealed + 19 plain dossiers (12 runs). All 89 have a DR3 counterpart in gaiadr4.dr3_neighbourhood
+  (best = smallest angular_distance; median 0.14 mas, max 396 mas; 24 had two candidates). ARI TAP answered HTTP 500 all
+  day; every query went to the ESA archive.
+- Neighbour test (37 hits from runs <= 47566607167): 30 have another DR4 VARIABLE source within 2 arcsec -> rejected.
+- Code (reviewed by one independent agent, errors only; 2 findings fixed: sf_dr4/FROZEN.md missing, SCoPe position match
+  silently off without positions): priorart/prep_dr4hits.py, finalize_dr4hits.py, tests/test_dr4hits.py; sources.py
+  radii 10 arcsec (VSX 5; was 5 / ALeRCE 3 / ZVAR 2), DR4 ids used as given, ARI->ESA fallback; scopecheck/idx.py
+  position match (10 arcsec); zvar_check.py per-file radius; dr4lc.py uses the given DR4 id. Deviation: the new radii
+  apply to every future run_check input (old outputs unchanged). priorart.yml SCoPe matrix max-parallel 12 -> 8.
+- Runs: priorart 48981406772 (59 stars; viz_all_index failed for all 59 with HTTP 403 from both VizieR mirrors, so a star
+  with no period elsewhere is UNVERIFIED), zvar-check 48981406758 (10 arcsec: 13 match, 41 other period, 5 none),
+  dr4-lightcurve-check 48981406771 (50 no significant power at our period, 9 too few epochs).
+- The 4 UNVERIFIED hits all have P = 1.0350-1.0351 d, the lunar-synodic alias of 1 d (1/(1-1/29.53)); probably artefacts.
+- Files: priorart/dr4hits_raw.csv.age (BEFORE, all 89), priorart/dr4hits_checked.csv.age (AFTER), in_dr4hits.csv inputs.
+- DR4 selection function: plan in sf_dr4/FROZEN.md (frozen before the run; detector rows of sf-rerun reused, only the
+  flag replaced). Outputs on branch sf-dr4-results (sf_dr4_summary.json, sf_dr4_bins.csv, dr4flags.csv). DR4 C (SCoPe both
+  sides) by S/N 5-8 / 8-12 / 12-20 / >=20: 99.3 / 99.7 / 99.8 / 99.8 %; by period all bins 99.1-100 %; by G 99.4-100 %.
+  Transitions: 2645 DR3-quiet detections are DR4 VARIABLE, 4 DR3-flagged are not. Not measured: the DR4 VARIABLE rate
+  among all stars (a high base rate would make a high C less informative; 30/37 neighbour-tested hits had a VARIABLE
+  neighbour within 2 arcsec).
