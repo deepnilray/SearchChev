@@ -21,6 +21,14 @@ Every new channel records which of U0, U1, U2 each target belongs to.
 > never searched by channel 1, in any sky region. Channel 1b below closes this. Channel 13 (stars DR4 could not assess)
 > is therefore already covered by channel 1 in the north at |b| >= 15 and G 13-18.5.
 
+> **REQUIRED FIX, all channels (Deepnil, 12 Dec 2026): lunar-alias cut.** The 4 UNVERIFIED channel-1 hits all have
+> P = 1.0350-1.0351 d at four different sky positions, with amplitudes of 0.6-1.4 mag. That is the 1-day alias of the
+> 29.5-d synodic month (1/1.035 = 1 - 1/29.6), i.e. moonlight systematics, not stars. Every channel's frozen detector
+> (1b, 2, 3, 7, 8, 9-20) must reject candidates whose best period lies within 0.5% of 29.53 d, its 1-day aliases
+> (1.035 d, 0.967 d) or their low harmonics (P/2, P/3, 2P), and must flag light curves whose variance tracks lunar phase.
+> Log it as a deviation in each FROZEN.md, add a unit test, and re-label the 4 channel-1 UNVERIFIED hits as
+> ARTEFACT_LUNAR in the checked file.
+
 ## Status table
 
 Status: DONE, RUNNING, PLANNED, BLOCKED (with the reason). Hits are PASS hits after the channel's own gate and vetting;
