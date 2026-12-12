@@ -1,0 +1,72 @@
+name: rubin-prereg-build
+on:
+  push:
+    branches: [rubin-prereg]
+    paths: ["rubin_prereg/TRIGGER"]
+concurrency: {group: rubin-prereg, cancel-in-progress: false}
+env:
+  PIP: numpy pandas scipy astropy astropy-healpix pyarrow s3fs pyvo alerce pytest
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q $PIP
+      - run: python -m pytest -q rubin_prereg/tests
+  footprint:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q $PIP
+      - run: python rubin_prereg/footprint.py footprint.json || true
+      - run: test -f footprint.json || echo '{"status":"fail","note":"script crashed"}' > footprint.json
+      - uses: actions/upload-artifact@v4
+        with: {name: footprint, path: footprint.json}
+  build:
+    needs: footprint
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {shard: [0, 1]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q $PIP
+      - uses: actions/download-artifact@v4
+        with: {name: footprint}
+      - run: python rubin_prereg/build.py --shard ${{ matrix.shard }} --nshards 2 --ntiles 80 --footprint footprint.json --out shards
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "shard${{ matrix.shard }}", path: shards}
+  merge:
+    needs: [footprint, build]
+    if: always() && needs.footprint.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: rubin-prereg}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q $PIP
+      - uses: actions/download-artifact@v4
+        with: {pattern: "shard*", path: shards, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: footprint, path: rubin_prereg/out}
+      - run: python rubin_prereg/merge.py shards rubin_prereg/out
+      - run: cp shards/log_shard*.json rubin_prereg/out/
+      - run: |
+          git config user.name searchchev-bot; git config user.email bot@users.noreply.github.com
+          git add rubin_prereg/out; git commit -qm "Rubin pre-registration: prediction and control lists (build output)" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase origin rubin-prereg && git push -q origin HEAD:rubin-prereg && break; sleep 15; done
