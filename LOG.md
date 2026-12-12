@@ -74,3 +74,6 @@ One dated entry per step, verdict first. If an entry says a step is done, skip i
   realsky gate skipped: it would set dr4bulk PHASE=search with max-parallel 3, DASCH mode full, and create xray/RUN.
   Later calls bump dr4bulk `serial` and DASCH `generation` when no run is active, stop bumping DASCH if a generation
   adds no pixels, and create xray/FINAL after a successful xray-run. Meant to be run every 6 h until all are done.
+
+## 12 Dec 2026, 14:00 UTC: launch held, runners busy
+Verdict: not launched. Realsky run 48946382853 completed and realsky-dr4-results holds 5233/5233 tiles, but SearchChev had 12 jobs running and 14 queued (priorart 48981406772, century-search 48967380885, sf-dr4 48981471103), so the account's 20 runners were full. ops/advance.py now also refuses when any SearchChev job is queued or when running jobs + 7 new would leave fewer than 2 runners free. Run it again once the prior-art and century runs have drained.

@@ -63,6 +63,22 @@ def dasch_done():
     return {p.split("/")[-2] for p in paths if p.startswith("full/pixels/") and p.endswith("/field_summary.json")}
 
 
+def busy_jobs():
+    """(running, queued) jobs over all active SearchChev runs. Jobs in Deepnil's other repos are not visible here,
+    so a queued job is taken as the sign that the 20-runner account limit is reached."""
+    run_n = que_n = 0
+    for st in ("in_progress", "queued"):
+        ids = sh("gh", "api", f"repos/{REPO}/actions/runs?status={st}&per_page=100", "-q", ".workflow_runs[].id").split()
+        for i in ids:
+            js = sh("gh", "api", f"repos/{REPO}/actions/runs/{i}/jobs?per_page=100", "-q", ".jobs[].status").split()
+            run_n += js.count("in_progress"); que_n += js.count("queued")
+    return run_n, que_n
+
+
+MAX_NEW = 7      # dr4bulk 3 + dasch 2 + xray 2
+KEEP_FREE = 2    # brief: keep 2 of the 20 runners free
+
+
 def main():
     st = runs("realsky.yml", 1)
     rs_status = st[0]["status"] if st else "none"
@@ -74,6 +90,9 @@ def main():
     if tiles < REALSKY_TILES:
         print(f"realsky has {tiles}/{REALSKY_TILES} tiles and no run active: nothing launched (it should restart itself)"); return
     print(f"realsky finished ({tiles}/{REALSKY_TILES} tiles)")
+    run_n, que_n = busy_jobs()
+    if que_n or run_n + MAX_NEW > 20 - KEEP_FREE:
+        print(f"runners busy ({run_n} running, {que_n} queued in SearchChev): nothing launched, run again later"); return
 
     wd = tempfile.mkdtemp(prefix="adv_eng_")
     sh("git", "clone", "-q", "--depth", "20", "-b", "dr4-engine", URL, wd)
