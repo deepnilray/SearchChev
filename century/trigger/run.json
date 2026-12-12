@@ -1,1 +1,1 @@
-{"mode": "probe", "note": "probe = 12 targets to test the data path; phase1 = full Lund/Hippke samples + KIC 8462852"}
+{"mode": "probe", "try": 2, "note": "probe = 12 targets to test the data path; phase1 = full Lund/Hippke samples + KIC 8462852"}

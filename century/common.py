@@ -56,15 +56,19 @@ def tap(query, services=TAPS, timeout=300):
 
 def vizier(source, constraints=None, out="**", maxrec=2_000_000, timeout=600):
     """VizieR asu-tsv download (all mirrors tried). Returns a DataFrame with VizieR's column names."""
-    params = {"-source": source, "-out.max": str(maxrec), "-out": out, "-out.add": "_RAJ,_DEJ", "-oc.form": "dec"}
+    params = {"-source": source, "-out.max": "unlimited", "-out.add": "_RAJ,_DEJ", "-oc.form": "dec"}
+    if out == "**": params["-out.all"] = ""
+    else: params["-out"] = out
     params.update(constraints or {})
-    last = None
+    last = []
     for url in VIZ:
         try:
             r = requests.get(url, params=params, timeout=timeout, headers=UA)
             r.raise_for_status()
             lines = [l for l in r.text.splitlines() if l and not l.startswith("#")]
-            if len(lines) < 3 or "\t" not in lines[0]: raise ValueError("no table: " + r.text[:300])
+            if len(lines) < 3 or "\t" not in lines[0]:
+                msg = [l for l in r.text.splitlines() if l.startswith("#***") or "rror" in l or "QUERY_STATUS" in l]
+                raise ValueError(f"no table ({len(r.text)} bytes): " + " | ".join(msg)[:600] + " || tail: " + r.text[-300:])
             head = lines[0].split("\t")
             rows = [l.split("\t") for l in lines[3:]]          # line 1 units, line 2 dashes
             df = pd.DataFrame(rows, columns=head)
@@ -74,8 +78,8 @@ def vizier(source, constraints=None, out="**", maxrec=2_000_000, timeout=600):
                 else: df[c] = df[c].str.strip()
             return df
         except Exception as e:
-            last = e
-    raise RuntimeError(f"VizieR failed for {source}: {last!r}")
+            last.append(f"{url}: {e!r}")
+    raise RuntimeError(f"VizieR failed for {source}: " + "\n".join(last))
 
 
 def col(df, *names):
