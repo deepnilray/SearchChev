@@ -1,0 +1,18 @@
+  neighbour data/region=2011/sector_001/XpEpochSpectrumGoldenSample_2011_001_004.parquet: ids 1200497995513069440..1201142893442423040
+  neighbour data/region=2011/sector_001/XpEpochSpectrumGoldenSample_2011_001_006.parquet: ids 1201918014780142976..1202849438569524736
+  file data/region=2011/sector_001/XpEpochSpectrumGoldenSample_2011_001_005.parquet: ids 1201143030881375360..1201917980420403072
+data/region=2011/sector_001/XpEpochSpectrumGoldenSample_2011_001_005.parquet: golden sources 2830, gaia_source in range 38481, G<15 in range 1505, of which in golden file 1502
+  neighbour data/region=5300/sector_001/XpEpochSpectrumGoldenSample_5300_001_012.parquet: ids 3318771326120315904..3318986250579728000
+  neighbour data/region=5300/sector_001/XpEpochSpectrumGoldenSample_5300_001_014.parquet: ids 3319220098661495040..3319823528681867904
+  file data/region=5300/sector_001/XpEpochSpectrumGoldenSample_5300_001_013.parquet: ids 3318986250579731456..3319220064301834240
+data/region=5300/sector_001/XpEpochSpectrumGoldenSample_5300_001_013.parquet: golden sources 3945, gaia_source in range 55848, G<15 in range 1951, of which in golden file 1948
+  neighbour data/region=901130/sector_001/XpEpochSpectrumGoldenSample_901130_001_008.parquet: ids 5240476862764802048..5240501086381665152
+  neighbour data/region=901131/sector_001/XpEpochSpectrumGoldenSample_901131_001_002.parquet: ids 5240587913428551808..5240644263391247744
+  file data/region=901131/sector_001/XpEpochSpectrumGoldenSample_901131_001_001.parquet: ids 5240501116398994816..5240587909102176000
+data/region=901131/sector_001/XpEpochSpectrumGoldenSample_901131_001_001.parquet: golden sources 3328, gaia_source in range 121676, G<15 in range 1453, of which in golden file 1451
+  neighbour data/region=A10213/sector_001/XpEpochSpectrumGoldenSample_A10213_001_011.parquet: ids 5931127326493501568..5931166049922879872
+  neighbour data/region=A10213/sector_001/XpEpochSpectrumGoldenSample_A10213_001_013.parquet: ids 5931207384700228736..5931240679283252096
+  file data/region=A10213/sector_001/XpEpochSpectrumGoldenSample_A10213_001_012.parquet: ids 5931166049922898688..5931207384693009664
+data/region=A10213/sector_001/XpEpochSpectrumGoldenSample_A10213_001_012.parquet: golden sources 3685, gaia_source in range 159223, G<15 in range 1604, of which in golden file 1602
+
+TOTAL G<15 coverage: 6503/6513
