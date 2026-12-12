@@ -74,9 +74,16 @@ def vizier(source, constraints=None, out="**", maxrec=2_000_000, timeout=600, al
             if len(lines) < 3 or "\t" not in lines[0]:
                 msg = [l for l in r.text.splitlines() if l.startswith("#***") or "rror" in l or "QUERY_STATUS" in l]
                 raise ValueError(f"no table ({len(r.text)} bytes): " + " | ".join(msg)[:600] + " || tail: " + r.text[-300:])
-            head = lines[0].split("\t")
-            rows = [l.split("\t") for l in lines[3:]]          # line 1 units, line 2 dashes
-            df = pd.DataFrame(rows, columns=head)
+            dash = [i for i, l in enumerate(lines) if i >= 2 and set(l.replace("\t", "")) <= {"-", " "} and l.strip()]
+            if not dash: raise ValueError("no dashes line: " + lines[0][:200])
+            blocks = []                                         # one block per table: header, units, dashes, rows
+            for j, i in enumerate(dash):
+                end = dash[j + 1] - 2 if j + 1 < len(dash) else len(lines)
+                head = [h.strip() for h in lines[i - 2].split("\t")]
+                rows = [(r + [""] * len(head))[:len(head)] for r in (l.split("\t") for l in lines[i + 1:end])]
+                blocks.append(pd.DataFrame(rows, columns=head))
+            if len(blocks) > 1: print(f"VizieR {source}: {len(blocks)} tables, using the largest", flush=True)
+            df = max(blocks, key=len)
             for c in df.columns:
                 v = pd.to_numeric(df[c].str.strip(), errors="coerce")
                 if v.notna().mean() > 0.9: df[c] = v
