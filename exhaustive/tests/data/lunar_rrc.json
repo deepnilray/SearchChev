@@ -1,0 +1,20 @@
+{
+ "gaia_dr3_source_id": 2556184940522377216,
+ "ra": 10.535537998207255,
+ "dec": 6.124660579386711,
+ "G": 13.840914,
+ "gaia_dr3_p1_o": 0.34381157357512027,
+ "ztf_ls_period": 0.3438139499513083,
+ "ztf_oid": 448211200002256,
+ "n": 546,
+ "window": 0.34501670002910445,
+ "lunar_verdict_at_build": "LUNAR_HARMONIC",
+ "lunar_test_at_build": {
+  "lunar_rho": 0.04811558302802978,
+  "lunar_p": 0.2612082593297253,
+  "lunar_n": 546,
+  "lunar_reject": false
+ },
+ "source": "Gaia DR3 vari_rrlyrae (best_classification RRc); ZTF public light curve via IRSA nph_light_curves, catflags 0, r band",
+ "built": "2026-12-12"
+}
