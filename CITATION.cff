@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use SearchChev or its catalogue, please cite it as below."
+title: "SearchChev: periodic variable stars among Gaia DR3 stars with no variability result"
+type: dataset
+authors:
+  - family-names: Ray
+    given-names: Deepnil
+    orcid: "https://orcid.org/0000-0001-8779-0700"
+    affiliation: "Ashoka University; The NoRCEL Institute"
+doi: 10.5281/zenodo.24867256
+repository-code: "https://github.com/deepnilray/SearchChev"
+license: MIT
+date-released: 2026-12-05
+keywords:
+  - variable stars
+  - Gaia
+  - ZTF
+  - survey completeness
+  - time-domain astronomy
