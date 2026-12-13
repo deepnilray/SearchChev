@@ -79,4 +79,6 @@ jobs:
             git push -q origin HEAD:exhaustive-results && exit 0; cd ..; sleep $((RANDOM % 20 + 5))
           done; exit 1
       - if: steps.c.outputs.incomplete == '1'
-        run: { echo "comparison incomplete: missing tile jobs (see compare_report.json)"; exit 1; }
+        run: |
+          echo "comparison incomplete: missing tile jobs (see compare_report.json)"
+          exit 1
