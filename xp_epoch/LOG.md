@@ -1,5 +1,12 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-13: third pilot result
+Verdict: third pilot fails 2 of 3 criteria (false alarms 6.9%, flat-G Be 7.7%); completeness passes (94.7%). No full search.
+- Run 49079810484 (2 h 6 min on 2 runners); numbers in FROZEN.md and xp_epoch/pilot/out_v3/pilot_report.json.
+- The neighbour correction raised sensitivity (50.5% at 0.3 continuum samples, from 29%) and also raised false alarms
+  (matched 5.5% to 6.9%, all constants 11.6% to 15.1%). The any-window test gives most alarms.
+- Flat-G Be stars are flagged at about the constant-star rate; variable-G Be stars at 17.4%.
+
 ## 2026-12-13: third pilot launched
 Verdict: same Be stars, thresholds and pass criteria; adds the same-scan neighbour correction. Results to xp_epoch/pilot/out_v3.
 - Per row group, up to 300 non-Be, non-VARIABLE stars with crowding < 0.5 are references. Each reference's spectra divided

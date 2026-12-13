@@ -1,15 +1,25 @@
 # xp_epoch: frozen plan
 
-Status 2026-12-13: still no plan frozen. The second pilot (run 49074525532, instrument model plus time-trend
-statistic) passes completeness but fails the false-alarm and Be-recovery criteria.
+Status 2026-12-13 (evening): no plan frozen. Three pilots have now failed the pass criteria fixed on 12 Dec. The third
+(run 49079810484, same-scan neighbour correction) reaches 94.7% completeness but false alarms rose to 6.9% and flat-G
+Be recovery stayed at 7.7%. The full G<15 search and Phase 2 do not start on this method.
 
-| quantity | pilot 1 | pilot 2 | criterion |
-|---|---|---|---|
-| flat-G Be stars flagged | 6.3% (26/414) | 7.5% (31/414) | >= 10% |
-| false alarms, matched constants | 2.6% (28/1,075) | 5.5% (59/1,075) | <= 1% |
-| false alarms, all constants | 5.1% | 11.6% | |
-| completeness at H-alpha, line flux 1 continuum sample | 47.5% | 82.9% | >= 50% |
-| completeness at 0.3 continuum samples | 29% | 29% | |
+| quantity | pilot 1 | pilot 2 | pilot 3 | criterion |
+|---|---|---|---|---|
+| flat-G Be stars flagged | 6.3% (26/414) | 7.5% (31/414) | 7.7% (32/414) | >= 10% |
+| false alarms, matched constants | 2.6% (28/1,075) | 5.5% (59/1,075) | 6.9% (74/1,075) | <= 1% |
+| false alarms, all constants | 5.1% | 11.6% | 15.1% (2,462/16,339) | |
+| completeness at H-alpha, line flux 1 continuum sample | 47.5% | 82.9% | 94.7% | >= 50% |
+| completeness at 0.3 continuum samples | 29% | 29% | 50.5% | |
+| Be stars with variable G flagged | 10.4% | | 17.4% (268/1,545) | |
+
+Reading of pilot 3: the neighbour correction sharpens sensitivity again, yet false alarms rise on constant stars.
+In pilot 3 most matched-constant alarms come from the any-window test (z > 6 in one of 116 windows: 6.6%), against
+about 2% each for the H-alpha and shape tests. Flat-G Be stars are flagged at about the false-alarm rate, while
+variable-G Be stars are flagged at 17%: on this evidence the spectral changes of known Be stars mostly come with
+G changes. Whether the constant-star alarms are instrumental or real unflagged variables cannot be told from
+anonymous statistics; the sealed lists hold their ids.
+
 
 Reading of pilot 2: removing field-of-view, CCD-row and across-scan effects makes injected lines much easier to find,
 but constant stars now show slow changes over the mission that the time-trend statistic picks up. These look like
