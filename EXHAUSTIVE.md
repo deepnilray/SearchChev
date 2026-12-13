@@ -29,6 +29,15 @@ Every new channel records which of U0, U1, U2 each target belongs to.
 > Log it as a deviation in each FROZEN.md, add a unit test, and re-label the 4 channel-1 UNVERIFIED hits as
 > ARTEFACT_LUNAR in the checked file.
 
+> **STANDING RULE FOR DUET (Deepnil, 13 Dec 2026): decide, don't ask.** Make every technical choice yourself, following
+> QUALITY.md, and write each one as a dated line in `DECISIONS.md` (choice, reason, what it could cost). Ask Deepnil only
+> about sending emails, uploads he must make, spending money, or anything irreversible on public record. Main-Claude
+> reviews `DECISIONS.md` and will commit corrections here if it disagrees.
+>
+> **Decided (13 Dec):** channels 3 and 12 (Gaia-only) are exempt from the hard lunar windows, since Gaia has no
+> moonlight or daily sampling. They must instead reject Gaia scanning-law aliases: the 6 h spin (0.25 d) and its
+> harmonics, the 63 d precession period, and any alias found in their validation. Log it in FROZEN.md.
+
 ## Status table
 
 Status: DONE, RUNNING, PLANNED, BLOCKED (with the reason). Hits are PASS hits after the channel's own gate and vetting;
