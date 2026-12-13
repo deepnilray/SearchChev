@@ -266,14 +266,30 @@ def _inject_host(job):
 
 
 # ---------------------------------------------------------------- main
-def build(shards):
-    """Steps 1-3 and the twin z-scores for the given shard files (no injection, no thresholds on D or S)."""
+def excluded_ids(shards):
+    """Source ids of every star in the given shard files (used to keep Phase 1 stars out of fresh test fields)."""
+    ids = set()
+    for p in shards:
+        ids |= set(pickle.load(gzip.open(p))["stars"].keys())
+    return ids
+
+
+def build(shards, exclude=None):
+    """Steps 1-3 and the twin z-scores for the given shard files (no injection, no thresholds on D or S). Stars whose
+    source id is in `exclude` are removed from every field, and fields whose target is excluded are dropped."""
     stars, fields, fails, meta = {}, [], {}, dict(shards=[])
     for p in shards:
         d = pickle.load(gzip.open(p))
         stars.update(d["stars"]); fields += d["fields"]; fails.update(d["fails"])
         meta["shards"].append(dict(file=os.path.basename(p), done=d["done"], n_targets=d["n_targets"], n_fields=len(d["fields"]),
                                    api_calls=d["api_calls"], stats=d["stats"]))
+    if exclude:
+        n0, f0 = len(stars), len(fields)
+        fields = [f for f in fields if f["target"] not in exclude]
+        for f in fields: f["members"] = [m for m in f["members"] if m not in exclude]
+        stars = {k: v for k, v in stars.items() if k not in exclude}
+        meta["excluded"] = dict(stars=n0 - len(stars), fields=f0 - len(fields))
+        print("excluded", meta["excluded"], flush=True)
     print(len(stars), "stars", len(fields), "fields", flush=True)
     plate_ids = {}
     for s in stars.values():

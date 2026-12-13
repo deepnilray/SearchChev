@@ -128,8 +128,9 @@ def flags(d, Z, DMIN):
                 d.gap_aligned.values, Z, DMIN)
 
 
-def min_recovery(inj, Z, DMIN, fold, A=TARGET):
-    s = inj[(inj.fold == fold) & (inj.G <= G_GATE) & (inj.A == A) & inj.kind.isin(["linear", "step"])]
+def min_recovery(inj, Z, DMIN, fold, A=TARGET, gmin=-np.inf, gmax=G_GATE, kinds=("linear", "step")):
+    s = inj[inj.fold.isin([fold] if np.isscalar(fold) else list(fold)) & (inj.G >= gmin) & (inj.G <= gmax) & (inj.A == A)
+            & inj.kind.isin(list(kinds))]
     if not len(s): return np.nan, {}
     s = s.assign(det=flags(s, Z, DMIN))
     by = s.groupby(["kind", "sign"]).det.mean()
@@ -139,8 +140,10 @@ def min_recovery(inj, Z, DMIN, fold, A=TARGET):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("outdir"); ap.add_argument("shards", nargs="+")
     ap.add_argument("--hosts", type=int, default=HOSTS_PER_FOLD)
+    ap.add_argument("--frozen", help="confirmation mode: 'Z,DMIN,GMIN,GMAX' from FROZEN.md; gate on linear kinds only")
+    ap.add_argument("--exclude", nargs="*", default=[], help="shard files whose stars are removed (Phase 1 stars)")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True)
-    B = M.build(a.shards)
+    B = M.build(a.shards, exclude=M.excluded_ids(a.exclude) if a.exclude else None)
     df, lcs, tabs = B["df"], B["lcs"], B["tabs"]
     ex = {}
     for sid, g in lcs.items():
@@ -162,6 +165,8 @@ def main():
     import multiprocessing as mp
     with mp.get_context("fork").Pool(max(1, min(4, os.cpu_count() or 1))) as pool:
         inj = pd.DataFrame([x for part in pool.imap_unordered(_host, list(zip(hosts.index, seeds)), chunksize=20) for x in part])
+    if a.frozen:
+        return confirm(a.outdir, df, comp, inj, B["meta"], *[float(x) for x in a.frozen.split(",")])
     # grid on the calibration fold
     grid = []
     for Z in Z_GRID:
@@ -205,6 +210,33 @@ def main():
     G.to_csv(os.path.join(a.outdir, "grid05.csv"), index=False)
     json.dump(out, open(os.path.join(a.outdir, "calib05.json"), "w"), indent=1, default=float)
     print(json.dumps({k: out.get(k) for k in ("chosen", "validation")}, indent=1, default=float))
+
+
+def confirm(outdir, df, comp, inj, meta, Z, DMIN, gmin, gmax):
+    """Frozen rule on fresh fields: GO if, over both folds and gmin <= G < gmax, the false-alarm rate on testable comparison
+    stars is <= FA_GATE and the lower of linear fade and linear brightening recovery at TARGET mag is >= REC_GATE, and every
+    shard finished (done) so the gate is never decided on part of the fields."""
+    inG = lambda d: (d.G >= gmin) & (d.G < gmax)
+    c = comp[inG(comp)]
+    fa = float(flags(c, Z, DMIN).mean()) if len(c) else np.nan
+    gmax_inc = np.nextafter(gmax, -np.inf)
+    rec, by = min_recovery(inj, Z, DMIN, (0, 1), gmin=gmin, gmax=gmax_inc, kinds=("linear",))
+    _, by_all = min_recovery(inj, Z, DMIN, (0, 1), gmin=gmin, gmax=gmax_inc, kinds=("linear", "step", "episode"))
+    inj["det"] = flags(inj, Z, DMIN)
+    inj.groupby(["kind", "A", "sign", "gb"]).det.mean().reset_index().to_csv(os.path.join(outdir, "recovery_confirm.csv"), index=False)
+    hi = inj[inG(inj)]
+    all_done = bool(meta.get("shards")) and all(x["done"] for x in meta["shards"])
+    out = dict(mode="confirm", data=meta, all_shards_done=all_done, frozen=dict(Z=Z, DMIN=DMIN, gmin=gmin, gmax=gmax), n_comparison_testable_in_G=len(c),
+               n_flagged_comparison_in_G=int(flags(c, Z, DMIN).sum()) if len(c) else 0, FA=fa,
+               min_linear_recovery_0p5=rec, by_kind_sign_0p5=by_all,
+               linear_recovery_by_A={f"{A:g}": float(v) for A, v in hi[hi.kind == "linear"].groupby("A").det.mean().items()},
+               go=bool(all_done and np.isfinite(fa) and np.isfinite(rec) and fa <= FA_GATE and rec >= REC_GATE))
+    df["flag05"] = flags(df, Z, DMIN) & (df.G >= gmin).values & (df.G < gmax).values
+    cols = [x for x in df.columns if x not in ("twins",)]
+    df[cols].to_csv(os.path.join(outdir, "stars_confirm.csv"), index=False)
+    json.dump(out, open(os.path.join(outdir, "confirm.json"), "w"), indent=1, default=float)
+    print(json.dumps(out, indent=1, default=float))
+    return out
 
 
 if __name__ == "__main__":

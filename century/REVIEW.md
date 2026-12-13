@@ -36,3 +36,11 @@ Independent error-only review (Opus). No definite errors. Probable issues noted:
 the century-search concurrency group keeps one pending run, so century.yml and century-calib.yml are never launched
 while either is pending; testable now precedes thrE/flag in stars_phase1.csv (values unchanged); episodes are not caught
 by the 0.5 mag rule (reported, not gated).
+
+## Review 3 (2026-12-13): FROZEN.md, confirmation mode of calib05.py, testfields.py, century-confirm.yml
+Independent error-only review (Opus). No definite errors. Probable issues fixed before the freeze: the gate now needs
+every fetch shard done (shard metadata written to confirm.json); FROZEN.sha256 also covers the dasch/ modules imported
+and the confirmation workflow that carries `--frozen 6,0.25,9,11`; Phase 1 stars are removed from the test fields by
+source id (model.build exclude), since a 2 deg field cone can reach past a 3 deg target separation; NaN rows dropped
+from the Phase 1 target list; FROZEN.md now states the fold-bin location fallback and that stars without era scatter
+are never flagged.

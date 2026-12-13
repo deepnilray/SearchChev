@@ -132,3 +132,16 @@ def test_calib05_rule_needs_all_three():
     stab = np.array([1.0, 1.0, 3.0, 1.0, 1.0]); ga = np.array([False, False, False, True, False])
     out = C.rule(z, np.zeros(5), d, np.zeros(5), stab, np.full(5, 1.5), ga, 5.0, 0.25)
     assert out.tolist() == [True, False, False, False, False]
+
+
+def test_testfields_pick_keeps_separation():
+    import pandas as pd
+    import testfields as T
+    rng = np.random.default_rng(1)
+    cand = pd.DataFrame(dict(ra=rng.uniform(0, 360, 3000), dec=np.degrees(np.arcsin(rng.uniform(-1, 1, 3000)))))
+    p1 = pd.DataFrame(dict(ra=[10.0, 200.0], dec=[0.0, 40.0]))
+    k = T.pick(cand, p1, n=200)
+    assert len(k) == 200
+    assert T.sep(k.ra.values[:, None], k.dec.values[:, None], p1.ra.values[None], p1.dec.values[None]).min() > T.SEP_P1
+    d = T.sep(k.ra.values[:, None], k.dec.values[:, None], k.ra.values[None], k.dec.values[None])
+    assert d[~np.eye(len(k), dtype=bool)].min() > T.SEP_OWN
