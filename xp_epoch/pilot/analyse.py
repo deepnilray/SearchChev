@@ -2,8 +2,11 @@
 rate on matched constant stars, injection completeness. All numbers in out/pilot_report.json come from this script.
 Noise model: for each target, the 200 nearest constant stars of the other half (split by key) in
 (G/0.5, BP-RP/0.25, crowding/0.1); robust z = (log R - median) / (1.4826 MAD) per window, same for the shape statistic.
-Detection thresholds (fixed before any result was seen, 12 Dec 2026): Halpha window z > 5, shape z > 5,
-any window z > 6 (116 windows). A star is a spectral variable if any of the three fires.
+Second pilot (13 Dec 2026): spectra are first corrected for the instrument state (field of view, CCD row and across-scan
+position; common.detrend), and each window has two statistics, the robust scatter R and the
+time-trend statistic T (common.trend_stat); a window's z is the larger of the two.
+Detection thresholds (fixed before any result was seen, 12 Dec 2026, kept for the second pilot): Halpha window z > 5,
+shape z > 5, any window z > 6 (116 windows). A star is a spectral variable if any of the three fires.
 Pilot pass criteria (fixed 12 Dec 2026, before results): false-alarm rate on matched constants <= 1%,
 injection completeness >= 50% at line flux = 1 continuum sample, and at least 10% of flat-G Be stars recovered."""
 import glob, json, os, sys
@@ -20,6 +23,7 @@ logs = [json.load(open(f)) for f in sorted(glob.glob("work/shard*/shard_log.json
 rep = {"shards": logs, "n": S.role.value_counts().to_dict()}
 S["half"] = S.key.map(lambda k: int(k[-1], 16) % 2)
 R = np.log(np.vstack(S.R.to_numpy()).astype(float))               # (n, 116)
+TT = np.log1p(np.vstack(S["T"].to_numpy()).astype(float))         # (n, 116)
 LS = np.log(S.shape75.to_numpy(float)); LF = np.log(S.flux_R.to_numpy(float))
 X = np.c_[S.G / 0.5, S.bp_rp / 0.25, S.crowd / 0.1]
 const = S.role.isin(["pool", "matched"]).to_numpy()
@@ -29,14 +33,14 @@ def ref_stats(half):
     idx = np.nonzero(const & (S.half.to_numpy() == half))[0]
     return idx, cKDTree(X[idx])
 
-def zscores(Xq, Rq, LSq, LFq, other_half):
+def zscores(Xq, Rq, Tq, LSq, LFq, other_half):
     idx, tree = REF[other_half]
     _, nn = tree.query(Xq, k=min(KNN, len(idx)))
     nn = idx[np.atleast_2d(nn)]
     def z(v, ref):
         med = np.nanmedian(ref, axis=1); mad = 1.4826 * np.nanmedian(np.abs(ref - med[:, None]), axis=1)
         return (v - med) / mad
-    zr = np.stack([z(Rq[:, w], R[nn, w]) for w in range(Rq.shape[1])], axis=1)
+    zr = np.stack([np.fmax(z(Rq[:, w], R[nn, w]), z(Tq[:, w], TT[nn, w])) for w in range(Rq.shape[1])], axis=1)
     return zr, z(LSq, LS[nn]), z(LFq, LF[nn]), nn
 
 REF = {h: ref_stats(h) for h in (0, 1)}
@@ -44,7 +48,7 @@ oth = 1 - S.half.to_numpy()
 Z = np.full_like(R, np.nan); ZSH = np.full(len(S), np.nan); ZF = np.full(len(S), np.nan)
 for h in (0, 1):
     sel = oth == h
-    zr, zs, zf, _ = zscores(X[sel], R[sel], LS[sel], LF[sel], h)
+    zr, zs, zf, _ = zscores(X[sel], R[sel], TT[sel], LS[sel], LF[sel], h)
     Z[sel], ZSH[sel], ZF[sel] = zr, zs, zf
 
 # H-alpha sample: the RP sample where known Be stars exceed their matched constants most (local excess over a 7-sample
@@ -79,7 +83,7 @@ for name, d in [("far_matched", mt), ("far_pool", pl), ("far_matched_xpflat", mt
 
 # injection completeness at the injection centre nearest the H-alpha sample (and every centre, for the frozen plan)
 I = I.merge(S[["key", "G", "bp_rp", "crowd", "half"]], on="key")
-Ri = [np.log(np.asarray(x, float)) for x in I.R]; Wi = [np.asarray(x, int) for x in I.win]   # 1-3 windows per centre
+Ri = [np.log(np.asarray(x, float)) for x in I.R]; Ti = [np.log1p(np.asarray(x, float)) for x in I["T"]]; Wi = [np.asarray(x, int) for x in I.win]   # 1-3 windows per centre
 Xi = np.c_[I.G / 0.5, I.bp_rp / 0.25, I.crowd / 0.1]
 zi = np.full(len(I), np.nan); zsi = np.full(len(I), np.nan)
 for h in (0, 1):
@@ -92,8 +96,10 @@ for h in (0, 1):
         hw = set(ha_windows(ha_all))
         det = False
         for c, w in enumerate(Wi[r]):
-            ref = R[nn[j], w]; med = np.nanmedian(ref); mad = 1.4826 * np.nanmedian(np.abs(ref - med))
-            zc = (Ri[r][c] - med) / mad
+            zc = -np.inf
+            for ref, v in ((R[nn[j], w], Ri[r][c]), (TT[nn[j], w], Ti[r][c])):
+                med = np.nanmedian(ref); mad = 1.4826 * np.nanmedian(np.abs(ref - med))
+                zc = np.fmax(zc, (v - med) / mad)
             det |= bool(zc > (ZH if w in hw else ZA))
         zi[r] = float(det)
         ref = LS[nn[j]]; med = np.nanmedian(ref); zsi[r] = (np.log(I.shape75.iloc[r]) - med) / (1.4826 * np.nanmedian(np.abs(ref - med)))

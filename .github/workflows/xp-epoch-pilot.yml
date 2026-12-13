@@ -56,6 +56,7 @@ jobs:
           retention-days: 2
   analyse:
     needs: shard
+    env: {OUTD: out_v2}
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -73,16 +74,16 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          python -u analyse.py out 2>&1 | tee out_log.txt
-          mkdir -p out && mv out_log.txt out/analyse_log.txt
-          for d in work/shard*; do cp $d/idmap.csv.age out/idmap_$(basename $d).csv.age 2>/dev/null || true; cp $d/shard_log.json out/log_$(basename $d).json 2>/dev/null || true; done
+          python -u analyse.py $OUTD 2>&1 | tee out_log.txt
+          mkdir -p $OUTD && mv out_log.txt $OUTD/analyse_log.txt
+          for d in work/shard*; do cp $d/idmap.csv.age $OUTD/idmap_$(basename $d).csv.age 2>/dev/null || true; cp $d/shard_log.json $OUTD/log_$(basename $d).json 2>/dev/null || true; done
       - name: Publish pilot numbers to xp-epoch (per-source lists sealed)
         run: |
-          python seal.py xp_epoch/pilot/out/sealed
-          if find xp_epoch/pilot/out/sealed -type f ! -name '*.age' | grep -q .; then echo "unsealed file left"; exit 1; fi
+          python seal.py xp_epoch/pilot/$OUTD/sealed
+          if find xp_epoch/pilot/$OUTD/sealed -type f ! -name '*.age' | grep -q .; then echo "unsealed file left"; exit 1; fi
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          git add -f xp_epoch/pilot/out
+          git add -f xp_epoch/pilot/$OUTD
           git commit -qm "xp-epoch pilot results (run ${{ github.run_id }})" || exit 0
           ok=0; for i in 1 2 3 4 5; do git pull -q --rebase origin xp-epoch && git push -q origin HEAD:xp-epoch && { ok=1; break; }; sleep 15; done
           [ "$ok" = 1 ]

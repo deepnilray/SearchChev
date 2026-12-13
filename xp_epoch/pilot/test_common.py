@@ -1,16 +1,20 @@
 import numpy as np, pandas as pd
-from common import mask_of, source_arrays, stats, inject_line, normalise, region_range, WINDOWS, NS
+from common import mask_of, source_arrays, stats, inject_line, normalise, region_range, trend_stat, WINDOWS, NS
 
-def fake(nt=60, seed=0, shift=False):
+def fake(nt=60, seed=0, shift=False, fov_effect=0.0):
     r = np.random.default_rng(seed)
     base = np.r_[np.linspace(50, 200, NS), np.linspace(300, 100, NS)]
     rows = []
     for i in range(nt):
         sc = r.uniform(0.9, 1.1)                       # brightness changes must not count as spectral change
         e = np.sqrt(base * sc)
-        f = base * sc + r.normal(0, 1, 2 * NS) * e
+        fov = i % 2
+        shape = 1 + fov_effect * fov * np.r_[np.linspace(-1, 1, NS), np.linspace(-1, 1, NS)]   # instrument tilt
+        f = base * sc * shape + r.normal(0, 1, 2 * NS) * e
         u0 = 3.695 + (r.uniform(-0.3, 0.3) if shift else 0)
-        rows.append(dict(source_id=1, bp_obs_time=float(i), bp_pseudo_wavelength=u0 + 0.984 * np.arange(NS),
+        rows.append(dict(source_id=1, transit_id=(i << 17) | (fov << 15) | ((1 + i % 7) << 12) | 500,
+                         bp_gate=4, rp_gate=4, bp_ac_window_centre=float(r.uniform(20, 1970)),
+                         rp_ac_window_centre=float(r.uniform(20, 1970)), window_class=0, bp_obs_time=float(i), bp_pseudo_wavelength=u0 + 0.984 * np.arange(NS),
                          bp_flux=f[:NS], bp_flux_error=e[:NS], bp_masked_samples=[],
                          rp_pseudo_wavelength=-2.511 + 0.984 * np.arange(NS), rp_flux=f[NS:], rp_flux_error=e[NS:],
                          rp_masked_samples=[]))
@@ -28,7 +32,7 @@ def test_noise_ratio_near_one():
     assert st["n_transits"] == 60
 
 def test_brightness_scaling_removed():
-    t, F, E, M = source_arrays(fake())
+    t, F, E, M, C = source_arrays(fake())
     s, _ = normalise(F * 3, E * 3, M)
     s0, _ = normalise(F, E, M)
     assert np.allclose(s, s0, equal_nan=True)
@@ -38,10 +42,10 @@ def test_regrid_keeps_noise_level():
     assert np.nanmedian(st["R"]) < 1.6
 
 def test_injected_line_detected_at_its_window():
-    t, F, E, M = source_arrays(fake())
-    st0 = stats(t, F, E, M)
+    t, F, E, M, C = source_arrays(fake())
+    st0 = stats(t, F, E, M, C)
     F2, E2 = inject_line(t, F, E, M, NS + 10, 3.0, rng=np.random.default_rng(1))
-    st1 = stats(t, F2, E2, M)
+    st1 = stats(t, F2, E2, M, C)
     w = [i for i, (a, b) in enumerate(WINDOWS) if a <= NS + 10 < b]
     assert max(st1["R"][w]) > 3 * max(st0["R"][w])
     far = [i for i, (a, b) in enumerate(WINDOWS) if b <= 20]
@@ -66,3 +70,21 @@ def test_occasional_masked_sample_does_not_raise_noise():
         d.at[i, "rp_masked_samples"] = [0]
     st0 = stats(*source_arrays(fake())); st1 = stats(*source_arrays(d))
     assert np.nanmedian(st1["R"]) < 1.2 * np.nanmedian(st0["R"]) and st1["flux_R"] < 1.3 * st0["flux_R"] + 0.2
+
+
+def test_field_of_view_shape_change_removed():
+    st_plain = stats(*source_arrays(fake(fov_effect=0.3))[:4])          # no covariates: the tilt looks like variability
+    st_model = stats(*source_arrays(fake(fov_effect=0.3)))               # with covariates: removed
+    assert np.nanmedian(st_plain["R"]) > 1.5 * np.nanmedian(st_model["R"]) and np.nanmedian(st_model["R"]) < 1.3
+
+def test_trend_stat_sees_step_not_noise():
+    r = np.random.default_rng(3); t = np.arange(90.0)
+    noise = [trend_stat(r.normal(0, 1, 90), t) for _ in range(200)]
+    assert np.median(noise) < 6
+    assert trend_stat(r.normal(0, 1, 90) + 2 * (t > 45), t) > 50
+
+def test_injected_step_raises_trend():
+    t, F, E, M, C = source_arrays(fake())
+    F2, E2 = inject_line(t, F, E, M, NS + 10, 1.0, rng=np.random.default_rng(2))
+    w = [i for i, (a, b) in enumerate(WINDOWS) if a <= NS + 10 < b]
+    assert max(stats(t, F2, E2, M, C)["T"][w]) > 5 * max(stats(t, F, E, M, C)["T"][w])

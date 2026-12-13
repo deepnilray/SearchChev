@@ -1,5 +1,15 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-13: second pilot launched (Deepnil chose to run it)
+Verdict: method revised to remove instrument effects; same Be stars, thresholds and pass criteria as the first pilot.
+- Probe 6 (xp_epoch/phase0/probe6_report.txt): transit_id bits 12-14 = CCD row (values 1-7), bit 15 = field of view,
+  bits 0-10 follow the across-scan position.
+- Per source and band, each normalised sample is fitted against field of view, CCD row and across-scan position
+  (ridge, one 5-sigma clip); gate and window class are left out because they follow the star's own brightness.
+- Each window now has two statistics on the residuals: robust scatter R (dof-corrected) and a time-trend statistic T
+  (variance explained by a cubic Legendre in time, in units of the robust residual variance). Window z = max of the two.
+- Thresholds and pass criteria unchanged from the first pilot. Results go to xp_epoch/pilot/out_v2.
+
 ## 2026-12-12 (night): Phase 1 pilot result
 Verdict: pilot fails all three pre-set criteria; the full search and Phase 2 do not start on this method.
 - Run 49030461020: 1,960 Be stars, 1,075 matched constants, 16,355 pool constants. Numbers in FROZEN.md and

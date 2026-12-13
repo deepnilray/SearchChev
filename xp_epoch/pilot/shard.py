@@ -39,7 +39,8 @@ def row(role, sid, g, st, half=None):
     idmap.append((key, int(sid), role))
     return dict(key=key, role=role, G=round(float(g.phot_g_mean_mag), 1), bp_rp=round(float(g.bp_rp), 1),
                 crowd=round(float(g.crowd) * 20) / 20, variable=str(g.phot_variable_flag).upper() == "VARIABLE",
-                shape75=st["shape75"], flux_R=st["flux_R"], colour_R=st["colour_R"], R=st["R"].astype("float32"))
+                shape75=st["shape75"], flux_R=st["flux_R"], colour_R=st["colour_R"], R=st["R"].astype("float32"),
+                T=st["T"].astype("float32"))
 
 def save():
     pd.DataFrame(srows).to_parquet(f"{OUT}/stats.parquet")
@@ -97,15 +98,16 @@ for bi, gs in enumerate(batches):
                 used.add(csid); r = row("matched", csid, pool.loc[csid], stc); r["pair"] = rb["key"]; srows.append(r)
                 prows.append(dict(be_half=int(rb["key"][-1], 16) % 2,
                                   ratio=np.round(st["mean_spec"] / stc["mean_spec"] - 1, 3).astype("float32")))
-                t, F, E, M = arr
+                t, F, E, M, C = arr
                 for k0 in K0S:
                     w = [i for i, (lo_, hi_) in enumerate(WINDOWS) if lo_ <= k0 < hi_]
                     for amp in AMPS:
                         F2, E2 = inject_line(t, F, E, M, k0, amp, rng=rng)
-                        si = stats(t, F2, E2, M)
+                        si = stats(t, F2, E2, M, C)
                         if si is None: continue
                         irows.append(dict(key=r["key"], k0=k0, amp=amp, shape75=si["shape75"],
-                                          R=np.array([si["R"][i] for i in w], "float32"), win=np.array(w, "int16")))
+                                          R=np.array([si["R"][i] for i in w], "float32"),
+                                          T=np.array([si["T"][i] for i in w], "float32"), win=np.array(w, "int16")))
                 matched = True; log["matched"] += 1
                 break
             if not matched: log["be_unmatched"] += 1
