@@ -1,2 +1,2 @@
-PHASE=pilot
-# retry 6 (13 Dec): SIMBAD query limited to SN objects (all 1,554), extends the pilot with more supernova-alert files
+PHASE=search
+# launched 13 Dec 2026 after pilot gates passed: G1 0.799, G2 32/39 = 0.821, G3 0.00022 (gates/gates.json on archsn-results)

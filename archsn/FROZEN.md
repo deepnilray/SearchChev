@@ -45,6 +45,16 @@ to a separate list), and asteroids (SkyBoT at the flare epochs). Require a GLADE
 Measure the offset from the host with the epoch astrometry. Classify with the transit-epoch BP/RP spectra. Candidates
 stay sealed (age) until Deepnil has looked at them; he reports to TNS himself.
 
+## Pilot result (13 Dec 2026, 214 files, 4.19 million eligible light curves)
+
+- G1 injection recovery: 0.799 (310,561 injections), passed.
+- G2 Gaia-alerted supernovae recovered: 32 of 39 (0.821), passed.
+- G3 shuffled-time detections: 0.00022 (180 of 833,784), passed.
+
+Recovery against peak contrast: 0% for 0.1–0.3 mag, 9% for 0.3–0.5, 47% for 0.5–0.75, 78% for 0.75–1.0, 83% for
+1.0–1.5, 78% for 1.5–2.5. The full search was launched with the frozen code.
+
 ## Deviations
 
-(none yet)
+- prep.py only (archsn.py and the freeze hash unchanged): the Gaia alerts index at gsaweb was unreachable, so
+  supernova labels for G2 come from SIMBAD objects of type SN that carry a Gaia alert name (1,554 objects).
