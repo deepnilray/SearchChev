@@ -98,11 +98,14 @@ def main():
     sh("git", "clone", "-q", "--depth", "20", "-b", "dr4-engine", URL, wd)
     changed, notes = [], []
 
-    # --- dr4bulk
+    # --- dr4bulk (dr4bulk/HOLD, while present, stops every dr4bulk launch; see that file for the reason)
     trig = os.path.join(wd, "dr4bulk", "TRIGGER"); t = open(trig).read()
+    hold = os.path.join(wd, "dr4bulk", "HOLD")
     phase = re.search(r"^PHASE=(\w+)", t, re.M).group(1); serial = int(re.search(r"^serial=(\d+)", t, re.M).group(1))
     left, total = dr4bulk_remaining()
-    if phase != "search":
+    if os.path.exists(hold):
+        notes.append("dr4bulk: HELD (" + open(hold).read().strip().splitlines()[0] + ")")
+    elif phase != "search":
         open(trig, "w").write(f"PHASE=search\nserial={serial + 1}\n")
         yml = os.path.join(wd, ".github", "workflows", "dr4bulk.yml"); y = open(yml).read()
         y2 = re.sub(r"max-parallel: 2( +#[^\n]*)?", "max-parallel: 3           # full search after realsky ended", y, count=1)
