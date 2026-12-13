@@ -123,4 +123,5 @@ irreversible on public record. Newest first.
   Actions cache entry that the first xray-final deleted after success, and the sealed copy cannot be opened on a runner.
   Choice: rerun xray-run on the unchanged frozen code (2 runners, about 35 minutes) to rebuild that entry, then rerun
   xray-final. Reason: the 42 UNVERIFIED need a second lookup. Cost: about 70 runner-minutes; the search output must
-  reproduce the 513 candidates, and any difference is logged.
+  reproduce the 513 candidates, and any difference is logged. Result: run 49108251384 reproduced them exactly (941
+  selected, 308 with light curves, 513 raw, 90 with a period); prior-art retried.
