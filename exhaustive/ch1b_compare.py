@@ -234,7 +234,8 @@ def compare(df, seed=SEED, n_boot=N_BOOT):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["tiles", "stars", "compare"])
+    ap.add_argument("cmd", choices=["tiles", "stars", "compare", "posthoc"])
+    ap.add_argument("--stars", default="compare_stars.csv")
     ap.add_argument("--out", default="out"); ap.add_argument("--parts", default="parts")
     ap.add_argument("--tiles", default="out/compare_tiles.json")
     ap.add_argument("--cache", default="cache"); ap.add_argument("--scratch", default="scratch")
@@ -248,6 +249,8 @@ def main():
         print(json.dumps(list(range(len(tl)))))
     elif a.cmd == "stars":
         run_stars(a)
+    elif a.cmd == "posthoc":
+        posthoc(a)
     else:
         import glob
         tl = json.load(open(a.tiles))
@@ -270,6 +273,29 @@ def main():
                                                          "raw_recovery_1b", "v1_check")})))
         if missing:
             sys.exit(f"missing tile jobs {missing}: report written, verdict INCOMPLETE")
+
+
+PERIODIC = ("ECL", "RR", "RS", "CEP", "T2CEP")
+
+
+def posthoc(a):
+    """POST-HOC (chosen after the pre-registered comparison came out INCONCLUSIVE): the same estimator and rule on
+    subsets by DR4 class, plus recovery by class and by tile, to find where 1b loses known stars."""
+    df = pd.read_csv(a.stars); df["rec"] = (df.stage == "hit").astype(int)
+    out = dict(note="post-hoc; class subsets chosen after seeing the pre-registered result", subsets={})
+    for name, keep in [("all", df.cls.notna() | True), ("no_YSO", df.cls != "YSO"), ("periodic", df.cls.isin(PERIODIC))]:
+        rep, bins = compare(df[keep].reset_index(drop=True))
+        out["subsets"][name] = {k: rep[k] for k in ("verdict", "standardised", "raw_recovery_ch1", "raw_recovery_1b",
+                                                    "n_ch1", "n_1b")}
+        bins.to_csv(os.path.join(a.out, f"posthoc_bins_{name}.csv"), index=False)
+    g = lambda by: {f"{k[0]}|{k[1]}": dict(n=int(v["size"]), rec=float(v["mean"]))
+                    for k, v in df.groupby(["set", by]).rec.agg(["size", "mean"]).iterrows()}
+    out["by_class"] = g("cls")
+    out["by_tile_periodic"] = {f"{k[0]}|{k[1]}": dict(n=int(v["size"]), rec=float(v["mean"])) for k, v in
+                               df[df.cls.isin(PERIODIC)].groupby(["set", "tile"]).rec.agg(["size", "mean"]).iterrows()}
+    out["stage_by_class"] = {f"{k[0]}|{k[1]}|{k[2]}": int(v) for k, v in df.groupby(["set", "cls", "stage"]).size().items()}
+    json.dump(nan_to_none(out), open(os.path.join(a.out, "posthoc_report.json"), "w"), indent=1)
+    print(json.dumps(nan_to_none(out["subsets"])))
 
 
 def nan_to_none(x):

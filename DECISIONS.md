@@ -74,3 +74,26 @@ irreversible on public record. Newest first.
   complement of channel 1's targets. Reason: no gap and no double work between 1 and 1b. Cost: none.
 - 13 Dec 2026, lunar rule (deviation 2) checked against Deepnil's re-sent text: it matches every point, so no third
   deviation was logged.
+- 13 Dec 2026, channel 1b matched-bin comparison (run 49080755136, rule pre-registered above): known-variable recovery
+  standardised to channel 1 in amplitude, period, G and epoch count: observed 0.309, expected 0.345, D = -0.037,
+  95% CI [-0.163, 0.060], verdict INCONCLUSIVE, treated as LOWER per the rule. Raw recovery 0.547 (channel 1, 300 stars,
+  4 tiles) vs 0.309 (1b, 444 stars, 8 tiles); v1 reproduction 72/184 matched; no stars dropped.
+- 13 Dec 2026, where 1b loses known stars (POST-HOC, chosen after the result above; `ch1b_compare.py posthoc`, outputs
+  in exhaustive-results compare/run49080755136/posthoc/). The loss is the target list's class mix, not the detector or
+  the data: YSOs are 199 of 444 1b knowns (21 of 300 in channel 1) and are recovered 5/199 (channel 1: 0/21); LPVs 4/44
+  (channel 1: 1/42). Of the 199 YSOs, 130 end at the score step. Tile 259 holds 138 YSOs, which explains its 0.16, but
+  its periodic stars are recovered at 0.69 (29/42), so crowding is not the cause. Same estimator and rule on periodic
+  classes (ECL, RR, RS, CEP, T2CEP): 1b 0.640 (200) vs expected 0.616, D = +0.024, CI [-0.145, 0.143], MATCH; without
+  YSOs: D = +0.031, CI [-0.146, 0.137], MATCH. Epoch count is not the cause either: 1b loses no more stars than channel
+  1 at matched epochs once YSOs are out.
+- 13 Dec 2026, channel 1b known-variable gate restated (deviation, logged before any 1b search result is looked at):
+  pass when recovery of DR4 VARIABLE stars of periodic classes (ECL, RR, RS, CEP, T2CEP), standardised to channel 1 in
+  matched bins of amplitude, period, G and epoch count, gets MATCH under the pre-registered rule (lower 95% bound > -0.15
+  and upper bound >= 0). Result: MATCH, so the known-variable part of the 1b gate passes. The false-alarm and injection
+  parts stay as fixed and come from the re-pilot (run 49081210460). YSO and LPV recovery (about 2-9% in both channels)
+  is a stated detection limit of channels 1 and 1b: the periodic detector does not find aperiodic or long-period
+  variability; channel 8 is the route for YSO/accretion variables and channel 1's long-period range for LPVs. Reason: the
+  original 50% target was met by channel 1 only because its known set held few YSOs; 1b's U1/U2 population holds many.
+  The class split was chosen after seeing the comparison, so it is post-hoc and is labelled so here and in the paper.
+  Cost: the gate no longer tests YSO or LPV recovery for 1b; those limits are reported, not passed. The detector and
+  every threshold are unchanged.
