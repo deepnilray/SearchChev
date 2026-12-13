@@ -97,3 +97,9 @@ irreversible on public record. Newest first.
   The class split was chosen after seeing the comparison, so it is post-hoc and is labelled so here and in the paper.
   Cost: the gate no longer tests YSO or LPV recovery for 1b; those limits are reported, not passed. The detector and
   every threshold are unchanged.
+- 13 Dec 2026, channel 1 lunar relabel. The checked file priorart/dr4hits_checked.csv is sealed and cannot be opened
+  here, so the relabel is an overlay: priorart/dr4hits_lunar_overlay.csv lists every checked channel-1 hit whose period
+  falls in a hard lunar window (lunar_alias.lunar_class, deviation 2), labelled ARTEFACT_LUNAR; the master list applies
+  it over the sealed verdicts. It holds 35 of the 59 hits that passed the neighbour test, which include the 4 UNVERIFIED
+  (the rest were already KNOWN_*). Reason: the sealed file stays untouched and the relabel is reproducible from the
+  plain input. Cost: the 4 UNVERIFIED stars stay UNVERIFIED inside the sealed file until it is next re-sealed.
