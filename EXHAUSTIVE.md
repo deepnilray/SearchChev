@@ -38,6 +38,12 @@ Every new channel records which of U0, U1, U2 each target belongs to.
 > moonlight or daily sampling. They must instead reject Gaia scanning-law aliases: the 6 h spin (0.25 d) and its
 > harmonics, the 63 d precession period, and any alias found in their validation. Log it in FROZEN.md.
 
+> **PRIVACY RULE (Deepnil, 13 Dec 2026): the repo is public, so seal every candidate.** Any file that lists positions,
+> Gaia/ZTF IDs or periods of search hits (search_hits, candidates_raw, pilot hits, vetted lists) must be committed only
+> as `.age` via seal.py, in every channel, starting now. Audit found plaintext hit files on `realsky-dr4-results`
+> (40, all already prior-art checked as known or artefacts) and `dasch-results` (4): seal them in new commits and stop
+> writing plaintext there. Do not rewrite history or force-push. Code, gates, injection tests and summary statistics stay public.
+
 ## Status table
 
 Status: DONE, RUNNING, PLANNED, BLOCKED (with the reason). Hits are PASS hits after the channel's own gate and vetting;
