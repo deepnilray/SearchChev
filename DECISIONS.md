@@ -103,3 +103,14 @@ irreversible on public record. Newest first.
   it over the sealed verdicts. It holds 35 of the 59 hits that passed the neighbour test, which include the 4 UNVERIFIED
   (the rest were already KNOWN_*). Reason: the sealed file stays untouched and the relabel is reproducible from the
   plain input. Cost: the 4 UNVERIFIED stars stay UNVERIFIED inside the sealed file until it is next re-sealed.
+- 13 Dec 2026, channel 1b gate: PASS. Re-pilot run 49081210460 (4 fresh tiles): false alarms 0 of 6461 processed
+  constants (19987 evaluated), injections 85% of 545 in the gate cell; its all-class known rate 0.25 (238 processed,
+  143 of them YSOs) is superseded by the restated known-variable gate, which passes (periodic classes MATCH). Full search
+  launched with its own workflow (realsky-1b.yml, max-parallel 6 at 10 busy runners, so at least 4 stay free) and its own
+  results branch; frozen in exhaustive/ch01b_FROZEN.md. Reason: every gate part passes. Cost: 6 runners for many hours;
+  the plane pilot waits for a slot under the 2-new-channels limit (channel 7's re-pilot is the other one running).
+- 13 Dec 2026, channel 1b launch code: independent error-only review found 2 bugs, both fixed before launch. (1) The
+  shard script overwrote 1b's suffixed state with the plain copy before each retry, so a failing tile's retry count reset
+  and it was never skipped (endless relaunch); the suffixed files are now the master and are mirrored after every
+  attempt. (2) The self-relaunch job ran after a cancel or after a run that published nothing; it now needs a run that
+  was not cancelled and that published at least one shard. Deleting exhaustive/RUN1B no longer starts a run.

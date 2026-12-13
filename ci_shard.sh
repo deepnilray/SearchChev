@@ -5,6 +5,8 @@ set -u
 export CACHE=cache
 RB=${RESULTS_BRANCH:-realsky-results}   # realsky-dr4-results when GAIA_RELEASE=dr4
 K=$1; N=$2; BUDGET_MIN=${3:-320}
+TARGETS=${TARGETS:-ch1}   # ch1b: channel 1b (DR4-processed unflagged stars), published to its own results branch
+SFX=""; [ "$TARGETS" = ch1 ] || SFX="_$TARGETS"
 OUT=work/shard$K; mkdir -p $OUT cache scratch
 cp results/realsky1/model/{frozen.joblib,manifest.json,validation_report.json,val_features.parquet} $OUT/
 cp results/realsky1/model/search_state_seed.json $OUT/search_state.json
@@ -23,6 +25,10 @@ json.dump(s, open(p, "w")); print("resume: tiles already done", len(done))
 PY
 fi
 END=$(( $(date +%s) + BUDGET_MIN * 60 ))
+# realsky.py keeps 1b's state and hits in *_ch1b files, which are the master copies; the plain names are mirrors
+# refreshed after every attempt, for vet, dossier, publish and resume. For ch1 SFX is empty and nothing moves.
+[ -z "$SFX" ] || cp $OUT/search_state.json $OUT/search_state$SFX.json
+mirror () { [ -z "$SFX" ] && return; cp $OUT/search_state$SFX.json $OUT/search_state.json; [ -f $OUT/search_hits$SFX.csv ] && cp $OUT/search_hits$SFX.csv $OUT/search_hits.csv; }
 publish () {
   D=pub/shards/run${GITHUB_RUN_ID:-local}/shard$K
   URL="${URL_OVERRIDE:-https://x-access-token:${TOKEN}@github.com/${REPO}.git}"
@@ -39,7 +45,9 @@ publish () {
 }
 while [ $(date +%s) -lt $(( END - 45 * 60 )) ]; do
   before=$(python -c "import json;print(len(json.load(open('$OUT/search_state.json'))['done']))")
-  if ! python realsky.py search --out $OUT --cache cache --scratch scratch --shard $K --nshards $N --max-tiles 1 --hours 5 --workers 4 --extra-orders --short-channel --search-bmax 90; then
+  python realsky.py search --targets $TARGETS --out $OUT --cache cache --scratch scratch --shard $K --nshards $N --max-tiles 1 --hours 5 --workers 4 --extra-orders --short-channel --search-bmax 90; rc=$?
+  mirror
+  if [ $rc -ne 0 ]; then
     echo "tile failed, retrying (a tile is skipped after two failures)"; rm -f cache/ztf_*.pkl scratch/*.pkl; sleep 30; continue
   fi
   after=$(python -c "import json;print(len(json.load(open('$OUT/search_state.json'))['done']))")
