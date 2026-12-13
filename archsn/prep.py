@@ -28,31 +28,52 @@ def _parse_index(text):
     d["name"] = d.name.astype(str).str.strip(); d["cls"] = d.cls.fillna("").astype(str).str.strip()
     return d
 
-def alert_classes():
-    """Published classes of the Gaia alerts: the gsaweb index, else its Internet Archive copy, else the VizieR table of
-    Hodgkin et al. (2021, J/A+A/652/A76), which covers alerts to early 2020."""
-    for url in ("https://gsaweb.ast.cam.ac.uk/alerts/alerts.csv",
-                "https://web.archive.org/web/2025id_/http://gsaweb.ast.cam.ac.uk/alerts/alerts.csv",
-                "https://web.archive.org/web/2024id_/http://gsaweb.ast.cam.ac.uk/alerts/alerts.csv"):
+def _get(url, tries=5, timeout=180):
+    for k in range(tries):
         try:
-            r = requests.get(url, timeout=180); r.raise_for_status()
-            d = _parse_index(r.text)
-            if (d.cls != "").sum() > 100: print("alert classes from", url, len(d), flush=True); return d
+            r = requests.get(url, timeout=timeout, headers={"User-Agent": "SearchChev/1.0 (research; github.com/deepnilray/SearchChev)"})
+            if r.status_code == 429: time.sleep(30 * (k + 1)); continue
+            r.raise_for_status(); return r
         except Exception as e:
-            print("alerts index failed", url, repr(e)[:160], flush=True)
+            print("get failed", url[:120], repr(e)[:140], flush=True); time.sleep(10 * (k + 1))
+    return None
+
+def alert_classes():
+    """Published classes of the Gaia alerts: the gsaweb index; else its newest Internet Archive snapshots (found with the
+    CDX API); else the VizieR table of Hodgkin et al. (2021, J/A+A/652/A76) through VizieR TAP."""
+    src = "https://gsaweb.ast.cam.ac.uk/alerts/alerts.csv"
+    r = _get(src, tries=2, timeout=60)
+    if r is not None:
+        d = _parse_index(r.text)
+        if (d.cls != "").sum() > 100: print("alert classes from gsaweb", len(d), flush=True); return d
+    cdx = _get("https://web.archive.org/cdx/search/cdx?url=gsaweb.ast.cam.ac.uk/alerts/alerts.csv&output=json&filter=statuscode:200&limit=-8")
+    if cdx is not None:
+        try: snaps = [row[1] for row in cdx.json()[1:]][::-1]
+        except Exception: snaps = []
+        for ts in snaps:
+            r = _get(f"https://web.archive.org/web/{ts}id_/http://gsaweb.ast.cam.ac.uk/alerts/alerts.csv")
+            if r is None: continue
+            try:
+                d = _parse_index(r.text)
+                if (d.cls != "").sum() > 100: print("alert classes from Internet Archive", ts, len(d), flush=True); return d
+            except Exception as e: print("snapshot parse failed", ts, repr(e)[:120], flush=True)
     try:
-        from astroquery.vizier import Vizier
-        V = Vizier(row_limit=-1, columns=["**"])
-        for t in V.get_catalogs("J/A+A/652/A76"):
-            cols = {c.lower(): c for c in t.colnames}
-            nc = next((cols[c] for c in cols if c in ("name", "alert", "gaia")), None)
+        q = "SELECT table_name FROM TAP_SCHEMA.tables WHERE table_name LIKE 'J/A+A/652/A76%'"
+        tb = requests.post("https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+                           data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=q), timeout=120)
+        for name in pd.read_csv(io.StringIO(tb.text)).table_name:
+            t = requests.post("https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync",
+                              data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=f'SELECT * FROM "{name}"'), timeout=300)
+            d = pd.read_csv(io.StringIO(t.text), dtype=str)
+            cols = {c.lower(): c for c in d.columns}
+            nc = next((cols[c] for c in cols if c in ("name", "alert", "gaia", "alertname")), None)
             cc = next((cols[c] for c in cols if "class" in c), None)
             if nc and cc:
-                d = t[[nc, cc]].to_pandas(); d.columns = ["name", "cls"]
+                d = d[[nc, cc]]; d.columns = ["name", "cls"]
                 d["name"] = d.name.astype(str).str.strip(); d["cls"] = d.cls.fillna("").astype(str).str.strip()
-                print("alert classes from VizieR J/A+A/652/A76", len(d), flush=True); return d
+                print("alert classes from VizieR", name, len(d), flush=True); return d
     except Exception as e:
-        print("VizieR alerts failed", repr(e)[:200], flush=True)
+        print("VizieR TAP alerts failed", repr(e)[:200], flush=True)
     return None
 
 def epoch_files():

@@ -1,2 +1,2 @@
 PHASE=pilot
-# retry 3 (13 Dec): alert classes fallback
+# retry 4 (13 Dec): Internet Archive CDX and VizieR TAP fallbacks
