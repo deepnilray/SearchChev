@@ -1,0 +1,113 @@
+name: archsn
+# SearchChev channel 21: supernovae and other one-off transients in Gaia DR4 epoch photometry that the Gaia Science
+# Alerts never announced (code in archsn/, plan in EXHAUSTIVE.md).  Results: branch archsn-results; candidate tables sealed.
+# Start: change archsn/TRIGGER on dr4-engine (line 1 PHASE=pilot | search | gates) or dispatch with input phase.
+# pilot : frozen detector on ~120 files (supernova-alert files + random files), then gates.py scores G1-G3.
+# search: every EpochPhotometry bulk file (all sky, |b| >= 15); refuses unless archsn/FROZEN.md lists the code hash.
+#         Each run stops at the time budget and starts the next run itself until no file is left.
+# Runner slots: max-parallel is set at launch to the free slots minus 2 (at most 9), so other searches are never slowed.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/TRIGGER"]
+  workflow_dispatch:
+    inputs:
+      phase: {description: "pilot | search | gates", required: true, default: "search"}
+concurrency: {group: archsn, cancel-in-progress: false}
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      phase: ${{ steps.p.outputs.phase }}
+      mp: ${{ steps.mp.outputs.mp }}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - id: p
+        run: |
+          P="${{ github.event.inputs.phase }}"; [ -n "$P" ] || P=$(grep -m1 '^PHASE=' archsn/TRIGGER | cut -d= -f2)
+          echo "phase=$P" >> "$GITHUB_OUTPUT"; echo "phase $P"
+      - id: mp
+        run: |
+          BUSY=0
+          for id in $(gh api "repos/${{ github.repository }}/actions/runs?status=in_progress&per_page=50" -q '.workflow_runs[].id'); do
+            [ "$id" = "${{ github.run_id }}" ] && continue
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/$id/jobs?per_page=100" -q '[.jobs[]|select(.status=="in_progress")]|length'); BUSY=$((BUSY+n))
+          done
+          MP=$((20 - 2 - 1 - BUSY)); [ $MP -gt 9 ] && MP=9; [ $MP -lt 1 ] && MP=1
+          echo "busy runners elsewhere: $BUSY, max-parallel: $MP"; echo "mp=$MP" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy pytest
+      - run: cd archsn && python -m pytest -q tests
+  prep:
+    needs: unit
+    if: needs.unit.outputs.phase == 'pilot' || needs.unit.outputs.phase == 'search'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas pyarrow fsspec aiohttp requests
+      - run: cd archsn && python prep.py ../prep_out $([ "${{ needs.unit.outputs.phase }}" = "search" ] && echo "--pilot-files 0 --max-sn 0")
+      - uses: actions/upload-artifact@v4
+        with: {name: prep, path: prep_out}
+  shard:
+    needs: [unit, prep]
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    permissions: {contents: write}
+    strategy:
+      fail-fast: false
+      max-parallel: ${{ fromJSON(needs.unit.outputs.mp) }}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]}
+    env: {OMP_NUM_THREADS: "1", OPENBLAS_NUM_THREADS: "1", GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas scipy astropy pyarrow fsspec aiohttp requests pyrage
+      - uses: actions/download-artifact@v4
+        with: {name: prep, path: prep_out}
+      - name: Search shard
+        run: cd archsn && python runner.py --phase "${{ needs.unit.outputs.phase }}" --shard ${{ matrix.shard }} --nshards 20 --budget-min 325 --prep ../prep_out
+  gates:
+    needs: [unit, shard]
+    if: always() && (needs.unit.outputs.phase == 'pilot' || needs.unit.outputs.phase == 'gates')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q numpy pandas
+      - run: |
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          python archsn/gates.py pub pub/gates
+          cd pub && git add gates && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "pilot gates" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
+  next:
+    needs: [unit, shard]
+    if: ${{ !cancelled() && needs.unit.outputs.phase == 'search' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {actions: write, contents: read}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - name: Start the next run if files remain
+        run: |
+          git clone -q --depth 300 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub || exit 0
+          git -C pub log --format=%s | grep -q "search_${{ github.run_id }}_" || { echo "this run published nothing; not relaunching"; exit 0; }
+          TOTAL=$(grep -c . dr4bulk/epoch_files.txt); DONE=$( (ls pub/search 2>/dev/null; ls pub/failed 2>/dev/null) | sort -u | wc -l)
+          echo "files done $DONE of $TOTAL"
+          if [ "$DONE" -lt "$TOTAL" ]; then gh workflow run archsn.yml --ref dr4-engine -f phase=search -R "${{ github.repository }}"; fi
