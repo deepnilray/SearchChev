@@ -1,1 +1,1 @@
-PHASE=pilot
+PHASE=pilot # retry 2: alert classes fallback

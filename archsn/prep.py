@@ -21,17 +21,38 @@ def tap(q):
             print("tap retry", repr(e)[:200], flush=True); time.sleep(20 * (k + 1))
     raise RuntimeError("TAP failed")
 
+def _parse_index(text):
+    d = pd.read_csv(io.StringIO(text), skipinitialspace=True, on_bad_lines="skip", dtype=str)
+    d.columns = [c.strip().lstrip("#").strip().lower() for c in d.columns]
+    d = d.rename(columns={"class": "cls"})[["name", "cls"]]
+    d["name"] = d.name.astype(str).str.strip(); d["cls"] = d.cls.fillna("").astype(str).str.strip()
+    return d
+
 def alert_classes():
-    for url in ("https://gsaweb.ast.cam.ac.uk/alerts/alerts.csv", "http://gsaweb.ast.cam.ac.uk/alerts/alerts.csv"):
+    """Published classes of the Gaia alerts: the gsaweb index, else its Internet Archive copy, else the VizieR table of
+    Hodgkin et al. (2021, J/A+A/652/A76), which covers alerts to early 2020."""
+    for url in ("https://gsaweb.ast.cam.ac.uk/alerts/alerts.csv",
+                "https://web.archive.org/web/2025id_/http://gsaweb.ast.cam.ac.uk/alerts/alerts.csv",
+                "https://web.archive.org/web/2024id_/http://gsaweb.ast.cam.ac.uk/alerts/alerts.csv"):
         try:
-            r = requests.get(url, timeout=300); r.raise_for_status()
-            d = pd.read_csv(io.StringIO(r.text), skipinitialspace=True, on_bad_lines="skip", dtype=str)
-            d.columns = [c.strip().lstrip("#").strip().lower() for c in d.columns]
-            d = d.rename(columns={"class": "cls"})[["name", "cls"]]
-            d["name"] = d.name.astype(str).str.strip(); d["cls"] = d.cls.fillna("").astype(str).str.strip()
-            return d
+            r = requests.get(url, timeout=180); r.raise_for_status()
+            d = _parse_index(r.text)
+            if (d.cls != "").sum() > 100: print("alert classes from", url, len(d), flush=True); return d
         except Exception as e:
-            print("alerts index failed", url, repr(e)[:200], flush=True)
+            print("alerts index failed", url, repr(e)[:160], flush=True)
+    try:
+        from astroquery.vizier import Vizier
+        V = Vizier(row_limit=-1, columns=["**"])
+        for t in V.get_catalogs("J/A+A/652/A76"):
+            cols = {c.lower(): c for c in t.colnames}
+            nc = next((cols[c] for c in cols if c in ("name", "alert", "gaia")), None)
+            cc = next((cols[c] for c in cols if "class" in c), None)
+            if nc and cc:
+                d = t[[nc, cc]].to_pandas(); d.columns = ["name", "cls"]
+                d["name"] = d.name.astype(str).str.strip(); d["cls"] = d.cls.fillna("").astype(str).str.strip()
+                print("alert classes from VizieR J/A+A/652/A76", len(d), flush=True); return d
+    except Exception as e:
+        print("VizieR alerts failed", repr(e)[:200], flush=True)
     return None
 
 def epoch_files():

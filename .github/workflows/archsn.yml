@@ -52,7 +52,7 @@ jobs:
         with: {ref: dr4-engine}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q numpy pandas pyarrow fsspec aiohttp requests
+      - run: pip install -q numpy pandas pyarrow fsspec aiohttp requests astroquery
       - run: cd archsn && python prep.py ../prep_out $([ "${{ needs.unit.outputs.phase }}" = "search" ] && echo "--pilot-files 0 --max-sn 0")
       - uses: actions/upload-artifact@v4
         with: {name: prep, path: prep_out}
