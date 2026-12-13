@@ -1,0 +1,80 @@
+name: exhaustive-ch07
+# Channel 7 (box least squares), version-2 pilot: 4 dev jobs in parallel (one dev tile each) give >= 2000 dev BLS runs,
+# then one sealed job freezes the threshold from all dev parts and runs the gate on the sealed tiles.
+# Trigger: a push to dr4-engine that changes exhaustive/PILOT7. At most 4 runners, then 1. Gates: exhaustive/PILOT_GATES.md.
+# Dev parts hold S/N values only (no star identifiers) and pass between jobs through the Actions cache.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["exhaustive/PILOT7"]
+concurrency: {group: "exhaustive-ch07-${{ github.sha }}", cancel-in-progress: false}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt pytest
+      - run: python -m pytest -q exhaustive/tests
+  dev:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: {part: [0, 1, 2, 3]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - name: Dev part
+        env: {GAIA_RELEASE: dr4, PYTHONUNBUFFERED: "1"}
+        run: python exhaustive/pilot.py --channel 7 --phase dev --part ${{ matrix.part }} --out dev7 --workers 4 --budget-min 285
+      - uses: actions/cache/save@v4
+        with: {key: "ch07-dev${{ matrix.part }}-${{ github.run_id }}", path: dev7}
+  sealed:
+    needs: dev
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: {contents: write}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - name: Collect dev parts
+        run: mkdir -p dev7all
+      - {uses: actions/cache/restore@v4, with: {key: "ch07-dev0-${{ github.run_id }}", path: dev7, fail-on-cache-miss: true}}
+      - run: cp dev7/dev7_part0.json dev7all/ && rm -rf dev7
+      - {uses: actions/cache/restore@v4, with: {key: "ch07-dev1-${{ github.run_id }}", path: dev7, fail-on-cache-miss: true}}
+      - run: cp dev7/dev7_part1.json dev7all/ && rm -rf dev7
+      - {uses: actions/cache/restore@v4, with: {key: "ch07-dev2-${{ github.run_id }}", path: dev7, fail-on-cache-miss: true}}
+      - run: cp dev7/dev7_part2.json dev7all/ && rm -rf dev7
+      - {uses: actions/cache/restore@v4, with: {key: "ch07-dev3-${{ github.run_id }}", path: dev7, fail-on-cache-miss: true}}
+      - run: cp dev7/dev7_part3.json dev7all/ && rm -rf dev7
+      - name: Sealed pilot and gate
+        env: {GAIA_RELEASE: dr4, PYTHONUNBUFFERED: "1"}
+        run: python exhaustive/pilot.py --channel 7 --phase sealed --dev-dir dev7all --out out --workers 4 --budget-min 290
+      - name: Publish to exhaustive-results
+        if: always()
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          D=pilot/ch07/run${{ github.run_id }}
+          URL="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          mkdir -p stage/$D; cp out/* stage/$D/ 2>/dev/null || true
+          mkdir -p stage/$D/dev; cp dev7all/* stage/$D/dev/ 2>/dev/null || true   # dev S/N values: threshold reproducible
+          python seal.py --files stage/$D/candidates_raw.csv stage/$D/candidates_lc.npz stage/$D/injections.csv
+          for i in 1 2 3 4 5 6; do
+            rm -rf pub; git clone -q --depth 1 --branch exhaustive-results "$URL" pub
+            mkdir -p pub/$D; cp -r stage/$D/* pub/$D/
+            cd pub; git add -A
+            git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "exhaustive pilot ch7 v2 run ${{ github.run_id }}" || exit 0
+            git push -q origin HEAD:exhaustive-results && exit 0; cd ..; sleep $((RANDOM % 20 + 5))
+          done; exit 1

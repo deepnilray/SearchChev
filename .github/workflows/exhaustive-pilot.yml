@@ -16,7 +16,7 @@ jobs:
         with: {ref: "${{ github.sha }}"}
       - id: p
         run: |
-          C=$(python3 -c "import json,re; s=open('exhaustive/PILOT').read(); m=re.search(r'^channels:(.*)$', s, re.M); c=m.group(1).split() if m else []; assert c and all(x in ('1b','7','8') for x in c), c; print(json.dumps(c))")
+          C=$(python3 -c "import json,re; s=open('exhaustive/PILOT').read(); m=re.search(r'^channels:(.*)$', s, re.M); c=m.group(1).split() if m else []; assert c and all(x in ('1b','8') for x in c), c; print(json.dumps(c))")
           echo "channels=$C" >> "$GITHUB_OUTPUT"
   tests:
     runs-on: ubuntu-latest

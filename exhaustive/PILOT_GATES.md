@@ -47,4 +47,8 @@ No pilot hit is called new; pilot hits go through the full vetting and prior-art
   preregistered lunar-phase test (squared residuals over errors vs lunar illumination: Spearman >= 0.3, p < 0.01, >= 30 points). Channel 7 applies it to the box-search period,
   channel 8 to stars that pass the score and are strongly periodic. Pilot run 48995512941 ran on the code before both
   deviations; its gate is recomputed with this rule before thresholds are frozen.
-
+- 13 Dec 2026, version-2 detectors for channels 7 and 8 after their first pilots stopped (DECISIONS.md). Gates above are
+  unchanged. Re-pilots use fresh tiles: 4 dev and 2 sealed, seed 20261214, none used by any earlier pilot
+  (`pilot.tiles_v2`). Channel 7: per-duration grid, red-noise-scaled S/N (`snr_red`), single-night share <= 0.5,
+  threshold from all 4 dev parts at a 0.0005 target; STOP if fewer than 2000 dev BLS runs (`dev_sample`). Channel 8:
+  event statistics `dip_ev` and `burst_ev` added to the score.

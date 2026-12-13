@@ -4,6 +4,14 @@ Standing rule (Deepnil, 13 Dec 2026, top of EXHAUSTIVE.md): decide every technic
 a dated line (choice, reason, what it could cost). Ask Deepnil only about emails, uploads he must make, money, or anything
 irreversible on public record. Newest first.
 
+- 13 Dec 2026, channel 7 version 2. Choice: red-noise-corrected S/N (S/N divided by beta from nightly means of points
+  away from the box and a possible secondary eclipse); reject when one night holds over half the in-box signal or fewer
+  than 10 nights constrain beta; one frequency grid per trial duration (about half the BLS cost); threshold set on at least
+  2000 dev constants over 4 parallel dev jobs, stop before the sealed tiles if fewer; fresh tiles (seed 20261214); gates
+  unchanged. Reason: the first pilot failed on 1.52% false alarms from a threshold set on only 192 constants, and most
+  false alarms were single-night excursions and correlated noise. Cost: red-noise correction lowers S/N for real shallow
+  eclipses in noisy stars, so recovery of 0.03-0.1 mag eclipses may drop; the gate measures it. Re-pilot launches after
+  the 1b gate (at most 2 new channels at once).
 - 13 Dec 2026, channel 8 version 2. Choice: add two event statistics (largest one-sided run of nightly z over windows of
   1, 3, 10, 30 d, nightly z rescaled by the robust night-to-night scatter) and score = max(old second-largest z, event z);
   gates unchanged; re-pilot on 4 fresh dev tiles and 2 fresh sealed tiles (seed 20261214). Reason: the first pilot missed

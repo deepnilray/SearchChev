@@ -1,6 +1,8 @@
 """Pilot and pass/stop gate for one channel of the exhaustive search (channels 1b, 7 and 8 so far).
 
-  python exhaustive/pilot.py --channel 7 --out work/ch07
+  python exhaustive/pilot.py --channel 8 --out work/ch08
+  python exhaustive/pilot.py --channel 7 --phase dev --part K --out dev7     (K = 0..3, one job each), then
+  python exhaustive/pilot.py --channel 7 --phase sealed --dev-dir dev7 --out work/ch07
 
 Dev tiles set the thresholds; the thresholds are written and hashed (thresholds.json) BEFORE any sealed tile is read;
 sealed tiles then give the false-alarm rate on matched constant stars, known-variable recovery, injection recovery and the
@@ -69,10 +71,37 @@ def run_bls(df, pool, cap, rng, deadline):
         df = df.iloc[np.sort(rng.choice(len(df), cap, replace=False))]
     out = batched(pool, _bls_job, list(zip(df.t.values, df.m.values, df.e.values)), deadline)
     df = df.iloc[:len(out)].copy()
-    for key in ("period", "duration", "t0", "snr", "depth", "n_in", "nights_in", "n_freq"):
+    for key in ("period", "duration", "t0", "snr", "snr_red", "beta", "max_night_frac", "depth", "n_in", "nights_in", "n_freq"):
         df[key] = [r.get(key, np.nan) if r else np.nan for r in out]
     df["bls_error"] = [bool(r and "error" in r) for r in out]
     return df
+
+
+FPR_TARGET7 = 0.0005      # version 2: threshold target, 4x under the 0.002 gate
+CAP_DEV7 = 1500           # dev constants run through BLS per dev part (one dev tile per parallel job)
+MIN_DEV7 = 2000           # fewer dev BLS runs than this in total: STOP, the threshold cannot be trusted
+
+
+def code_sha7():
+    return file_sha([os.path.join(HERE, f) for f in ("ch07_bls.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")])
+
+
+def channel7_dev(a, dev, cache, scratch, out):
+    """One dev part: BLS on up to CAP_DEV7 prefilter-passing constants of dev tile `a.part`; writes dev7_part<k>.json
+    (S/N values only, no star identifiers)."""
+    tile = dev[a.part]
+    rng = np.random.default_rng(700 + a.part)
+    t_start = time.time()
+    with Pool(a.workers) as pool:
+        log("dev tile", tile["id"]); d = load_tile(tile, cache, scratch)
+        cst = constants(d); pf = _pf(cst)
+        r = run_bls(cst[pf], pool, CAP_DEV7, rng, t_start + a.budget_min * 60)
+        ok = pass_col(r, 0.0)                            # every criterion except the S/N threshold
+        snrs = [float(x) if k else 0.0 for x, k in zip(r.snr_red.values, ok.values)]
+    res = dict(part=a.part, tile=tile["id"], n_constants=len(cst), n_prefilter=int(pf.sum()), n_bls=len(snrs),
+               snrs=snrs, code_sha=code_sha7(), version=c7.VERSION)
+    json.dump(res, open(os.path.join(out, f"dev7_part{a.part}.json"), "w"))
+    log("dev part done", {k: v for k, v in res.items() if k != "snrs"})
 
 
 def channel7(a, dev, sealed, cache, scratch, out):
@@ -80,32 +109,33 @@ def channel7(a, dev, sealed, cache, scratch, out):
     t_start = time.time(); budget = a.budget_min * 60
     rep = dict(channel=7)
     with Pool(a.workers) as pool:
-        # ---------------- dev: threshold
-        pf_rates, snrs = [], []
-        for tile in dev:
-            log("dev tile", tile["id"]); d = load_tile(tile, cache, scratch)
-            cst = constants(d); pf = _pf(cst); pf_rates.append((int(pf.sum()), len(cst)))
-            r = run_bls(cst[pf], pool, CAP_DEV, rng, t_start + 0.30 * budget)
-            ok = pass_col(r, 0.0)                        # every criterion except the S/N threshold
-            snrs += [float(s) if k else 0.0 for s, k in zip(r.snr.values, ok.values)]
-        pf_rate = sum(x for x, _ in pf_rates) / max(sum(n for _, n in pf_rates), 1)
-        lvl = 1.0 - min(1.0, 0.001 / max(pf_rate, 1e-9))
+        # ---------------- dev: threshold from every dev part (all must exist and come from this code)
+        parts = [json.load(open(os.path.join(a.dev_dir, f"dev7_part{k}.json"))) for k in range(len(dev))]
+        if any(p["code_sha"] != code_sha7() for p in parts):
+            raise SystemExit("STOP: dev parts were made by different code")
+        snrs = [x for p in parts for x in p["snrs"]]
+        n_c = sum(p["n_constants"] for p in parts); n_pf = sum(p["n_prefilter"] for p in parts)
+        pf_rate = n_pf / max(n_c, 1)
+        lvl = 1.0 - min(1.0, FPR_TARGET7 / max(pf_rate, 1e-9))
         q = float(np.quantile(snrs, lvl)) if snrs and lvl > 0 else 0.0
-        thr = dict(channel=7, snr_thr=max(q, SNR_FLOOR), dev_prefilter_rate=pf_rate, dev_n_bls=len(snrs),
-                   quantile_level=lvl, dev_tiles=[t["id"] for t in dev],
-                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch07_bls.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")]))
+        thr = dict(channel=7, version=c7.VERSION, snr_thr=max(q, SNR_FLOOR), statistic="snr_red", fpr_target=FPR_TARGET7,
+                   dev_prefilter_rate=pf_rate, dev_n_bls=len(snrs), quantile_level=lvl, dev_tiles=[p["tile"] for p in parts],
+                   code_sha=code_sha7())
         thr["hash"] = json_sha(thr); json.dump(thr, open(os.path.join(out, "thresholds.json"), "w"), indent=1)
         log("frozen thresholds", thr)
+        if len(snrs) < MIN_DEV7:                          # threshold not trustworthy: stop before reading sealed tiles
+            rep.update(thresholds=thr, checks=dict(dev_sample=False), gates=GATES[7])
+            return rep, pd.DataFrame()
         T = thr["snr_thr"]
         # ---------------- sealed
         from eulerattack import features
         hits, inj_rows, fpr_num, fpr_den, kn_rows, cls_counts = [], [], 0.0, 0, [], {}
-        fpr_undefined = False
+        fpr_undefined = False; n_c_proc = 0
         for j, tile in enumerate(sealed):
             log("sealed tile", tile["id"]); d = load_tile(tile, cache, scratch)
             for c, n in d[d.u_state == "KNOWN"].best_class_name.astype(str).value_counts().items():
                 cls_counts[c] = cls_counts.get(c, 0) + int(n)
-            share = t_start + budget * (0.30 + 0.70 * (j + 1) / len(sealed))
+            share = t_start + budget * (j + 1) / len(sealed)
             tg = targets(d); pf = _pf(tg)
             r = run_bls(tg[pf], pool, CAP_SEALED, rng, share - 0.5 * (share - time.time()))
             r["pass"] = pass_col(r, T)
@@ -113,6 +143,7 @@ def channel7(a, dev, sealed, cache, scratch, out):
             cst_ids = set(constants(d).source_id.values)
             rc = r[r.source_id.isin(cst_ids)]
             n_c = len(cst_ids); pf_c = int(pf[tg.source_id.isin(cst_ids).values].sum())
+            n_c_proc += len(rc)
             if len(rc):
                 fpr_num += (pf_c / max(n_c, 1)) * float(rc["pass"].mean()) * n_c
                 fpr_den += n_c
@@ -168,11 +199,12 @@ def channel7(a, dev, sealed, cache, scratch, out):
     known_rate = float(est / n_known) if n_known else 0.0
     fpr = fpr_num / max(fpr_den, 1)
     g = GATES[7]
-    checks = dict(fpr=bool(fpr <= g["fpr_max"] and fpr_den > 0 and not fpr_undefined),
+    checks = dict(dev_sample=bool(thr["dev_n_bls"] >= MIN_DEV7),
+                  fpr=bool(fpr <= g["fpr_max"] and fpr_den > 0 and not fpr_undefined),
                   injection=bool((float(cell.recovered.mean()) if len(cell) else 0.0) >= g["inj_min"]),
                   added_value=bool(added >= g["added_min"]),
                   known=bool(known_rate >= g["known_min"] and not known_undefined))
-    rep.update(thresholds=thr, fpr_sealed_constants=fpr, constants_sealed=fpr_den,
+    rep.update(thresholds=thr, fpr_sealed_constants=fpr, constants_sealed=fpr_den, constants_processed=n_c_proc,
                injection_gate_cell=dict(n=len(cell), rate=float(cell.recovered.mean()) if len(cell) else None),
                injection_by_depth=binned_rate(inj, "recovered", "inj_depth", [0.03, 0.1, 0.3, 0.6]),
                injection_by_period=binned_rate(inj, "recovered", "inj_period", [0.3, 3, 30, 150]),
@@ -284,7 +316,7 @@ def channel8(a, dev, sealed, cache, scratch, out):
 
 
 def tiles_v2(man, n_dev=4, n_sealed=2):
-    """Fresh tiles for the version-2 re-pilots (channel 8 now; channel 7 once its redesign lands), 13 Dec 2026: same pool as common.pilot_tiles,
+    """Fresh tiles for the version-2 re-pilots of channels 7 and 8 (13 Dec 2026): same pool as common.pilot_tiles,
     seed PILOT_SEED + 2, excluding every tile of the first 7/8 pilot and of the channel 1b pilot."""
     import ch01b
     used = {t["id"] for part in pilot_tiles(man) for t in part} | {t["id"] for t in ch01b.tiles_1b(man)}
@@ -301,6 +333,8 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default="cache"); ap.add_argument("--scratch", default="scratch")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--budget-min", type=float, default=300)
+    ap.add_argument("--phase", choices=["all", "dev", "sealed"], default="all", help="channel 7 only: dev part or sealed")
+    ap.add_argument("--part", type=int, default=0); ap.add_argument("--dev-dir", default="dev7")
     a = ap.parse_args()
     for p in (a.out, a.cache, a.scratch):
         os.makedirs(p, exist_ok=True)
@@ -312,8 +346,12 @@ def main():
         json.dump(dict(sealed=tiles), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
         rep, hits = ch01b.run(a, tiles, a.cache, a.scratch, a.out)
     else:
-        dev, sealed = tiles_v2(man) if a.channel == "8" else pilot_tiles(man)
+        dev, sealed = tiles_v2(man)                 # version-2 re-pilots of 7 and 8: fresh tiles
         json.dump(dict(dev=dev, sealed=sealed), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
+        if a.channel == "7" and a.phase == "dev":
+            channel7_dev(a, dev, a.cache, a.scratch, a.out); return
+        if a.channel == "7" and a.phase != "sealed":
+            raise SystemExit("channel 7 runs as --phase dev (one job per dev tile) and then --phase sealed")
         rep, hits = (channel7 if a.channel == "7" else channel8)(a, dev, sealed, a.cache, a.scratch, a.out)
     rep["verdict"] = "PASS" if all(rep["checks"].values()) else "STOP"
     rep["fail_reasons"] = [k for k, v in rep["checks"].items() if not v]

@@ -273,3 +273,36 @@ def test_tiles_v2_fresh():
     ids = {t["id"] for t in dev + sealed}
     old = {t["id"] for part in pilot_tiles(man) for t in part} | {t["id"] for t in ch01b.tiles_1b(man)}
     assert len(dev) == 4 and len(sealed) == 2 and len(ids) == 6 and not ids & old
+
+
+# ------------------------------------------------------------- channel 7, version 2 ---
+def test_red_beta_white_and_red():
+    t, m, e = clean(*ztf_like(seed=3))
+    assert 1.0 <= c7.red_beta(t, m, e) < 1.3
+    off = np.random.default_rng(4).normal(0, 0.06, 4000)
+    m2 = m + off[np.floor(t).astype(int)]
+    assert c7.red_beta(t, m2, e) > 2.0
+    assert c7.red_beta(t[:5], m[:5], e[:5]) == 1.0
+
+
+def test_night_share():
+    t = np.array([10.2, 10.25, 20.2, 20.25, 30.2]); e = np.full(5, 0.02)
+    assert abs(c7.night_share(t, np.array([16.3, 16.3, 16.3, 16.3, 16.3]), e, 16.0) - 0.4) < 1e-9
+    assert c7.night_share(t[:2], np.array([16.3, 16.3]), e[:2], 16.0) == 1.0
+    assert c7.night_share(t, np.full(5, 15.9), e, 16.0) == 1.0 and c7.night_share(t[:0], t[:0], t[:0], 16.0) == 1.0
+
+
+def test_bls_v2_fields_and_single_night_rejected():
+    t, m, e = ztf_like(seed=5)
+    r = c7.bls(t, m, e)
+    for k in ("snr_red", "beta", "max_night_frac"):
+        assert k in r
+    assert r["snr_red"] <= r["snr"] + 1e-9
+    bad = dict(r, snr_red=99.0, max_night_frac=0.9, n_in=50, nights_in=5, duration=0.04, period=3.7, lunar="")
+    good = dict(bad, max_night_frac=0.3)
+    assert not c7.passes(bad, 7.0) and c7.passes(good, 7.0)
+
+
+def test_per_duration_grid_coarser_for_long_durations():
+    a, b = c7.frequency_grid(1800.0, 0.04), c7.frequency_grid(1800.0, 0.32)
+    assert len(b) < len(a) / 6 and np.allclose(c7.frequency_grid(1800.0), a)
