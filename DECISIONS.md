@@ -114,3 +114,8 @@ irreversible on public record. Newest first.
   and it was never skipped (endless relaunch); the suffixed files are now the master and are mirrored after every
   attempt. (2) The self-relaunch job ran after a cancel or after a run that published nothing; it now needs a run that
   was not cancelled and that published at least one shard. (A guard against a deleted RUN1B starting a run was tried and made the workflow invalid, since hashFiles is not allowed in a job condition; removed, and the file says to disable the workflow instead.)
+- 13 Dec 2026, channel 6 prior-art (xray-final run 49078060680): 513 candidates, 471 KNOWN, 42 UNVERIFIED, 0 NEW. The
+  run log shows Gaia DR4 archive (ARI TAP) 500 errors and DESI lookups failing for 109 stars, so the UNVERIFIED stars
+  are failed lookups, not checked stars. Choice: rerun the prior-art step once (1 runner) before anything else is done
+  with them. Reason: a failed lookup can only mean UNVERIFIED, and most failures were transient. Cost: one runner for
+  about an hour; the earlier result stays in the history of xray-results.
