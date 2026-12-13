@@ -4,6 +4,10 @@ Standing rule (Deepnil, 13 Dec 2026, top of EXHAUSTIVE.md): decide every technic
 a dated line (choice, reason, what it could cost). Ask Deepnil only about emails, uploads he must make, money, or anything
 irreversible on public record. Newest first.
 
+- 13 Dec 2026, 1b version-2 re-pilot (run 49076622523) crashed on its fourth tile when the ESA Gaia archive returned
+  503 errors past the six retries (about 2.5 min); no results were published or seen. Choice: gaia_tile now retries 12
+  times over about 50 min (data access only, no decision changed) and the identical re-pilot is relaunched. Cost: one
+  more runner for about 30 min.
 - 13 Dec 2026, channel 1 vs 1b known-variable recovery (Deepnil's instruction: compare in matched bins before any
   detector or gate change). Rule fixed before the comparison runs (exhaustive/ch1b_compare.py): both sets measured by one
   code path (load_tile, DR4 VARIABLE stars of ZTF-visible classes, cheap cut and the full channel 1 decision), channel

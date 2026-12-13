@@ -23,6 +23,7 @@ from eulerattack import features, SHAPE_FEATURES, hanley_se, wilson_upper, GATE,
 HATS = "ipac-irsa-ztf/contributed/dr23/lc/hats/ztf_dr23_lc-hats"
 GAIA_TAP = "https://gaia.ari.uni-heidelberg.de/tap"     # ARI Heidelberg partner centre: same gaiadr3 tables;
 GAIA_TAP_FALLBACK = "https://gea.esac.esa.int/tap-server/tap"   # ESA archive is down in the run-up to DR4
+GAIA_TRIES = 12
 SID_PER_PIX5 = 4 ** 7 * 2 ** 35
 NOT_STELLAR = {"AGN", "GALAXY", "MICROLENSING"}
 # Pre-registered 2026-11-22 from TRAINING tiles only, before any validation tile was featurized:
@@ -151,14 +152,16 @@ def gaia_tile(tile, cache):
       LEFT JOIN gaiadr3.vari_classifier_result AS c ON c.source_id = g.source_id
       WHERE g.source_id BETWEEN {lo} AND {lo + span - 1}
       AND g.phot_g_mean_mag BETWEEN 13 AND 18.5"""
-    for k in range(6):
+    # 12 tries over about 50 min: an archive outage (503) of half an hour must not end a multi-hour job
+    for k in range(GAIA_TRIES):
         try:
             d = pyvo.dal.TAPService(GAIA_TAP if k % 2 == 0 else GAIA_TAP_FALLBACK).run_sync(
                 q, maxrec=2_000_000).to_table().to_pandas(); break
         except Exception as ex:
-            if k == 5:
+            if k == GAIA_TRIES - 1:
                 raise
-            time.sleep(10 * (k + 1))
+            print(f"gaia_tile {tile['id']}: try {k + 1} failed ({str(ex)[:120]}); retrying", flush=True)
+            time.sleep(min(60 * (k + 1), 400))
     for c in ("best_class_name", "phot_variable_flag"):
         d[c] = d[c].astype(str).replace({"nan": "", "None": "", "--": ""})
     d.to_parquet(p)
