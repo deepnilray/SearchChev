@@ -1,0 +1,100 @@
+name: plane-pilot
+# Channel 2 (plane), region 1 pilot: 20 Galactic-plane partitions, one job each (at most 4 at a time), then the gate.
+# Trigger: a push to branch `plane` that changes plane/PILOT. Gates: plane/PILOT_GATES.md. Results: branch plane-results.
+on:
+  push:
+    branches: [plane]
+    paths: ["plane/PILOT"]
+permissions:
+  contents: write
+concurrency: {group: "plane-pilot-${{ github.sha }}", cancel-in-progress: false}
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt pytest
+      - run: python -m pytest -q plane/tests exhaustive/tests
+  tiles:
+    needs: tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      idx: ${{ steps.t.outputs.idx }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - id: t
+        run: |
+          python plane/pilot.py tiles --out out
+          echo "idx=$(python -c "import json;print(json.dumps(list(range(len(json.load(open('out/pilot_tiles.json')))))))")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: plane-tiles, path: out/pilot_tiles.json}
+  tile:
+    needs: tiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        index: ${{ fromJSON(needs.tiles.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - uses: actions/download-artifact@v4
+        with: {name: plane-tiles, path: out}
+      - name: Pilot tile
+        env: {GAIA_RELEASE: dr4, PYTHONUNBUFFERED: "1"}
+        run: python plane/pilot.py tile --index ${{ matrix.index }} --out out --workers 4 --budget-min 280
+      - name: Seal star-level files before upload
+        if: always()
+        run: |
+          pip install -q pyrage
+          ls out/candidates_raw_*.csv >/dev/null 2>&1 && python seal.py --files out/candidates_raw_*.csv || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: "plane-part-${{ matrix.index }}"
+          path: |
+            out/part_*.json
+            out/candidates_raw_*.csv.age
+          if-no-files-found: ignore
+  gate:
+    needs: [tiles, tile]
+    if: always() && needs.tiles.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - uses: actions/download-artifact@v4
+        with: {pattern: "plane-part-*", path: parts, merge-multiple: true}
+      - run: python plane/pilot.py gate --parts parts --out out
+      - name: Publish to plane-results
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          D=pilot/run${{ github.run_id }}
+          URL="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          # part json holds counts and verdicts without source ids; candidates were sealed in each tile job
+          mkdir -p stage/$D; cp out/pilot_report.json stage/$D/; cp parts/part_*.json parts/candidates_raw_*.age stage/$D/ 2>/dev/null || true
+          for i in 1 2 3 4 5 6; do
+            rm -rf pub; git clone -q --depth 1 --branch plane-results "$URL" pub 2>/dev/null || { mkdir pub && cd pub && git init -q && git checkout -q -b plane-results && git remote add origin "$URL" && cd ..; }
+            mkdir -p pub/$D; cp stage/$D/* pub/$D/
+            cd pub; git add -A
+            git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "plane pilot run ${{ github.run_id }}" || exit 0
+            git push -q origin HEAD:plane-results && exit 0; cd ..; sleep $((RANDOM % 20 + 5))
+          done; exit 1
