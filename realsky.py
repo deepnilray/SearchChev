@@ -421,26 +421,36 @@ def target_mask(g, which="ch1"):
     return (base & ~has_row) if which == "ch1" else (base & has_row)
 
 
-def ch1_decide(f, t, m, e, clf, thr):
-    """Channel 1's frozen decision for one featurized ZTF light curve (shared by run_search and the channel 1b pilot).
-    Returns None (no hit) or dict(score, ecl, period, lunar, lunar_rho, lunar_p, early_period, late_period)."""
+def ch1_stage(f, t, m, e, clf, thr):
+    """Channel 1's frozen decision for one featurized ZTF light curve, with the step that ended it.
+    Returns (stage, detail): stage is one of "features" (featurizing failed), "score" (classifier score below the frozen
+    threshold), "shape" (neither the periodogram nor the eclipse test passed), "lunar" (deviation 2 rejected the period),
+    "temporal" (early and late halves disagree) or "hit"; detail is the hit dict for "hit", else None.
+    The decision itself is unchanged from 12 Dec 2026 (channel 1, deviation 2); the stage is bookkeeping only."""
     from varwise_gaia_hunt import temporal_consistency_lc, temporal_consistency_ecl
     if not f:
-        return None
+        return "features", None
     s = float(clf.predict_proba(pd.DataFrame([f])[SHAPE_FEATURES])[:, 1][0])
-    if s < thr or not (f["ls_pass"] or f["ecl_pass"]):
-        return None
+    if s < thr:
+        return "score", None
+    if not (f["ls_pass"] or f["ecl_pass"]):
+        return "shape", None
     lc = pd.DataFrame(dict(mjd=t, mag=m, magerr=e))
     ecl = bool(f["ecl_pass"] and not f["ls_pass"])
     per = float(f["ecl_period"] if ecl else f["period"])
     lun, lt = lunar_verdict(per, lc.mjd.values, lc.mag.values, lc.magerr.values)   # deviation 2: hard windows and failed harmonics out
     if lun in ("LUNAR_HARD", "LUNAR_HARMONIC_REJECTED"):
-        return None
+        return "lunar", None
     tc = (temporal_consistency_ecl if ecl else temporal_consistency_lc)(lc, per)
     if not tc["confirmed"]:
-        return None
-    return dict(score=s, ecl=ecl, period=per, lunar=lun, lunar_rho=lt.get("lunar_rho", np.nan),
-                lunar_p=lt.get("lunar_p", np.nan), early_period=tc["early_period"], late_period=tc["late_period"])
+        return "temporal", None
+    return "hit", dict(score=s, ecl=ecl, period=per, lunar=lun, lunar_rho=lt.get("lunar_rho", np.nan),
+                       lunar_p=lt.get("lunar_p", np.nan), early_period=tc["early_period"], late_period=tc["late_period"])
+
+
+def ch1_decide(f, t, m, e, clf, thr):
+    """Channel 1's frozen decision (shared by run_search and the channel 1b pilot): the hit dict, or None."""
+    return ch1_stage(f, t, m, e, clf, thr)[1]
 
 
 def run_search(a):

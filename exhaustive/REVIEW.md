@@ -29,3 +29,18 @@ hits in one fixed column order; the fixture builder skips a star whose light cur
 and hash, statistics edge cases, test cases (artefact rejected at every n >= 150 in 200 simulated seeds, lowest rho 0.32;
 moon-independent noise never above rho 0.23).
 
+
+# Review of channel 1b pilot version 2 and channel 8 version 3 (13 Dec 2026, before either run)
+
+Reviewer: one independent agent, code only. Confirmed: realsky.ch1_stage gives the same decision and hit dict as the
+old ch1_decide for every input; tile sets disjoint; channel 7's running re-pilot unaffected (pinned commit, tiles_v2).
+
+| # | Finding | Fix |
+|---|---|---|
+| 1 | 1b false-alarm gate could pass with very few constants actually run through the detector | gate also needs >= 100 processed survivors (`fpr_min_processed`, stricter only) |
+| 2 | 1b known diagnostics counted cap/deadline skips inconsistently, biasing per-class rates low | `_kd_rate`: cheap-cut fraction x hit fraction among processed survivors, as `known_rate` |
+| 3 | `detect` kept tile-order rows when the deadline cut it short | survivors always shuffled (seeded) before the cap and the deadline |
+| 4 | report field `constants_processed` held the evaluated count | split into `constants_evaluated` and `constants_processed` |
+| 5 | `exceed()` could rise slightly at the grid/exact-tail junction | floor of len(top)/n below the exact tail; monotonicity tested at n = 201, 1001, 3333 |
+| 6 | weak tests (nights_in, monotonicity, diagnostics) | strengthened; ch1_stage equivalence checked by the reviewer (needs the frozen model) |
+| minor | `nights_covered` counted epochs with non-finite magnitudes | counts usable epochs only |

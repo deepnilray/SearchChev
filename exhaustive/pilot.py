@@ -261,6 +261,7 @@ def channel8(a, dev, sealed, cache, scratch, out):
         if len(ref) == 0 or "med_mag" not in ref:
             raise SystemExit("STOP: no dev constant star survived; no threshold can be set")
         table = c8.reference_table(ref)
+        c8.add_tails(table, ref.to_dict("records"))      # version 3: per-component dev-constant tails
         T = c8.threshold([c8.score(r, table) for r in ref.to_dict("records")])
         thr = dict(channel=8, score_thr=T, table=table, dev_constants=len(ref), dev_tiles=[t["id"] for t in dev],
                    code_sha=file_sha([os.path.join(HERE, f) for f in ("ch08_aperiodic.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")]),
@@ -294,12 +295,15 @@ def channel8(a, dev, sealed, cache, scratch, out):
                 for r, p in zip(res, pars):
                     p["recovered"] = bool(r and c8.score(r, table) >= T); p["tile"] = tile["id"]; inj_rows.append(p)
             log(f"  tile {tile['id']}: targets {len(tg)}, hits {len(hh)} ({int((hh.periodic == True).sum())} periodic)")
-    inj = pd.DataFrame(inj_rows, columns=["kind", "amp", "width", "recovered", "tile"])
+    inj = pd.DataFrame(inj_rows, columns=["kind", "amp", "width", "nights_in", "recovered", "tile"])
     inj.to_csv(os.path.join(out, "injections.csv"), index=False)
     cells = []
     for kind, amp, width in c8.GATE_CELLS:
         s = inj[(inj.kind == kind) & (inj.amp >= amp) & (inj.width >= width)]
-        cells.append(dict(kind=kind, amp_min=amp, width_min=width, n=len(s), rate=float(s.recovered.mean()) if len(s) else None))
+        s2 = s[s.nights_in >= 2]                           # diagnostic only: events seen on >= 2 nights
+        cells.append(dict(kind=kind, amp_min=amp, width_min=width, n=len(s), rate=float(s.recovered.mean()) if len(s) else None,
+                          observable_frac=float((s.nights_in >= 2).mean()) if len(s) else None,
+                          rate_if_observable=float(s2.recovered.mean()) if len(s2) else None))
     by_kind = {k: binned_rate(inj[inj.kind == k], "recovered", "amp", [0.05, 0.1, 0.2, 0.3, 0.5, 1.0, 2.0]) for k in c8.KINDS}
     kt = pd.DataFrame(kn_rows)
     known_rate = float(kt.passed.sum() / max(kt.n.sum(), 1)) if len(kt) else 0.0
@@ -313,6 +317,19 @@ def channel8(a, dev, sealed, cache, scratch, out):
                known_class_counts=cls_counts, gates={k: v for k, v in g.items()}, checks=checks)
     h = pd.concat(hits, ignore_index=True) if hits else pd.DataFrame()
     return rep, h
+
+
+def tiles_v3(man, n_dev=4, n_sealed=2):
+    """Fresh tiles for the channel 8 version-3 re-pilot (13 Dec 2026): seed PILOT_SEED + 4, excluding every tile of
+    every earlier pilot (first 7/8 pilot, 1b versions 1 and 2, the version-2 tiles of 7 and 8)."""
+    import ch01b
+    used = ({t["id"] for part in pilot_tiles(man) for t in part} | {t["id"] for t in ch01b.tiles_1b(man)}
+            | {t["id"] for t in ch01b.tiles_1b_v2(man)} | {t["id"] for part in tiles_v2(man) for t in part})
+    pool = sorted([t for t in man["search"] if 1e5 <= t.get("rows", 0) <= 4e5 and t["dec"] >= -25.0
+                   and t["id"] not in used], key=lambda t: t["id"])
+    rng = np.random.default_rng(PILOT_SEED + 4)
+    pick = [pool[i] for i in rng.choice(len(pool), n_dev + n_sealed, replace=False)]
+    return pick[:n_dev], pick[n_dev:]
 
 
 def tiles_v2(man, n_dev=4, n_sealed=2):
@@ -342,11 +359,11 @@ def main():
     t0 = time.time()
     if a.channel == "1b":
         import ch01b
-        tiles = ch01b.tiles_1b(man)
+        tiles = ch01b.tiles_1b_v2(man)              # version 2 re-pilot (13 Dec 2026): fresh tiles
         json.dump(dict(sealed=tiles), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
         rep, hits = ch01b.run(a, tiles, a.cache, a.scratch, a.out)
     else:
-        dev, sealed = tiles_v2(man)                 # version-2 re-pilots of 7 and 8: fresh tiles
+        dev, sealed = tiles_v2(man) if a.channel == "7" else tiles_v3(man)   # 7: version-2 tiles; 8: version 3, fresh
         json.dump(dict(dev=dev, sealed=sealed), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
         if a.channel == "7" and a.phase == "dev":
             channel7_dev(a, dev, a.cache, a.scratch, a.out); return

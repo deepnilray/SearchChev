@@ -17,15 +17,30 @@ Nightly z: weighted nightly mean residual about the median over its error, resca
 of those z (floor 1), so nights shifted together by systematics or red noise do not inflate it.
 score = max(second-largest z of the five whole-light-curve statistics, z of dip_ev, z of burst_ev). The pilot gates
 (PILOT_GATES.md) are unchanged.
+
+Version 3 (13 Dec 2026, after the version-2 re-pilot, run 49075285401, stopped: dips 14%, outbursts 30%, known 0/39,
+false alarms 0.08%). The frozen threshold was 33 robust sigma, set by single bad nights: one night of bad photometry
+gives a huge 1-day window sum in a constant star, so the 0.1% tail of dev constants sat far above any real event and
+also above the whole-light-curve statistics of real variables. Two changes:
+  dip_ev / burst_ev  now the largest sqrt(k) x min(nightly z) over k = 2, 3, 5, 8 consecutive observed nights spanning
+                     at most MAX_SPAN days: an event must be seen on at least 2 nights, so one bad night cannot make it.
+                     Single-night events are below this channel's limit (stated in EXHAUSTIVE.md).
+  score              each of the three components (second-largest whole-light-curve z, dip z, burst z) is turned into
+                     its exceedance probability among all dev constants, and score = -log10(smallest of the three).
+                     Each component is then judged against its own tail, instead of one heavy tail setting the bar
+                     for all. The threshold is still the (1 - FPR_TARGET) quantile of dev-constant scores.
 """
 import numpy as np
 from common import clean
 
-VERSION = 2
+VERSION = 3
 BASE_STATS = ["log_chi2", "stetson_j", "neg_log_vn", "abs_skew", "neg_runs_z"]
 EVENT_STATS = ["dip_ev", "burst_ev"]
 STATS = BASE_STATS + EVENT_STATS
-WINDOWS = (1.0, 3.0, 10.0, 30.0)   # days
+RUN_NIGHTS = (2, 3, 5, 8)   # consecutive observed nights
+MAX_SPAN = 30.0            # days, first to last night of a run
+COMPONENTS = ["base2", "dip_ev", "burst_ev"]
+TAIL_Q = 0.98              # exceedance below this quantile from a grid, above it from the exact dev values
 MIN_NIGHTS_EV = 20
 PAIR_DT = 0.1            # days
 MIN_PAIRS = 10
@@ -68,7 +83,8 @@ def stats(t, m, e):
 
 
 def event_stats(t, m, e):
-    """(dip_ev, burst_ev) on cleaned arrays; NaN with fewer than MIN_NIGHTS_EV nights."""
+    """(dip_ev, burst_ev) on cleaned arrays; NaN with fewer than MIN_NIGHTS_EV nights. Version 3: largest
+    sqrt(k) * min(nightly z) over runs of k consecutive observed nights spanning at most MAX_SPAN days."""
     nights, inv = np.unique(np.floor(t), return_inverse=True)
     if len(nights) < MIN_NIGHTS_EV:
         return np.nan, np.nan
@@ -79,13 +95,16 @@ def event_stats(t, m, e):
     c = np.median(z0)
     s = max(1.4826 * float(np.median(np.abs(z0 - c))), 1.0)
     z = (z0 - c) / s
-    cs = np.concatenate([[0.0], np.cumsum(z)])
-    idx = np.arange(len(nights))
     dip = burst = -np.inf
-    for W in WINDOWS:
-        j = np.searchsorted(nights, nights + W, side="left")      # window [nights[i], nights[i] + W)
-        S = (cs[j] - cs[idx]) / np.sqrt(j - idx)
-        dip = max(dip, float(S.max())); burst = max(burst, float((-S).max()))
+    from numpy.lib.stride_tricks import sliding_window_view as swv
+    for k in RUN_NIGHTS:
+        if len(z) < k:
+            break
+        ok = (nights[k - 1:] - nights[:len(nights) - k + 1]) <= MAX_SPAN
+        if not ok.any():
+            continue
+        lo = swv(z, k).min(axis=1)[ok]; hi = swv(-z, k).min(axis=1)[ok]
+        dip = max(dip, float(np.sqrt(k) * lo.max())); burst = max(burst, float(np.sqrt(k) * hi.max()))
     return dip, burst
 
 
@@ -121,13 +140,49 @@ def _z(row, t, c):
     return (v - t[c][0]) / t[c][1] if ok else -np.inf
 
 
-def score(row, table):
-    """max(second-largest robust z of the whole-light-curve statistics, z of dip_ev, z of burst_ev);
-    a missing statistic contributes -inf."""
+def components(row, table):
+    """The three score components in robust-z units: second-largest whole-light-curve z, dip z, burst z."""
     t = table[str(_bin_index(row["med_mag"]))]
     z = np.sort(np.array([_z(row, t, c) for c in BASE_STATS], float))[::-1]
-    ev = max(_z(row, t, c) for c in EVENT_STATS)
-    return float(max(z[1], ev))
+    return dict(base2=float(z[1]), dip_ev=float(_z(row, t, "dip_ev")), burst_ev=float(_z(row, t, "burst_ev")))
+
+
+def tail_table(comp_rows):
+    """Per component: exceedance reference from the dev constants (a quantile grid up to TAIL_Q, the exact values above).
+    comp_rows: list of components() dicts. -inf (statistic unavailable) counts as the lowest value."""
+    out = {}
+    for c in COMPONENTS:
+        v = np.sort(np.array([r[c] for r in comp_rows], float))
+        v = np.where(np.isfinite(v), v, -1e9)
+        q = np.linspace(0.0, TAIL_Q, int(TAIL_Q / 0.0005) + 1)
+        out[c] = dict(n=int(len(v)), q=q.tolist(), grid=np.quantile(v, q).tolist(),
+                      top=v[v >= np.quantile(v, TAIL_Q)].tolist())
+    return out
+
+
+def exceed(x, tc):
+    """Fraction of dev constants with a value >= x, floored at 1 / (n + 1)."""
+    n = tc["n"]; floor = 1.0 / (n + 1)
+    if not np.isfinite(x):
+        return 1.0
+    top = np.asarray(tc["top"])
+    if len(top) and x >= top[0]:
+        return max(float((top >= x).sum()) / n, floor)
+    # below the exact tail at least every tail value exceeds x: keeps exceed() non-increasing across the junction
+    return max(1.0 - float(np.interp(x, tc["grid"], tc["q"])), len(top) / n, floor)
+
+
+def score(row, table):
+    """-log10 of the smallest dev-constant exceedance probability of the three components (version 3). table holds
+    the magnitude-bin entries of reference_table() and, under "tails", tail_table() of the dev constants."""
+    comp = components(row, table)
+    return float(-np.log10(min(exceed(comp[c], table["tails"][c]) for c in COMPONENTS)))
+
+
+def add_tails(table, ref_rows):
+    """Attach the dev-constant tails to a reference_table() built from the same rows."""
+    table["tails"] = tail_table([components(r, table) for r in ref_rows])
+    return table
 
 
 def threshold(scores, fpr=FPR_TARGET):
@@ -147,27 +202,38 @@ def periodic_flag(t, m, e, log_fap_max=-10.0):
 
 
 # ------------------------------------------------------------------ injections ---
+def nights_covered(t, lo, hi, m=None):
+    """Distinct observed nights with a usable epoch in [lo, hi] (diagnostic: how many nights could show an event)."""
+    t = np.asarray(t, float)
+    if m is not None:
+        t = t[np.isfinite(np.asarray(m, float))]
+    t = t[np.isfinite(t)]
+    return int(len(np.unique(np.floor(t[(t >= lo) & (t <= hi)]))))
+
+
 def inject(t, m, rng, kind):
     t = np.asarray(t, float); m = np.asarray(m, float)
     t0 = float(rng.uniform(t.min(), t.max()))
     if kind == "dip":
         A = float(rng.uniform(0.1, 1.0)); w = float(np.exp(rng.uniform(np.log(1.0), np.log(30.0))))
         fl = 1.0 - (1.0 - 10 ** (-0.4 * A)) * np.exp(-0.5 * ((t - t0) / (w / 2.355)) ** 2)
-        return m - 2.5 * np.log10(fl), dict(kind=kind, amp=A, width=w)
+        return m - 2.5 * np.log10(fl), dict(kind=kind, amp=A, width=w, nights_in=nights_covered(t, t0 - w / 2, t0 + w / 2, m))
     if kind == "outburst":
         A = float(rng.uniform(0.2, 2.0)); tau = float(np.exp(rng.uniform(np.log(2.0), np.log(20.0))))
         x = np.where(t >= t0, np.exp(-(t - t0) / tau), np.exp((t - t0) / 0.5))
-        return m - 2.5 * np.log10(1.0 + (10 ** (0.4 * A) - 1.0) * x), dict(kind=kind, amp=A, width=tau)
+        return (m - 2.5 * np.log10(1.0 + (10 ** (0.4 * A) - 1.0) * x),
+                dict(kind=kind, amp=A, width=tau, nights_in=nights_covered(t, t0, t0 + tau, m)))
     if kind == "trend":
         A = float(rng.uniform(0.1, 1.0)) * (1 if rng.random() < 0.5 else -1)
-        return m + A * (t - t.min()) / max(np.ptp(t), 1.0), dict(kind=kind, amp=abs(A), width=float(np.ptp(t)))
+        return m + A * (t - t.min()) / max(np.ptp(t), 1.0), dict(kind=kind, amp=abs(A), width=float(np.ptp(t)),
+                                                                  nights_in=nights_covered(t, t.min(), t.max()))
     if kind == "drw":
         sig = float(rng.uniform(0.05, 0.3)); tau = float(np.exp(rng.uniform(np.log(10.0), np.log(100.0))))
         x = np.zeros(len(t)); x[0] = rng.normal(0, sig)
         for i in range(1, len(t)):
             a = np.exp(-(t[i] - t[i - 1]) / tau)
             x[i] = a * x[i - 1] + rng.normal(0, sig * np.sqrt(1 - a * a))
-        return m + x, dict(kind=kind, amp=sig, width=tau)
+        return m + x, dict(kind=kind, amp=sig, width=tau, nights_in=nights_covered(t, t.min(), t.max()))
     raise ValueError(kind)
 
 

@@ -65,7 +65,7 @@ def test_stats_and_score():
         t, m, e = ztf_like(seed=s)
         rows.append(c8.stats(t, m, e))
     ref = pd.DataFrame(rows)
-    table = c8.reference_table(ref)
+    table = c8.add_tails(c8.reference_table(ref), rows)
     sc = [c8.score(r, table) for r in rows]
     thr = c8.threshold(sc, 0.01)
     t, m, e = ztf_like(seed=999)
@@ -238,14 +238,17 @@ def test_1b_injection_rate_corrects_for_deadline():
 # ------------------------------------------------------------- channel 8, version 2 ---
 def test_event_stats_short_dip_and_burst():
     rows = [c8.stats(*ztf_like(seed=s)) for s in range(300)]
-    table = c8.reference_table(pd.DataFrame(rows))
+    table = c8.add_tails(c8.reference_table(pd.DataFrame(rows)), rows)
     thr = c8.threshold([c8.score(r, table) for r in rows], 0.01)
     t, m, e = ztf_like(seed=777)
     t0 = float(t[len(t) // 2])                                           # an observed night
     dip = m + 0.4 * np.exp(-0.5 * ((t - t0) / (3.0 / 2.355)) ** 2)          # 0.4 mag, FWHM 3 d
     r = c8.stats(t, dip, e)
     assert r["dip_ev"] > 5 and c8.score(r, table) > thr
-    burst = m - 0.6 * np.exp(-np.clip(t - t0, 0, None) / 4.0) * (t >= t0)
+    nights = np.unique(np.floor(t))
+    i = int(np.where(np.diff(nights) <= 2)[0][len(nights) // 4])          # an observed night with another within 2 d
+    tb = float(nights[i])                                                  # version 3 needs >= 2 nights in the event
+    burst = m - 0.6 * np.exp(-np.clip(t - tb, 0, None) / 4.0) * (t >= tb)
     rb = c8.stats(t, burst, e)
     assert rb["burst_ev"] > 5 and c8.score(rb, table) > thr
     rn = c8.stats(t, m, e)
@@ -306,3 +309,87 @@ def test_bls_v2_fields_and_single_night_rejected():
 def test_per_duration_grid_coarser_for_long_durations():
     a, b = c7.frequency_grid(1800.0, 0.04), c7.frequency_grid(1800.0, 0.32)
     assert len(b) < len(a) / 6 and np.allclose(c7.frequency_grid(1800.0), a)
+
+
+# ------------------------------------------------------------- channel 8, version 3 ---
+def test_event_stats_ignore_one_bad_night():
+    t, m, e = ztf_like(seed=21)
+    nights = np.unique(np.floor(t)); bad = nights[len(nights) // 2]
+    m2 = m + 1.0 * (np.floor(t) == bad)                       # one night 1 mag faint: bad photometry
+    d, b = c8.event_stats(*__import__("common").clean(t, m2, e))
+    assert d < 6 and b < 6
+    two = nights[len(nights) // 2: len(nights) // 2 + 2]
+    m3 = m + 0.3 * np.isin(np.floor(t), two)                  # two consecutive observed nights: an event
+    d3, _ = c8.event_stats(*__import__("common").clean(t, m3, e))
+    assert d3 > 10
+
+
+def test_exceedance_and_score_order():
+    rng = np.random.default_rng(0)
+    rows = [dict(base2=float(x), dip_ev=float(y), burst_ev=float(zz)) for x, y, zz in rng.normal(size=(5000, 3))]
+    tails = c8.tail_table(rows)
+    for c in c8.COMPONENTS:
+        assert abs(c8.exceed(0.0, tails[c]) - 0.5) < 0.03
+        assert c8.exceed(1e9, tails[c]) == 1.0 / 5001
+        assert c8.exceed(-np.inf, tails[c]) == 1.0
+        v = np.sort([r[c] for r in rows])
+        assert c8.exceed(v[-10], tails[c]) == 10 / 5000      # exact in the tail
+        xs = np.linspace(-3, 4, 50)
+        assert np.all(np.diff([c8.exceed(x, tails[c]) for x in xs]) <= 1e-12)
+
+
+def test_ch8_v3_fpr_near_target_on_synthetic_constants():
+    rows = [c8.stats(*ztf_like(seed=s)) for s in range(400)]
+    table = c8.add_tails(c8.reference_table(pd.DataFrame(rows)), rows)
+    thr = c8.threshold([c8.score(r, table) for r in rows], 0.05)
+    fresh = [c8.stats(*ztf_like(seed=1000 + s)) for s in range(400)]
+    rate = np.mean([c8.score(r, table) >= thr for r in fresh])
+    assert rate < 0.12
+
+
+def test_inject_records_nights():
+    t = np.array([0.2, 0.3, 1.2, 5.2, 9.2, 30.1]); m = np.full(6, 15.0)
+    assert c8.nights_covered(t, 0.0, 2.0) == 2 and c8.nights_covered(t, 4.0, 10.0) == 2
+    assert c8.nights_covered(t, 0.0, 2.0, np.array([np.nan, np.nan, 15, 15, 15, 15])) == 1
+    t, m, e = ztf_like(seed=3)
+    for k in c8.KINDS:
+        _, p = c8.inject(t, m, np.random.default_rng(1), k)
+        assert 0 <= p["nights_in"] <= len(np.unique(np.floor(t)))
+    _, p = c8.inject(t, m, np.random.default_rng(1), "trend")
+    assert p["nights_in"] == len(np.unique(np.floor(t)))
+
+
+def test_exceed_monotone_across_tail_junction():
+    for n in (201, 1001, 3333):
+        v = np.random.default_rng(n).normal(size=n)
+        tails = c8.tail_table([dict(base2=x, dip_ev=x, burst_ev=x) for x in v])
+        xs = np.sort(np.concatenate([v, np.linspace(-4, 4, 400)]))
+        ex = [c8.exceed(x, tails["base2"]) for x in xs]
+        assert np.all(np.diff(ex) <= 1e-12)
+
+
+def test_tiles_v3_and_1b_v2_fresh():
+    import pilot, ch01b
+    man = dict(search=[dict(id=i, rows=2e5, dec=10.0, b=40.0) for i in range(120)])
+    d3, s3 = pilot.tiles_v3(man); b2 = ch01b.tiles_1b_v2(man)
+    old = ({t["id"] for part in pilot_tiles(man) for t in part} | {t["id"] for t in ch01b.tiles_1b(man)}
+           | {t["id"] for part in pilot.tiles_v2(man) for t in part})
+    ids3 = {t["id"] for t in d3 + s3}; ids1b = {t["id"] for t in b2}
+    assert len(ids3) == 6 and len(ids1b) == 4 and not ids3 & old and not ids1b & old
+    assert not ids3 & ids1b
+
+
+def test_ch1b_known_diagnostics():
+    import ch01b
+    K = pd.DataFrame(dict(tile=[1] * 5, source_id=range(5), cls=["ECL", "ECL", "RR", "RS", "RS"],
+                          med_mag=[15.0] * 5, amp_ztf=[0.02, 0.3, 0.6, 0.04, 0.08], n_epochs=[300] * 5,
+                          stage=["cheap", "hit", "hit", "score", "not_processed"]))
+    d = ch01b.known_diagnostics(K)
+    assert d["n"] == 5 and d["by_stage"] == dict(cheap=1, score=1, hit=2, not_processed=1)
+    assert d["by_class"]["ECL"]["recovered"] == 0.5
+    assert d["by_class"]["RS"]["recovered"] == 0.0          # the not_processed survivor is not a miss
+    assert d["by_amp_ztf"][0]["n"] == 2 and d["by_amp_ztf"][0]["recovered"] == 0.0
+    # rate()-style: 200 cheap rejects, 800 survivors of which 400 processed with 300 hits -> 0.8 x 0.75 = 0.6
+    K2 = pd.DataFrame(dict(cls=["X"] * 1000, amp_ztf=[0.3] * 1000,
+                           stage=["cheap"] * 200 + ["hit"] * 300 + ["score"] * 100 + ["not_processed"] * 400))
+    assert abs(ch01b._kd_rate(K2) - 0.6) < 1e-12

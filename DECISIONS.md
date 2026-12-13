@@ -4,6 +4,18 @@ Standing rule (Deepnil, 13 Dec 2026, top of EXHAUSTIVE.md): decide every technic
 a dated line (choice, reason, what it could cost). Ask Deepnil only about emails, uploads he must make, money, or anything
 irreversible on public record. Newest first.
 
+- 13 Dec 2026, channel 1b gate result (run 49074617984): STOP. Known variables 39% vs 50%; injections 77% passed;
+  false-alarm rate unmeasured because the pilot searched for matched constants inside the 1b targets, where there are
+  none. Choice: fix the pilot (constants measured per tile; cheap-cut rejections count as evaluated), log where each
+  known star is lost, re-pilot on fresh tiles with the gates unchanged. Reason: the gate cannot be judged without the
+  false-alarm rate, and a detector change should rest on where knowns are lost. Cost: if known recovery stays below 50%,
+  1b needs a detector change, and the same shortfall then applies to channel 1, which uses the identical detector.
+- 13 Dec 2026, channel 8 version 3 (version 2 stopped, run 49075285401: dips 14%, outbursts 30%, known 0/39, false
+  alarms 0.08%). Choice: an event must be seen on >= 2 consecutive observed nights (largest sqrt(k) x min nightly z,
+  k = 2, 3, 5, 8, span <= 30 d); each of the three score components is converted to its exceedance among dev constants
+  and the score is the smallest exceedance; fresh tiles; gates unchanged. Reason: single bad nights in constant stars set
+  a 33-sigma threshold that no real event and no whole-light-curve statistic could reach. Cost: events seen on one night
+  only are below this channel's limit; ZTF's 2-3 night cadence and seasonal gaps also cap dip recovery, now reported.
 - 13 Dec 2026, channel 7 version 2. Choice: red-noise-corrected S/N (S/N divided by beta from nightly means of points
   away from the box and a possible secondary eclipse); reject when one night holds over half the in-box signal or fewer
   than 10 nights constrain beta; one frequency grid per trial duration (about half the BLS cost); threshold set on at least

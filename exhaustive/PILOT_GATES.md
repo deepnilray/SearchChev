@@ -40,6 +40,16 @@ fraction among the processed survivors).
 A STOP is reported with its reasons; nothing is rerun with changed thresholds without a logged deviation.
 No pilot hit is called new; pilot hits go through the full vetting and prior-art chain with the full run.
 
+## Re-pilot notes, 13 Dec 2026 (gates unchanged)
+- Channel 1b, pilot version 2: the first pilot (run 49074617984) measured no false-alarm rate, because it looked for the
+  matched constants inside the 1b target set, which holds none. Version 2 measures them on each tile directly; a
+  constant rejected by the cheap cut counts as evaluated (a decided non-hit), as injections already did, and the
+  minimum of 2000 applies to evaluated constants; in addition the detector must have run on at least 100 surviving
+  constants (added before the version-2 data; it can only make the gate stricter). Known-star losses are logged by step (diagnostic only). Fresh tiles.
+- Channel 8, detector version 3: events must be seen on >= 2 consecutive observed nights; each score component is judged
+  against its own dev-constant tail. Diagnostic only: the share of injected events that fall on >= 2 observed nights,
+  and recovery among those. Fresh tiles.
+
 ## Deviations
 
 - 12 Dec 2026, deviations 1 and 2 (EXHAUSTIVE.md log): lunar rule. Hard windows 1.0351 d, 0.9673 d, 29.53 d (+-0.5%) are
