@@ -4,6 +4,20 @@ Standing rule (Deepnil, 13 Dec 2026, top of EXHAUSTIVE.md): decide every technic
 a dated line (choice, reason, what it could cost). Ask Deepnil only about emails, uploads he must make, money, or anything
 irreversible on public record. Newest first.
 
+- 13 Dec 2026, channel 1 vs 1b known-variable recovery (Deepnil's instruction: compare in matched bins before any
+  detector or gate change). Rule fixed before the comparison runs (exhaustive/ch1b_compare.py): both sets measured by one
+  code path (load_tile, DR4 VARIABLE stars of ZTF-visible classes, cheap cut and the full channel 1 decision), channel
+  1 on its 4 validation tiles, 1b on its 8 pilot tiles. Primary: a logistic model of recovery fitted on channel 1 (cubic
+  splines in log ZTF amplitude and log period, plus G and log epochs) predicts 1b's expected recovery; D = observed
+  minus expected; 95% interval by two-stage bootstrap (tiles, then stars). MATCH if the interval's lower end is above
+  -0.15 and its upper end is at or above 0; LOWER if it lies below 0; otherwise INCONCLUSIVE, treated as LOWER. Stars
+  without covariates count as missed, and 1b dropping over 0.05 more of its stars than channel 1 counts as LOWER.
+  Per-bin tables (amplitude, period, G, epochs), per-tile recovery, leave-one-tile-out D and a reproduction check of the
+  version-1 pilot (72 of 184) are reported. If MATCH: the 1b known-star gate is restated as matched recovery (D interval
+  as above) and logged as a pre-unblinding deviation. If LOWER: find where stars are lost and fix that. Reason: the
+  pilot's 39% compares unlike star mixes with channel 1's 84%, which scored only the classifier and shape test. Cost:
+  channel 1's cheap cut was set on these validation tiles, a small in-sample advantage for channel 1; only 4 channel 1
+  tiles, so the interval is wide.
 - 13 Dec 2026, channel 2 (plane) built on branch `plane`. Choices: channel 1's frozen detector reused unchanged, with
   three deviations (plane/DEVIATIONS.md: contamination test replaces the isolation cut; plane target set; 7" partition
   edge margin). Every hit except BLEND_DR4 and BLEND_ZTF goes on to prior-art with its contamination label, and the

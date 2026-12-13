@@ -1,0 +1,82 @@
+name: exhaustive-compare
+# Channel 1 vs 1b known-variable recovery in matched bins (exhaustive/ch1b_compare.py). Trigger: a push that changes
+# exhaustive/COMPARE. One job per tile (12 tiles, at most 3 at a time), then the comparison. Results: branch
+# exhaustive-results under compare/run<id>/. The stars are published DR4 VARIABLE stars, so nothing here is sealed.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["exhaustive/COMPARE"]
+permissions:
+  contents: write
+concurrency: {group: "exhaustive-compare-${{ github.sha }}", cancel-in-progress: false}
+jobs:
+  tiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs: {idx: "${{ steps.t.outputs.idx }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt pytest statsmodels
+      - run: python -m pytest -q exhaustive/tests/test_ch1b_compare.py
+      - run: python exhaustive/ch1b_compare.py tiles --out out > idx.txt
+      - id: t
+        run: |
+          test -s out/compare_tiles.json
+          echo "idx=$(tail -1 idx.txt)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: compare-tiles, path: out/compare_tiles.json, if-no-files-found: error}
+  stars:
+    needs: tiles
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        index: ${{ fromJSON(needs.tiles.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt
+      - uses: actions/download-artifact@v4
+        with: {name: compare-tiles, path: out}
+      - env: {GAIA_RELEASE: dr4, PYTHONUNBUFFERED: "1"}
+        run: python exhaustive/ch1b_compare.py stars --index ${{ matrix.index }} --out out --workers 4
+      - uses: actions/upload-artifact@v4
+        with: {name: "compare-stars-${{ matrix.index }}", path: out/stars_*.csv, if-no-files-found: error}
+  compare:
+    needs: [tiles, stars]
+    if: ${{ !cancelled() && needs.tiles.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.sha }}"}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip}
+      - run: pip install -q -r requirements-realsky.txt statsmodels
+      - uses: actions/download-artifact@v4
+        with: {pattern: "compare-stars-*", path: parts, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: compare-tiles, path: tl}
+      - id: c
+        run: python exhaustive/ch1b_compare.py compare --parts parts --tiles tl/compare_tiles.json --out out || echo "incomplete=1" >> "$GITHUB_OUTPUT"
+      - name: Publish to exhaustive-results
+        env: {TOKEN: "${{ github.token }}"}
+        run: |
+          D=compare/run${{ github.run_id }}
+          URL="https://x-access-token:${TOKEN}@github.com/${{ github.repository }}.git"
+          for i in 1 2 3 4 5 6; do
+            rm -rf pub; git clone -q --depth 1 --branch exhaustive-results "$URL" pub
+            mkdir -p pub/$D; cp out/compare_report.json out/compare_bins.csv out/compare_stars.csv pub/$D/
+            cd pub; git add -A
+            git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "ch1 vs 1b compare run ${{ github.run_id }}" || exit 0
+            git push -q origin HEAD:exhaustive-results && exit 0; cd ..; sleep $((RANDOM % 20 + 5))
+          done; exit 1
+      - if: steps.c.outputs.incomplete == '1'
+        run: { echo "comparison incomplete: missing tile jobs (see compare_report.json)"; exit 1; }
