@@ -1,2 +1,2 @@
 PHASE=pilot
-# retry 4 (13 Dec): Internet Archive CDX and VizieR TAP fallbacks
+# retry 5 (13 Dec): SIMBAD supernova labels for Gaia alerts
