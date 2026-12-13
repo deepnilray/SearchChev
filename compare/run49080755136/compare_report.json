@@ -1,0 +1,211 @@
+{
+ "n_ch1": 300,
+ "n_1b": 444,
+ "raw_recovery_ch1": 0.5466666666666666,
+ "raw_recovery_1b": 0.30855855855855857,
+ "standardised": {
+  "observed_1b": 0.30855855855855857,
+  "expected_from_ch1": 0.345449606110148,
+  "D": -0.03689104755158945,
+  "ci95": [
+   -0.16260903857858608,
+   0.059554369998159024
+  ],
+  "n_1b_used": 444,
+  "n_ch1_used": 300,
+  "n_1b_all": 444,
+  "model": "logistic; cubic splines in log amplitude (7 knots) and log period (4 knots)",
+  "bootstrap": "two-stage: tiles, then stars"
+ },
+ "dropped": {
+  "ch1": {
+   "n_all": 300,
+   "n_dropped": 0,
+   "frac": 0.0,
+   "stages": {}
+  },
+  "1b": {
+   "n_all": 444,
+   "n_dropped": 0,
+   "frac": 0.0,
+   "stages": {}
+  }
+ },
+ "dropped_loss": false,
+ "per_tile": {
+  "1b|76": {
+   "n": 29,
+   "recovered": 10,
+   "rate": 0.3448275862068966
+  },
+  "1b|181": {
+   "n": 22,
+   "recovered": 9,
+   "rate": 0.4090909090909091
+  },
+  "1b|259": {
+   "n": 209,
+   "recovered": 34,
+   "rate": 0.16267942583732056
+  },
+  "1b|1553": {
+   "n": 28,
+   "recovered": 12,
+   "rate": 0.42857142857142855
+  },
+  "1b|1612": {
+   "n": 22,
+   "recovered": 10,
+   "rate": 0.45454545454545453
+  },
+  "1b|1627": {
+   "n": 13,
+   "recovered": 11,
+   "rate": 0.8461538461538461
+  },
+  "1b|2034": {
+   "n": 16,
+   "recovered": 10,
+   "rate": 0.625
+  },
+  "1b|6024": {
+   "n": 105,
+   "recovered": 41,
+   "rate": 0.3904761904761905
+  },
+  "ch1|1198": {
+   "n": 47,
+   "recovered": 30,
+   "rate": 0.6382978723404256
+  },
+  "ch1|1764": {
+   "n": 31,
+   "recovered": 18,
+   "rate": 0.5806451612903226
+  },
+  "ch1|5310": {
+   "n": 24,
+   "recovered": 12,
+   "rate": 0.5
+  },
+  "ch1|7430": {
+   "n": 198,
+   "recovered": 104,
+   "rate": 0.5252525252525253
+  }
+ },
+ "leave_one_tile_out_D": {
+  "ch1|1198": -0.02958219745917634,
+  "ch1|1764": -0.060951506231015085,
+  "ch1|5310": -0.031034036681749366,
+  "ch1|7430": -0.07083011852419657,
+  "1b|76": -0.032848433157917245,
+  "1b|181": -0.03857753798153368,
+  "1b|259": -0.0029212108726021646,
+  "1b|1553": -0.029626744671547522,
+  "1b|1612": -0.03360333369298957,
+  "1b|1627": -0.03979550476176641,
+  "1b|2034": -0.04244813633818478,
+  "1b|6024": -0.06558723581022474
+ },
+ "verdict": "INCONCLUSIVE",
+ "match_floor": -0.15,
+ "logistic": {
+  "coef": -0.5244150464359691,
+  "lo95": -0.9438002831275416,
+  "hi95": -0.10502980974439668,
+  "n": 744
+ },
+ "stages": {
+  "1b": {
+   "score": 171,
+   "hit": 137,
+   "shape": 72,
+   "cheap": 37,
+   "temporal": 27
+  },
+  "ch1": {
+   "hit": 164,
+   "score": 60,
+   "temporal": 35,
+   "shape": 33,
+   "cheap": 8
+  }
+ },
+ "stages_by_class": {
+  "1b|CV": {
+   "shape": 1
+  },
+  "1b|ECL": {
+   "hit": 117,
+   "shape": 22,
+   "score": 17,
+   "temporal": 14,
+   "cheap": 10
+  },
+  "1b|LPV": {
+   "score": 23,
+   "shape": 13,
+   "hit": 4,
+   "temporal": 3,
+   "cheap": 1
+  },
+  "1b|RR": {
+   "hit": 9
+  },
+  "1b|RS": {
+   "temporal": 4,
+   "shape": 4,
+   "hit": 2,
+   "score": 1
+  },
+  "1b|YSO": {
+   "score": 130,
+   "shape": 32,
+   "cheap": 26,
+   "temporal": 6,
+   "hit": 5
+  },
+  "ch1|ECL": {
+   "hit": 135,
+   "score": 24,
+   "temporal": 23,
+   "shape": 14,
+   "cheap": 2
+  },
+  "ch1|LPV": {
+   "score": 23,
+   "shape": 11,
+   "temporal": 6,
+   "cheap": 1,
+   "hit": 1
+  },
+  "ch1|RR": {
+   "hit": 26,
+   "temporal": 6,
+   "shape": 2
+  },
+  "ch1|RS": {
+   "shape": 3,
+   "hit": 2
+  },
+  "ch1|YSO": {
+   "score": 13,
+   "cheap": 5,
+   "shape": 3
+  }
+ },
+ "n_parts": 12,
+ "missing_jobs": [],
+ "v1_check": {
+  "expected": [
+   72,
+   184
+  ],
+  "got": [
+   72,
+   184
+  ],
+  "ok": true
+ }
+}
