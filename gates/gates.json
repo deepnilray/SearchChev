@@ -1,64 +1,64 @@
 {
- "files": 100,
- "eligible": 1876298,
- "long": 1866458,
- "detections": 1130,
- "flare": 1026,
- "orphan": 104,
- "detections_already_alerted": 28,
- "star_eligible": 1799240,
- "star_detections": 875,
+ "files": 214,
+ "eligible": 4190146,
+ "long": 4168713,
+ "detections": 2519,
+ "flare": 2274,
+ "orphan": 245,
+ "detections_already_alerted": 52,
+ "star_eligible": 4019481,
+ "star_detections": 1938,
  "G1_injection": {
-  "value": 0.7947,
-  "n": 139037,
+  "value": 0.7985,
+  "n": 310561,
   "threshold": 0.5,
   "passed": true
  },
  "G2_alerted_SN": {
-  "value": 0.8333,
-  "recovered": 15,
-  "seen": 18,
+  "value": 0.8205,
+  "recovered": 32,
+  "seen": 39,
   "threshold": 0.5,
-  "passed": false
+  "passed": true
  },
  "G3_shuffled": {
-  "value": 0.0002,
-  "n": 372939,
-  "detections": 75,
+  "value": 0.00022,
+  "n": 833784,
+  "detections": 180,
   "threshold": 0.002,
   "passed": true
  },
  "recovery_curve": [
   {
    "dpk": "0.1-0.3",
-   "n": 15976,
+   "n": 35718,
    "recovered": 0.0
   },
   {
    "dpk": "0.3-0.5",
-   "n": 15897,
-   "recovered": 0.086
+   "n": 35327,
+   "recovered": 0.088
   },
   {
    "dpk": "0.5-0.75",
-   "n": 19655,
-   "recovered": 0.47
+   "n": 44286,
+   "recovered": 0.475
   },
   {
    "dpk": "0.75-1.0",
-   "n": 20038,
-   "recovered": 0.783
+   "n": 44332,
+   "recovered": 0.788
   },
   {
    "dpk": "1.0-1.5",
-   "n": 39872,
-   "recovered": 0.827
+   "n": 88836,
+   "recovered": 0.829
   },
   {
    "dpk": "1.5-2.5",
-   "n": 79080,
-   "recovered": 0.781
+   "n": 177303,
+   "recovered": 0.786
   }
  ],
- "ALL_PASSED": false
+ "ALL_PASSED": true
 }
