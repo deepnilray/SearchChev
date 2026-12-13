@@ -1,5 +1,21 @@
 # xp_epoch: frozen plan
 
+Status 2026-12-13: still no plan frozen. The second pilot (run 49074525532, instrument model plus time-trend
+statistic) passes completeness but fails the false-alarm and Be-recovery criteria.
+
+| quantity | pilot 1 | pilot 2 | criterion |
+|---|---|---|---|
+| flat-G Be stars flagged | 6.3% (26/414) | 7.5% (31/414) | >= 10% |
+| false alarms, matched constants | 2.6% (28/1,075) | 5.5% (59/1,075) | <= 1% |
+| false alarms, all constants | 5.1% | 11.6% | |
+| completeness at H-alpha, line flux 1 continuum sample | 47.5% | 82.9% | >= 50% |
+| completeness at 0.3 continuum samples | 29% | 29% | |
+
+Reading of pilot 2: removing field-of-view, CCD-row and across-scan effects makes injected lines much easier to find,
+but constant stars now show slow changes over the mission that the time-trend statistic picks up. These look like
+the instrument response drifting with time (the epoch spectra are not flux calibrated), common to all stars observed
+in the same scan. Pilot 3 removes them using the other stars in the same sky patch observed in the same scan.
+
 Status 2026-12-12: no full-search plan is frozen. The Phase 1 pilot (run 49030461020) failed all three pass criteria
 that were fixed before it ran (xp_epoch/LOG.md), so the full G<15 search and Phase 2 do not start on this method.
 

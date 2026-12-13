@@ -1,5 +1,13 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-13: second pilot result
+Verdict: second pilot fails 2 of 3 criteria (false alarms 5.5%, flat-G Be 7.5%); completeness passes (82.9%).
+- Run 49074525532; numbers in FROZEN.md and xp_epoch/pilot/out_v2/pilot_report.json. H-alpha again at RP sample 16.
+- Likely cause of the extra false alarms: slow instrument drift over the mission seen by the time-trend statistic.
+- Next: pilot 3 subtracts, transit by transit, the median residual spectrum of other non-variable stars of similar
+  colour in the same row group observed in the same scan (within 0.01 d), before the instrument fit. Same thresholds
+  and pass criteria.
+
 ## 2026-12-13: second pilot launched (Deepnil chose to run it)
 Verdict: method revised to remove instrument effects; same Be stars, thresholds and pass criteria as the first pilot.
 - Probe 6 (xp_epoch/phase0/probe6_report.txt): transit_id bits 12-14 = CCD row (values 1-7), bit 15 = field of view,
