@@ -1,0 +1,281 @@
+{
+ "channel": 8,
+ "thresholds": {
+  "channel": 8,
+  "score_thr": 33.14421780560234,
+  "dev_constants": 35151,
+  "dev_tiles": [
+   10219,
+   1957,
+   4078,
+   3151
+  ],
+  "code_sha": "b3fb00fa18d70a47",
+  "version": 2,
+  "hash": "8c2112a63adf2896"
+ },
+ "fpr_sealed_constants": 0.0007907221929362151,
+ "constants_sealed": 11382,
+ "injection_gate_cells": [
+  {
+   "kind": "dip",
+   "amp_min": 0.3,
+   "width_min": 3.0,
+   "n": 425,
+   "rate": 0.13647058823529412
+  },
+  {
+   "kind": "outburst",
+   "amp_min": 0.5,
+   "width_min": 0.0,
+   "n": 646,
+   "rate": 0.29566563467492263
+  },
+  {
+   "kind": "trend",
+   "amp_min": 0.3,
+   "width_min": 0.0,
+   "n": 638,
+   "rate": 0.5971786833855799
+  },
+  {
+   "kind": "drw",
+   "amp_min": 0.15,
+   "width_min": 0.0,
+   "n": 475,
+   "rate": 0.0968421052631579
+  }
+ ],
+ "injection_by_kind_amp": {
+  "dip": [
+   {
+    "lo": 0.05,
+    "hi": 0.1,
+    "n": 0,
+    "rate": null
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 94,
+    "rate": 0.010638297872340425
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 66,
+    "rate": 0.015151515151515152
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 191,
+    "rate": 0.06282722513089005
+   },
+   {
+    "lo": 0.5,
+    "hi": 1.0,
+    "n": 449,
+    "rate": 0.12249443207126949
+   },
+   {
+    "lo": 1.0,
+    "hi": 2.0,
+    "n": 0,
+    "rate": null
+   }
+  ],
+  "outburst": [
+   {
+    "lo": 0.05,
+    "hi": 0.1,
+    "n": 0,
+    "rate": null
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 0,
+    "rate": null
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 50,
+    "rate": 0.0
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 104,
+    "rate": 0.057692307692307696
+   },
+   {
+    "lo": 0.5,
+    "hi": 1.0,
+    "n": 198,
+    "rate": 0.16161616161616163
+   },
+   {
+    "lo": 1.0,
+    "hi": 2.0,
+    "n": 448,
+    "rate": 0.3549107142857143
+   }
+  ],
+  "trend": [
+   {
+    "lo": 0.05,
+    "hi": 0.1,
+    "n": 0,
+    "rate": null
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 89,
+    "rate": 0.011235955056179775
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 73,
+    "rate": 0.1506849315068493
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 192,
+    "rate": 0.3125
+   },
+   {
+    "lo": 0.5,
+    "hi": 1.0,
+    "n": 446,
+    "rate": 0.7197309417040358
+   },
+   {
+    "lo": 1.0,
+    "hi": 2.0,
+    "n": 0,
+    "rate": null
+   }
+  ],
+  "drw": [
+   {
+    "lo": 0.05,
+    "hi": 0.1,
+    "n": 166,
+    "rate": 0.04216867469879518
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 333,
+    "rate": 0.05405405405405406
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.3,
+    "n": 301,
+    "rate": 0.10963455149501661
+   },
+   {
+    "lo": 0.3,
+    "hi": 0.5,
+    "n": 0,
+    "rate": null
+   },
+   {
+    "lo": 0.5,
+    "hi": 1.0,
+    "n": 0,
+    "rate": null
+   },
+   {
+    "lo": 1.0,
+    "hi": 2.0,
+    "n": 0,
+    "rate": null
+   }
+  ]
+ },
+ "known": [
+  {
+   "tile": 1932,
+   "n": 19,
+   "passed": 0
+  },
+  {
+   "tile": 10226,
+   "n": 20,
+   "passed": 0
+  }
+ ],
+ "known_rate": 0.0,
+ "known_class_counts": {
+  "SOLARLIKE": 1386,
+  "": 715,
+  "S": 79,
+  "ECL": 28,
+  "AGN": 23,
+  "YSO": 5,
+  "RS": 4,
+  "DSCT|SXPHE": 5,
+  "LPV": 1,
+  "RR": 1,
+  "EP": 1
+ },
+ "gates": {
+  "fpr_max": 0.002,
+  "inj_min": 0.5,
+  "cells": [
+   [
+    "dip",
+    0.3,
+    3.0
+   ],
+   [
+    "outburst",
+    0.5,
+    0.0
+   ],
+   [
+    "trend",
+    0.3,
+    0.0
+   ],
+   [
+    "drw",
+    0.15,
+    0.0
+   ]
+  ],
+  "known_classes": [
+   "ECL",
+   "RR",
+   "CEP",
+   "T2CEP",
+   "LPV",
+   "YSO",
+   "CV",
+   "RS"
+  ],
+  "known_min": 0.5
+ },
+ "checks": {
+  "fpr": true,
+  "injection": false,
+  "known": false
+ },
+ "verdict": "STOP",
+ "fail_reasons": [
+  "injection",
+  "known"
+ ],
+ "minutes": 3.9,
+ "n_hits_sealed_tiles": 9,
+ "hits_by_state": {
+  "U1": 9
+ }
+}
