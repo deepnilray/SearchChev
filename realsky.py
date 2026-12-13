@@ -407,9 +407,44 @@ def cheap_stats(t, m, e):
     return (q75 - q25) / np.median(e)
 
 
+TARGET_SETS = ("ch1", "ch1b")
+
+
+def target_mask(g, which="ch1"):
+    """Stars searched by channel 1 ("ch1": no DR4 vari_summary row) or channel 1b ("ch1b": a vari_summary row, i.e. DR4
+    processed them). Both exclude phot_variable_flag VARIABLE and RUWE >= 1.4, so the two sets are disjoint and together
+    cover every DR4-unflagged star (EXHAUSTIVE.md, channels 1 and 1b)."""
+    if which not in TARGET_SETS:
+        raise ValueError(f"unknown target set {which!r}")
+    has_row = g.vari_id.notna()
+    base = (g.phot_variable_flag.astype(str).str.strip().str.upper() != "VARIABLE") & (g.ruwe < 1.4)
+    return (base & ~has_row) if which == "ch1" else (base & has_row)
+
+
+def ch1_decide(f, t, m, e, clf, thr):
+    """Channel 1's frozen decision for one featurized ZTF light curve (shared by run_search and the channel 1b pilot).
+    Returns None (no hit) or dict(score, ecl, period, lunar, lunar_rho, lunar_p, early_period, late_period)."""
+    from varwise_gaia_hunt import temporal_consistency_lc, temporal_consistency_ecl
+    if not f:
+        return None
+    s = float(clf.predict_proba(pd.DataFrame([f])[SHAPE_FEATURES])[:, 1][0])
+    if s < thr or not (f["ls_pass"] or f["ecl_pass"]):
+        return None
+    lc = pd.DataFrame(dict(mjd=t, mag=m, magerr=e))
+    ecl = bool(f["ecl_pass"] and not f["ls_pass"])
+    per = float(f["ecl_period"] if ecl else f["period"])
+    lun, lt = lunar_verdict(per, lc.mjd.values, lc.mag.values, lc.magerr.values)   # deviation 2: hard windows and failed harmonics out
+    if lun in ("LUNAR_HARD", "LUNAR_HARMONIC_REJECTED"):
+        return None
+    tc = (temporal_consistency_ecl if ecl else temporal_consistency_lc)(lc, per)
+    if not tc["confirmed"]:
+        return None
+    return dict(score=s, ecl=ecl, period=per, lunar=lun, lunar_rho=lt.get("lunar_rho", np.nan),
+                lunar_p=lt.get("lunar_p", np.nan), early_period=tc["early_period"], late_period=tc["late_period"])
+
+
 def run_search(a):
     import joblib
-    from varwise_gaia_hunt import temporal_consistency_lc, temporal_consistency_ecl
     from prior_art import prior_art
     man = json.load(open(os.path.join(a.out, "manifest.json")))
     rep = json.load(open(os.path.join(a.out, "validation_report.json")))
@@ -427,9 +462,10 @@ def run_search(a):
         extra = extra_order_tiles(a.cache) + (high_latitude_tiles(a.cache) if a.search_bmax > 35 else [])
         man["search"] = man["search"] + [t for t in extra if t["id"] not in have and t["id"] not in sealed]
     seal = Seal(man, a.out); seal.phase = "search"
-    st_p = os.path.join(a.out, "search_state.json")
+    sfx = "" if a.targets == "ch1" else "_" + a.targets      # channel 1b keeps its own state and hits files
+    st_p = os.path.join(a.out, f"search_state{sfx}.json")
     st = json.load(open(st_p)) if os.path.exists(st_p) else dict(done=[], scanned=0, scored=0)
-    out_p = os.path.join(a.out, "search_hits.csv")
+    out_p = os.path.join(a.out, f"search_hits{sfx}.csv")
     t0 = time.time()
     pool_tiles = [t for t in man["search"] if t["b"] <= a.search_bmax]
     pool_tiles = [t for i, t in enumerate(pool_tiles) if i % a.nshards == a.shard]
@@ -455,7 +491,7 @@ def run_search(a):
         seal.check("search", tile)
         z = ztf_tile(tile, a.scratch)
         g = gaia_tile(tile, a.cache)
-        tgt = g[g.vari_id.isna() & (g.phot_variable_flag != "VARIABLE") & (g.ruwe < 1.4)]
+        tgt = g[target_mask(g, a.targets)]
         m = crossmatch(z, tgt, field=g)
         zz = z.reset_index(drop=True)
         io = np.array([cheap_stats(zz.t.iat[i], zz.m.iat[i], zz.e.iat[i]) for i in m.zi.values])
@@ -466,32 +502,23 @@ def run_search(a):
             fs = pool.map(_feat, jobs, chunksize=20)
         rows = []
         for (k, r), f, zi in zip(m.iterrows(), fs, m.zi.values):
-            if not f:
-                continue
-            s = float(clf.predict_proba(pd.DataFrame([f])[SHAPE_FEATURES])[:, 1][0])
-            if s < thr or not (f["ls_pass"] or f["ecl_pass"]):
-                continue
-            lc = pd.DataFrame(dict(mjd=zz.t.iat[zi], mag=zz.m.iat[zi], magerr=zz.e.iat[zi]))
-            ecl = f["ecl_pass"] and not f["ls_pass"]
-            per = float(f["ecl_period"] if ecl else f["period"])
-            lun, lt = lunar_verdict(per, lc.mjd.values, lc.mag.values, lc.magerr.values)   # deviation 2: hard windows and failed harmonics out
-            if lun in ("LUNAR_HARD", "LUNAR_HARMONIC_REJECTED"):
-                continue
-            tc = (temporal_consistency_ecl if ecl else temporal_consistency_lc)(lc, per)
-            if not tc["confirmed"]:
+            d = ch1_decide(f, zz.t.iat[zi], zz.m.iat[zi], zz.e.iat[zi], clf, thr)
+            if d is None:
                 continue
             rec = dict(source_id=int(r.source_id), ra=r.ra, dec=r.dec, G=r.phot_g_mean_mag, bp_rp=r.bp_rp,
-                       ztf_objectid=int(zz.objectid.iat[zi]), score=s, channel="eclipse" if ecl else "periodic",
-                       period=per, tile=tile["id"], **{k2: f[k2] for k2 in ("amp", "amp_over_err", "log_fap",
+                       ztf_objectid=int(zz.objectid.iat[zi]), score=d["score"], channel="eclipse" if d["ecl"] else "periodic",
+                       period=d["period"], tile=tile["id"], **{k2: f[k2] for k2 in ("amp", "amp_over_err", "log_fap",
                        "ecl_snr", "ecl_depth", "n", "span", "mean_mag", "skew")},
-                       early_period=tc["early_period"], late_period=tc["late_period"],
-                       lunar=lun, lunar_rho=lt.get("lunar_rho", np.nan), lunar_p=lt.get("lunar_p", np.nan))
+                       early_period=d["early_period"], late_period=d["late_period"],
+                       lunar=d["lunar"], lunar_rho=d["lunar_rho"], lunar_p=d["lunar_p"])
             pa = prior_art(float(r.ra), float(r.dec), 5)
             nb = {}   # 30-arcsec neighbour check runs later, in dossier.py, for vetted stars only
             rec["prior_art"] = ";".join(sorted(pa)); rec["neighbour_30as"] = ";".join(sorted(nb))
             weak = {"GaiaDR2_LAV_Mowlavi2021", "TESS_10k_unvetted", "YSO_Delfini2025"}   # flags with no period or type
             rec["status"] = ("UNVERIFIED" if any(v == "ERROR" for v in pa.values()) else
                              "KNOWN" if set(pa) - weak else "NEW_CANDIDATE")
+            if sfx:
+                rec["targets"] = a.targets
             rows.append(rec)
         if a.short_channel:
             hit_ids = {r["source_id"] for r in rows}
@@ -516,6 +543,8 @@ def run_search(a):
                 weak = {"GaiaDR2_LAV_Mowlavi2021", "TESS_10k_unvetted", "YSO_Delfini2025"}
                 rec["status"] = ("UNVERIFIED" if any(v == "ERROR" for v in pa.values()) else
                                  "KNOWN" if set(pa) - weak else "NEW_CANDIDATE")
+                if sfx:
+                    rec["targets"] = a.targets
                 rows.append(rec)
         if rows:
             H = pd.DataFrame(rows)   # one fixed column order across tiles and channels (append mode writes no header)
@@ -544,6 +573,8 @@ if __name__ == "__main__":
     ap.add_argument("--max-tiles", type=int, default=10 ** 6)
     ap.add_argument("--extra-orders", action="store_true", help="also search order-4 and order-6 partitions")
     ap.add_argument("--short-channel", action="store_true", help="also search 20 min - 2.4 h periods")
+    ap.add_argument("--targets", choices=TARGET_SETS, default="ch1",
+                    help="ch1: stars with no DR4 vari_summary row (channel 1); ch1b: DR4-processed, unflagged stars")
     a = ap.parse_args()
     os.makedirs(a.scratch, exist_ok=True)
     run_train(a) if a.cmd == "train" else run_search(a)

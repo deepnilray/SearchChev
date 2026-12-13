@@ -1,4 +1,4 @@
-"""Pilot and pass/stop gate for one channel of the exhaustive search (channels 7 and 8 so far).
+"""Pilot and pass/stop gate for one channel of the exhaustive search (channels 1b, 7 and 8 so far).
 
   python exhaustive/pilot.py --channel 7 --out work/ch07
 
@@ -283,7 +283,7 @@ def channel8(a, dev, sealed, cache, scratch, out):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--channel", type=int, required=True, choices=[7, 8])
+    ap.add_argument("--channel", required=True, choices=["1b", "7", "8"])
     ap.add_argument("--out", required=True)
     ap.add_argument("--cache", default="cache"); ap.add_argument("--scratch", default="scratch")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--budget-min", type=float, default=300)
@@ -291,10 +291,16 @@ def main():
     for p in (a.out, a.cache, a.scratch):
         os.makedirs(p, exist_ok=True)
     man = json.load(open(os.path.join(ROOT, "results", "realsky1", "model", "manifest.json")))
-    dev, sealed = pilot_tiles(man)
-    json.dump(dict(dev=dev, sealed=sealed), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
     t0 = time.time()
-    rep, hits = (channel7 if a.channel == 7 else channel8)(a, dev, sealed, a.cache, a.scratch, a.out)
+    if a.channel == "1b":
+        import ch01b
+        tiles = ch01b.tiles_1b(man)
+        json.dump(dict(sealed=tiles), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
+        rep, hits = ch01b.run(a, tiles, a.cache, a.scratch, a.out)
+    else:
+        dev, sealed = pilot_tiles(man)
+        json.dump(dict(dev=dev, sealed=sealed), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
+        rep, hits = (channel7 if a.channel == "7" else channel8)(a, dev, sealed, a.cache, a.scratch, a.out)
     rep["verdict"] = "PASS" if all(rep["checks"].values()) else "STOP"
     rep["fail_reasons"] = [k for k, v in rep["checks"].items() if not v]
     rep["minutes"] = round((time.time() - t0) / 60, 1)

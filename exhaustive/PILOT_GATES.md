@@ -1,4 +1,4 @@
-# Pilot gates for channels 7 and 8 (fixed 12 Dec 2026, before any pilot data)
+# Pilot gates for channels 7 and 8 (fixed 12 Dec 2026, before any pilot data) and 1b (fixed 13 Dec 2026, before any 1b data)
 
 Pilot sky: 2 dev tiles (thresholds) and 2 sealed tiles (gate), chosen with seed 20261212 from channel 1's search tiles
 with 1e5-4e5 ZTF rows and dec >= -25 (`common.pilot_tiles`). Thresholds are hashed into `thresholds.json` before any
@@ -19,6 +19,23 @@ PASS only if all hold on the sealed tiles:
    over the baseline; damped random walks with sigma >= 0.15 mag;
 3. DR4 VARIABLE stars whose class is exactly one of ECL, RR, CEP, T2CEP, LPV, YSO, CV, RS (as realsky.ZTF_VISIBLE) recovered >= 50%.
 Hits with a Lomb-Scargle log FAP <= -10 are reported as periodic and handed to the periodic channels.
+
+## Channel 1b (channel 1's frozen detector on DR4-processed, unflagged stars; fixed 13 Dec 2026)
+Targets: stars with a DR4 vari_summary row, phot_variable_flag not VARIABLE, RUWE < 1.4, isolated, G 13-18.5
+(`realsky.target_mask(g, "ch1b")`; disjoint from channel 1's targets, and together they cover every DR4-unflagged star).
+Nothing is re-tuned: channel 1's frozen classifier and threshold, cheap cut, shortcuts, lunar rule and temporal-consistency
+check (`realsky.ch1_decide`). Pilot sky: 4 tiles from the same pool as above, seed 20261213, excluding the 4 tiles of the
+channel 7/8 pilot (`ch01b.tiles_1b`). Up to 3000 cheap-cut survivors featurized per tile.
+PASS only if all hold:
+1. false-alarm rate on matched constants (cheap-cut rate x detector pass rate) <= 0.005, measured on >= 2000 processed
+   constants. These constants are the very stars 1b searches, so the rate is an upper bound that includes real variables;
+2. sinusoids injected into matched constants with semi-amplitude >= 0.05 mag and period 0.05-20 d recovered at the period
+   (or half/double, 1%) >= 50%;
+3. DR4 VARIABLE stars of the ZTF-visible classes (realsky.ZTF_VISIBLE) recovered >= 50% (channel 1: 63% sealed recall),
+   measured on >= 100 processed known stars.
+In 2, the cell must hold >= 200 injections with >= 100 processed cheap-cut survivors. A cheap-cut rejection counts as a
+miss in 2 and 3; stars cut off by the time budget are not counted as misses (rate = cheap-cut pass fraction x recovered
+fraction among the processed survivors).
 
 A STOP is reported with its reasons; nothing is rerun with changed thresholds without a logged deviation.
 No pilot hit is called new; pilot hits go through the full vetting and prior-art chain with the full run.

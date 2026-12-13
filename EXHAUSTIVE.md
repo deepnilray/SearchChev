@@ -46,7 +46,7 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 | # | Channel | Sky | G range | Variability | Data | Status | Branch / folder | Gate | Hits and verdicts |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | Periodic, isolated, north | dec >= -25, \|b\| >= 15 | 13-18.5 | periodic, 0.02-100 d (Lomb-Scargle + classifier) | ZTF DR23 r + DR4 (U0 only, see finding) | **DONE** (5233/5233 tiles, run 48946382853) | `realsky.py`, results `realsky-dr4-results` | frozen detector, sealed AUC 0.954, FPR 0.23% | 89 PASS: 30 neighbour-rejected, 19 KNOWN_PERIOD, 36 KNOWN_OTHER_PERIOD, 4 UNVERIFIED (P = 1.035 d lunar alias; removed by the lunar-alias cut, deviation 1), **0 NEW** |
-| 1b | Periodic, isolated, north, **U1 + U2** | as 1 | 13-18.5 | as 1 | ZTF DR23 r + DR4 | PLANNED (queued after the first pair) | `exhaustive/` | pilot + gate (same frozen detector, new target population) | - |
+| 1b | Periodic, isolated, north, **U1 + U2** (every unflagged star with a DR4 vari_summary row) | as 1 | 13-18.5 | as 1 | ZTF DR23 r + DR4 | **PILOT RUNNING** (13 Dec; 4 fresh tiles, gate in `exhaustive/PILOT_GATES.md`) | `realsky.py --targets ch1b`, `exhaustive/ch01b.py`, results `exhaustive-results` | channel 1's frozen detector, unchanged; gate pending | - |
 | 2 | Galactic plane, faint, crowded | \|b\| < 15; and G 18.5-20.5 anywhere; stars with neighbours | 13-20.5 | periodic | ZTF DR23 + DR4 | **PLANNED** (no branch `plane` exists on the remote, 12 Dec; nothing built yet) | `plane` (to create) | - | - |
 | 3 | South, DR4 epoch photometry alone | dec < -30 | 12-19 | periodic 0.02-20 d; dips, steps, impacts, anomalies | DR4 bulk EpochPhotometry (16,027 files) | **BLOCKED**: validation done (run 48776739103), search phase held by `ops/advance.py` until runners free up | `dr4bulk/`, results `dr4bulk-results` | validation passed (table below) | - |
 | 4 | Colour-only variables | all sky | < 15 | spectral change at constant G | DR4 epoch XP spectra (golden sample, 7.2 TB) | RUNNING (Phase 0 passed 12 Dec; Phase 1 pilot next) | `xp-epoch` | Phase 1 gate to be frozen | - |
@@ -138,6 +138,13 @@ channels found each star. No emails, posts or submissions, and no star is called
 channel that found it, its verdict and the evidence file.
 
 ## Log (newest first)
+
+- 13 Dec 2026: channel 1b built. `realsky.py` gains `target_mask` (`--targets ch1` default, unchanged; `ch1b` = the
+  complement: DR4-processed, not VARIABLE) and `ch1_decide` (channel 1's decision, factored out with no change).
+  Pilot and gate in `exhaustive/ch01b.py`; gates fixed in `PILOT_GATES.md` before any 1b data. Independent error-only
+  review: no change to channel 1's behaviour; 4 fixes made (separate state and hits files for 1b; deadline-corrected
+  injection rate; minimum counts for the injection and known-star checks; tighter gate-text test). Deviation 2 checked
+  against Deepnil's re-sent text of 13 Dec: it already matches every point, so no third deviation is logged.
 
 - 2026-12-13, **Channels 7 and 8 stopped at their pilot gates** (run 48995512941, results on `exhaustive-results`, the code
   before deviations 1 and 2; the lunar rule can only remove stars, so neither verdict can turn into a pass). Neither runs on

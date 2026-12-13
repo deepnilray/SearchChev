@@ -1,13 +1,23 @@
 name: exhaustive-pilot
-# Pilot + pass/stop gate for the exhaustive search channels 7 (box least squares) and 8 (aperiodic statistics).
-# Gates: exhaustive/PILOT_GATES.md. Starts on a push to dr4-engine that touches exhaustive/PILOT. Two runners at most.
-# Results go to branch exhaustive-results under pilot/ch0N/run<id>/; hits and injections are sealed with seal.py.
+# Pilot + pass/stop gate for exhaustive-search channels (1b, 7, 8, ...). The line `channels: ...` in exhaustive/PILOT
+# lists which channels this push pilots. Gates: exhaustive/PILOT_GATES.md. Two runners at most.
+# Results go to branch exhaustive-results under pilot/ch0<channel>/run<id>/; hits and injections are sealed with seal.py.
 on:
   push:
     branches: [dr4-engine]
     paths: ["exhaustive/PILOT"]
 concurrency: {group: exhaustive-pilot, cancel-in-progress: false}
 jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {channels: "${{ steps.p.outputs.channels }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - id: p
+        run: |
+          C=$(python3 -c "import json,re; s=open('exhaustive/PILOT').read(); m=re.search(r'^channels:(.*)$', s, re.M); c=m.group(1).split() if m else []; assert c and all(x in ('1b','7','8') for x in c), c; print(json.dumps(c))")
+          echo "channels=$C" >> "$GITHUB_OUTPUT"
   tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -19,7 +29,7 @@ jobs:
       - run: pip install -q -r requirements-realsky.txt pytest
       - run: python -m pytest -q exhaustive/tests
   pilot:
-    needs: tests
+    needs: [plan, tests]
     runs-on: ubuntu-latest
     timeout-minutes: 350
     permissions: {contents: write}
@@ -27,7 +37,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        channel: [7, 8]
+        channel: ${{ fromJSON(needs.plan.outputs.channels) }}
     steps:
       - uses: actions/checkout@v4
         with: {ref: dr4-engine}

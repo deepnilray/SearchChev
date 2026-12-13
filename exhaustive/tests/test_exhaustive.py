@@ -147,3 +147,87 @@ def test_lunar_artefact_rejected():
     m0 = 17.0 + rng.normal(0, 0.03, len(t))                                       # moon-independent noise: kept
     assert L.lunar_verdict(0.3450, t, m0, flat)[0] == "LUNAR_HARMONIC"
     assert np.allclose(L.lunar_illumination(t + 2400000.5), L.lunar_illumination(t))   # JD input converted
+
+
+# ------------------------------------------------------------------ channel 1b ---
+def _gaia_frame():
+    return pd.DataFrame(dict(
+        vari_id=[np.nan, np.nan, 5.0, 6.0, 7.0, 8.0, np.nan, 9.0],
+        phot_variable_flag=["", "NON_VARIABLE", "NON_VARIABLE", "POSSIBLE", "VARIABLE", None, "VARIABLE", ""],
+        ruwe=[1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 2.0]))
+
+
+def test_1b_targets_complement_channel1():
+    import realsky as R
+    g = _gaia_frame()
+    a, b = R.target_mask(g, "ch1").values, R.target_mask(g, "ch1b").values
+    assert list(a) == [True, True, False, False, False, False, False, False]
+    assert list(b) == [False, False, True, True, False, True, False, False]
+    assert not (a & b).any()
+    # together: every non-VARIABLE star with RUWE < 1.4
+    unflagged = (g.phot_variable_flag.astype(str) != "VARIABLE") & (g.ruwe < 1.4)
+    assert list(a | b) == list(unflagged)
+    try:
+        R.target_mask(g, "ch2"); assert False
+    except ValueError:
+        pass
+
+
+def test_1b_decide_no_features():
+    import realsky as R
+    t, m, e = ztf_like()
+    assert R.ch1_decide(None, t, m, e, clf=None, thr=0.5) is None
+    assert R.ch1_decide({}, t, m, e, clf=None, thr=0.5) is None
+
+
+def test_1b_tiles_fresh_and_deterministic():
+    import ch01b
+    man = dict(search=[dict(id=i, rows=2e5, dec=10.0, b=40.0) for i in range(60)])
+    a, b = ch01b.tiles_1b(man), ch01b.tiles_1b(man)
+    assert [t["id"] for t in a] == [t["id"] for t in b] and len(a) == 4
+    used = {t["id"] for part in pilot_tiles(man) for t in part}
+    assert not used & {t["id"] for t in a}
+
+
+def test_1b_injection_and_period_match():
+    import ch01b
+    rng = np.random.default_rng(1)
+    t, m, e = ztf_like()
+    m2, p = ch01b.inject_sine(t, m, rng)
+    assert 0.05 <= p["inj_period"] <= 50 and 0.01 <= p["inj_amp"] <= 0.3
+    assert abs(np.ptp(m2 - m) - 2 * p["inj_amp"]) < 0.2 * p["inj_amp"] + 1e-3
+    assert ch01b.period_match(2.0 * 1.005, 2.0) and ch01b.period_match(1.0, 2.0) and ch01b.period_match(4.0, 2.0)
+    assert not ch01b.period_match(3.0, 2.0) and not ch01b.period_match(np.nan, 2.0)
+
+
+def test_1b_rate():
+    import ch01b
+    proc = pd.DataFrame(dict(hit=[True, False, False, False]))
+    assert ch01b.rate(100, 40, proc) == 0.4 * 0.25
+    assert ch01b.rate(100, 0, proc.iloc[:0]) == 0.0
+    assert ch01b.rate(100, 40, proc.iloc[:0]) is None
+    assert ch01b.rate(0, 0, proc) is None
+
+
+def test_1b_gate_matches_doc():
+    import ch01b
+    doc = open(os.path.join(ROOT, "exhaustive", "PILOT_GATES.md")).read()
+    doc = doc[doc.index("## Channel 1b"):]
+    doc = doc[:doc.index("\n## ", 5)] if "\n## " in doc[5:] else doc
+    g = ch01b.GATE
+    assert "<= 0.005" in doc and g["fpr_max"] == 0.005
+    assert ">= 2000 processed" in doc and g["min_constants"] == 2000
+    assert "semi-amplitude >= 0.05 mag and period 0.05-20 d" in doc and g["inj_cell"] in doc
+    assert "period 0.05-20 d" in doc and "recovered >= 50%" in doc and g["inj_min"] == 0.5 and g["known_min"] == 0.5
+    assert "(or half/double, 1%) >= 50%" in doc
+    assert ">= 100 processed known stars" in doc and g["known_min_processed"] == 100
+    assert ">= 200 injections with >= 100 processed" in doc and g["inj_min_n"] == 200 and g["inj_min_processed"] == 100
+
+
+def test_1b_injection_rate_corrects_for_deadline():
+    import ch01b
+    df = pd.DataFrame(dict(cheap=[True] * 6 + [False] * 4, processed=[True, True, True, False, False, False] + [True] * 4,
+                           recovered=[True, True, False, False, False, False] + [False] * 4))
+    r, k = ch01b.inj_rate(df)
+    assert k == 3 and abs(r - 0.6 * (2 / 3)) < 1e-12
+    assert ch01b.inj_rate(df.iloc[:0]) == (None, 0)
