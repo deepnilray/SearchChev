@@ -1,0 +1,26 @@
+{
+ "channel": "1b",
+ "frozen_fingerprint": "1f6a59fcaae23814a4fc91b978cce8da9af2a63e51c998a583d4cc8145525cfb",
+ "score_thr": 0.9566853596013594,
+ "cheap_cut": 1.3919915781902348,
+ "gates": {
+  "fpr_max": 0.005,
+  "inj_min": 0.5,
+  "inj_cell": "semi-amplitude >= 0.05 mag and period 0.05-20 d",
+  "known_min": 0.5,
+  "min_constants": 2000,
+  "inj_min_n": 200,
+  "inj_min_processed": 100,
+  "known_min_processed": 100,
+  "fpr_min_processed": 100
+ },
+ "tiles": [
+  1627,
+  1612,
+  2034,
+  259
+ ],
+ "version": 2,
+ "code_sha": "9c0413ae4e902ce3",
+ "hash": "77c0dc79672d98c2"
+}
