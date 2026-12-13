@@ -125,3 +125,15 @@ irreversible on public record. Newest first.
   xray-final. Reason: the 42 UNVERIFIED need a second lookup. Cost: about 70 runner-minutes; the search output must
   reproduce the 513 candidates, and any difference is logged. Result: run 49108251384 reproduced them exactly (941
   selected, 308 with light curves, 513 raw, 90 with a period); prior-art retried.
+- 13 Dec 2026, channel 7 gate: PASS (re-pilot run 49075950572, version 2). False alarms 0 on 789 BLS-processed sealed
+  constants of 11382 (prefilter x pass rate; even the 95% upper bound, about 0.03%, is under the 0.2% gate); injections
+  68% of 221 in the gate cell (depth >= 0.1 mag, period <= 30 d); 72% of recovered injections missed by both channel-1
+  shortcuts (gate 10%); DR4 ECL stars 39% (11 of 28; gate 30%, small sample); threshold from 4920 dev BLS runs.
+  Detection limits: depth 0.03-0.1 mag 21%, 0.1-0.3 mag 50%, 0.3-0.6 mag 57%; period 0.3-3 d 71%, 3-30 d 35%, 30-150 d
+  under 1%; duration 0.04-0.1 d 31%. Next: freeze the version-2 code and build the full-search workflow, reviewed before
+  it runs; it launches when a new-channel slot frees (1b and the plane pilot hold the two).
+- 13 Dec 2026, channel 2 (plane) pilot launched on branch plane (4 runners). Reason: the plane brief runs it after 1b,
+  and channel 7's re-pilot has ended, so a new-channel slot is free. Cost: 4 runners for up to about 5 h.
+- 13 Dec 2026, channel 3 resumed (dr4bulk serial 4, 3 runners): its run 49075285399 ended with 14594 of 16027 files left.
+  Done by hand because ops/advance.py reads the 2 queued 1b shards (held by that workflow's own max-parallel) as the
+  account limit; no HOLD file exists and runners after launch: about 14 of 20. Cost: none beyond runner time.
