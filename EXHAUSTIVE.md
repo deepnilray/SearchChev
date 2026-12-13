@@ -44,8 +44,8 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 | 5a | Century-scale, whole sky | DASCH plate sky | 9-14.5 | trends, single episodes, large scatter 1880-1990 | DASCH DR7 + DR4 | **BLOCKED**: v2 rule frozen (11 Dec), full run held by `ops/advance.py` | `dasch/`, results `dasch-results` | injection run 48756556268 | - |
 | 5b | Century-scale, Gaia comparison | KIC field, F3 IV/V stars | <= 12 for the gate | fades/brightenings, steps | DASCH DR7 vs Gaia | RUNNING (Phase 1, run 48967380885) | `century`, results `century-results` | 0.2 mag at >= 50%, false alarms <= 0.002 | - |
 | 6 | X-ray selected | eRASS1 (German half), ZTF dec > -30 | Gaia counterparts | CVs, AM CVn, polars: periods 0.5-100 c/d, eclipses, flicker, outbursts | eRASS1 + ZTF + DR4 epochs | **BLOCKED**: frozen, full run held by `ops/advance.py` | `xray/`, results `xray-results` | known-CV + injection validation | - |
-| 7 | Eclipsing binaries the periodogram misses (BLS) | as 1 first | 13-18.5 | detached EBs: narrow/shallow eclipses, long periods | ZTF DR23 r (+ g) | RUNNING: pilot on 2 dev + 2 sealed tiles (workflow `exhaustive-pilot`) | `exhaustive/ch07_bls.py`, results `exhaustive-results` | gates in `exhaustive/PILOT_GATES.md` | - |
-| 8 | Aperiodic variability | as 1 first | 13-18.5 | dippers, outbursts, YSO/accretion, slow trends, single events | ZTF DR23 r (+ g) | RUNNING: pilot on 2 dev + 2 sealed tiles (workflow `exhaustive-pilot`) | `exhaustive/ch08_aperiodic.py`, results `exhaustive-results` | gates in `exhaustive/PILOT_GATES.md` | - |
+| 7 | Eclipsing binaries the periodogram misses (BLS) | as 1 first | 13-18.5 | detached EBs: narrow/shallow eclipses, long periods | ZTF DR23 r (+ g) | **STOPPED at the pilot gate** (run 48995512941): false-alarm rate on sealed constants 1.52% vs gate 0.2%; redesign before any full run | `exhaustive/ch07_bls.py`, results `exhaustive-results` | injection 0.59, added value 0.61, known EBs 0.58 passed; false-alarm rate failed | 11 pilot hits (all U1), not followed up |
+| 8 | Aperiodic variability | as 1 first | 13-18.5 | dippers, outbursts, YSO/accretion, slow trends, single events | ZTF DR23 r (+ g) | **STOPPED at the pilot gate** (run 48995512941): dips 0.08 and outbursts 0.12 vs gate 0.5; known classes 0.35 vs 0.5; redesign before any full run | `exhaustive/ch08_aperiodic.py`, results `exhaustive-results` | false-alarm rate 0.06% passed; trends 0.91 and damped random walks 0.94 passed | 11 pilot hits (all U1), not followed up |
 | 9 | Long periods > 500 d | north first | 13-18.5 | periods 500-3000 d | ZTF + DR4 epochs + NEOWISE + ASAS-SN g/V | PLANNED | `exhaustive/ch09_long` | - | - |
 | 10 | Short periods < 1 h | ZTF high-cadence fields; DR4 per-CCD all sky | 13-19 | 2-60 min | ZTF + DR4 `epoch_photometry_ccd` (public per arXiv:2612.06191) | PLANNED (`uc_wd.py` already covers white dwarfs only) | `exhaustive/ch10_short` | - | - |
 | 11 | Bright stars where ZTF saturates | all sky | < 13 | periodic and aperiodic | ASAS-SN Sky Patrol, TESS | PLANNED | `exhaustive/ch11_bright` | - | - |
@@ -67,6 +67,8 @@ verdicts come from `priorart/` (any failed lookup gives UNVERIFIED, never NEW).
 | 3 | Sinusoids 94.6% at the injected period (65.7% at <= 0.05 mag; 96-98% above); eclipses 67.5%; single dips 27.4% (52.5% for dips > 30 d, 0-2% for 5-30 d); steps 0.3-1.0 mag 100%; known VSX periodics 50.9% (RR Lyrae 78.5%, EBs 52.9%, rotational 13.4%; periods 1-5 d 12.1%, 5-20 d 5.4%). |
 | 5a | v2 trend rule chosen by injection run 48756556268 at false-alarm rate <= 0.005 (numbers in `dasch/FROZEN.md`). |
 | 5b, 6, 7-20 | not yet measured. |
+| 7 (pilot, failed gate) | Box eclipses: P 0.3-3 d 77%, 3-30 d 29%, 30-150 d 2%; depth 0.03-0.1 mag 24%, 0.1-0.3 mag 37%, 0.3-0.6 mag 44%; known EBs 58%. False alarms 1.5% at this threshold. |
+| 8 (pilot, failed gate) | Slow trends >= 0.3 mag 91%; damped random walk >= 0.15 mag 94%; dips >= 0.3 mag over >= 3 d 8%; outbursts >= 0.5 mag 12%; known variables 35%. False alarms 0.06%. |
 
 ## Selection function: period space removed by the lunar rule (deviation 2)
 
@@ -127,6 +129,16 @@ channels found each star. No emails, posts or submissions, and no star is called
 channel that found it, its verdict and the evidence file.
 
 ## Log (newest first)
+
+- 2026-12-13, **Channels 7 and 8 stopped at their pilot gates** (run 48995512941, results on `exhaustive-results`, the code
+  before deviations 1 and 2; the lunar rule can only remove stars, so neither verdict can turn into a pass). Neither runs on
+  the full sky.
+  - Channel 7: false-alarm rate 1.52% on 19,132 sealed constants vs gate 0.2%. The threshold (box S/N 12.95) was the 99.6%
+    quantile of only 192 dev-tile constants, so it is close to their maximum and does not carry over. Injection (0.59),
+    added value over channel 1 (0.61) and known EBs (0.58) passed.
+  - Channel 8: dips (0.08) and outbursts (0.12) failed the 0.5 gate, and known variables (0.35) failed. The score (second
+    largest robust z of five whole-light-curve statistics) is dominated by slow, broad changes; a few-night event barely
+    moves it. False-alarm rate (0.06%), trends (0.91) and damped random walks (0.94) passed.
 
 - 2026-12-12, **Deviation 2 (all channels): lunar rule refined**, requested by Deepnil before any channel runs on new
   data; replaces deviation 1's blanket cut. Preregistered in `lunar_alias.py` before use:
