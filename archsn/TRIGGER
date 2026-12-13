@@ -1,2 +1,2 @@
 PHASE=pilot
-# retry 5 (13 Dec): SIMBAD supernova labels for Gaia alerts
+# retry 6 (13 Dec): SIMBAD query limited to SN objects (all 1,554), extends the pilot with more supernova-alert files

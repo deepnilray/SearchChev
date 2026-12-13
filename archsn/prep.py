@@ -77,8 +77,8 @@ def alert_classes():
     for base in ("https://simbad.cfa.harvard.edu/simbad/sim-tap/sync", "https://simbad.cds.unistra.fr/simbad/sim-tap/sync",
                  "https://simbad.u-strasbg.fr/simbad/sim-tap/sync"):
         try:   # SIMBAD objects of type supernova (SN*) that carry a Gaia alert name
-            q = "SELECT i.id AS name, b.otype AS cls FROM ident AS i JOIN basic AS b ON i.oidref = b.oid WHERE i.id LIKE 'Gaia %'"
-            r = requests.get(base, params=dict(request="doQuery", lang="adql", format="csv", query=q), timeout=300)
+            q = "SELECT i.id AS name, b.otype AS cls FROM ident AS i JOIN basic AS b ON i.oidref = b.oid WHERE b.otype = 'SN' AND i.id LIKE 'Gaia %'"
+            r = requests.get(base, params=dict(request="doQuery", lang="adql", format="csv", MAXREC=200000, query=q), timeout=300)
             r.raise_for_status(); d = pd.read_csv(io.StringIO(r.text), dtype=str)
             d["name"] = d.name.str.replace(" ", "", regex=False).str.strip()
             d = d[d.name.str.match(r"^Gaia\d\d[a-z]{2,3}$", na=False)]
