@@ -1,6 +1,6 @@
 # xp_epoch: frozen plan
 
-Status 2026-12-13 (evening): no plan frozen. Three pilots have now failed the pass criteria fixed on 12 Dec. The third
+Status 2026-12-13: CLOSED on this method (Deepnil's decision after pilot 3). No plan frozen. Three pilots have now failed the pass criteria fixed on 12 Dec. The third
 (run 49079810484, same-scan neighbour correction) reaches 94.7% completeness but false alarms rose to 6.9% and flat-G
 Be recovery stayed at 7.7%. The full G<15 search and Phase 2 do not start on this method.
 

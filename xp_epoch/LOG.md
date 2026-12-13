@@ -1,5 +1,9 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-13: search closed on this method
+Verdict: closed. Deepnil agreed to close the spectral-only variable search after the third pilot failed the criteria
+fixed on 12 Dec. No full G<15 search, no Phase 2, and no further runner use on this branch.
+
 ## 2026-12-13: third pilot result
 Verdict: third pilot fails 2 of 3 criteria (false alarms 6.9%, flat-G Be 7.7%); completeness passes (94.7%). No full search.
 - Run 49079810484 (2 h 6 min on 2 runners); numbers in FROZEN.md and xp_epoch/pilot/out_v3/pilot_report.json.
