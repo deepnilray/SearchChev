@@ -113,4 +113,4 @@ irreversible on public record. Newest first.
   shard script overwrote 1b's suffixed state with the plain copy before each retry, so a failing tile's retry count reset
   and it was never skipped (endless relaunch); the suffixed files are now the master and are mirrored after every
   attempt. (2) The self-relaunch job ran after a cancel or after a run that published nothing; it now needs a run that
-  was not cancelled and that published at least one shard. Deleting exhaustive/RUN1B no longer starts a run.
+  was not cancelled and that published at least one shard. (A guard against a deleted RUN1B starting a run was tried and made the workflow invalid, since hashFiles is not allowed in a job condition; removed, and the file says to disable the workflow instead.)

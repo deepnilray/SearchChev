@@ -1,6 +1,6 @@
 name: realsky-1b-search
 # Channel 1b (EXHAUSTIVE.md): channel 1's frozen detector on DR4-processed, unflagged stars (realsky.py --targets ch1b).
-# To stop: disable the workflow (deleting RUN1B does not start a run). Start by creating exhaustive/RUN1B on dr4-engine (or by hand from the Actions tab). Results go to realsky-1b-results,
+# To stop: disable the workflow (never delete RUN1B: a deletion also triggers a run). Start by creating exhaustive/RUN1B on dr4-engine (or by hand from the Actions tab). Results go to realsky-1b-results,
 # sealed, after every tile. When a run ends and tiles remain, it starts the next run itself.
 # A separate workflow from realsky.yml, so ops/advance.py (which waits on realsky.yml) is not held by it.
 on:
@@ -13,7 +13,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   shard:
-    if: github.event_name != 'push' || hashFiles('exhaustive/RUN1B') != ''
     runs-on: ubuntu-latest
     timeout-minutes: 355
     permissions:
@@ -40,7 +39,7 @@ jobs:
         run: ./ci_shard.sh ${{ matrix.shard }} 20 330
   next:
     needs: shard
-    if: ${{ !cancelled() && needs.shard.result != 'skipped' }}
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     permissions:
       actions: write

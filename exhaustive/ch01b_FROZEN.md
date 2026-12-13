@@ -3,7 +3,7 @@
 **Version 1, 13 Dec 2026.** Fixed before any 1b search result exists. Any later change needs a dated
 `deviation_code_sha:` line with its reason, logged in DECISIONS.md.
 
-frozen_code_sha: b823bd1231dd9290
+frozen_code_sha: 47cd7733aec5d09c
 (sha256 of frozen.joblib + realsky.py + lunar_alias.py + varwise_gaia_hunt.py + vet_pending.py + dossier.py +
 ci_shard.sh + .github/workflows/realsky-1b.yml, concatenated in that order, first 16 hex.)
 frozen_fingerprint (classifier, from the pilot): 1f6a59fcaae23814a4fc91b978cce8da9af2a63e51c998a583d4cc8145525cfb
