@@ -1,0 +1,77 @@
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:41: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(ref, axis=1); mad = 1.4826 * np.nanmedian(np.abs(ref - med[:, None]), axis=1)
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:42: RuntimeWarning: divide by zero encountered in divide
+  return (v - med) / mad
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:57: RuntimeWarning: All-NaN slice encountered
+  prof = np.nanmedian(np.vstack(rows.ratio.to_numpy()).astype(float), axis=0)
+/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/numpy/lib/_nanfunctions_impl.py:1215: RuntimeWarning: All-NaN slice encountered
+  return fnb._ureduce(a, func=_nanmedian, keepdims=keepdims,
+/home/runner/work/SearchChev/SearchChev/xp_epoch/pilot/analyse.py:101: RuntimeWarning: All-NaN slice encountered
+  med = np.nanmedian(ref); mad = 1.4826 * np.nanmedian(np.abs(ref - med))
+{
+ "n": {
+  "pool": 16339,
+  "be": 1959,
+  "matched": 1075
+ },
+ "halpha_sample_all": 76,
+ "halpha_sample_from_be_half0": 76,
+ "halpha_sample_from_be_half1": 76,
+ "be_flatG": {
+  "det": {
+   "n": 414,
+   "k": 32,
+   "frac": 0.0773
+  },
+  "halpha": {
+   "n": 414,
+   "k": 11,
+   "frac": 0.0266
+  },
+  "shape": {
+   "n": 414,
+   "k": 14,
+   "frac": 0.0338
+  },
+  "any": {
+   "n": 414,
+   "k": 28,
+   "frac": 0.0676
+  }
+ },
+ "far_matched": {
+  "det": {
+   "n": 1075,
+   "k": 74,
+   "frac": 0.0688
+  },
+  "halpha": {
+   "n": 1075,
+   "k": 22,
+   "frac": 0.0205
+  },
+  "shape": {
+   "n": 1075,
+   "k": 21,
+   "frac": 0.0195
+  },
+  "any": {
+   "n": 1075,
+   "k": 71,
+   "frac": 0.066
+  }
+ },
+ "completeness_at_halpha": {
+  "0.03": 0.026,
+  "0.1": 0.033,
+  "0.3": 0.505,
+  "1.0": 0.947,
+  "3.0": 0.993
+ },
+ "pass": {
+  "far_le_1pct": false,
+  "completeness_ge_50pct_at_amp1": true,
+  "be_flatG_recovery_ge_10pct": false
+ },
+ "pilot_passes": false
+}
