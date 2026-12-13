@@ -44,6 +44,10 @@ Every new channel records which of U0, U1, U2 each target belongs to.
 > (40, all already prior-art checked as known or artefacts) and `dasch-results` (4): seal them in new commits and stop
 > writing plaintext there. Do not rewrite history or force-push. Code, gates, injection tests and summary statistics stay public.
 
+> **TOP PRIORITY (Deepnil, 14 Dec 2026): channel 21, archival supernovae Gaia saw but never announced.** Spec is in the
+> Duet prompt Deepnil pastes. Build it next, before other new channels. Once its gates pass it takes every free runner
+> slot (keep 2 free; currently up to 9 of 20), without cancelling or slowing other channels. Gates first, no exceptions.
+
 ## Status table
 
 Status: DONE, RUNNING, PLANNED, BLOCKED (with the reason). Hits are PASS hits after the channel's own gate and vetting;
