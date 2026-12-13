@@ -1,0 +1,118 @@
+{
+ "rule": "Century-change rule for changes of about 0.5 mag: set on Phase 1 comparison stars of one fold, checked on the other.\nThe Phase 1 gate at 0.2 mag failed (summary.json of run 48967380885). This script keeps the Phase 1 systematics model\n(model.build) unchanged and replaces only the decision rule, so the light curves of that run are reused as they are.\n\nRule (a star is flagged when all three hold):\n 1. size: |zD| >= Z and |D - locD| >= DMIN, or |zS| >= Z and |S - locS| >= DMIN (S in mag per century);\n 2. stable within each era: the robust scatter of the normalised residuals about the better of a straight line and a\n    single break (two levels) over the whole span, in each era with at least MIN_ERA_PTS points, is at most the STAB_Q quantile of comparison stars of the other fold (same G bin when it\n    holds >= 200 stars, else the whole fold);\n 3. not aligned with the Menzel-gap break: rejected when the best single break year lies within BREAK_PAD yr of the gap\n    [GAP_LO, GAP_HI] and the two-level model fits better than the straight line.\n(Z, DMIN) is picked on the calibration fold (CAL_FOLD) from a fixed grid: among points whose false-alarm rate on that\nfold's testable comparison stars is <= FA_CAL, the one with the highest minimum recovery at TARGET mag (G <= G_GATE,\nlinear and step, fades and brightenings), ties to the smaller Z then smaller DMIN. The validation fold then decides:\nGO if its false-alarm rate is <= FA_GATE and its minimum recovery at TARGET is >= REC_GATE.\nKnown by design: rule 3 vetoes every change whose best break falls in [GAP_LO - BREAK_PAD, GAP_HI + BREAK_PAD], so injected\nsteps landing there (about a quarter of steps drawn from 1900-1985) count as misses and step recovery cannot rise far\nabove 0.6; and the rule is not built to catch single episodes (their recovery is reported but is not in the gate).\n",
+ "n_comparison_testable": 9317,
+ "n_hosts": 4000,
+ "stab_thresholds": {
+  "0_0": 2.0931179537817384,
+  "0_1": 2.2740694122259235,
+  "0_2": 2.0846645154402554,
+  "0_3": 2.1482146330176506,
+  "0_4": 1.921942723187374,
+  "1_0": 2.3689514694073224,
+  "1_1": 1.938255448255779,
+  "1_2": 2.325950836598739,
+  "1_3": 2.0830902059510725,
+  "1_4": 2.5514468593366866
+ },
+ "chosen": {
+  "Z": 6.0,
+  "DMIN": 0.25
+ },
+ "validation": {
+  "fold": 1,
+  "FA": 0.000419639110365086,
+  "n_comp": 4766,
+  "min_recovery_0p5_G_le_12": 0.3635734072022161,
+  "by_kind_sign": {
+   "linear_brighten": 0.8393351800554016,
+   "linear_fade": 0.8282548476454293,
+   "step_brighten": 0.3808864265927978,
+   "step_fade": 0.3635734072022161
+  },
+  "go": false
+ },
+ "by_G": {
+  "G9-10": {
+   "n_comp": 2101,
+   "FA": 0.0,
+   "min_recovery_by_A": {
+    "0.3": 0.3087912087912088,
+    "0.5": 0.43626373626373627,
+    "0.7": 0.4824175824175824,
+    "1": 0.4868131868131868
+   },
+   "episode_recovery_by_A": {
+    "0.3": 0.01703296703296703,
+    "0.5": 0.02142857142857143,
+    "0.7": 0.024175824175824177,
+    "1": 0.02197802197802198
+   }
+  },
+  "G10-11": {
+   "n_comp": 3397,
+   "FA": 0.0014718869590815426,
+   "min_recovery_by_A": {
+    "0.3": 0.2425295343988881,
+    "0.5": 0.3912439193884642,
+    "0.7": 0.41834607366226545,
+    "1": 0.44892286309937457
+   },
+   "episode_recovery_by_A": {
+    "0.3": 0.009728978457261988,
+    "0.5": 0.015288394718554551,
+    "0.7": 0.017025712300208478,
+    "1": 0.023280055594162612
+   }
+  },
+  "G11-12": {
+   "n_comp": 1188,
+   "FA": 0.0,
+   "min_recovery_by_A": {
+    "0.3": 0.001976284584980237,
+    "0.5": 0.15019762845849802,
+    "0.7": 0.17984189723320157,
+    "1": 0.18774703557312253
+   },
+   "episode_recovery_by_A": {
+    "0.3": 0.001976284584980237,
+    "0.5": 0.012845849802371542,
+    "0.7": 0.025691699604743084,
+    "1": 0.03260869565217391
+   }
+  },
+  "G12-13": {
+   "n_comp": 2181,
+   "FA": 0.0,
+   "min_recovery_by_A": {
+    "0.3": 0.002072538860103627,
+    "0.5": 0.08082901554404145,
+    "0.7": 0.19689119170984457,
+    "1": 0.1927461139896373
+   },
+   "episode_recovery_by_A": {
+    "0.3": 0.004145077720207254,
+    "0.5": 0.02383419689119171,
+    "0.7": 0.050259067357512954,
+    "1": 0.06580310880829016
+   }
+  },
+  "G13-14.5": {
+   "n_comp": 450,
+   "FA": 0.0,
+   "min_recovery_by_A": {
+    "0.3": 0.0,
+    "0.5": 0.0,
+    "0.7": 0.022222222222222223,
+    "1": 0.09444444444444444
+   },
+   "episode_recovery_by_A": {
+    "0.3": 0.0,
+    "0.5": 0.013888888888888888,
+    "0.7": 0.03333333333333333,
+    "1": 0.08055555555555556
+   }
+  }
+ },
+ "gap_aligned_frac_comparison": 0.11344853493613824,
+ "unstable_frac_comparison": 0.0061178490930557045
+}
