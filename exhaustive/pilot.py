@@ -16,7 +16,8 @@ from multiprocessing import Pool
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from common import (pilot_tiles, load_tile, targets, constants, known, json_sha, file_sha, binned_rate, ROOT, lunar_reject)
+from common import (pilot_tiles, load_tile, targets, constants, known, json_sha, file_sha, binned_rate, ROOT, lunar_reject,
+                    PILOT_SEED)
 import ch07_bls as c7
 import ch08_aperiodic as c8
 
@@ -230,7 +231,8 @@ def channel8(a, dev, sealed, cache, scratch, out):
         table = c8.reference_table(ref)
         T = c8.threshold([c8.score(r, table) for r in ref.to_dict("records")])
         thr = dict(channel=8, score_thr=T, table=table, dev_constants=len(ref), dev_tiles=[t["id"] for t in dev],
-                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch08_aperiodic.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")]))
+                   code_sha=file_sha([os.path.join(HERE, f) for f in ("ch08_aperiodic.py", "common.py", "pilot.py")] + [os.path.join(ROOT, "lunar_alias.py")]),
+                   version=c8.VERSION)
         thr["hash"] = json_sha(thr); json.dump(thr, open(os.path.join(out, "thresholds.json"), "w"), indent=1)
         log("frozen threshold", T, thr["hash"])
         hits, inj_rows, fp, nc, kn_rows, cls_counts = [], [], 0, 0, [], {}
@@ -281,6 +283,18 @@ def channel8(a, dev, sealed, cache, scratch, out):
     return rep, h
 
 
+def tiles_v2(man, n_dev=4, n_sealed=2):
+    """Fresh tiles for the version-2 re-pilots (channel 8 now; channel 7 once its redesign lands), 13 Dec 2026: same pool as common.pilot_tiles,
+    seed PILOT_SEED + 2, excluding every tile of the first 7/8 pilot and of the channel 1b pilot."""
+    import ch01b
+    used = {t["id"] for part in pilot_tiles(man) for t in part} | {t["id"] for t in ch01b.tiles_1b(man)}
+    pool = sorted([t for t in man["search"] if 1e5 <= t.get("rows", 0) <= 4e5 and t["dec"] >= -25.0
+                   and t["id"] not in used], key=lambda t: t["id"])
+    rng = np.random.default_rng(PILOT_SEED + 2)
+    pick = [pool[i] for i in rng.choice(len(pool), n_dev + n_sealed, replace=False)]
+    return pick[:n_dev], pick[n_dev:]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--channel", required=True, choices=["1b", "7", "8"])
@@ -298,7 +312,7 @@ def main():
         json.dump(dict(sealed=tiles), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
         rep, hits = ch01b.run(a, tiles, a.cache, a.scratch, a.out)
     else:
-        dev, sealed = pilot_tiles(man)
+        dev, sealed = tiles_v2(man) if a.channel == "8" else pilot_tiles(man)
         json.dump(dict(dev=dev, sealed=sealed), open(os.path.join(a.out, "tiles.json"), "w"), indent=1)
         rep, hits = (channel7 if a.channel == "7" else channel8)(a, dev, sealed, a.cache, a.scratch, a.out)
     rep["verdict"] = "PASS" if all(rep["checks"].values()) else "STOP"

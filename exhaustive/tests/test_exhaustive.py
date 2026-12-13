@@ -94,22 +94,24 @@ def test_clean_sorts_and_floors():
 
 
 def test_lunar_rule_same_everywhere():
-    """Deviations 1-2: one rule.  dr4bulk.py carries a byte-for-byte copy of lunar_alias.py's block; xray imports it."""
+    """Deviation 2 for the ZTF channels (realsky, exhaustive, xray); the Gaia-only channels 3 and 12 (dr4bulk) are exempt
+    (DECISIONS.md, 13 Dec 2026): dr4bulk keeps its frozen code, which rejects Gaia's own scanning-law aliases instead."""
     import importlib.util, lunar_alias as L
-    src = open(os.path.join(ROOT, "lunar_alias.py")).read(); d4src = open(os.path.join(ROOT, "dr4bulk", "dr4bulk.py")).read()
-    cut = lambda s: s[s.index("# >>> LUNAR COPY BEGIN"):s.index("# <<< LUNAR COPY END")]
-    assert cut(src) == cut(d4src)
     def load(name, path):
         spec = importlib.util.spec_from_file_location(name, os.path.join(ROOT, path)); m = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(m); return m
     d4 = load("dr4bulk_mod", "dr4bulk/dr4bulk.py"); xc = load("xray_common", "xray/common.py")
-    for p in (1.0350, 1.0351, 0.9673, 29.53, 29.6, 1.0351 * 1.004):           # hard windows: rejected everywhere
-        assert L.lunar_class(p) == "HARD" and is_alias(p) and d4.alias_flag(1 / p) == "lunar" and xc.is_alias(1 / p), p
+    for p in (1.0350, 1.0351, 0.9673, 29.53, 29.6, 1.0351 * 1.004):           # hard windows: rejected in every ZTF channel
+        assert L.lunar_class(p) == "HARD" and is_alias(p) and xc.is_alias(1 / p), p
     for p in (0.3450, 0.5175, 0.3224, 0.4836, 2.0701, 1.9345, 3.1052, 9.8435, 14.765, 59.06, 88.59):   # harmonics: flagged, not hard
-        assert L.lunar_class(p) == "HARMONIC" and not is_alias(p) and d4.alias_flag(1 / p) == "" and not xc.is_alias(1 / p), p
+        assert L.lunar_class(p) == "HARMONIC" and not is_alias(p) and not xc.is_alias(1 / p), p
         assert L.lunar_verdict(p)[0] == "LUNAR_HARMONIC" and not L.lunar_reject(p)
     for p in (3.7, 0.37, 12.3, 1.0351 * 1.006, 45.0, float("nan"), -1.0035, 1.0):
         assert L.lunar_class(p) == "", p
+    # Gaia-only: no lunar window, scanning-law aliases (6 h spin and harmonics, 63 d precession, 1 d, 1 yr) rejected
+    assert "LUNAR" not in open(os.path.join(ROOT, "dr4bulk", "dr4bulk.py")).read().upper()
+    assert d4.alias_flag(1 / 1.0351) == "" and d4.alias_flag(1 / 29.53) == ""
+    assert d4.alias_flag(4.0) != "" and d4.alias_flag(8.0) != "" and d4.alias_flag(1 / 63.0) == "63d"   # 4 and 8 c/d: 6 h spin
     assert d4.alias_flag(1.0) == "1d" and is_alias(1.0)
 
 
@@ -231,3 +233,43 @@ def test_1b_injection_rate_corrects_for_deadline():
     r, k = ch01b.inj_rate(df)
     assert k == 3 and abs(r - 0.6 * (2 / 3)) < 1e-12
     assert ch01b.inj_rate(df.iloc[:0]) == (None, 0)
+
+
+# ------------------------------------------------------------- channel 8, version 2 ---
+def test_event_stats_short_dip_and_burst():
+    rows = [c8.stats(*ztf_like(seed=s)) for s in range(300)]
+    table = c8.reference_table(pd.DataFrame(rows))
+    thr = c8.threshold([c8.score(r, table) for r in rows], 0.01)
+    t, m, e = ztf_like(seed=777)
+    t0 = float(t[len(t) // 2])                                           # an observed night
+    dip = m + 0.4 * np.exp(-0.5 * ((t - t0) / (3.0 / 2.355)) ** 2)          # 0.4 mag, FWHM 3 d
+    r = c8.stats(t, dip, e)
+    assert r["dip_ev"] > 5 and c8.score(r, table) > thr
+    burst = m - 0.6 * np.exp(-np.clip(t - t0, 0, None) / 4.0) * (t >= t0)
+    rb = c8.stats(t, burst, e)
+    assert rb["burst_ev"] > 5 and c8.score(rb, table) > thr
+    rn = c8.stats(t, m, e)
+    assert rn["dip_ev"] < 6 and rn["burst_ev"] < 6
+
+
+def test_event_stats_need_nights():
+    t = np.sort(np.random.default_rng(0).uniform(0, 10, 100)); m = np.full(100, 15.0); e = np.full(100, 0.02)
+    assert all(np.isnan(x) for x in c8.event_stats(t, m, e))
+
+
+def test_event_stats_robust_to_common_night_offsets():
+    # every night shifted by its own random offset (systematics): nightly z is rescaled, so no event stands out
+    t, m, e = ztf_like(seed=11)
+    off = np.random.default_rng(2).normal(0, 0.05, 4000)
+    m2 = m + off[np.floor(t).astype(int)]
+    d, b = c8.event_stats(*__import__("common").clean(t, m2, e))
+    assert d < 8 and b < 8
+
+
+def test_tiles_v2_fresh():
+    import pilot, ch01b
+    man = dict(search=[dict(id=i, rows=2e5, dec=10.0, b=40.0) for i in range(80)])
+    dev, sealed = pilot.tiles_v2(man)
+    ids = {t["id"] for t in dev + sealed}
+    old = {t["id"] for part in pilot_tiles(man) for t in part} | {t["id"] for t in ch01b.tiles_1b(man)}
+    assert len(dev) == 4 and len(sealed) == 2 and len(ids) == 6 and not ids & old

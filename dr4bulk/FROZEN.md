@@ -19,6 +19,12 @@ p < 0.01, >= 30 epochs; Gaia times converted to MJD with +55197.0), then `lunar_
 of `../lunar_alias.py`. Gaia sees no moonlight, so for this survey the hard windows only cost real stars (0.29% of log period,
 0.04% of frequency, 0.02-20 d) and the harmonic test should never fire. Because the harmonic test needs the light curves,
 the validation phase must be re-run, not just re-scored, before the search phase; that search stays held by `ops/advance.py`.)
+(13 Dec 2026, DECISIONS.md: deviations 1 and 2 are WITHDRAWN for this channel. Gaia has no moonlight and no daily
+sampling, so the lunar windows can only remove real stars here. `dr4bulk.py`, `score_validation.py` and the tests are back
+to the version-1 frozen code, whose hash is `frozen_code_sha` above; the two deviation hashes no longer match any code.
+That code already rejects Gaia's scanning-law aliases: the 6 h spin (4 c/d) with its harmonics and sub-harmonics, the 63 d
+precession, 1 d and 1 yr (`ALIAS_BASE`). Because the code is the validated version 1, the validation run 48776739103 stands
+and needs no re-run. Channel 12 uses the same detector and the same rule.)
 (sha256 of `dr4bulk.py` + `events.py`, first 16 hex; `runner.py` refuses the search phase unless this hash, or a later
 deviation_code_sha, matches the code.)
 

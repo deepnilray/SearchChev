@@ -6,14 +6,27 @@ Five frozen non-periodic statistics per ZTF r light curve (errors with ERR_FLOOR
   neg_log_vn -log10 von Neumann ratio                               (smooth, correlated over time)
   abs_skew   |skewness|                                             (one-sided events: dips, outbursts)
   neg_runs_z -(Wald-Wolfowitz runs z) above/below the median        (long excursions, trends)
-Each is turned into a robust z against dev-tile constant stars in the same 0.5-mag bin of median r; the score is the
-SECOND-largest z, so a star needs two independent statistics to agree. Threshold: the (1 - FPR_TARGET) quantile of the
-dev constants' scores, frozen before any sealed tile is read.
+Each is turned into a robust z against dev-tile constant stars in the same 0.5-mag bin of median r. Threshold: the
+(1 - FPR_TARGET) quantile of the dev constants' scores, frozen before any sealed tile is read.
+
+Version 2 (13 Dec 2026, after the first pilot stopped at its gate: dips 8%, outbursts 12%, known classes 35%). The
+whole-light-curve statistics barely move for an event lasting a few nights out of ~1000. Two event statistics are added:
+  dip_ev     largest one-sided (fainter) sum of nightly z over any window of WINDOWS days, divided by sqrt(nights)
+  burst_ev   the same for brighter excursions
+Nightly z: weighted nightly mean residual about the median over its error, rescaled by the robust night-to-night scatter
+of those z (floor 1), so nights shifted together by systematics or red noise do not inflate it.
+score = max(second-largest z of the five whole-light-curve statistics, z of dip_ev, z of burst_ev). The pilot gates
+(PILOT_GATES.md) are unchanged.
 """
 import numpy as np
 from common import clean
 
-STATS = ["log_chi2", "stetson_j", "neg_log_vn", "abs_skew", "neg_runs_z"]
+VERSION = 2
+BASE_STATS = ["log_chi2", "stetson_j", "neg_log_vn", "abs_skew", "neg_runs_z"]
+EVENT_STATS = ["dip_ev", "burst_ev"]
+STATS = BASE_STATS + EVENT_STATS
+WINDOWS = (1.0, 3.0, 10.0, 30.0)   # days
+MIN_NIGHTS_EV = 20
 PAIR_DT = 0.1            # days
 MIN_PAIRS = 10
 MAG_EDGES = np.arange(12.0, 21.51, 0.5)
@@ -50,7 +63,30 @@ def stats(t, m, e):
         out["neg_runs_z"] = float(-(runs - mu) / np.sqrt(v)) if v > 0 else np.nan
     else:
         out["neg_runs_z"] = np.nan
+    out["dip_ev"], out["burst_ev"] = event_stats(t, m, e)
     return out
+
+
+def event_stats(t, m, e):
+    """(dip_ev, burst_ev) on cleaned arrays; NaN with fewer than MIN_NIGHTS_EV nights."""
+    nights, inv = np.unique(np.floor(t), return_inverse=True)
+    if len(nights) < MIN_NIGHTS_EV:
+        return np.nan, np.nan
+    w = 1.0 / e ** 2
+    sw = np.bincount(inv, w)
+    mu = np.bincount(inv, w * (m - np.median(m))) / sw
+    z0 = mu * np.sqrt(sw)
+    c = np.median(z0)
+    s = max(1.4826 * float(np.median(np.abs(z0 - c))), 1.0)
+    z = (z0 - c) / s
+    cs = np.concatenate([[0.0], np.cumsum(z)])
+    idx = np.arange(len(nights))
+    dip = burst = -np.inf
+    for W in WINDOWS:
+        j = np.searchsorted(nights, nights + W, side="left")      # window [nights[i], nights[i] + W)
+        S = (cs[j] - cs[idx]) / np.sqrt(j - idx)
+        dip = max(dip, float(S.max())); burst = max(burst, float((-S).max()))
+    return dip, burst
 
 
 def _bin_index(mag):
@@ -79,18 +115,19 @@ def reference_table(df_const):
     return table
 
 
+def _z(row, t, c):
+    v = row.get(c, np.nan)
+    ok = v is not None and np.isfinite(v) and t[c][0] is not None
+    return (v - t[c][0]) / t[c][1] if ok else -np.inf
+
+
 def score(row, table):
-    """Second-largest robust z over the statistics (a missing statistic contributes -inf)."""
+    """max(second-largest robust z of the whole-light-curve statistics, z of dip_ev, z of burst_ev);
+    a missing statistic contributes -inf."""
     t = table[str(_bin_index(row["med_mag"]))]
-    z = []
-    for c in STATS:
-        v = row.get(c, np.nan)
-        ok = v is not None and np.isfinite(v) and t[c][0] is not None
-        z.append((v - t[c][0]) / t[c][1] if ok else -np.inf)
-    z = np.array(z, float)
-    z[~np.isfinite(z) & ~(z == np.inf)] = -np.inf
-    z = np.sort(z)[::-1]
-    return float(z[1])
+    z = np.sort(np.array([_z(row, t, c) for c in BASE_STATS], float))[::-1]
+    ev = max(_z(row, t, c) for c in EVENT_STATS)
+    return float(max(z[1], ev))
 
 
 def threshold(scores, fpr=FPR_TARGET):

@@ -14,7 +14,7 @@ Times must be MJD (UTC or TT; the Moon's phase changes by < 0.001 between them);
 JD and converted.  Gaia epoch times are
 BJD(TCB) - 2455197.5, so MJD = t + GAIA_MJD_OFFSET.  Lunar phase is the mean synodic phase from the mean new moon of
 2000 Jan 6.76 UT; the true phase differs by up to about half a day, which shifts the illuminated fraction by < 0.07.
-dr4bulk/dr4bulk.py holds a byte-for-byte copy of the block between the COPY markers (checked by exhaustive/tests)."""
+The Gaia-only channels 3 and 12 (dr4bulk) are exempt since 13 Dec 2026 (DECISIONS.md); the COPY markers are kept."""
 # >>> LUNAR COPY BEGIN
 import math as _math
 import numpy as _np
