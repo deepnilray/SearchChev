@@ -1,0 +1,304 @@
+{
+ "channel": "1b",
+ "version": 2,
+ "thresholds": {
+  "channel": "1b",
+  "frozen_fingerprint": "1f6a59fcaae23814a4fc91b978cce8da9af2a63e51c998a583d4cc8145525cfb",
+  "score_thr": 0.9566853596013594,
+  "cheap_cut": 1.3919915781902348,
+  "gates": {
+   "fpr_max": 0.005,
+   "inj_min": 0.5,
+   "inj_cell": "semi-amplitude >= 0.05 mag and period 0.05-20 d",
+   "known_min": 0.5,
+   "min_constants": 2000,
+   "inj_min_n": 200,
+   "inj_min_processed": 100,
+   "known_min_processed": 100,
+   "fpr_min_processed": 100
+  },
+  "tiles": [
+   1627,
+   1612,
+   2034,
+   259
+  ],
+  "version": 2,
+  "code_sha": "b6fa67d0aeb23efa",
+  "hash": "d54bc11a4bbd7c74"
+ },
+ "tiles": [
+  {
+   "tile": 1627,
+   "targets": 88,
+   "targets_cheap": 40,
+   "targets_processed": 40,
+   "targets_hits": 0,
+   "sec_per_featurized": 0.27528693675994875,
+   "targets_U1": 0,
+   "targets_U2": 88,
+   "constants": 3525,
+   "constants_cheap": 996,
+   "constants_processed": 996,
+   "constants_evaluated": 3525,
+   "constants_hits": 0,
+   "known": 13,
+   "known_cheap": 12,
+   "known_processed": 12,
+   "known_hits": 11
+  },
+  {
+   "tile": 1612,
+   "targets": 98,
+   "targets_cheap": 54,
+   "targets_processed": 54,
+   "targets_hits": 0,
+   "sec_per_featurized": 0.25206132729848224,
+   "targets_U1": 0,
+   "targets_U2": 98,
+   "constants": 4559,
+   "constants_cheap": 1389,
+   "constants_processed": 1389,
+   "constants_evaluated": 4559,
+   "constants_hits": 0,
+   "known": 22,
+   "known_cheap": 20,
+   "known_processed": 20,
+   "known_hits": 10
+  },
+  {
+   "tile": 2034,
+   "targets": 98,
+   "targets_cheap": 62,
+   "targets_processed": 62,
+   "targets_hits": 0,
+   "sec_per_featurized": 0.17189734597359935,
+   "targets_U1": 0,
+   "targets_U2": 98,
+   "constants": 4478,
+   "constants_cheap": 1633,
+   "constants_processed": 1633,
+   "constants_evaluated": 4478,
+   "constants_hits": 0,
+   "known": 16,
+   "known_cheap": 16,
+   "known_processed": 16,
+   "known_hits": 10
+  },
+  {
+   "tile": 259,
+   "targets": 273,
+   "targets_cheap": 153,
+   "targets_processed": 153,
+   "targets_hits": 0,
+   "sec_per_featurized": 0.23298125329360464,
+   "targets_U1": 0,
+   "targets_U2": 273,
+   "constants": 7425,
+   "constants_cheap": 2443,
+   "constants_processed": 2443,
+   "constants_evaluated": 7425,
+   "constants_hits": 0,
+   "known": 209,
+   "known_cheap": 190,
+   "known_processed": 190,
+   "known_hits": 34
+  }
+ ],
+ "fpr_sealed_constants": 0.0,
+ "fpr_undefined": false,
+ "constants_evaluated": 19987,
+ "constants_processed": 6461,
+ "known_rate": 0.25,
+ "known_undefined": false,
+ "known_processed": 238,
+ "injection_gate_cell": {
+  "n": 545,
+  "processed_cheap_pass": 545,
+  "rate": 0.8495412844036697
+ },
+ "injection_by_amp": [
+  {
+   "lo": 0.01,
+   "hi": 0.03,
+   "n": 393,
+   "processed": 323,
+   "rate": 0.1501272264631043
+  },
+  {
+   "lo": 0.03,
+   "hi": 0.05,
+   "n": 187,
+   "processed": 187,
+   "rate": 0.5828877005347594
+  },
+  {
+   "lo": 0.05,
+   "hi": 0.1,
+   "n": 219,
+   "processed": 219,
+   "rate": 0.821917808219178
+  },
+  {
+   "lo": 0.1,
+   "hi": 0.3,
+   "n": 401,
+   "processed": 401,
+   "rate": 0.8678304239401496
+  }
+ ],
+ "injection_by_period": [
+  {
+   "lo": 0.05,
+   "hi": 0.3,
+   "n": 322,
+   "processed": 305,
+   "rate": 0.4440993788819876
+  },
+  {
+   "lo": 0.3,
+   "hi": 1.0,
+   "n": 209,
+   "processed": 198,
+   "rate": 0.631578947368421
+  },
+  {
+   "lo": 1.0,
+   "hi": 5.0,
+   "n": 279,
+   "processed": 256,
+   "rate": 0.6559139784946236
+  },
+  {
+   "lo": 5.0,
+   "hi": 20.0,
+   "n": 232,
+   "processed": 221,
+   "rate": 0.6637931034482758
+  },
+  {
+   "lo": 20.0,
+   "hi": 50.0,
+   "n": 158,
+   "processed": 150,
+   "rate": 0.5316455696202532
+  }
+ ],
+ "worker_seconds_per_target": 0.12733672594039616,
+ "gates": {
+  "fpr_max": 0.005,
+  "inj_min": 0.5,
+  "inj_cell": "semi-amplitude >= 0.05 mag and period 0.05-20 d",
+  "known_min": 0.5,
+  "min_constants": 2000,
+  "inj_min_n": 200,
+  "inj_min_processed": 100,
+  "known_min_processed": 100,
+  "fpr_min_processed": 100
+ },
+ "checks": {
+  "fpr": true,
+  "injection": true,
+  "known": false
+ },
+ "known_diagnostics": {
+  "n": 260,
+  "by_stage": {
+   "cheap": 22,
+   "score": 121,
+   "shape": 47,
+   "temporal": 5,
+   "hit": 65
+  },
+  "by_class": {
+   "ECL": {
+    "n": 79,
+    "recovered": 0.6962025316455696
+   },
+   "LPV": {
+    "n": 32,
+    "recovered": 0.0625
+   },
+   "RR": {
+    "n": 5,
+    "recovered": 1.0
+   },
+   "RS": {
+    "n": 1,
+    "recovered": 0.0
+   },
+   "YSO": {
+    "n": 143,
+    "recovered": 0.02097902097902098
+   }
+  },
+  "by_amp_ztf": [
+   {
+    "lo": 0.0,
+    "hi": 0.05,
+    "n": 9,
+    "recovered": 0.0,
+    "by_stage": {
+     "cheap": 4,
+     "score": 5
+    }
+   },
+   {
+    "lo": 0.05,
+    "hi": 0.1,
+    "n": 88,
+    "recovered": 0.011363636363636364,
+    "by_stage": {
+     "cheap": 9,
+     "score": 60,
+     "shape": 17,
+     "temporal": 1,
+     "hit": 1
+    }
+   },
+   {
+    "lo": 0.1,
+    "hi": 0.2,
+    "n": 72,
+    "recovered": 0.16666666666666666,
+    "by_stage": {
+     "cheap": 5,
+     "score": 40,
+     "shape": 14,
+     "temporal": 1,
+     "hit": 12
+    }
+   },
+   {
+    "lo": 0.2,
+    "hi": 0.5,
+    "n": 71,
+    "recovered": 0.5070422535211268,
+    "by_stage": {
+     "cheap": 4,
+     "score": 15,
+     "shape": 13,
+     "temporal": 3,
+     "hit": 36
+    }
+   },
+   {
+    "lo": 0.5,
+    "hi": 10.0,
+    "n": 20,
+    "recovered": 0.8,
+    "by_stage": {
+     "score": 1,
+     "shape": 3,
+     "hit": 16
+    }
+   }
+  ]
+ },
+ "verdict": "STOP",
+ "fail_reasons": [
+  "known"
+ ],
+ "minutes": 37.4,
+ "n_hits_sealed_tiles": 0
+}
