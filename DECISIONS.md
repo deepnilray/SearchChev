@@ -119,3 +119,8 @@ irreversible on public record. Newest first.
   are failed lookups, not checked stars. Choice: rerun the prior-art step once (1 runner) before anything else is done
   with them. Reason: a failed lookup can only mean UNVERIFIED, and most failures were transient. Cost: one runner for
   about an hour; the earlier result stays in the history of xray-results.
+- 13 Dec 2026, channel 6 prior-art rerun (49108120724) failed at once: the plaintext candidate list it reads is an
+  Actions cache entry that the first xray-final deleted after success, and the sealed copy cannot be opened on a runner.
+  Choice: rerun xray-run on the unchanged frozen code (2 runners, about 35 minutes) to rebuild that entry, then rerun
+  xray-final. Reason: the 42 UNVERIFIED need a second lookup. Cost: about 70 runner-minutes; the search output must
+  reproduce the 513 candidates, and any difference is logged.
