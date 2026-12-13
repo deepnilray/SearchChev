@@ -266,12 +266,10 @@ def _inject_host(job):
 
 
 # ---------------------------------------------------------------- main
-def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("outdir"); ap.add_argument("shards", nargs="+")
-    ap.add_argument("--hosts", type=int, default=N_HOSTS)
-    a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True)
+def build(shards):
+    """Steps 1-3 and the twin z-scores for the given shard files (no injection, no thresholds on D or S)."""
     stars, fields, fails, meta = {}, [], {}, dict(shards=[])
-    for p in a.shards:
+    for p in shards:
         d = pickle.load(gzip.open(p))
         stars.update(d["stars"]); fields += d["fields"]; fails.update(d["fails"])
         meta["shards"].append(dict(file=os.path.basename(p), done=d["done"], n_targets=d["n_targets"], n_fields=len(d["fields"]),
@@ -356,13 +354,22 @@ def main():
     tabs = scale_tables(df)
     z = pd.DataFrame([z_scores(r, tabs) for _, r in df.iterrows()], index=df.index)
     df = df.join(z)
+    df["testable"] = df.D.notna()
+    return dict(df=df, P=P, lcs=lcs, tabs=tabs, ctabs=ctabs, meta=meta, fails=fails, ser_code=ser_code)
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("outdir"); ap.add_argument("shards", nargs="+")
+    ap.add_argument("--hosts", type=int, default=N_HOSTS)
+    a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True)
+    B = build(a.shards)
+    df, P, lcs, tabs, ctabs, meta, fails, ser_code = (B[k] for k in ("df", "P", "lcs", "tabs", "ctabs", "meta", "fails", "ser_code"))
     thrE = {}
     for f in (0, 1):
         v = np.abs(df[(df.role == "comparison") & (df.fold != f)].zE.dropna().values)
         thrE[f] = float(np.quantile(v, 1 - FA_EPISODE)) if len(v) > 100 else 8.0
     df["thrE"] = [thrE[f] for f in df.fold]
     df["flag"] = flagged(df.zD, df.zS, df.zE, df.thrE)
-    df["testable"] = df.D.notna()
     null = df[df.role == "comparison"]
     # ---------------- injection-recovery on comparison stars
     hosts = null[null.testable & ~null.flag]

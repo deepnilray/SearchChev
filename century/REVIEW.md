@@ -29,3 +29,10 @@ Probable errors and fixes:
 - Duplicate plates now keep a frozen-clean detection first.
 - Correction tables now carry series names.
 - Test renamed (test_corrections_remove_series_epoch_offset): it checks offset removal, not fold separation.
+
+## Review 2 (2026-12-13): calib05.py, the build() refactor of model.py, century-calib.yml
+Independent error-only review (Opus). No definite errors. Probable issues noted: the Menzel-gap veto caps step recovery near
+0.55-0.6 (stated in the calib05 docstring, kept by design); the fold-0 stability thresholds use fold-1 stab values (minor);
+the century-search concurrency group keeps one pending run, so century.yml and century-calib.yml are never launched
+while either is pending; testable now precedes thrE/flag in stars_phase1.csv (values unchanged); episodes are not caught
+by the 0.5 mag rule (reported, not gated).

@@ -108,3 +108,27 @@ def test_minimal_clean():
     d["magcal_magdep_rms"][:5] = 0.5; d["magcal_magdep"][5:10] = 15.9
     cl = fe.minimal_clean(d)
     assert len(cl["t"]) == 40 and cl["frozen"].all() and np.all(np.diff(cl["t"]) >= 0)
+
+
+def test_calib05_break_and_gap_alignment():
+    import calib05 as C
+    rng = np.random.default_rng(3)
+    t = np.sort(np.concatenate([rng.uniform(1890, 1953, 300), rng.uniform(1969.5, 1990, 120)]))
+    sig = np.full(len(t), 0.1)
+    r0 = rng.normal(0, 0.1, len(t))
+    y, better, u = C.best_break(t, r0 + 0.5 * (t >= 1930), sig)          # a step inside the early era
+    assert better and abs(y - 1930) <= 2 and np.isfinite(u).all()
+    f = C.feats(t, r0 + 0.5 * (t >= 1930), sig)
+    assert not f["gap_aligned"] and f["stab"] < 1.5 and 0.2 < f["D"] < 0.5          # D dilutes a step inside the early era
+    g = C.feats(t, r0 + 0.5 * (t >= 1960), sig)                            # a jump across the Menzel gap
+    assert g["gap_aligned"]
+    h = C.feats(t, r0 + 0.5 * (t - 1940) / 100, sig)                       # a linear fade is not a gap break
+    assert not h["gap_aligned"] and abs(h["S"] - 0.5) < 0.15
+
+
+def test_calib05_rule_needs_all_three():
+    import calib05 as C
+    z = np.array([6.0, 6.0, 6.0, 6.0, 3.0]); d = np.array([0.4, 0.1, 0.4, 0.4, 0.4])
+    stab = np.array([1.0, 1.0, 3.0, 1.0, 1.0]); ga = np.array([False, False, False, True, False])
+    out = C.rule(z, np.zeros(5), d, np.zeros(5), stab, np.full(5, 1.5), ga, 5.0, 0.25)
+    assert out.tolist() == [True, False, False, False, False]
