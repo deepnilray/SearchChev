@@ -1,0 +1,18 @@
+{
+ "channel": 7,
+ "version": 2,
+ "snr_thr": 14.305098276485163,
+ "statistic": "snr_red",
+ "fpr_target": 0.0005,
+ "dev_prefilter_rate": 0.2681289294756906,
+ "dev_n_bls": 4920,
+ "quantile_level": 0.998135225464191,
+ "dev_tiles": [
+  10219,
+  1957,
+  4078,
+  3151
+ ],
+ "code_sha": "9cf21da15a617a46",
+ "hash": "02f7cf1c34a3bf53"
+}

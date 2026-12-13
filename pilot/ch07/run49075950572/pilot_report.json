@@ -1,0 +1,142 @@
+{
+ "channel": 7,
+ "thresholds": {
+  "channel": 7,
+  "version": 2,
+  "snr_thr": 14.305098276485163,
+  "statistic": "snr_red",
+  "fpr_target": 0.0005,
+  "dev_prefilter_rate": 0.2681289294756906,
+  "dev_n_bls": 4920,
+  "quantile_level": 0.998135225464191,
+  "dev_tiles": [
+   10219,
+   1957,
+   4078,
+   3151
+  ],
+  "code_sha": "9cf21da15a617a46",
+  "hash": "02f7cf1c34a3bf53"
+ },
+ "fpr_sealed_constants": 0.0,
+ "constants_sealed": 11382,
+ "constants_processed": 789,
+ "injection_gate_cell": {
+  "n": 221,
+  "rate": 0.6787330316742082
+ },
+ "injection_by_depth": [
+  {
+   "lo": 0.03,
+   "hi": 0.1,
+   "n": 215,
+   "rate": 0.20930232558139536
+  },
+  {
+   "lo": 0.1,
+   "hi": 0.3,
+   "n": 177,
+   "rate": 0.5028248587570622
+  },
+  {
+   "lo": 0.3,
+   "hi": 0.6,
+   "n": 108,
+   "rate": 0.5740740740740741
+  }
+ ],
+ "injection_by_period": [
+  {
+   "lo": 0.3,
+   "hi": 3.0,
+   "n": 181,
+   "rate": 0.7071823204419889
+  },
+  {
+   "lo": 3.0,
+   "hi": 30.0,
+   "n": 194,
+   "rate": 0.34536082474226804
+  },
+  {
+   "lo": 30.0,
+   "hi": 150.0,
+   "n": 125,
+   "rate": 0.008
+  }
+ ],
+ "injection_by_duration": [
+  {
+   "lo": 0.04,
+   "hi": 0.1,
+   "n": 202,
+   "rate": 0.3069306930693069
+  },
+  {
+   "lo": 0.1,
+   "hi": 0.2,
+   "n": 158,
+   "rate": 0.45569620253164556
+  },
+  {
+   "lo": 0.2,
+   "hi": 0.5,
+   "n": 140,
+   "rate": 0.44285714285714284
+  }
+ ],
+ "recovered_not_by_channel1_shortcuts": 0.7193877551020408,
+ "known_ecl": [
+  {
+   "tile": 1932,
+   "n": 16,
+   "prefilter": 6,
+   "processed": 6,
+   "passed": 6
+  },
+  {
+   "tile": 10226,
+   "n": 12,
+   "prefilter": 5,
+   "processed": 5,
+   "passed": 5
+  }
+ ],
+ "known_rate": 0.39285714285714285,
+ "known_undefined": false,
+ "fpr_undefined": false,
+ "known_class_counts": {
+  "SOLARLIKE": 1386,
+  "": 715,
+  "S": 79,
+  "ECL": 28,
+  "AGN": 23,
+  "YSO": 5,
+  "DSCT|SXPHE": 5,
+  "RS": 4,
+  "LPV": 1,
+  "EP": 1,
+  "RR": 1
+ },
+ "gates": {
+  "fpr_max": 0.002,
+  "inj_min": 0.5,
+  "inj_cell": "depth >= 0.1 mag and period <= 30 d",
+  "added_min": 0.1,
+  "known_classes": [
+   "ECL"
+  ],
+  "known_min": 0.3
+ },
+ "checks": {
+  "dev_sample": true,
+  "fpr": true,
+  "injection": true,
+  "added_value": true,
+  "known": true
+ },
+ "verdict": "PASS",
+ "fail_reasons": [],
+ "minutes": 229.1,
+ "n_hits_sealed_tiles": 0
+}
