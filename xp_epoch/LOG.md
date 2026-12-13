@@ -1,5 +1,16 @@
 # xp-epoch log (newest first, verdict first)
 
+## 2026-12-13: third pilot launched
+Verdict: same Be stars, thresholds and pass criteria; adds the same-scan neighbour correction. Results to xp_epoch/pilot/out_v3.
+- Per row group, up to 300 non-Be, non-VARIABLE stars with crowding < 0.5 are references. Each reference's spectra divided
+  by its median spectrum, minus 1, give fractional residuals per transit. Every target transit is divided by 1 plus the
+  median residual of other references in the same scan (|dt| < 0.01 d, |dBP-RP| < 0.3; all colours if fewer than 5;
+  a sample with fewer than 5 references is dropped). Injected copies reuse the constant's own correction.
+- Independent review found 3 errors, all fixed before the run: partly covered samples were silently left uncorrected;
+  an additive correction would under-correct Be stars at H-alpha (now multiplicative); stars lost for lack of references
+  were hidden in be_no_data (now counted as no_ref_cover). 15 unit tests pass; smoke run on synthetic data passes.
+- Runners: other dr4-engine jobs are busy, so this run uses at most 2 shards at once.
+
 ## 2026-12-13: second pilot result
 Verdict: second pilot fails 2 of 3 criteria (false alarms 5.5%, flat-G Be 7.5%); completeness passes (82.9%).
 - Run 49074525532; numbers in FROZEN.md and xp_epoch/pilot/out_v2/pilot_report.json. H-alpha again at RP sample 16.

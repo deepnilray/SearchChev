@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 2
       matrix:
         shard: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
@@ -56,7 +56,7 @@ jobs:
           retention-days: 2
   analyse:
     needs: shard
-    env: {OUTD: out_v2}
+    env: {OUTD: out_v3}
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 90

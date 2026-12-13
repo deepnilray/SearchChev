@@ -246,7 +246,59 @@ def mad(x, axis=None):
     return 1.4826 * np.nanmedian(np.abs(x - med), axis=axis)
 
 
-def stats(t, F, E, M, C=None, min_transits=15):
+def _prepare(t, F, E, M, C, corr, min_transits):
+    """shared transit and sample selection: transits with >= 100 usable samples, samples present in 90% of them,
+    transits with all of those samples (and, when given, a scan correction). Returns the kept arrays or None."""
+    if C is None: C = np.full((len(t), 7), np.nan)
+    if corr is None: corr = np.zeros(F.shape)
+    ok = (np.sum(~M, axis=1) >= 100) & np.isfinite(corr).any(axis=1)
+    t, F, E, M, C, corr = t[ok], F[ok], E[ok], M[ok], C[ok], corr[ok]
+    if len(t) < min_transits: return None
+    keep = np.mean(~M, axis=0) >= 0.9                  # samples unmasked in at least 90% of transits
+    full = ~np.any(M[:, keep], axis=1)                 # transits with every one of those samples present
+    t, F, E, M, C, corr = t[full], F[full], E[full], M[full], C[full], corr[full]
+    if len(t) < min_transits or keep.sum() < 60: return None
+    s, e = normalise(F, E, M, keep)
+    good = np.isfinite(s).any(axis=1)
+    if good.sum() < min_transits: return None
+    return t[good], F[good], E[good], M[good], C[good], corr[good], s[good], e[good], keep
+
+
+def ref_residuals(arr, min_transits=15):
+    """for a reference (non-variable) star: observation times and fractional residual spectra s / median(s) - 1
+    (an instrument response change is multiplicative, so fractional residuals transfer between stars of any shape)."""
+    t, F, E, M, C = arr
+    P = _prepare(t, F, E, M, C, None, min_transits)
+    if P is None: return None
+    t, _, _, _, _, _, s, _, _ = P
+    med = np.nanmedian(s, axis=0)
+    with np.errstate(all="ignore"):
+        r = s / med - 1
+    r[:, ~(med > 0)] = np.nan
+    return t, r
+
+
+def scan_correction(t, ref_t, ref_res, ref_col, ref_owner, colour, owner, dt=0.01, dc=0.3, nmin=5):
+    """per transit of a target star: the median residual spectrum of reference stars observed in the same scan
+    (|time difference| < dt days) with |BP-RP difference| < dc, the target itself excluded. If fewer than nmin such
+    stars, all same-scan references are used; if still fewer, the row is NaN (that transit is dropped)."""
+    out = np.full((len(t), ref_res.shape[1] if len(ref_res) else 2 * NS), np.nan)
+    if not len(ref_t): return out
+    other = ref_owner != owner
+    near_c = np.abs(ref_col - colour) < dc
+    for i, ti in enumerate(t):
+        same = other & (np.abs(ref_t - ti) < dt)
+        sel = same & near_c
+        if sel.sum() < nmin: sel = same
+        if sel.sum() >= nmin:
+            with np.errstate(all="ignore"):
+                row = np.nanmedian(ref_res[sel], axis=0)
+            row[np.sum(np.isfinite(ref_res[sel]), axis=0) < nmin] = np.nan   # every sample needs nmin references
+            out[i] = row
+    return out
+
+
+def stats(t, F, E, M, C=None, corr=None, min_transits=15):
     """per-source statistics (dict) or None.
     shape75: 75th percentile over transits of the per-transit reduced chi2 of the normalised spectrum about the
              per-sample median spectrum (robust to a few bad transits, sensitive to sustained changes).
@@ -254,18 +306,12 @@ def stats(t, F, E, M, C=None, min_transits=15):
              the median propagated window error. About 1 for pure noise.
     flux_R:  the same ratio for the total unmasked BP+RP flux (an XP-internal brightness-flatness check).
     colour_R: the same ratio for the BP/RP flux ratio."""
-    if C is None: C = np.full((len(t), 7), np.nan)
-    ok = np.sum(~M, axis=1) >= 100
-    t, F, E, M, C = t[ok], F[ok], E[ok], M[ok], C[ok]
-    if len(t) < min_transits: return None
-    keep = np.mean(~M, axis=0) >= 0.9                  # samples unmasked in at least 90% of transits
-    full = ~np.any(M[:, keep], axis=1)                 # transits with every one of those samples present
-    t, F, E, M, C = t[full], F[full], E[full], M[full], C[full]
-    if len(t) < min_transits or keep.sum() < 60: return None
-    s, e = normalise(F, E, M, keep)
-    good = np.isfinite(s).any(axis=1)
-    t, F, E, M, C, s, e = t[good], F[good], E[good], M[good], C[good], s[good], e[good]
-    if len(t) < min_transits: return None
+    P = _prepare(t, F, E, M, C, corr, min_transits)
+    if P is None: return None
+    t, F, E, M, C, corr, s, e, keep = P
+    with np.errstate(all="ignore"):
+        s = s / (1 + corr); e = e / (1 + corr)         # remove what same-scan neighbours did (corr 0: no correction)
+    s[~np.isfinite(corr)] = np.nan                     # samples without reference cover drop out like masked ones
     mean_spec = np.nanmedian(s, axis=0)
     u, p = detrend(s - mean_spec, C)                   # residual spectra after the instrument model
     dof = np.sqrt(len(t) / max(len(t) - p, 1))

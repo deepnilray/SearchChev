@@ -88,3 +88,40 @@ def test_injected_step_raises_trend():
     F2, E2 = inject_line(t, F, E, M, NS + 10, 1.0, rng=np.random.default_rng(2))
     w = [i for i, (a, b) in enumerate(WINDOWS) if a <= NS + 10 < b]
     assert max(stats(t, F2, E2, M, C)["T"][w]) > 5 * max(stats(t, F, E, M, C)["T"][w])
+
+
+def drift_star(seed, drift=0.2):
+    """a constant star whose recorded shape drifts slowly with time (instrument response), times shared by all stars."""
+    d = fake(seed=seed)
+    for i in range(len(d)):
+        tilt = 1 + drift * (i / len(d)) * np.r_[np.linspace(-1, 1, NS), np.linspace(-1, 1, NS)]
+        d.at[i, "bp_flux"] = np.asarray(d.at[i, "bp_flux"]) * tilt[:NS]
+        d.at[i, "rp_flux"] = np.asarray(d.at[i, "rp_flux"]) * tilt[NS:]
+    return d
+
+def test_scan_correction_removes_common_drift():
+    from common import ref_residuals, scan_correction
+    refs = [ref_residuals(source_arrays(drift_star(s))) for s in range(1, 9)]
+    rt = np.concatenate([r[0] for r in refs]); rr = np.vstack([r[1] for r in refs])
+    own = np.concatenate([np.full(len(r[0]), k) for k, r in enumerate(refs)]); col = np.zeros(len(rt))
+    arr = source_arrays(drift_star(99))
+    corr = scan_correction(arr[0], rt, rr, col, own, 0.0, -1)
+    plain = stats(*arr); fixed = stats(*arr, corr=corr)
+    assert np.nanmedian(plain["T"]) > 5 * np.nanmedian(fixed["T"]) and np.nanmedian(fixed["T"]) < 6
+
+def test_scan_correction_keeps_own_change():
+    from common import ref_residuals, scan_correction
+    refs = [ref_residuals(source_arrays(fake(seed=s))) for s in range(1, 9)]
+    rt = np.concatenate([r[0] for r in refs]); rr = np.vstack([r[1] for r in refs])
+    own = np.concatenate([np.full(len(r[0]), k) for k, r in enumerate(refs)]); col = np.zeros(len(rt))
+    t, F, E, M, C = source_arrays(fake(seed=50))
+    F2, E2 = inject_line(t, F, E, M, NS + 10, 1.0, rng=np.random.default_rng(4))
+    corr = scan_correction(t, rt, rr, col, own, 0.0, -1)
+    w = [i for i, (a, b) in enumerate(WINDOWS) if a <= NS + 10 < b]
+    assert max(stats(t, F2, E2, M, C, corr)["T"][w]) > 5 * max(stats(t, F, E, M, C, corr)["T"][w])
+
+def test_scan_correction_needs_cover_per_sample():
+    from common import scan_correction
+    rr = np.zeros((6, 2 * NS)); rr[:3, 7] = np.nan            # sample 7 covered by only 3 of 6 references
+    c = scan_correction(np.array([0.0]), np.zeros(6), rr, np.zeros(6), np.arange(6), 0.0, -1)
+    assert np.isnan(c[0, 7]) and np.isfinite(c[0, 8])
