@@ -318,14 +318,14 @@ def gaia_field(tile, cache):
       g.phot_variable_best_class AS best_class_name, v.source_id AS vari_id
       FROM gaiadr4.gaia_source AS g LEFT JOIN gaiadr4.vari_summary AS v ON v.source_id = g.source_id
       WHERE g.source_id BETWEEN {lo} AND {lo + span - 1} AND g.phot_g_mean_mag < {G_FIELD_MAX}"""
-    for i in range(6):
+    for i in range(12):                                  # about 50 min: survives a half-hour archive outage
         try:
             d = pyvo.dal.TAPService(R.GAIA_TAP if i % 2 == 0 else R.GAIA_TAP_FALLBACK).run_sync(
                 q, maxrec=maxrec).to_table().to_pandas(); break
         except Exception:
-            if i == 5:
+            if i == 11:
                 raise
-            time.sleep(10 * (i + 1))
+            time.sleep(min(60 * (i + 1), 400))
     if len(d) >= maxrec:
         raise RuntimeError(f"Gaia query for {tile['id']} hit maxrec {maxrec}: table may be truncated")
     d.columns = [c.lower() for c in d.columns]               # TAP services differ in column-name case
