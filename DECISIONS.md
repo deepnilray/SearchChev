@@ -4,6 +4,16 @@ Standing rule (Deepnil, 13 Dec 2026, top of EXHAUSTIVE.md): decide every technic
 a dated line (choice, reason, what it could cost). Ask Deepnil only about emails, uploads he must make, money, or anything
 irreversible on public record. Newest first.
 
+- 13 Dec 2026, channel 2 (plane) built on branch `plane`. Choices: channel 1's frozen detector reused unchanged, with
+  three deviations (plane/DEVIATIONS.md: contamination test replaces the isolation cut; plane target set; 7" partition
+  edge margin). Every hit except BLEND_DR4 and BLEND_ZTF goes on to prior-art with its contamination label, and the
+  false-alarm rate and recoveries count all of those (CLEAN-only figures reported too). A neighbour is cleared only if
+  its own light curve could have shown the amplitude it would need. SCoPe is checked at the prior-art step, not used for
+  pilot recovery, because its catalogue covers few plane fields. Gates as channel 1b (false alarms <= 0.5%, injections
+  >= 50%, VSX periodic stars >= 50% at the right period). Reason: the plane's main error is light from neighbours, so
+  the test decides by flux and by each neighbour's own variability. Cost: injections do not measure real variables lost
+  as blends; VSX recovery includes that loss. Pilot launches after the 1b re-pilot, as the coordinator ordered.
+- 13 Dec 2026, channel 6 prior-art step launched (xray/FINAL) after xray-run 49074691763 succeeded; 1 runner, 7 free.
 - 13 Dec 2026, channel 1b gate result (run 49074617984): STOP. Known variables 39% vs 50%; injections 77% passed;
   false-alarm rate unmeasured because the pilot searched for matched constants inside the 1b targets, where there are
   none. Choice: fix the pilot (constants measured per tile; cheap-cut rejections count as evaluated), log where each
