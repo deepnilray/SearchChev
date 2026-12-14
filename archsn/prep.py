@@ -104,8 +104,14 @@ def locate(files, sid, firstmin):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("out"); ap.add_argument("--pilot-files", type=int, default=60)
     ap.add_argument("--max-sn", type=int, default=300); a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    al = tap("SELECT source_id, name FROM gaiadr4.science_alerts")
-    cl = alert_classes()
+    try:
+        al = tap("SELECT source_id, name FROM gaiadr4.science_alerts")
+        cl = alert_classes()
+    except Exception as e:   # ESA TAP down: use the cached table (same public data) from the results branch
+        print("TAP unavailable, using cached prep/alerts.csv:", repr(e)[:120], flush=True)
+        r = requests.get("https://raw.githubusercontent.com/deepnilray/SearchChev/archsn-results/prep/alerts.csv", timeout=120); r.raise_for_status()
+        al = pd.read_csv(io.StringIO(r.text), dtype={"cls": str, "name": str}); al["cls"] = al.cls.fillna(""); cl = al[["name", "cls"]]
+        al = al[["source_id", "name"]]
     al = al.dropna(subset=["source_id"]); al["source_id"] = al.source_id.astype("int64")
     al["name"] = al.name.astype(str).str.strip()
     al = al.merge(cl, on="name", how="left") if cl is not None else al.assign(cls="")
