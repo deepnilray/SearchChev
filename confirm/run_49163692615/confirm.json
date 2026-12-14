@@ -1,0 +1,63 @@
+{
+ "mode": "confirm",
+ "data": {
+  "shards": [
+   {
+    "file": "shard0.pkl.gz",
+    "done": true,
+    "n_targets": 300,
+    "n_fields": 294,
+    "api_calls": 14151,
+    "stats": {
+     "ok": 6731,
+     "no_apass": 10,
+     "ambiguous": 72,
+     "mag_mismatch": 14
+    }
+   },
+   {
+    "file": "shard1.pkl.gz",
+    "done": true,
+    "n_targets": 300,
+    "n_fields": 291,
+    "api_calls": 14214,
+    "stats": {
+     "ok": 6752,
+     "mag_mismatch": 39,
+     "ambiguous": 74,
+     "no_apass": 9
+    }
+   }
+  ],
+  "excluded": {
+   "stars": 3,
+   "fields": 0
+  }
+ },
+ "all_shards_done": true,
+ "frozen": {
+  "Z": 6.0,
+  "DMIN": 0.25,
+  "gmin": 9.0,
+  "gmax": 11.0
+ },
+ "n_comparison_testable_in_G": 8510,
+ "n_flagged_comparison_in_G": 7,
+ "FA": 0.0008225616921269095,
+ "min_linear_recovery_0p5": 0.5017994858611825,
+ "by_kind_sign_0p5": {
+  "episode_brighten": 0.013110539845758355,
+  "episode_fade": 0.013110539845758355,
+  "linear_brighten": 0.5017994858611825,
+  "linear_fade": 0.5115681233933161,
+  "step_brighten": 0.2946015424164524,
+  "step_fade": 0.2737789203084833
+ },
+ "linear_recovery_by_A": {
+  "0.3": 0.02544987146529563,
+  "0.5": 0.5066838046272494,
+  "0.7": 0.9308483290488432,
+  "1": 0.9852185089974294
+ },
+ "go": true
+}
