@@ -54,6 +54,29 @@ stay sealed (age) until Deepnil has looked at them; he reports to TNS himself.
 Recovery against peak contrast: 0% for 0.1–0.3 mag, 9% for 0.3–0.5, 47% for 0.5–0.75, 78% for 0.75–1.0, 83% for
 1.0–1.5, 78% for 1.5–2.5. The full search was launched with the frozen code.
 
+## Post-search rules (frozen 14 Dec 2026 03:20 UTC, before any candidate table was decrypted)
+
+Candidates are decrypted only on the maintainer's machine; nothing unsealed is committed.
+
+**Stage A (no network):**
+
+| Group | Rule | Route |
+|---|---|---|
+| Known | `gaia_alert` true | Recovered list (a completeness check, never "new") |
+| Host flare | Flare on a source with p_galaxy ≥ 0.5 and p_quasar < 0.5 | Supernova candidate list |
+| Nuclear | Flare on a source with p_quasar ≥ 0.5 | Nuclear-transient list (TDE/AGN), reported separately |
+| Orphan | Any orphan detection | Host check in stage B |
+| Stellar | Flare on a source with p_galaxy < 0.1 and p_quasar < 0.1 | Stellar list (novae, CVs, microlensing, flare stars), outside this channel's supernova claim |
+| Rest | Anything else | Stage B with the orphans |
+
+**Stage B (per candidate, network):**
+1. SIMBAD within 5": a supernova or known transient there makes it known. Any other object type is recorded.
+2. SkyBoT at the peak epoch (JD = Gaia time + 2455197.5), radius 30": a known asteroid there rejects it.
+3. Host for orphans and the rest: a Gaia DR4 galaxy candidate within 30" is required for the supernova list.
+
+**Ranking:** peak contrast `dmag`, number of bright points, both sides of the baseline covered. A candidate is called
+new only when it is absent from every source checked, each named, and only after Deepnil has looked at it.
+
 ## Deviations
 
 - prep.py only (archsn.py and the freeze hash unchanged): the Gaia alerts index at gsaweb was unreachable, so
