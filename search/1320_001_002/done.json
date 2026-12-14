@@ -1,0 +1,23 @@
+{
+ "file": "data/region=1320/sector_001/EpochPhotometry_1320_001_002.parquet",
+ "pilot": false,
+ "code_sha": "cc1f988c34dcc57e",
+ "epoch_rows": 3750014,
+ "boundary_first": "none",
+ "boundary_last": "none",
+ "boundary_rows_added": 0,
+ "n_sources": 125745,
+ "n_eligible": 36295,
+ "n_long": 36105,
+ "n_det": 25,
+ "n_flare": 23,
+ "n_orphan": 2,
+ "n_det_alerted": 1,
+ "n_star_eligible": 34945,
+ "n_star_det": 20,
+ "sn_alerts_seen": 0,
+ "sn_alerts_recovered": 0,
+ "shuffled_n": 0,
+ "shuffled_det": 0,
+ "seconds": 10
+}
