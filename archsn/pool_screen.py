@@ -1,4 +1,4 @@
-"""Channel 21, funnel audit step 1: screen the never-vetted groups (orphan 7,834, rest 22,273, nuclear 1,578) with the
+"""Channel 21, funnel audit step 1 (host and bright-star lookups use gaiadr3.gaia_source on ARI: the DR4 table timed out with 502 on uploaded joins; same galaxies, same classprob column): screen the never-vetted groups (orphan 7,834, rest 22,273, nuclear 1,578) with the
 catalogue checks that need no light curve.  Input is sealed (archsn/private/pool.parquet.age); every output is sealed.
 
 Per candidate:
@@ -58,15 +58,15 @@ def main():
     log("pool", len(P), P.group.value_counts().to_dict())
     up = P[["source_id", "ra", "dec"]].rename(columns={"source_id": "cid"})
     H, Bs, S = [], [], []
-    for i, c in enumerate(chunks(up, 1000)):
+    for i, c in enumerate(chunks(up, 300)):
         H.append(tap_upload(ARI, """SELECT t.cid, g.source_id AS host_id, g.phot_g_mean_mag AS host_g,
             DISTANCE(POINT('ICRS', g.ra, g.dec), POINT('ICRS', t.ra, t.dec))*3600 AS host_sep
-            FROM TAP_UPLOAD.t AS t JOIN gaiadr4.gaia_source AS g
+            FROM TAP_UPLOAD.t AS t JOIN gaiadr3.gaia_source AS g
             ON 1 = CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', t.ra, t.dec, 30.0/3600))
             WHERE g.classprob_dsc_combmod_galaxy >= 0.5 AND g.source_id <> t.cid""", c))
         Bs.append(tap_upload(ARI, """SELECT t.cid, g.phot_g_mean_mag AS bright_g,
             DISTANCE(POINT('ICRS', g.ra, g.dec), POINT('ICRS', t.ra, t.dec))*3600 AS bright_sep
-            FROM TAP_UPLOAD.t AS t JOIN gaiadr4.gaia_source AS g
+            FROM TAP_UPLOAD.t AS t JOIN gaiadr3.gaia_source AS g
             ON 1 = CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', t.ra, t.dec, 60.0/3600))
             WHERE g.phot_g_mean_mag < 13""", c))
         S.append(tap_upload(SIMBAD, """SELECT t.cid, b.main_id, b.otype,
