@@ -194,18 +194,24 @@ def classify(row, xpdir, calib, outdir):
 def fit_epochs(E, row, outdir=None):
     """The whole decision chain on already-loaded transits E (used unchanged by inject_xp.py for gate G-inj)."""
     sid = str(row.source_id)
-    if len(E) < 6: return [dict(source_id=sid, note=f"only {len(E)} transits")]
+    if len(E) < 2: return [dict(source_id=sid, note=f"only {len(E)} transits")]
     nb = next(M.shape[1] for e in E for b, M in e["M"] if b == "bp")
     nr = next(M.shape[1] for e in E for b, M in e["M"] if b == "rp")
     t0, tnd = float(row.mjd_peak), float(row.mjd_nondet)
     Q = [e for e in E if e["mjd"] < tnd or e["mjd"] > t0 + 400]
-    if len(Q) < 4: return [dict(source_id=sid, note=f"only {len(Q)} quiet transits")]
-    cb, cr = fit_host(Q, nb, nr)
+    # Gaia-alerted controls are usually their own Gaia source, which exists only while the supernova was bright, so
+    # they have no quiet transits: they are fitted host-free (supernova template only), which tests the spectral
+    # discrimination; host contamination is tested separately by gate G-inj.  Targets always need a host model.
+    hostfree = len(Q) < 4 and str(row.role).startswith("control")
+    if len(Q) < 4 and not hostfree: return [dict(source_id=sid, note=f"only {len(Q)} quiet transits")]
+    if len(E) < 6 and not hostfree: return [dict(source_id=sid, note=f"only {len(E)} transits")]
+    if hostfree: cb, cr = np.zeros(nb), np.zeros(nr)
+    else: cb, cr = fit_host(Q, nb, nr)
     # error calibration: reduced chi^2 of the quiet transits about the host model (per-transit scale refitted);
     # every chi^2 below is divided by it when > 1, so Delta chi^2 thresholds are not inflated by underestimated errors
-    cq = sum(epoch_fit(*yw(e), design(e, cb, cr), np.zeros(sum(len(y) for y in e["y"])))[0] for e in Q)
+    cq = 0.0 if hostfree else sum(epoch_fit(*yw(e), design(e, cb, cr), np.zeros(sum(len(y) for y in e["y"])))[0] for e in Q)
     nq = sum(sum(len(y) for y in e["y"]) for e in Q) - (nb + nr) - len(Q)
-    s2 = max(1.0, cq / max(nq, 1))
+    s2 = 1.0 if hostfree else max(1.0, cq / max(nq, 1))
     zspec = bool(getattr(row, "z_spec", True)) if pd.notna(getattr(row, "z_spec", True)) else False
     if pd.notna(row.z) and float(row.z) > 0:     # spectroscopic z fixed; photometric z searched within +-0.05
         z0 = float(row.z)
@@ -234,12 +240,15 @@ def fit_epochs(E, row, outdir=None):
                 res.append(dict(source_id=sid, type=T, z=z, dt=dt, chi2=chi / s2, n_flare=len(use), amps=amps))
     R = pd.DataFrame(res)
     if R.empty: return [dict(source_id=sid, note="no flare transits inside the template phase window")]
+    if hostfree:   # no quiet transits to calibrate errors: use the best fit's reduced chi^2 instead (conservative)
+        nsamp = sum(len(YW[i][0]) for i in range(len(F))); s2 = max(1.0, R.chi2.min() / max(nsamp - 2 * len(F), 1))
+        R["chi2"] = R.chi2 / s2; chi_null = chi_null / s2
     best = R.loc[R.groupby("type").chi2.idxmin()].sort_values("chi2")
     out = []
     for r in best.itertuples():
         out.append(dict(source_id=sid, tns_name=row.tns_name, role=row.role, type=r.type, z=r.z, dt=r.dt,
                         chi2=r.chi2, chi2_null=chi_null, n_flare=r.n_flare, n_quiet=len(Q), err_scale2=s2,
-                        snr=float(np.sqrt(max(chi_null - best.chi2.min(), 0)))))
+                        snr=float(np.sqrt(max(chi_null - best.chi2.min(), 0))), hostfree=hostfree))
     if outdir is not None:
         np.savez(os.path.join(outdir, f"{sid}.npz"), grid=R.drop(columns="amps").to_records(index=False),
                  cb=cb, cr=cr, flare_mjd=[e["mjd"] for e in F])

@@ -72,3 +72,5 @@ Every target ends with one label; all labels, failures included, are published.
   magnitude at the host redshift is checked for every target with a redshift: transients brighter than M = -20 (no
   K-correction) are reported as luminous transients (SLSN, TDE or AGN possible), never as a normal supernova type,
   unless the spectrum fit prefers a supernova over the hot template by Delta chi^2 >= 25.
+
+- (k) 2026-12-18: Gaia-alerted controls are their own Gaia sources with epoch spectra only while the supernova was bright (diagnostic run archsn-diag), so they are fitted host-free; gate G-ctrl then tests spectral type discrimination and G-inj (passed: 96.6% correct, 1.5% Ia/II confusion among 206 classified injections) tests host contamination.

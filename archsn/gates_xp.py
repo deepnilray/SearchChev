@@ -8,8 +8,9 @@ usage: python gates_xp.py fits_controls.csv TARGETS.csv OUT.json"""
 import sys, json, numpy as np, pandas as pd
 
 F = pd.read_csv(sys.argv[1], dtype={"source_id": str}); T = pd.read_csv(sys.argv[2], dtype={"source_id": str})
+F = F.reindex(columns=list(F.columns) + [c for c in ("type", "role", "chi2", "snr") if c not in F.columns])
 F = F[F.type.notna() & F.role.astype(str).str.startswith("control")]
-F["fam"] = F.type.replace({"IIP": "II", "IIL": "II", "IIn": "II"})
+F = F.copy(); F["fam"] = F.type.replace({"IIP": "II", "IIL": "II", "IIn": "II"})
 mag = T.set_index("source_id")["mag"] if "mag" in T else pd.Series(dtype=float)
 rows = []
 for sid, g in F.groupby("source_id"):
@@ -19,7 +20,8 @@ for sid, g in F.groupby("source_id"):
     rows.append(dict(source_id=str(sid), truth=truth, best=b.index[0], dchi2=d, snr=float(g.snr.max()),
                      mag=float(mag.get(str(sid), np.nan)), classified=bool(d >= 25)))
 R = pd.DataFrame(rows, columns=["source_id", "truth", "best", "dchi2", "snr", "mag", "classified"])
-cl = R[R.classified]
+R["classified"] = R.classified.astype(bool)
+cl = R.loc[R.classified]
 acc = float((cl.best == cl.truth).mean()) if len(cl) else np.nan
 conf = float((((cl.truth == "Ia") & (cl.best == "II")) | ((cl.truth == "II") & (cl.best == "Ia"))).mean()) if len(cl) else np.nan
 per_bin = {}
