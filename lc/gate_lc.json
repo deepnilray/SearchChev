@@ -1,0 +1,501 @@
+{
+ "n_controls": 53,
+ "n_classified": 13,
+ "accuracy": 0.6923076923076923,
+ "ia_ii_confusion": 0.15384615384615385,
+ "per_bin": {
+  "16.5-17.5": {
+   "n_classified": 6,
+   "accuracy": 0.8333333333333334
+  },
+  "17.5-18.5": {
+   "n_classified": 6,
+   "accuracy": 0.5
+  },
+  "18.5-19.5": {
+   "n_classified": 1,
+   "accuracy": 1.0
+  }
+ },
+ "snr_threshold_controls": null,
+ "g_ctrl_pass": false,
+ "controls": [
+  {
+   "source_id": "1192254407086170496",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 6.306456417284494,
+   "snr": NaN,
+   "mag": 17.37,
+   "classified": false
+  },
+  {
+   "source_id": "1271913337325125120",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.71279157719637,
+   "snr": NaN,
+   "mag": 18.56,
+   "classified": false
+  },
+  {
+   "source_id": "1280538868602105344",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 1104.0511013505516,
+   "snr": NaN,
+   "mag": 17.43,
+   "classified": true
+  },
+  {
+   "source_id": "1369097074156831232",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 10.867614643724643,
+   "snr": NaN,
+   "mag": 17.59,
+   "classified": false
+  },
+  {
+   "source_id": "1374983309657013248",
+   "truth": "II",
+   "best": "Ibc",
+   "dchi2": 6.082863445323326,
+   "snr": NaN,
+   "mag": 18.54,
+   "classified": false
+  },
+  {
+   "source_id": "1433715166363169152",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 8.04105917113134,
+   "snr": NaN,
+   "mag": 18.54,
+   "classified": false
+  },
+  {
+   "source_id": "1438265701391778560",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 203.88326239114812,
+   "snr": NaN,
+   "mag": 18.67,
+   "classified": true
+  },
+  {
+   "source_id": "1460181751272550784",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 0.23446597584724316,
+   "snr": NaN,
+   "mag": 16.7,
+   "classified": false
+  },
+  {
+   "source_id": "1515765809268154112",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 39.47023504463692,
+   "snr": NaN,
+   "mag": 17.9,
+   "classified": true
+  },
+  {
+   "source_id": "1711416790966344064",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 19.897465247679847,
+   "snr": NaN,
+   "mag": 17.06,
+   "classified": false
+  },
+  {
+   "source_id": "1756024115147083648",
+   "truth": "II",
+   "best": "Ibc",
+   "dchi2": 2.8916090006105923,
+   "snr": NaN,
+   "mag": 18.69,
+   "classified": false
+  },
+  {
+   "source_id": "2380138354228667520",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.07305790886638164,
+   "snr": NaN,
+   "mag": 17.56,
+   "classified": false
+  },
+  {
+   "source_id": "2561171225754675584",
+   "truth": "II",
+   "best": "Ia",
+   "dchi2": 0.15732105093141158,
+   "snr": NaN,
+   "mag": 17.36,
+   "classified": false
+  },
+  {
+   "source_id": "2654093118082360576",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 744.5991014127578,
+   "snr": NaN,
+   "mag": 17.07,
+   "classified": true
+  },
+  {
+   "source_id": "2854036661894388352",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 0.47907669549848464,
+   "snr": NaN,
+   "mag": 18.51,
+   "classified": false
+  },
+  {
+   "source_id": "2864593004312953728",
+   "truth": "II",
+   "best": "Ia",
+   "dchi2": 0.0008114248239330379,
+   "snr": NaN,
+   "mag": 18.65,
+   "classified": false
+  },
+  {
+   "source_id": "2936603010119046656",
+   "truth": "II",
+   "best": "Ia",
+   "dchi2": 0.8493386150187572,
+   "snr": NaN,
+   "mag": 17.75,
+   "classified": false
+  },
+  {
+   "source_id": "3009265713504710528",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 68.69987770706196,
+   "snr": NaN,
+   "mag": 17.7,
+   "classified": true
+  },
+  {
+   "source_id": "3155863495759062272",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.05890766918761203,
+   "snr": NaN,
+   "mag": 18.52,
+   "classified": false
+  },
+  {
+   "source_id": "316326029275009024",
+   "truth": "Ia",
+   "best": "Ibc",
+   "dchi2": 0.4363216317954004,
+   "snr": NaN,
+   "mag": 18.51,
+   "classified": false
+  },
+  {
+   "source_id": "3199492220225313920",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 0.33859410476547325,
+   "snr": NaN,
+   "mag": 17.59,
+   "classified": false
+  },
+  {
+   "source_id": "3204020730664245504",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.106514268953664,
+   "snr": NaN,
+   "mag": 17.53,
+   "classified": false
+  },
+  {
+   "source_id": "3236195258391474816",
+   "truth": "Ia",
+   "best": "Ibc",
+   "dchi2": 31.23297217283949,
+   "snr": NaN,
+   "mag": 16.81,
+   "classified": true
+  },
+  {
+   "source_id": "3277150279819143808",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 253.08877967893488,
+   "snr": NaN,
+   "mag": 17.84,
+   "classified": true
+  },
+  {
+   "source_id": "3285872705562174976",
+   "truth": "II",
+   "best": "Ibc",
+   "dchi2": 0.4144900720370295,
+   "snr": NaN,
+   "mag": 18.71,
+   "classified": false
+  },
+  {
+   "source_id": "3385156166010858112",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 0.3477703999925392,
+   "snr": NaN,
+   "mag": 16.96,
+   "classified": false
+  },
+  {
+   "source_id": "344079455107251584",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 1.3168621713286797,
+   "snr": NaN,
+   "mag": 18.52,
+   "classified": false
+  },
+  {
+   "source_id": "3513771126350235776",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.3320341643230389,
+   "snr": NaN,
+   "mag": 16.61,
+   "classified": false
+  },
+  {
+   "source_id": "3752704074036546176",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.37927981832914526,
+   "snr": NaN,
+   "mag": 18.57,
+   "classified": false
+  },
+  {
+   "source_id": "3799213553329942656",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.6461458245008647,
+   "snr": NaN,
+   "mag": 17.56,
+   "classified": false
+  },
+  {
+   "source_id": "3889517199233761792",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 48.581102873674354,
+   "snr": NaN,
+   "mag": 17.53,
+   "classified": true
+  },
+  {
+   "source_id": "4000628621656565376",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 72.69348574327907,
+   "snr": NaN,
+   "mag": 16.57,
+   "classified": true
+  },
+  {
+   "source_id": "4028429395207994752",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 2.4685013734007484,
+   "snr": NaN,
+   "mag": 18.57,
+   "classified": false
+  },
+  {
+   "source_id": "4523661664433355264",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 0.024316396906346682,
+   "snr": NaN,
+   "mag": 17.57,
+   "classified": false
+  },
+  {
+   "source_id": "4604686840941911680",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 16.971831784035736,
+   "snr": NaN,
+   "mag": 17.02,
+   "classified": false
+  },
+  {
+   "source_id": "4673899654799528704",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 11.919664152365321,
+   "snr": NaN,
+   "mag": 16.75,
+   "classified": false
+  },
+  {
+   "source_id": "4691891547680913024",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 0.484662722342847,
+   "snr": NaN,
+   "mag": 17.23,
+   "classified": false
+  },
+  {
+   "source_id": "4714043408444487296",
+   "truth": "Ia",
+   "best": "II",
+   "dchi2": 0.5525751706487494,
+   "snr": NaN,
+   "mag": 16.86,
+   "classified": false
+  },
+  {
+   "source_id": "4737060138183861632",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.1172623307910916,
+   "snr": NaN,
+   "mag": 18.56,
+   "classified": false
+  },
+  {
+   "source_id": "5153329742900833664",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 8.609096126914888,
+   "snr": NaN,
+   "mag": 17.53,
+   "classified": false
+  },
+  {
+   "source_id": "5209388755563706624",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 134.83847117671326,
+   "snr": NaN,
+   "mag": 16.84,
+   "classified": true
+  },
+  {
+   "source_id": "5243953793374529152",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 20.39980041659245,
+   "snr": NaN,
+   "mag": 17.58,
+   "classified": false
+  },
+  {
+   "source_id": "5370432746222373760",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 21.849245606535177,
+   "snr": NaN,
+   "mag": 18.65,
+   "classified": false
+  },
+  {
+   "source_id": "5422124739209238144",
+   "truth": "Ia",
+   "best": "Ibc",
+   "dchi2": 0.4010336005388435,
+   "snr": NaN,
+   "mag": 16.89,
+   "classified": false
+  },
+  {
+   "source_id": "5612733291873525376",
+   "truth": "II",
+   "best": "Ibc",
+   "dchi2": 0.1993544346425118,
+   "snr": NaN,
+   "mag": 18.53,
+   "classified": false
+  },
+  {
+   "source_id": "5627178916149891584",
+   "truth": "II",
+   "best": "Ibc",
+   "dchi2": 37.179117368829495,
+   "snr": NaN,
+   "mag": 17.54,
+   "classified": true
+  },
+  {
+   "source_id": "5785697947066242048",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 2.2753398034691834,
+   "snr": NaN,
+   "mag": 17.53,
+   "classified": false
+  },
+  {
+   "source_id": "5912460024161956352",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 50.48615767776026,
+   "snr": NaN,
+   "mag": 17.03,
+   "classified": true
+  },
+  {
+   "source_id": "6193002271402808960",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 4.910512041303951,
+   "snr": NaN,
+   "mag": 17.59,
+   "classified": false
+  },
+  {
+   "source_id": "6477529492393159040",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.022880621453837957,
+   "snr": NaN,
+   "mag": 17.58,
+   "classified": false
+  },
+  {
+   "source_id": "6593424237071051520",
+   "truth": "II",
+   "best": "Ia",
+   "dchi2": 27.587243767764008,
+   "snr": NaN,
+   "mag": 17.69,
+   "classified": true
+  },
+  {
+   "source_id": "6712550343350807808",
+   "truth": "Ia",
+   "best": "Ia",
+   "dchi2": 0.006201642216594472,
+   "snr": NaN,
+   "mag": 18.53,
+   "classified": false
+  },
+  {
+   "source_id": "6767464283371012864",
+   "truth": "II",
+   "best": "II",
+   "dchi2": 10.015622449227081,
+   "snr": NaN,
+   "mag": 18.54,
+   "classified": false
+  }
+ ]
+}
