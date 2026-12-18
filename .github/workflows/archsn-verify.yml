@@ -1,0 +1,45 @@
+name: archsn-verify
+# Channel 21 claim verification (archsn/verify_claim.py, PROOF_PLAN protocol V2-V6) for the spectral types in
+# archsn/claims.csv.  Output sealed (age) to archsn-results/verify/.  Start: change archsn/VERIFY_TRIGGER.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/VERIFY_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-verify, cancel-in-progress: false}
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 gaiaxpy==3.0.0 sncosmo==2.13.3 h5py==3.16.0 pyrage==1.4.0 requests
+      - uses: actions/cache/restore@v4
+        with: {path: calib, key: gaiaxpy-dr4-calibrations-v1}
+      - name: Calibration library (if the cache missed)
+        run: |
+          mkdir -p calib
+          if [ ! -s calib/calibrations.h5 ]; then
+            curl -fsSL --retry 5 --retry-all-errors -o calib/c.zip https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-gaiaxpy.zip
+            python -c "import zipfile,shutil; z=zipfile.ZipFile('calib/c.zip'); m=[n for n in z.namelist() if n.lower().endswith('.h5')]; assert len(m)==1, m; shutil.copyfileobj(z.open(m[0]), open('calib/calibrations.h5','wb'))"
+            rm -f calib/c.zip
+          fi
+      - name: Verify (step timeout below the job timeout, so sealing always runs)
+        timeout-minutes: 320
+        run: cp archsn/xp_kernel.npz . 2>/dev/null || true; mkdir -p xpdir verify_out; python archsn/verify_claim.py archsn/claims.csv xpdir calib/calibrations.h5 verify_out/verify.json
+      - name: Seal and publish
+        if: ${{ always() }}
+        run: |
+          [ -f verify_out/verify.json ] || exit 0
+          python -c "import sys; sys.path.insert(0,'.'); import seal; seal.seal_files(['verify_out/verify.json'])"
+          test ! -f verify_out/verify.json
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          rm -rf pub/verify && cp -r verify_out pub/verify
+          cd pub && git config user.name searchchev-bot && git config user.email bot@users.noreply.github.com
+          git add verify && git commit -qm "verify ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
