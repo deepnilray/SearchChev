@@ -37,6 +37,8 @@ jobs:
           git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
           mkdir -p xpdir && [ -d pub/xp/xp ] && cp -r pub/xp/xp/. xpdir/ || true; ls xpdir | wc -l
       - run: python archsn/fit_targets.py fit_targets.csv xpdir
+      - uses: actions/upload-artifact@v4
+        with: {name: fit-targets, path: fit_targets.csv}
       - name: Fit (step timeout below the job timeout, so the sealing step always runs)
         timeout-minutes: 300
         run: cd archsn && python xpfit.py ../fit_targets.csv ../xpdir ../calib/calibrations.h5 ../fit_out
@@ -49,4 +51,46 @@ jobs:
           cp fit_targets.csv fit_out/
           rm -rf pub/fit && cp -r fit_out pub/fit
           cd pub && git add fit && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "fit ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
+  # Gate G-inj (PROOF_PLAN.md): template supernovae injected into the quiet transits of the same sources, fitted by the
+  # unchanged xpfit.fit_epochs; sets the S/N threshold for claims.  Runs after the fit job and before anyone unseals a
+  # target; reads no target flare transit.  Own job, so it has its own time budget.
+  inject:
+    needs: fit
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 gaiaxpy==3.0.0 sncosmo==2.13.3 h5py==3.16.0 requests
+      - uses: actions/cache/restore@v4
+        with: {path: calib, key: gaiaxpy-dr4-calibrations-v1}
+      - name: Calibration library (if the cache missed)
+        run: |
+          mkdir -p calib
+          if [ ! -s calib/calibrations.h5 ]; then
+            curl -fsSL --retry 5 --retry-all-errors -o calib/c.zip https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-gaiaxpy.zip
+            python -c "import zipfile,shutil; z=zipfile.ZipFile('calib/c.zip'); m=[n for n in z.namelist() if n.lower().endswith('.h5')]; assert len(m)==1, m; shutil.copyfileobj(z.open(m[0]), open('calib/calibrations.h5.part','wb'))"
+            mv calib/calibrations.h5.part calib/calibrations.h5; rm -f calib/c.zip
+          fi
+      - uses: actions/download-artifact@v4
+        with: {name: fit-targets}
+      - name: Restore epoch spectra
+        run: |
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          mkdir -p xpdir && [ -d pub/xp/xp ] && cp -r pub/xp/xp/. xpdir/ || true; ls xpdir | wc -l
+      - name: Injection (budget 4 h, at most 600 injections)
+        timeout-minutes: 270
+        run: cd archsn && python inject_xp.py ../fit_targets.csv ../xpdir ../calib/calibrations.h5 target_contrast.csv ../inj_out 14400 600
+      - name: Publish
+        if: ${{ always() }}
+        run: |
+          [ -f inj_out/inject_xp.csv ] || exit 0
+          rm -rf pub/inject && cp -r inj_out pub/inject
+          cd pub && git add inject && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "inject ${{ github.run_id }}" || exit 0
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done

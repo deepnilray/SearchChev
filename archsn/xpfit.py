@@ -189,6 +189,11 @@ def epoch_fit(y, w, h, t):
 def classify(row, xpdir, calib, outdir):
     sid = str(row.source_id)
     E = load_source(sid, xpdir, calib)
+    return fit_epochs(E, row, outdir)
+
+def fit_epochs(E, row, outdir=None):
+    """The whole decision chain on already-loaded transits E (used unchanged by inject_xp.py for gate G-inj)."""
+    sid = str(row.source_id)
     if len(E) < 6: return [dict(source_id=sid, note=f"only {len(E)} transits")]
     nb = next(M.shape[1] for e in E for b, M in e["M"] if b == "bp")
     nr = next(M.shape[1] for e in E for b, M in e["M"] if b == "rp")
@@ -235,8 +240,9 @@ def classify(row, xpdir, calib, outdir):
         out.append(dict(source_id=sid, tns_name=row.tns_name, role=row.role, type=r.type, z=r.z, dt=r.dt,
                         chi2=r.chi2, chi2_null=chi_null, n_flare=r.n_flare, n_quiet=len(Q), err_scale2=s2,
                         snr=float(np.sqrt(max(chi_null - best.chi2.min(), 0)))))
-    np.savez(os.path.join(outdir, f"{sid}.npz"), grid=R.drop(columns="amps").to_records(index=False),
-             cb=cb, cr=cr, flare_mjd=[e["mjd"] for e in F])
+    if outdir is not None:
+        np.savez(os.path.join(outdir, f"{sid}.npz"), grid=R.drop(columns="amps").to_records(index=False),
+                 cb=cb, cr=cr, flare_mjd=[e["mjd"] for e in F])
     return out
 
 def main():

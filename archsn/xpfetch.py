@@ -39,32 +39,21 @@ def get(url, params=None, tries=8):
     raise RuntimeError("gave up after retries")
 
 def controls():
-    """Gaia-alerted supernovae with a published type (Ia or II family) from the Gaia alerts index."""
-    al = pd.read_csv("archsn/alerts_cache.csv", dtype={"source_id": str}) if os.path.exists("archsn/alerts_cache.csv") else None
-    try:
-        r = S.get("https://gsaweb.ast.cam.ac.uk/alerts/alertsindex.csv", timeout=120); r.raise_for_status()
-        g = pd.read_csv(io.StringIO(r.text), on_bad_lines="skip", skipinitialspace=True); g.columns = [c.strip("# ").strip() for c in g.columns]
+    """Gaia-alerted supernovae with a published type (Ia or II family), alert mag 16.5-19.5, spread over the G-ctrl
+    magnitude bins: the same list fit_targets.py builds (archsn/alerts_index.py; gsaweb, else TNS)."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from alerts_index import typed_alerts, pick_controls
+    if not os.path.exists("archsn/alerts_cache.csv"): log("no alerts_cache.csv"); return pd.DataFrame(columns=["source_id", "tns_name", "role"])
+    al = pd.read_csv("archsn/alerts_cache.csv", dtype={"source_id": str}).dropna(subset=["source_id"])
+    al["name"] = al["name"].astype(str).str.strip(); al = al.drop_duplicates("name")
+    try: g = typed_alerts(S, log)
     except Exception as e:
-        log("alerts index unavailable:", e); return pd.DataFrame(columns=["source_id", "tns_name", "role"])
-    name = next(c for c in g.columns if c.lower() == "name")
-    com = next((c for c in g.columns if c.lower() == "comment"), None)
-    cls = next((c for c in g.columns if c.lower() in ("class", "classification")), None)
-    g[name] = g[name].astype(str).str.strip()
-    # the Class column is authoritative; free-text Comment only when Class is empty/unknown
-    c1 = g[cls].fillna("").astype(str) if cls else pd.Series("", index=g.index)
-    c2 = g[com].fillna("").astype(str) if com else pd.Series("", index=g.index)
-    txt = c1.where(c1.str.contains("SN", case=False), c1 + " " + c2.where(~c2.str.contains(r"\b(?:not|no|non)\b", case=False), ""))
-    g["type"] = None
-    g.loc[txt.str.contains(r"\bSN ?Ia\b", case=False, regex=True), "type"] = "Ia"
-    g.loc[txt.str.contains(r"\bSN ?II", case=False, regex=True) & g["type"].isna(), "type"] = "II"
-    g = g[g.type.notna()]
-    if al is None: log("no alerts_cache.csv"); return pd.DataFrame(columns=["source_id", "tns_name", "role"])
-    al["name"] = al["name"].astype(str).str.strip(); al = al.dropna(subset=["source_id"]).drop_duplicates("name")
-    m = g.merge(al[["source_id", "name"]], left_on=name, right_on="name")
-    if "AlertMag" in m.columns: m = m.sort_values("AlertMag", key=pd.to_numeric, kind="stable")  # bright ones are likelier to have XP
-    pick = pd.concat([m[m.type == "Ia"].head(25), m[m.type == "II"].head(25)])
+        log("typed alerts unavailable:", e); return pd.DataFrame(columns=["source_id", "tns_name", "role"])
+    m = g.merge(al[["source_id", "name"]], on="name")
+    have = {f.split(".")[0] for f in os.listdir(f"{OUT}/xp")}
+    pick = pick_controls(m, have)
     log(f"controls: {len(pick)} ({(pick.type=='Ia').sum()} Ia, {(pick.type=='II').sum()} II)")
-    return pd.DataFrame(dict(source_id=pick.source_id.astype(str), tns_name=pick[name], role="control_" + pick.type))
+    return pd.DataFrame(dict(source_id=pick.source_id.astype(str), tns_name=pick["name"], role="control_" + pick.type))
 
 def fetch(sid):
     """Download every epoch-XP product DataLink lists for one source; return number of files saved."""

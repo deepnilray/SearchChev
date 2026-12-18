@@ -54,3 +54,21 @@ Every target ends with one label; all labels, failures included, are published.
   1, so Delta chi^2 >= 25 is not inflated by underestimated epoch errors; (c) host redshifts whose provenance is not
   an exact spectroscopic match are searched within +-0.05 instead of fixed; (d) G-ctrl is scored per alert-magnitude
   bin as the plan states.
+- 2026-12-18, before any target spectrum was opened (independent audit): (e) the fit workflow ran on Python 3.11, where
+  the pinned scipy 1.18.1 does not install, so the first archsn-fit run failed at pip; it now uses Python 3.13, the
+  version the pipeline was verified on. (f) The Gaia alerts index (gsaweb) is unreachable from GitHub runners, which
+  made fit_targets.py fail outright; controls now come from archsn/alerts_index.py (gsaweb, else TNS objects whose
+  discovery name is a Gaia alert, typed by their TNS classification), and xpfetch.py and fit_targets.py share it, so
+  the spectra fetched are the controls fitted. Controls are drawn as 9 per type in each alert-magnitude bin
+  (16.5-17.5, 17.5-18.5, 18.5-19.5) instead of the 25 brightest of each type, which had left the fainter bins, where
+  the targets lie, without controls. (g) G-inj is implemented in inject_xp.py and runs as its own job after the fit;
+  its rule is stated in that file and its output is pub/inject/gate_inj.json. (h) Claim rule made explicit: the
+  type decision compares families (Ia; II = IIP, IIL, IIn pooled; Ibc; hot), exactly as the gates score them; a target
+  is claimed only if its S/N passes the G-inj threshold and its peak-G bin has at least 5 classified controls with
+  >= 80% accuracy in gate_ctrl.json. Targets with peak G > 19.5 have no control bin and rest on G-inj alone, which is
+  stated wherever they are reported. Ibc has no controls (the alerts give too few typed Ibc), so an Ibc result is
+  reported only with that caveat. (i) The epoch G, BP and RP photometry is not yet part of the fit (the text above
+  says it is); the light curve fixes only the phase window. It enters the PHOT-CLASS step instead. (j) Peak absolute
+  magnitude at the host redshift is checked for every target with a redshift: transients brighter than M = -20 (no
+  K-correction) are reported as luminous transients (SLSN, TDE or AGN possible), never as a normal supernova type,
+  unless the spectrum fit prefers a supernova over the hot template by Delta chi^2 >= 25.
