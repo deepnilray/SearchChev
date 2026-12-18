@@ -1,0 +1,35 @@
+name: archsn-lc
+# SearchChev channel 21 proof step, PHOT-CLASS: supernova-template fits to the Gaia DR4 G/BP/RP epoch light curves
+# (archsn/lcfit.py), controls scored first, target results sealed.  Start: change archsn/LC_TRIGGER.  Output: archsn-results/lc/.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/LC_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-lc, cancel-in-progress: false}
+jobs:
+  lc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 sncosmo==2.13.3 iminuit pyarrow fsspec aiohttp requests pyrage
+      - run: python archsn/fit_targets.py fit_targets.csv
+      - name: Fit (step timeout below the job timeout, so sealing always runs)
+        timeout-minutes: 270
+        run: python archsn/lcfit.py fit_targets.csv archsn/target_files.csv lc_out
+      - name: Gate, seal targets, publish
+        if: ${{ always() }}
+        run: |
+          [ -f lc_out/fits.csv ] || exit 0
+          python archsn/split_fits.py lc_out fit_targets.csv
+          python archsn/gates_xp.py lc_out/fits_controls.csv fit_targets.csv lc_out/gate_lc.json || true
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          rm -rf pub/lc && cp -r lc_out pub/lc
+          cd pub && git add lc && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "lc ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
