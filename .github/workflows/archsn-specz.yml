@@ -1,0 +1,31 @@
+name: archsn-specz
+# SearchChev channel 21 follow-up: archival spectra and host redshifts for the transients already reported to TNS
+# (positions public on TNS).  Code: archsn/specz.py.  Start: change archsn/SPECZ_TRIGGER on dr4-engine.
+# One runner only.  Output: branch archsn-results, folder specz/.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/SPECZ_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-specz, cancel-in-progress: false}
+jobs:
+  specz:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy pandas astropy astroquery sparclclient
+      - run: python archsn/specz.py archsn/specz_targets.csv specz_out
+      - name: Publish
+        if: ${{ always() }}
+        run: |
+          [ -d specz_out ] || exit 0
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          rm -rf pub/specz && cp -r specz_out pub/specz
+          cd pub && git add specz && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "specz ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
