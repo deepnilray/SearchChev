@@ -1,0 +1,733 @@
+== AT 2015gi 208.337246 54.051384
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/x_results.aspx?cmd=select+%2A+from+dbo.fDocColumns%28%27PhotoObjAll%27%29&format=json&sea
+  retry 2 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/x_results.aspx?cmd=select+%2A+from+dbo.fDocColumns%28%27PhotoObjAll%27%29&format=json&sea
+  retry 3 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/x_results.aspx?cmd=select+%2A+from+dbo.fDocColumns%28%27PhotoObjAll%27%29&format=json&sea
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.06725847832807881, 'cls': 'GALAXY', 'id': '106a1102-8768-11ef-8b90-525400f334e1'}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.06725889708670184, 'cls': 'GALAXY', 'id': 'e611d831-87ed-11ef-8c39-525400f334e1'}
+== AT 2017kjc 51.389693 -39.535962
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/x_results.aspx?cmd=select+%2A+from+dbo.fDocColumns%28%27PhotoObjAll%27%29&format=json&sea
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2017kjd 89.856737 -32.617895
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 3 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2017kje 165.245390 -2.396959
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.0462748855156016, 'cls': 'GALAXY', 'id': '7e350faa-8a2f-11ef-b95d-525400f334e1'}
+== AT 2015gj 241.289476 16.618379
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 3 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.18952849557864587, 'cls': 'GALAXY', 'id': 'fac56d51-862e-11ef-9fd1-525400f334e1'}
+== AT 2014ig 31.380711 -47.114880
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jlw 174.066982 -37.756875
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jlx 7.898791 -43.317609
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2017kjf 18.130057 39.906054
+  retry 1 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gn 325.293184 -0.104804
+  retry 1 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.13547536006632302, 'cls': 'GALAXY', 'id': '46a934d8-8789-11ef-8106-525400f334e1'}
+== AT 2017kjg 55.544114 -56.687560
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015go 7.527618 -67.331064
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jly 56.311718 -34.554476
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jlz 6.761443 -47.179584
+  retry 1 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gp 262.839413 28.449722
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.10650351306272071, 'cls': 'GALAXY', 'id': 'cdc23f72-870b-11ef-92d2-525400f334e1'}
+== AT 2015gq 32.273592 -32.036997
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2019abbc 326.179298 -57.365473
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2017kjh 308.368020 -28.719777
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+  retry 3 InconsistentTableError Number of header columns (1) inconsistent with data columns in data line 9
+   SDSS UNAVAILABLE RuntimeError failed after retries
+   {'source': 'SDSS', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jma 189.991910 46.703304
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jmb 89.629323 -24.199233
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2014ih 191.287252 43.812734
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2014ii 340.620821 25.700120
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.12218270796831825, 'cls': 'GALAXY', 'id': 'cd03f92d-8620-11ef-bac3-525400f334e1'}
+== AT 2014ij 354.299127 -0.745115
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.13036034765161225, 'cls': 'GALAXY', 'id': 'cb83d3fb-8740-11ef-9cff-525400f334e1'}
+== AT 2017kji 274.017510 30.937462
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gr 146.767902 42.521191
+   {'source': 'SDSS', 'status': 'OK', 'when': 'HOST', 'mjd': 52709.0, 'z': 0.01771156, 'cls': 'GALAXY STARFORMING', 'id': '941-52709-214'}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.017731130904438463, 'cls': 'GALAXY', 'id': '198e9d8c-883c-11ef-b812-525400f334e1'}
+== AT 2016jmc 348.198900 -53.747127
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jmd 183.834584 31.085939
+   {'source': 'SDSS', 'status': 'OK', 'when': 'HOST', 'mjd': 53799.0, 'z': 0.3603228, 'cls': 'GALAXY AGN', 'id': '2230-53799-530'}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.3603442361066537, 'cls': 'GALAXY', 'id': '91aef1f4-85dd-11ef-af38-525400f334e1'}
+== AT 2016jme 238.855598 28.735834
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'OK', 'when': 'HOST', 'mjd': 53142.0, 'z': 0.1072114, 'cls': 'GALAXY --', 'id': '1390-53142-30'}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.10720296749804233, 'cls': 'GALAXY', 'id': '873dc91b-8a1a-11ef-acee-525400f334e1'}
+== AT 2017kjj 95.886942 -60.976184
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2016jmf 176.497625 -28.785934
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gs 165.739226 56.317082
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+  retry 2 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI-DR1', 'status': 'OK', 'when': 'DATE_UNKNOWN', 'mjd': nan, 'z': 0.13587122223115577, 'cls': 'GALAXY', 'id': '45510969-8860-11ef-b145-525400f334e1'}
+== AT 2014ik 23.448069 -51.025180
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gt 44.760875 -59.188794
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gu 216.302351 -32.999732
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2017kjk 68.347466 75.508455
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   {'source': 'V/164/dr5', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'V/153/dr4', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/259/6dfgs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'VII/250/2dfgrs', 'status': 'UNAVAILABLE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+   {'source': 'DESI', 'status': 'NONE', 'when': None, 'mjd': None, 'z': None, 'cls': None, 'id': None}
+== AT 2015gv 157.395346 25.443270
+  retry 1 ConnectTimeout HTTPSConnectionPool(host='skyserver.sdss.org', port=443): Max retries exceeded with url: /dr18/en/tools/search/X_Results.aspx (Caused by ConnectTimeoutError(<HTTPSConnection(host='skyserver.sdss.org',
+   {'source': 'SDSS', 'status': 'OK', 'when': 'HOST', 'mjd': 53734.0, 'z': 0.2376141, 'cls': 'GALAXY STARFORMING', 'id': '2349-53734-576'}
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+  retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
