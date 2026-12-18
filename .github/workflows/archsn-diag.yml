@@ -1,0 +1,23 @@
+name: archsn-diag
+# Read-only diagnostic for the channel 21 classifier: epoch-spectrum counts and transit times for control supernovae
+# (public Gaia alerts only; no target is loaded).  Start: change archsn/DIAG_TRIGGER.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/DIAG_TRIGGER"]
+  workflow_dispatch:
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 gaiaxpy==3.0.0 sncosmo==2.13.3 h5py==3.16.0 requests
+      - uses: actions/cache/restore@v4
+        with: {path: calib, key: gaiaxpy-dr4-calibrations-v1}
+      - run: ls -la calib
+      - run: python archsn/fit_targets.py fit_targets.csv
+      - run: python archsn/xpdiag.py fit_targets.csv calib/calibrations.h5 8
