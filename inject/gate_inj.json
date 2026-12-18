@@ -1,0 +1,66 @@
+{
+ "n_injections": 600,
+ "n_classified": 206,
+ "snr_threshold": 0.662025878454009,
+ "ia_ii_confusion_above_thr": 0.014563106796116505,
+ "accuracy_above_thr": 0.9660194174757282,
+ "n_above_thr": 206,
+ "per_snr_bin": {
+  "0-5": {
+   "n": 192,
+   "classified": 0,
+   "accuracy": null
+  },
+  "5-10": {
+   "n": 93,
+   "classified": 1,
+   "accuracy": 1.0
+  },
+  "10-20": {
+   "n": 69,
+   "classified": 16,
+   "accuracy": 0.9375
+  },
+  "20-40": {
+   "n": 111,
+   "classified": 75,
+   "accuracy": 0.96
+  },
+  "40-80": {
+   "n": 90,
+   "classified": 75,
+   "accuracy": 0.96
+  },
+  "80-1e+09": {
+   "n": 44,
+   "classified": 39,
+   "accuracy": 1.0
+  }
+ },
+ "per_type": {
+  "Ia": {
+   "n": 102,
+   "accuracy_above_thr": 0.926829268292683
+  },
+  "IIP": {
+   "n": 145,
+   "accuracy_above_thr": 1.0
+  },
+  "IIL": {
+   "n": 98,
+   "accuracy_above_thr": 1.0
+  },
+  "IIn": {
+   "n": 129,
+   "accuracy_above_thr": 0.9523809523809523
+  },
+  "Ibc": {
+   "n": 126,
+   "accuracy_above_thr": 0.9375
+  }
+ },
+ "g_inj_pass": true,
+ "hosts": 41,
+ "tries": 999,
+ "seconds": 1333
+}
