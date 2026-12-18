@@ -1,0 +1,36 @@
+name: archsn-pool
+# Channel 21 funnel audit, step 1: catalogue screening of the never-vetted groups (archsn/pool_screen.py).
+# Input and detailed output sealed with age; only per-group counts are public.  Start: change archsn/POOL_TRIGGER.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/POOL_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-pool, cancel-in-progress: false}
+jobs:
+  pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 pyarrow pyrage==1.4.0 requests
+      - name: Screen (key from secret; nothing private is printed)
+        timeout-minutes: 270
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python archsn/pool_screen.py pool_out
+      - name: Seal and publish
+        if: ${{ always() }}
+        run: |
+          [ -f pool_out/screen.parquet ] || exit 0
+          python -c "import sys; sys.path.insert(0,'.'); import seal; seal.seal_files(['pool_out/screen.parquet'])"
+          test ! -f pool_out/screen.parquet
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          rm -rf pub/pool && cp -r pool_out pub/pool
+          cd pub && git config user.name searchchev-bot && git config user.email bot@users.noreply.github.com
+          git add pool && git commit -qm "pool ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
