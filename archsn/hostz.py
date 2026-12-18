@@ -9,10 +9,10 @@ import sys, io, time, urllib.parse, numpy as np, pandas as pd, requests
 
 def log(*a): print(time.strftime("%H:%M:%S"), *a, flush=True)
 
-def get(url, params, tries=4):
+def get(url, params, tries=3, headers=None):
     for k in range(tries):
         try:
-            r = requests.get(url, params=params, timeout=120)
+            r = requests.get(url, params=params, timeout=120, headers=headers or {})
             if r.status_code == 200 and r.text.strip() and not r.text.lstrip().startswith(("<", "{\"error", "ERROR")):
                 return r.text
             log("  http", r.status_code, url.split("/")[2])
@@ -25,7 +25,7 @@ def ls(ra, dec):
     sql = (f"SELECT t.ls_id, t.type, q3c_dist(t.ra, t.dec, {ra}, {dec})*3600 AS sep, p.z_phot_mean, p.z_phot_l68, "
            f"p.z_phot_u68, p.z_phot_l95, p.z_phot_u95, p.z_spec FROM ls_dr10.tractor AS t JOIN ls_dr10.photo_z AS p "
            f"ON t.ls_id = p.ls_id WHERE q3c_radial_query(t.ra, t.dec, {ra}, {dec}, {2/3600}) ORDER BY sep LIMIT 1")
-    t = get("https://datalab.noirlab.edu/query/query", dict(sql=sql, ofmt="csv"))
+    t = get("https://datalab.noirlab.edu/query/query", dict(sql=sql, ofmt="csv"), headers={"X-DL-AuthToken": "anonymous.0.0.anon_access"})
     if t is None: return dict(ls_status="UNAVAILABLE")
     d = pd.read_csv(io.StringIO(t))
     if d.empty: return dict(ls_status="NONE")
