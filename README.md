@@ -1,16 +1,19 @@
 # SearchChev
 
-**An open, pre-registered audit of the variable stars that Gaia misses.**
+**An open, pre-registered audit of what Gaia misses: variable stars it never labelled and supernovae it never announced.**
 
 [![Catalogue DOI](https://img.shields.io/badge/catalogue%20v2-10.5281%2Fzenodo.24867256-blue)](https://doi.org/10.5281/zenodo.24867256)
 [![Preprint](https://img.shields.io/badge/preprint-10.20944%2Fpreprints202611.3056-orange)](https://doi.org/10.20944/preprints202611.3056.v1)
 [![Rubin pre-registration](https://img.shields.io/badge/Rubin%20pre--registration-10.5281%2Fzenodo.25149163-purple)](https://doi.org/10.5281/zenodo.25149163)
+[![TNS reports](https://img.shields.io/badge/TNS%20transients-42-red)](https://www.wis-tns.org)
 [![Licence: MIT](https://img.shields.io/badge/licence-MIT-green)](LICENSE)
 
-Gaia, ESA's billion-star mission, tells astronomers which stars vary in brightness, and most of the field treats that
-label as complete. SearchChev tests the claim against an independent survey. It reads Zwicky Transient Facility (ZTF)
-light curves for Gaia stars that Gaia left unlabelled, finds the periodic ones with a detector frozen before the search,
-and measures how much of the variable sky the Gaia label actually covers.
+Gaia, ESA's billion-star mission, labels which stars vary in brightness and announces transients as it scans the sky,
+and most of the field treats both records as complete. SearchChev tests them against independent data with detectors
+frozen before each search. Against Zwicky Transient Facility (ZTF) light curves, it measures how much of the variable
+sky Gaia's label covers and publishes the variables it left out. Inside Gaia's own DR4 epoch photometry, it recovers
+supernovae and other transients that erupted in galaxies between 2014 and 2019 and were never announced. Forty-two of
+them are now registered with the IAU Transient Name Server.
 
 **Author and maintainer:** Deepnil Ray ([ORCID 0000-0001-8779-0700](https://orcid.org/0000-0001-8779-0700)),
 Ashoka University and The NoRCEL Institute.
@@ -26,6 +29,8 @@ Ashoka University and The NoRCEL Institute.
 | ZTF-detectable periodic variables that Gaia DR3 gave a variability result | **77%** (75–78%) |
 | Predictions deposited before Gaia DR4 that passed | **4 of 5** (the trend test failed, and is reported) |
 | Detector performance on sealed sky tiles | AUC **0.954** (0.939 lower bound; shuffled-label control 0.494) |
+| Gaia DR4 epoch-photometry files searched for archival transients | **33,470 of 33,470** |
+| Unannounced archival transients registered with TNS | **42**, erupting between 2014 and 2019 |
 
 Of the 38 new variables, ZVAR's automated periodograms recover 27 periods. The other 11 were found by SearchChev alone.
 The paper describing these results is under review at *New Astronomy*.
@@ -51,21 +56,38 @@ cannot be tuned after the fact.
    it can and cannot find.
 4. **Quality gates.** A search runs at scale only after its pilot passes preset gates for false-alarm rate, injection
    recovery and recovery of known variables. Two DR4 channels failed their gates on 12 December 2026 and were
-   redesigned, not run.
-5. **Prior-art check.** Every candidate is checked against VSX, SIMBAD, VizieR, ALeRCE, SCoPe, SNAD, ZVAR and more.
+   redesigned before any full run.
+5. **Prior-art check.** Every candidate is checked against VSX, SIMBAD, VizieR, ALeRCE, SCoPe, SNAD, ZVAR, TNS, the Open
+   Supernova Catalog and more.
    A failed lookup gives `UNVERIFIED`, never `NEW`.
 6. **Independent review.** New code is checked by a separate reviewer before it runs.
 7. **Known artefacts removed.** These include 1-day aliases of the lunar month, Gaia scanning-law periods and blended
    neighbours.
 
-## Current work: what Gaia DR4 still misses
+## Gaia DR4: what it still misses
 
 Gaia DR4 (December 2026) flags far more stars as variable. Its flag catches 99.6% of known variables, but it also flags
-about a quarter of constant control stars. SearchChev is now running a multi-channel search of DR4 for variables it still
-leaves unflagged. The channels cover periodic, eclipsing, aperiodic, very short and very long periods, X-ray-selected,
-southern-sky (Gaia epoch photometry alone), colour-only and century-scale variables. The coverage map, each channel's
-detection limits and its status are kept in
-[`EXHAUSTIVE.md`](https://github.com/deepnilray/SearchChev/blob/dr4-engine/EXHAUSTIVE.md).
+about a quarter of constant control stars. SearchChev runs a multi-channel search of DR4 for what remains. The channels
+cover periodic, eclipsing, aperiodic, very short and very long periods, X-ray-selected, southern-sky (Gaia epoch
+photometry alone), colour-only and century-scale variables. The coverage map, each channel's detection limits and its
+status are kept in [`EXHAUSTIVE.md`](https://github.com/deepnilray/SearchChev/blob/dr4-engine/EXHAUSTIVE.md).
+
+### Channel 21: archival supernovae in Gaia DR4
+
+Gaia Science Alerts announced transients in near real time, but a faint flare in a galaxy could pass unannounced.
+Channel 21 reads every DR4 epoch light curve and looks for a source that sat quiet for years, rose well above its
+baseline in two or more separate visits, and then returned to its baseline. The detector (frozen, hash
+`cc1f988c34dcc57e`) passed three gates before the full run: it recovered 80% of injected supernova light curves,
+found 32 of the 39 supernovae that Gaia Science Alerts had announced inside the test sample, and produced almost no
+false alarms when the epochs were shuffled.
+
+The whole-sky run flagged 92,189 one-off brightenings. Each candidate then had to sit in a source Gaia classifies as a
+galaxy, rise in the blue (BP) and red (RP) bands as well as in G, stay bright for at least 20 days, show no known
+transient in TNS, SIMBAD or the Open Supernova Catalog, have no known asteroid at that position and time, have no
+bright star within 60 arcseconds, and come from a host that is quiet in ZTF (which rules out active nuclei). As a
+check, the same pipeline recovered 33 known supernovae at their correct dates. The 42 candidates that passed every
+step are registered with TNS under the internal names `SearchChev-<Gaia source_id>`, reported by Deepnil Ray. Nine further candidates near bright
+stars or in variable hosts are held back.
 
 All searches run on GitHub Actions. They shard the sky into thousands of tiles, restart themselves when a job hits its
 time limit, and commit each tile's output to a results branch.
@@ -84,7 +106,7 @@ dr4-engine            current code: search engine, prior-art checker, paper, sel
                       DR4 prediction and scoring, EXHAUSTIVE.md and QUALITY.md
 realsky-validation    the original DR3 search code (realsky.py, vet.py)
 realsky-results       DR3 search output, partition by partition
-*-results             output of each DR4 channel (dr4bulk, xray, dasch, exhaustive, century, sf-dr4)
+*-results             output of each DR4 channel (dr4bulk, xray, dasch, exhaustive, century, sf-dr4, archsn)
 rubin-prereg          the frozen Rubin alert pre-registration
 ```
 
