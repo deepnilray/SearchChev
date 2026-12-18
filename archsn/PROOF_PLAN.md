@@ -48,4 +48,9 @@ Two gates must pass before any target result is unsealed:
 Every target ends with one label; all labels, failures included, are published.
 
 ## Deviations
-(none yet)
+- 2026-12-18, before any target spectrum was opened (code review): (a) Nugent templates count days from explosion, so
+  light-curve phases are shifted by each template's rest-frame V-peak phase (Hsiao 1.75 d, Ib/c 19.25, IIP/IIL 11,
+  IIn 20); (b) every chi^2 is divided by the reduced chi^2 of the quiet transits about the host model when it exceeds
+  1, so Delta chi^2 >= 25 is not inflated by underestimated epoch errors; (c) host redshifts whose provenance is not
+  an exact spectroscopic match are searched within +-0.05 instead of fixed; (d) G-ctrl is scored per alert-magnitude
+  bin as the plan states.
