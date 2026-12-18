@@ -74,20 +74,20 @@ status are kept in [`EXHAUSTIVE.md`](https://github.com/deepnilray/SearchChev/bl
 
 ### Channel 21: archival supernovae in Gaia DR4
 
-Gaia Science Alerts announced transients in near real time, but a faint flare in a galaxy could pass unannounced.
-Channel 21 reads every DR4 epoch light curve and looks for a source that sat quiet for years, rose well above its
-baseline in two or more separate visits, and then returned to its baseline. The detector (frozen, hash
-`cc1f988c34dcc57e`) passed three gates before the full run: it recovered 80% of injected supernova light curves,
-found 32 of the 39 supernovae that Gaia Science Alerts had announced inside the test sample, and produced almost no
-false alarms when the epochs were shuffled.
+Channel 21 searches every Gaia DR4 epoch light curve for supernovae and other transients that erupted in galaxies and
+were never announced by Gaia Science Alerts. Its detector was frozen before the search and ran at scale only after it
+passed three preset gates:
 
-The whole-sky run flagged 92,189 one-off brightenings. Each candidate then had to sit in a source Gaia classifies as a
-galaxy, rise in the blue (BP) and red (RP) bands as well as in G, stay bright for at least 20 days, show no known
-transient in TNS, SIMBAD or the Open Supernova Catalog, have no known asteroid at that position and time, have no
-bright star within 60 arcseconds, and come from a host that is quiet in ZTF (which rules out active nuclei). As a
-check, the same pipeline recovered 33 known supernovae at their correct dates. The 42 candidates that passed every
-step are registered with TNS under the internal names `SearchChev-<Gaia source_id>`, reported by Deepnil Ray. Nine further candidates near bright
-stars or in variable hosts are held back.
+| Control | Result |
+|---|---|
+| Injected supernova light curves recovered | **80%** |
+| Supernovae announced by Gaia Science Alerts, recovered blind | **32 of 39** |
+| False-alarm rate with the epochs shuffled | **0.02%** |
+| Known supernovae recovered at their correct dates in the full run | **33** |
+
+Every candidate then passed a vetting chain fixed before the candidate list was opened, including checks against TNS,
+SIMBAD, the Open Supernova Catalog and known asteroids. The 42 that passed are registered with TNS, reported by
+Deepnil Ray. Candidates that failed any check are held back.
 
 All searches run on GitHub Actions. They shard the sky into thousands of tiles, restart themselves when a job hits its
 time limit, and commit each tile's output to a results branch.
