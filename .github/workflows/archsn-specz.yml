@@ -19,7 +19,7 @@ jobs:
         with: {ref: dr4-engine}
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
-      - run: pip install -q numpy pandas astropy astroquery sparclclient
+      - run: pip install -q "numpy<2" "pandas<2.2.3" "astropy<7" astroquery sparclclient && python -c "import pandas, numpy, astroquery, sparcl; print(numpy.__version__, pandas.__version__)"
       - run: python archsn/specz.py archsn/specz_targets.csv specz_out
       - name: Publish
         if: ${{ always() }}
