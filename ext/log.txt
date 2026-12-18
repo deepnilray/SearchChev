@@ -1,0 +1,379 @@
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gi vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gi asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gi', 'source_id': '1561192922443217280', 'vizier': 'UNAVAILABLE', 'ztf': 4633, 'neowise': 515, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjc vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjc asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjc', 'source_id': '4852908669015512576', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 453, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjd vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjd asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjd', 'source_id': '2890753821912726656', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 451, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kje vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kje asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kje', 'source_id': '3801800394951159424', 'vizier': 'UNAVAILABLE', 'ztf': 163, 'neowise': 264, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gj vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gj asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gj', 'source_id': '1199237577232076544', 'vizier': 'UNAVAILABLE', 'ztf': 1937, 'neowise': 350, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2014ig vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2014ig asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2014ig', 'source_id': '4941499512024944640', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 439, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jlw vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jlw asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jlw', 'source_id': '5385842264238360960', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 367, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jlx vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jlx asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jlx', 'source_id': '4992467515265067520', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 328, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjf vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjf asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjf', 'source_id': '370410319049357184', 'vizier': 'UNAVAILABLE', 'ztf': 1940, 'neowise': 313, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gn vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gn asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gn', 'source_id': '2687175288361900032', 'vizier': 'UNAVAILABLE', 'ztf': 625, 'neowise': 274, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjg vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjg asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjg', 'source_id': '4729808343602281856', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 751, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015go vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015go asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015go', 'source_id': '4706866071415670528', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 471, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jly vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jly asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jly', 'source_id': '4861756469148506240', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 369, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jlz vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jlz asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jlz', 'source_id': '4978831062822784640', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 326, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gp vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gp asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gp', 'source_id': '4595357278620516480', 'vizier': 'UNAVAILABLE', 'ztf': 3815, 'neowise': 400, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gq vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gq asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gq', 'source_id': '4971353559117822848', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 349, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2019abbc vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2019abbc asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2019abbc', 'source_id': '6458947986400263296', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 343, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjh vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjh asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjh', 'source_id': '6798542735441140096', 'vizier': 'UNAVAILABLE', 'ztf': 232, 'neowise': 4, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jma vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jma asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jma', 'source_id': '1542871657113284224', 'vizier': 'UNAVAILABLE', 'ztf': 1454, 'neowise': 348, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jmb vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jmb asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jmb', 'source_id': '2916152471795652096', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 36, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2014ih vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2014ih asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2014ih', 'source_id': '1540814780093570816', 'vizier': 'UNAVAILABLE', 'ztf': 1730, 'neowise': 378, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2014ii vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2014ii asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2014ii', 'source_id': '1877650717017469696', 'vizier': 'UNAVAILABLE', 'ztf': 3298, 'neowise': 322, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2014ij vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2014ij asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2014ij', 'source_id': '2641252127938963456', 'vizier': 'UNAVAILABLE', 'ztf': 105, 'neowise': 5, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kji vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kji asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kji', 'source_id': '4590277564962819584', 'vizier': 'UNAVAILABLE', 'ztf': 2781, 'neowise': 470, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gr vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gr asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gr', 'source_id': '819698567187454080', 'vizier': 'UNAVAILABLE', 'ztf': 44, 'neowise': 307, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jmc vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jmc asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jmc', 'source_id': '6500416170521466880', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 340, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jmd vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jmd asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jmd', 'source_id': '4014572383305352960', 'vizier': 'UNAVAILABLE', 'ztf': 1567, 'neowise': 325, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jme vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jme asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jme', 'source_id': '1319888289519895808', 'vizier': 'UNAVAILABLE', 'ztf': 275, 'neowise': 410, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjj vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjj asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjj', 'source_id': '5481555369911215232', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 1088, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jmf vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jmf asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jmf', 'source_id': '3481034060985986304', 'vizier': 'UNAVAILABLE', 'ztf': 134, 'neowise': 301, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gs vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gs asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gs', 'source_id': '856097590387755776', 'vizier': 'UNAVAILABLE', 'ztf': 953, 'neowise': 380, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2014ik vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2014ik asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2014ik', 'source_id': '4917058128750470528', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 173, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gt vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gt asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gt', 'source_id': '4726658483307147904', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 650, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gu vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gu asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gu', 'source_id': '6123385210925067008', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 289, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjk vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjk asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjk', 'source_id': '550239564645145088', 'vizier': 'UNAVAILABLE', 'ztf': 1161, 'neowise': 450, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gv vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gv asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gv', 'source_id': '727442566588796544', 'vizier': 'UNAVAILABLE', 'ztf': 1197, 'neowise': 272, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2017kjl vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2017kjl asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2017kjl', 'source_id': '1213211407946130176', 'vizier': 'UNAVAILABLE', 'ztf': 1682, 'neowise': 343, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gw vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gw asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gw', 'source_id': '4894159630870041856', 'vizier': 'UNAVAILABLE', 'ztf': 517, 'neowise': 341, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gx vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gx asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gx', 'source_id': '2882325614310941056', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 585, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gy vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gy asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gy', 'source_id': '1047666905747350144', 'vizier': 'UNAVAILABLE', 'ztf': 1632, 'neowise': 379, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2016jmg vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2016jmg asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2016jmg', 'source_id': '4732808773395589120', 'vizier': 'UNAVAILABLE', 'ztf': 0, 'neowise': 701, 'asassn': 'UNAVAILABLE'}
+   retry 1 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 2 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   retry 3 HTTPError 404 Client Error: Not Found for url: https://vizier.cds.unistra.fr/viz-bin/votable
+   AT 2015gz vizier UNAVAILABLE RuntimeError failed
+   retry 1 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 2 ValueError one or more of the listed cols is not a column name in the selected catalog
+   retry 3 ValueError one or more of the listed cols is not a column name in the selected catalog
+   AT 2015gz asassn UNAVAILABLE RuntimeError failed
+{'tns_name': 'AT 2015gz', 'source_id': '375204911300845568', 'vizier': 'UNAVAILABLE', 'ztf': 2497, 'neowise': 326, 'asassn': 'UNAVAILABLE'}
+SUMMARY done 42
