@@ -1,66 +1,66 @@
 {
  "n_injections": 600,
- "n_classified": 206,
- "snr_threshold": 0.662025878454009,
- "ia_ii_confusion_above_thr": 0.014563106796116505,
- "accuracy_above_thr": 0.9660194174757282,
- "n_above_thr": 206,
+ "n_classified": 205,
+ "snr_threshold": 0.0,
+ "ia_ii_confusion_above_thr": 0.024390243902439025,
+ "accuracy_above_thr": 0.9560975609756097,
+ "n_above_thr": 205,
  "per_snr_bin": {
   "0-5": {
-   "n": 192,
+   "n": 187,
    "classified": 0,
    "accuracy": null
   },
   "5-10": {
-   "n": 93,
-   "classified": 1,
-   "accuracy": 1.0
+   "n": 83,
+   "classified": 0,
+   "accuracy": null
   },
   "10-20": {
-   "n": 69,
-   "classified": 16,
-   "accuracy": 0.9375
+   "n": 93,
+   "classified": 20,
+   "accuracy": 0.85
   },
   "20-40": {
-   "n": 111,
+   "n": 101,
    "classified": 75,
-   "accuracy": 0.96
+   "accuracy": 0.92
   },
   "40-80": {
-   "n": 90,
-   "classified": 75,
-   "accuracy": 0.96
+   "n": 91,
+   "classified": 69,
+   "accuracy": 1.0
   },
   "80-1e+09": {
    "n": 44,
-   "classified": 39,
+   "classified": 41,
    "accuracy": 1.0
   }
  },
  "per_type": {
   "Ia": {
-   "n": 102,
-   "accuracy_above_thr": 0.926829268292683
+   "n": 120,
+   "accuracy_above_thr": 0.9090909090909091
   },
   "IIP": {
-   "n": 145,
-   "accuracy_above_thr": 1.0
+   "n": 156,
+   "accuracy_above_thr": 0.9634146341463414
   },
   "IIL": {
-   "n": 98,
+   "n": 105,
    "accuracy_above_thr": 1.0
   },
   "IIn": {
-   "n": 129,
-   "accuracy_above_thr": 0.9523809523809523
+   "n": 117,
+   "accuracy_above_thr": 0.9285714285714286
   },
   "Ibc": {
-   "n": 126,
-   "accuracy_above_thr": 0.9375
+   "n": 102,
+   "accuracy_above_thr": 0.9523809523809523
   }
  },
  "g_inj_pass": true,
- "hosts": 41,
- "tries": 999,
- "seconds": 1333
+ "hosts": 50,
+ "tries": 996,
+ "seconds": 2089
 }
