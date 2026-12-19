@@ -2,7 +2,7 @@ name: archsn-nuclear
 # SearchChev channel 21: nuclear-transient (TDE / AGN flare) classifier for the TNS-reported Gaia DR4 archival transients.
 # Rules: archsn/NUCLEAR_PLAN.md.  Code: archsn/nuclearcheck.py (reuses sncheck.py, xpfit.py, lcfit.py).
 # Start: change archsn/NUCLEAR_TRIGGER (optional lines "ONLY=AT 2015gi" and "TARGETS=path"), or run by hand.
-# One object per matrix job (max 16 at once); the aggregate job publishes to archsn-results under nuclear/.
+# One object per matrix job (max 6 at once: ESA DataLink times out under heavier load); the aggregate job publishes to archsn-results under nuclear/.
 # A target list ending in .age is decrypted only inside the jobs (SEARCHCHEV_AGE_KEY); its outputs are sealed with
 # seal.py before upload, and only sealed files are published (under nuclear_private/).
 on:
@@ -65,10 +65,10 @@ jobs:
   check:
     needs: prep
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
     strategy:
       fail-fast: false
-      max-parallel: 16
+      max-parallel: 6
       matrix:
         obj: ${{ fromJSON(needs.prep.outputs.names) }}
     env:
@@ -93,19 +93,41 @@ jobs:
             python -c "import zipfile,shutil; z=zipfile.ZipFile('calib/c.zip'); m=[n for n in z.namelist() if n.lower().endswith('.h5')]; assert len(m)==1, m; shutil.copyfileobj(z.open(m[0]), open('calib/calibrations.h5.part','wb'))"
             mv calib/calibrations.h5.part calib/calibrations.h5; rm -f calib/c.zip
           fi
-      - name: Restore epoch spectra fetched by archsn-xp
+      - name: Restore epoch spectra (archsn-xp), published sncheck results and earlier epoch-astrometry transit tables
         run: |
-          git clone -q --depth 1 --filter=blob:none --sparse --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
-          git -C pub sparse-checkout set xp/xp || true
-          mkdir -p xpdir && [ -d pub/xp/xp ] && cp -r pub/xp/xp/. xpdir/ || true; ls xpdir | wc -l; rm -rf pub
-      - name: Classify (per-object budget 14 min)
+          git clone -q --depth 1 --filter=blob:none --no-checkout --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          git -C pub sparse-checkout set --no-cone "/xp/xp/" "/sncheck/checks.csv" "/sncheck/summary.csv" "/nuclear/objects/*/astrometry/transits_*.csv"
+          git -C pub checkout -q archsn-results || true
+          mkdir -p xpdir seed/sncheck seed/transits
+          [ -d pub/xp/xp ] && cp -r pub/xp/xp/. xpdir/ || true
+          cp pub/sncheck/checks.csv pub/sncheck/summary.csv seed/sncheck/ 2>/dev/null || true
+          [ -d pub/nuclear/objects ] && find pub/nuclear/objects -name "transits_*.csv" -exec cp {} seed/transits/ \; || true
+          echo "xp files: $(ls xpdir | wc -l); transit tables: $(ls seed/transits | wc -l); sncheck: $(ls seed/sncheck)"
+          rm -rf pub
+      - name: Source id (cache key for the epoch astrometry)
+        id: sid
+        if: ${{ needs.prep.outputs.private != 'true' }}
+        run: |
+          SID=$(python -c "import sys,pandas as pd; d=pd.read_csv(sys.argv[1],dtype={'source_id':str}); print(d.loc[d.tns_name==sys.argv[2],'source_id'].iloc[0])" "$TG" "$OBJ")
+          echo "sid=$SID" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: acache
+        if: ${{ needs.prep.outputs.private != 'true' }}
+        with: {path: astro_cache, key: "epoch-astrometry-v1-${{ steps.sid.outputs.sid }}"}
+      - name: Classify (per-object budget 20 min)
         timeout-minutes: 30
         run: |
+          mkdir -p astro_cache
           if [ "$PRIV" = true ]; then
-            python archsn/nuclearcheck.py nuc_out --index "$OBJ" --targets "$TG" --calib calib/calibrations.h5 --xpdir xpdir --budget 840
+            python archsn/nuclearcheck.py nuc_out --index "$OBJ" --targets "$TG" --calib calib/calibrations.h5 --xpdir xpdir --budget 1200
           else
-            python archsn/nuclearcheck.py nuc_out --only "$OBJ" --targets "$TG" --calib calib/calibrations.h5 --xpdir xpdir --budget 840
+            python archsn/nuclearcheck.py nuc_out --only "$OBJ" --targets "$TG" --calib calib/calibrations.h5 --xpdir xpdir --budget 1200 \
+              --astro-cache astro_cache --astro-seed seed/transits --sncheck seed/sncheck
           fi
+      - uses: actions/cache/save@v4
+        if: ${{ always() && needs.prep.outputs.private != 'true' && steps.acache.outputs.cache-hit != 'true' && hashFiles('astro_cache/*') != '' }}
+        continue-on-error: true
+        with: {path: astro_cache, key: "epoch-astrometry-v1-${{ steps.sid.outputs.sid }}"}
       - name: Prepare upload (drop xml; seal everything for a private list)
         if: ${{ always() }}
         run: |

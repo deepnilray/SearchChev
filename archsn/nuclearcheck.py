@@ -22,6 +22,7 @@ sys.path.insert(0, HERE)
 import sncheck as S
 
 PRIVATE = False
+SNPUB = {}
 OUT = None
 LOGF = None
 T_MIN_XP_SNR = 5.0
@@ -87,6 +88,81 @@ def gaia_radec(sid):
     d = S._csv(r.text) if r.status_code < 400 else pd.DataFrame()
     if not len(d): raise S.Unavailable("no Gaia DR4 position")
     return float(d.ra.iloc[0]), float(d.dec.iloc[0])
+
+
+
+# ------------------------------------------------------------------------------------------------ epoch astrometry access
+DL_TIMEOUT, DL_SLEEPS = 300, (0, 30, 90)        # ESA DataLink: 3 tries, 300 s read timeout, growing back-off
+_http0 = S.http
+
+
+def _http(url, params=None, timeout=120, tries=3, binary=False):
+    if "data-server" not in url: return _http0(url, params, timeout=timeout, tries=tries, binary=binary)
+    last = None
+    for w in DL_SLEEPS:
+        time.sleep(w)
+        try: return _http0(url, params, timeout=max(timeout, DL_TIMEOUT), tries=1, binary=binary)
+        except S.Unavailable as e: last = e
+    raise last
+
+
+S.http = _http
+_fetch0 = S.fetch_epoch_astrometry
+ASTRO = dict(cache=None, seed=None, tag=None, used=None)
+
+
+def _fetch_cached(sid, adir):
+    """Epoch astrometry, in order: raw DataLink file in the astrometry cache (actions/cache, keyed by source_id), the
+    per-transit table a previous nuclear run published (transits_<tag>.csv; transits() reproduces it exactly), then
+    a fresh DataLink fetch (saved to the cache)."""
+    import glob, shutil
+    cd = ASTRO["cache"]
+    if cd:
+        for f in sorted(glob.glob(os.path.join(cd, f"epoch_astrometry_{sid}.*"))):
+            try:
+                c = S.per_ccd(S.parse_epoch_astrometry(open(f, "rb").read()))
+                ASTRO["used"] = "raw cache"; log("   C2 epoch astrometry from cache"); return c, "cache " + os.path.basename(f).split(".")[-1], []
+            except Exception as e:
+                log("   cached astrometry unreadable", type(e).__name__)
+    if ASTRO["seed"] and ASTRO["tag"]:
+        fs = sorted(glob.glob(os.path.join(ASTRO["seed"], "**", f"transits_{ASTRO['tag']}.csv"), recursive=True))
+        if fs:
+            A = pd.read_csv(fs[0], dtype={"transit": str})
+            if {"transit", "mjd", "psi", "al", "eal"} <= set(A.columns) and len(A):
+                c = pd.DataFrame(dict(transit=A.transit.astype(str), t=A.mjd, psi=A.psi, al=A.al, eal=A.eal, used=1.0,
+                                      pfa=np.nan, mjd=A.mjd))
+                ASTRO["used"] = "published transit table"; log("   C2 epoch astrometry from published transit table")
+                return c, "published transits table", []
+    c, how, types = _fetch0(sid, adir)
+    ASTRO["used"] = "fresh DataLink"
+    if cd:
+        os.makedirs(cd, exist_ok=True)
+        for f in glob.glob(os.path.join(adir, f"epoch_astrometry_{sid}.*")): shutil.copy(f, cd)
+    return c, how, types
+
+
+S.fetch_epoch_astrometry = _fetch_cached
+
+
+def load_sncheck(d):
+    """Published sncheck results (archsn-results/sncheck): per-object dict of check -> fields, plus C4_z."""
+    out = {}
+    if not d or not os.path.exists(os.path.join(d, "checks.csv")): return out
+    C = pd.read_csv(os.path.join(d, "checks.csv"), dtype={"source_id": str})
+    for (n, ch), x in C.groupby(["tns_name", "check"]):
+        r = {k: v for k, v in x.iloc[0].to_dict().items() if not (isinstance(v, float) and not np.isfinite(v))}
+        for k, v in list(r.items()):
+            if isinstance(v, str) and v in ("True", "False"): r[k] = v == "True"
+        out.setdefault(n, {})[ch] = _clean(r)
+        out[n]["_sid"] = str(x.iloc[0].get("source_id", ""))
+    if os.path.exists(os.path.join(d, "summary.csv")):
+        Sm = pd.read_csv(os.path.join(d, "summary.csv"))
+        for _, r in Sm.iterrows():
+            z = r.get("C4_z")
+            if pd.notna(z): out.setdefault(r.tns_name, {})["C4_z"] = float(z)
+    for n, v in out.items():
+        if "C4" in v: v["C4_note"] = v["C4"].get("note", "")
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ TDE model (sncosmo)
@@ -214,8 +290,18 @@ def n1_position(o):
         why.append(f"C10 offset {off10:.3f}\" ({z10 if z10 is None else round(z10, 1)} sigma, sigma_major {sm10:.3f}\")")
     else:
         why.append(f"C10 {c10.get('outcome', 'UNAVAILABLE')}")
+    # deviation 4: without a C2 position the Gaia source itself still bounds the flare: the flare light falls in the
+    # Gaia window (12 x 12 samples, AC half-width 1.06"), so a Gaia mean position farther than 1.06" + 0.1" + 3 sigma
+    # from an extended PS1 nucleus puts the flare > 0.1" off the nucleus.
+    gm = c10.get("gaia_mean_minus_nucleus_arcsec")
+    win_off = False
+    if gm is not None and c10.get("ps1_extended") and not off:
+        sg = math.sqrt(float(c10.get("ps1_pos_err") or 0.05) ** 2 + 2 * S.PS1_SYS ** 2 + S.FRAME_TIE ** 2)
+        win_off = float(gm) > 1.06 + 0.1 + 3 * sg
+        if win_off: why.append(f"Gaia source {float(gm):.2f}\" from the PS1 nucleus (> 1.06\" window half-width + 0.1\" + 3 sigma)")
+    off = off or win_off
     status = "OFF" if off else ("YES" if (nuc2 or nuc10) else "UNKNOWN")
-    return R("N1", status, "; ".join(why), nuclear_c2=nuc2, nuclear_c10=nuc10, off_nuclear=off)
+    return R("N1", status, "; ".join(why), nuclear_c2=nuc2, nuclear_c10=nuc10, off_nuclear=off, off_gaia_window=win_off)
 
 
 def n2a_colour(T, ctx):
@@ -318,20 +404,51 @@ def n2b_xp(T, ctx, calib_path, xpdir):
     note = f"XP S/N={snr:.1f}; Delta chi2(best SN - hot)={d_hot:.1f}; blackbody best T={Tbest:.0f} K"
     if snr >= T_MIN_XP_SNR and d_hot >= 25 and Tbest >= 1.5e4: return R("N2b", "PASS", "hot blackbody preferred: " + note, **m)
     if snr >= T_MIN_XP_SNR and d_hot <= -25: return R("N2b", "FAIL", "SN template preferred: " + note, **m)
-    if Tbest <= 8e3 and hot_min - bb[Tbest] >= 9: return R("N2b", "FAIL", "cool blackbody: " + note, **m)
+    if snr >= T_MIN_XP_SNR and Tbest <= 8e3 and hot_min - bb[Tbest] >= 9:     # S/N cut: deviation 5
+        return R("N2b", "FAIL", "cool blackbody: " + note, **m)
     return R("N2b", "INCONCLUSIVE", note, **m)
 
 
 _XPC = {}
 
 
-def n3_lum(o):
-    c4 = o.get("C4", {})
-    M = c4.get("M_peak_G")
-    if M is None: return R("N3", "INCONCLUSIVE", "no peak absolute magnitude: " + str(c4.get("note", ""))[:150])
-    kind = c4.get("z_kind"); M = float(M)
-    m = dict(M_peak_G=M, z=c4.get("z"), z_kind=kind)
-    note = f"M_G,peak={M:.2f} ({kind}-z {c4.get('z')})"
+def resolve_z(T, ctx, o, sn_pub):
+    """Host redshift for N2-N4 when C4 did not give one (VizieR sweep slow or down): host_z.csv, C1/C15 host spectra
+    taken outside the flare (GALAXY/QSO, zwarning 0, 0.001 < z < 1.5), then the published sncheck C4 redshift."""
+    zb = ctx.get("z_best")
+    if zb is not None and np.isfinite(zb.get("z", np.nan)) and zb["kind"] == "spec": return zb
+    cands = []
+    if ctx.get("hostz") is not None and np.isfinite(ctx["hostz"][0]):
+        cands.append(dict(z=float(ctx["hostz"][0]), src=f"host_z.csv:{ctx['hostz'][1]}", kind="spec"))
+    for sp in list(ctx.get("spectra", [])) + list(ctx.get("c15_spectra", [])):
+        try: z = float(sp.get("z"))
+        except Exception: continue
+        if not sp.get("in_window") and str(sp.get("cls", "")).upper() in ("GALAXY", "QSO") and 0.001 < z < 1.5 \
+                and int(sp.get("zwarning") or 0) == 0:
+            cands.append(dict(z=z, src=f"{sp['survey']} {sp['id']} ({sp['cls']})", kind="spec"))
+    pz = (sn_pub or {}).get("C4_z")
+    if pz is not None and np.isfinite(pz):
+        kind = "spec" if "(spec)" in str((sn_pub or {}).get("C4_note", "")) else "phot"
+        cands.append(dict(z=float(pz), src="published sncheck C4", kind=kind))
+    spec = [c for c in cands if c["kind"] == "spec"]
+    best = spec[0] if spec else (zb if zb is not None else (cands[0] if cands else None))
+    if best is not None:
+        ctx["z_best"] = best
+        if best["kind"] == "spec": ctx["z_spec"] = float(best["z"])
+    return best
+
+
+def n3_lum(o, ctx):
+    zb = ctx.get("z_best"); mpk = ctx.get("m_peak_G")
+    if zb is None or not np.isfinite(zb.get("z", np.nan)):
+        return R("N3", "INCONCLUSIVE", "no host redshift (C4: " + str(o.get("C4", {}).get("note", ""))[:120] + ")")
+    if mpk is None or not np.isfinite(mpk): return R("N3", "INCONCLUSIVE", "no Gaia peak magnitude")
+    from astropy.cosmology import Planck18
+    z = float(zb["z"]); kind = zb["kind"]; ebv = ctx.get("ebv")
+    ag = 2.59 * ebv if ebv is not None and np.isfinite(ebv) else 0.0
+    M = float(mpk - Planck18.distmod(z).value - ag)
+    m = dict(M_peak_G=M, z=z, z_kind=kind, z_src=zb.get("src"), m_peak_G=mpk, A_G=ag)
+    note = f"M_G,peak={M:.2f} ({kind}-z {z:.4f}, {zb.get('src')}; brightest Gaia transit, no K-correction)"
     if -22 <= M <= -18: return R("N3", "PASS", note + (" (photo-z)" if kind != "spec" else ""), **m)
     lim = (-17, -23) if kind == "spec" else (-16, -24)
     if M > lim[0] or M < lim[1]: return R("N3", "FAIL", note, **m)
@@ -545,13 +662,14 @@ def decide(o, N):
     if N["N0"]["outcome"] != "PASS": lab = "insufficient data"
     elif nuc == "OFF": lab = "off-nuclear (see sncheck)"
     elif (len(V) >= 1 and len(H) >= 1) or len(V) >= 2: lab = "AGN flare"
-    elif nuc == "YES" and all(crit[k] == "PASS" for k in "abcde"): lab = "strong TDE candidate"
+    elif nuc != "YES": lab = "insufficient data"          # deviation 3: position unconstrained
+    elif all(crit[k] == "PASS" for k in "abcde"): lab = "strong TDE candidate"
     elif (crit["a"] == "FAIL" or crit["c"] == "FAIL") and "PASS" not in (crit["a"], crit["c"]): lab = "nuclear, SN-consistent"
     else: lab = "ambiguous nuclear transient"
     why = (f"nuclear={nuc}; a={crit['a']} b={crit['b']} c={crit['c']} d={crit['d']} e={crit['e']}; "
            f"AGN host indicators: {', '.join(H) or 'none'}; variability: {', '.join(V) or 'none'}; extras: {crit['f']}")
-    if lab == "nuclear, SN-consistent" and nuc != "YES":
-        why += " | position unconstrained beyond the Gaia window of the host source"
+    if lab == "insufficient data" and N["N0"]["outcome"] == "PASS":
+        why = "position unconstrained (no C2/C10 nuclear or off-nuclear result) | " + why
     return lab, crit, H, V, why, settle
 
 
@@ -588,6 +706,23 @@ def run_object(T, atl, args):
     try: ctx["ebv"] = S.mw_ebv(T)
     except Exception as e: log("   E(B-V) unavailable")
     N["N0"] = n0_sufficiency(T, ctx)
+    # import everything the background threads import lazily, before the first one starts (import-lock deadlock otherwise)
+    import astropy.io.votable, astropy.table, astropy.cosmology, astropy.time, astropy.coordinates, astropy.units, zipfile  # noqa
+    pub = SNPUB.get(T["tns_name"], {}) if not PRIVATE else {}
+    if pub and pub.get("_sid") not in ("", None, str(T["source_id"])):     # published rows must belong to this Gaia source
+        log("   published sncheck rows are for another source_id: ignored"); pub = {}
+    # C2 (DataLink, slow under load) runs in the background from the start; C10 waits for it
+    ASTRO.update(cache=args.astro_cache, seed=args.astro_seed, tag=T["tag"], used=None)
+    c2box = {}
+    def _c2():
+        tt = time.time()
+        try: c2box["r"] = S.c2_astrometry(T, ctx)
+        except S.Unavailable as e: c2box["r"] = S.res("C2", "UNAVAILABLE", str(e)[:300])
+        except Exception as e:
+            if not PRIVATE: traceback.print_exc()
+            c2box["r"] = S.res("C2", "UNAVAILABLE", f"code error {type(e).__name__}: {str(e)[:200]}")
+        c2box["dt"] = time.time() - tt
+    th2 = threading.Thread(target=_c2, daemon=True); th2.start()
     bg = {}
     def _c13():
         try: bg["r"] = S.c13_neowise(T, {})
@@ -618,12 +753,26 @@ def run_object(T, atl, args):
         xp["dt"] = time.time() - tt
     thx = None
     for c, fn, cap in (("C15", S.c15_spectra, 120), ("C1", S.c1_spectra, 150), ("C4", S.c4_redshift, 180),
-                       ("C11", S.c11_ps1det, 90), ("C3", S.c3_lcfit, 240), ("C2", S.c2_astrometry, 200),
-                       ("C10", S.c10_nucleus, 90), ("C7", S.c7_quiescence, 30), ("C8", S.c8_colour, 30),
-                       ("C9", S.c9_agn, 120), ("C14", S.c14_xray, 90), ("C5", S.c5_radio, 90)):
+                       ("C11", S.c11_ps1det, 90), ("C3", S.c3_lcfit, 240), ("C7", S.c7_quiescence, 30),
+                       ("C8", S.c8_colour, 30), ("C9", S.c9_agn, 120), ("C14", S.c14_xray, 90), ("C5", S.c5_radio, 90)):
         o[c] = run(c, fn, cap)
-        if c == "C4":      # N2b (epoch XP, CPU-bound) needs only the C4 redshift: run it beside the network checks
+        if c == "C4":      # redshift fallback, then N2b (epoch XP, CPU-bound) beside the network checks
+            zb = resolve_z(T, ctx, o, pub)
+            log("   z", "none" if zb is None else ("set" if PRIVATE else f"{zb['z']:.4f} {zb['kind']} [{zb['src']}]"))
             thx = threading.Thread(target=_xp, daemon=True); thx.start()
+    th2.join(max(5.0, left() - 60))
+    o["C2"] = _clean(c2box.get("r") or S.res("C2", "UNAVAILABLE", "epoch astrometry still running at the per-object time budget"))
+    if ASTRO["used"] and "note" in o["C2"]: o["C2"]["astrometry_source"] = ASTRO["used"]
+    log(f"   C2 {o['C2']['outcome']} ({c2box.get('dt', 0):.0f}s, {ASTRO['used']})", "" if PRIVATE else o["C2"]["note"][:120])
+    c2_reused = False
+    if o["C2"]["outcome"] == "UNAVAILABLE" and "C2" in pub:
+        o["C2"] = dict(pub["C2"], note="[reused from the published sncheck run; fresh fetch failed: " + o["C2"]["note"][:120]
+                       + "] " + str(pub["C2"].get("note", "")), reused="sncheck"); c2_reused = True
+        log("   C2 reused from published sncheck")
+    o["C10"] = run("C10", S.c10_nucleus, 90)
+    if c2_reused and "C10" in pub and o["C10"]["outcome"] not in ("PASS", "FAIL"):
+        o["C10"] = dict(pub["C10"], note="[reused from the published sncheck run] " + str(pub["C10"].get("note", "")), reused="sncheck")
+        log("   C10 reused from published sncheck")
     th.join(max(5.0, min(120.0, left() - 30)))
     o["C13"] = _clean(bg.get("r") or S.res("C13", "UNAVAILABLE", "IRSA NEOWISE query still running at the time budget"))
     log("   C13", o["C13"]["outcome"])
@@ -646,7 +795,7 @@ def run_object(T, atl, args):
     if thx is not None: thx.join(max(5.0, left()))
     N["N2b"] = xp.get("r") or R("N2b", "UNAVAILABLE", f"epoch XP fit still running at the per-object time budget ({budget} s)")
     log(f"   N2b {N['N2b']['outcome']} ({xp.get('dt', 0):.0f}s)")
-    N["N3"] = n3_lum(o)
+    N["N3"] = n3_lum(o, ctx)
     o["_T"] = T
     lab, crit, H, V, why, settle = decide(o, N)
     o.pop("_T")
@@ -730,7 +879,10 @@ def main():
     ap.add_argument("--targets", default=os.path.join(HERE, "specz_targets.csv"))
     ap.add_argument("--calib", default=None)
     ap.add_argument("--xpdir", default=None)
-    ap.add_argument("--budget", type=float, default=840.0)
+    ap.add_argument("--budget", type=float, default=1200.0)
+    ap.add_argument("--astro-cache", default=None, help="dir of raw DataLink epoch astrometry files (read and filled)")
+    ap.add_argument("--astro-seed", default=None, help="dir searched for published transits_<tag>.csv tables")
+    ap.add_argument("--sncheck", default=None, help="published sncheck dir (checks.csv, summary.csv) for fallbacks")
     ap.add_argument("--list", action="store_true")
     ap.add_argument("--merge", nargs="+", default=None)
     a = ap.parse_args()
@@ -751,6 +903,8 @@ def main():
         print(json.dumps([int(i) for i in D.idx] if PRIVATE else list(D.tns_name))); return
     if not a.outdir: ap.error("OUTDIR required")
     OUT = a.outdir; S.OUT = OUT; S.log = log
+    global SNPUB
+    if not PRIVATE: SNPUB = load_sncheck(a.sncheck)
     for d in ("spectra", "astrometry", "lc", "hostz"): os.makedirs(os.path.join(OUT, d), exist_ok=True)
     LOGF = open(os.path.join(OUT, "log.txt"), "a")
     if a.index is not None: sel = D[D.idx == a.index]

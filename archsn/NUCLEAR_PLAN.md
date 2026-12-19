@@ -155,3 +155,23 @@ variability (independent review finding). A "white" result now counts as PASS on
 (robust sigma) is below 0.05 x the quiescent host flux (Gaia G median of quiet transits, converted to uJy), or if the
 scan-angle-corrected Gaia series was used; otherwise N5 is INCONCLUSIVE, which blocks "strong TDE candidate". This change
 can only make a TDE label harder to reach.
+- 3. 2026-12-19, after the first full GitHub run (archsn-nuclear run 50498406277, judged unusable): label step 5/6 no
+  longer apply when NUCLEAR is UNKNOWN.  An object whose position is unconstrained (neither nuclear nor off-nuclear by
+  N1) is labelled **insufficient data** with the note "position unconstrained", unless step 3 (AGN flare) decides it.
+  The plan text had allowed "nuclear, SN-consistent" with an UNKNOWN position; that contradicts the label's meaning,
+  and it gave AT 2017kjm (off-nuclear by C2 in sncheck) a nuclear label when C2 timed out.  This only removes nuclear
+  labels.
+- 4. Same date and reason: N1 gains one off-nuclear rule usable without C2.  The flare light falls inside the Gaia
+  window of the host source (AC half-width 1.06"), so if the Gaia DR4 mean position lies more than
+  1.06" + 0.1" + 3 sigma (sigma = PS1 position error, PS1 systematic and frame tie in quadrature) from an extended PS1
+  nucleus, the flare is off-nuclear.  This can only add off-nuclear labels.
+- 5. Same date and reason: the N2b "cool blackbody" FAIL now also needs XP detection S/N >= 5 (AT 2017kjg had been
+  failed at S/N 0.0).  This only removes FAILs.
+- Implementation fixes (no rule change), same date: (i) criterion b no longer depends on the C4 VizieR sweep finishing
+  (it timed out on every runner): the redshift is taken from host_z.csv, the C1/C15 host spectra outside the flare,
+  or the published sncheck C4 redshift, in that order of preference for spectroscopic values, and M_G,peak is computed
+  with the same formula as C4; (ii) epoch astrometry is read first from an actions/cache keyed by source_id, then from
+  the per-transit tables an earlier run published (identical input to the C2 fit), and only then fetched from DataLink
+  (3 tries, 300 s read timeout, 30/90 s back-off), in a background thread so it can use the whole per-object budget
+  (now 1200 s); (iii) if the fetch still fails for one of the 12 sncheck objects, its published C2 and C10 results are
+  reused and marked "reused".
