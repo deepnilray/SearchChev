@@ -1,0 +1,167 @@
+name: archsn-nuclear
+# SearchChev channel 21: nuclear-transient (TDE / AGN flare) classifier for the TNS-reported Gaia DR4 archival transients.
+# Rules: archsn/NUCLEAR_PLAN.md.  Code: archsn/nuclearcheck.py (reuses sncheck.py, xpfit.py, lcfit.py).
+# Start: change archsn/NUCLEAR_TRIGGER (optional lines "ONLY=AT 2015gi" and "TARGETS=path"), or run by hand.
+# One object per matrix job (max 16 at once); the aggregate job publishes to archsn-results under nuclear/.
+# A target list ending in .age is decrypted only inside the jobs (SEARCHCHEV_AGE_KEY); its outputs are sealed with
+# seal.py before upload, and only sealed files are published (under nuclear_private/).
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/NUCLEAR_TRIGGER"]
+  workflow_dispatch:
+    inputs:
+      targets: {description: "target list (csv/parquet, or .age sealed)", required: false, default: "archsn/specz_targets.csv"}
+      only: {description: "single object name (optional)", required: false, default: ""}
+concurrency: {group: archsn-nuclear, cancel-in-progress: false}
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    outputs:
+      names: ${{ steps.list.outputs.names }}
+      private: ${{ steps.list.outputs.private }}
+      targets: ${{ steps.list.outputs.targets }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 pyarrow pyrage==1.4.0
+      - id: list
+        name: Object list
+        env:
+          SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"
+          IN_TARGETS: "${{ github.event.inputs.targets }}"
+          IN_ONLY: "${{ github.event.inputs.only }}"
+        run: |
+          TG="$IN_TARGETS"; ON="$IN_ONLY"
+          if [ -f archsn/NUCLEAR_TRIGGER ]; then
+            [ -z "$TG" ] && TG=$(grep -E '^TARGETS=' archsn/NUCLEAR_TRIGGER | head -1 | cut -d= -f2- | sed 's/[[:space:]]*$//' || true)
+            [ -z "$ON" ] && ON=$(grep -E '^ONLY=' archsn/NUCLEAR_TRIGGER | head -1 | cut -d= -f2- | sed 's/[[:space:]]*$//' || true)
+          fi
+          [ -z "$TG" ] && TG=archsn/specz_targets.csv
+          case "$TG" in *.age) PRIV=true;; *) PRIV=false;; esac
+          if [ -n "$ON" ] && [ "$PRIV" = false ]; then
+            NAMES=$(python -c "import json,sys; print(json.dumps([sys.argv[1]]))" "$ON")
+          else
+            NAMES=$(python archsn/nuclearcheck.py --list --targets "$TG")
+          fi
+          echo "names=$NAMES" >> "$GITHUB_OUTPUT"; echo "private=$PRIV" >> "$GITHUB_OUTPUT"; echo "targets=$TG" >> "$GITHUB_OUTPUT"
+          echo "objects: $(python -c "import json,sys; print(len(json.loads(sys.argv[1])))" "$NAMES"), private=$PRIV"
+      # warm the GaiaXPy DR4 calibration cache once, so the matrix jobs only restore it
+      - uses: actions/cache@v4
+        with: {path: calib, key: gaiaxpy-dr4-calibrations-v1}
+      - name: Calibration library (2 GB)
+        run: |
+          mkdir -p calib
+          if [ ! -s calib/calibrations.h5 ]; then
+            curl -fsSL --retry 5 --retry-all-errors -o calib/c.zip https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-gaiaxpy.zip
+            python -c "import zipfile,shutil; z=zipfile.ZipFile('calib/c.zip'); m=[n for n in z.namelist() if n.lower().endswith('.h5')]; assert len(m)==1, m; shutil.copyfileobj(z.open(m[0]), open('calib/calibrations.h5.part','wb'))"
+            mv calib/calibrations.h5.part calib/calibrations.h5; rm -f calib/c.zip
+          fi
+          ls -la calib
+
+  check:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        obj: ${{ fromJSON(needs.prep.outputs.names) }}
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"
+      PRIV: "${{ needs.prep.outputs.private }}"
+      TG: "${{ needs.prep.outputs.targets }}"
+      OBJ: "${{ matrix.obj }}"
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 sncosmo==2.13.3 gaiaxpy==3.0.0 h5py==3.16.0 pyrage==1.4.0 iminuit astroquery pyarrow fsspec aiohttp requests matplotlib
+      - uses: actions/cache/restore@v4
+        with: {path: calib, key: gaiaxpy-dr4-calibrations-v1}
+      - name: Calibration library (if the cache missed)
+        run: |
+          mkdir -p calib
+          if [ ! -s calib/calibrations.h5 ]; then
+            curl -fsSL --retry 5 --retry-all-errors -o calib/c.zip https://anonftp.cosmos.esa.int/pub/GAIA_PUBLIC_DATA/Gaia_DR4/gaia-dr4-gaiaxpy.zip
+            python -c "import zipfile,shutil; z=zipfile.ZipFile('calib/c.zip'); m=[n for n in z.namelist() if n.lower().endswith('.h5')]; assert len(m)==1, m; shutil.copyfileobj(z.open(m[0]), open('calib/calibrations.h5.part','wb'))"
+            mv calib/calibrations.h5.part calib/calibrations.h5; rm -f calib/c.zip
+          fi
+      - name: Restore epoch spectra fetched by archsn-xp
+        run: |
+          git clone -q --depth 1 --filter=blob:none --sparse --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          git -C pub sparse-checkout set xp/xp || true
+          mkdir -p xpdir && [ -d pub/xp/xp ] && cp -r pub/xp/xp/. xpdir/ || true; ls xpdir | wc -l; rm -rf pub
+      - name: Classify (per-object budget 14 min)
+        timeout-minutes: 30
+        run: |
+          if [ "$PRIV" = true ]; then
+            python archsn/nuclearcheck.py nuc_out --index "$OBJ" --targets "$TG" --calib calib/calibrations.h5 --xpdir xpdir --budget 840
+          else
+            python archsn/nuclearcheck.py nuc_out --only "$OBJ" --targets "$TG" --calib calib/calibrations.h5 --xpdir xpdir --budget 840
+          fi
+      - name: Prepare upload (drop xml; seal everything for a private list)
+        if: ${{ always() }}
+        run: |
+          [ -d nuc_out ] || exit 0
+          find nuc_out -name "*.xml" -delete
+          rm -f nuc_out/summary.csv nuc_out/SUMMARY.md
+          if [ "$PRIV" = true ]; then
+            find nuc_out -type f ! -name "*.age" -print0 | xargs -0 -r python seal.py --files || true
+            find nuc_out -type f ! -name "*.age" -delete   # never upload anything unsealed, even if sealing failed
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with: {name: "nuc-${{ strategy.job-index }}", path: nuc_out, if-no-files-found: ignore, retention-days: 7}
+
+  aggregate:
+    needs: [prep, check]
+    if: ${{ always() && needs.prep.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      PRIV: "${{ needs.prep.outputs.private }}"
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 pyrage==1.4.0
+      - uses: actions/download-artifact@v4
+        with: {pattern: "nuc-*", path: parts}
+      - name: Merge
+        run: |
+          mkdir -p parts merged
+          find parts -name "*.xml" -delete
+          if [ "$PRIV" = true ]; then
+            mkdir -p merged/objects && cp -r parts/. merged/objects/
+            find merged -type f ! -name "*.age" -delete
+          else
+            python archsn/nuclearcheck.py --merge merged parts
+            mkdir -p merged/objects && cp -r parts/. merged/objects/
+          fi
+          find merged -type f | wc -l
+      - name: Publish
+        run: |
+          DEST=nuclear; [ "$PRIV" = true ] && DEST=nuclear_private
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          cd pub
+          git config user.name searchchev-bot && git config user.email bot@users.noreply.github.com
+          rm -rf "$DEST" && cp -r ../merged "$DEST"
+          find "$DEST" -name "*.xml" -delete
+          if [ "$DEST" = nuclear_private ]; then find "$DEST" -type f ! -name "*.age" -delete; fi
+          git add -A "$DEST" && git commit -qm "nuclear ${{ github.run_id }}" || exit 0
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results && { ok=1; break; }
+            git rebase --abort 2>/dev/null || true; sleep 10
+          done
+          [ "$ok" = 1 ] || { echo "publish failed after 6 attempts"; exit 1; }
