@@ -1,0 +1,2 @@
+survey,id,release,mjd,obsdate,cls,subclass,z,zwarning,sep,program,url,url2,in_window,dt_peak
+SDSS,1059530681660499968,DR18,52709.0,,GALAXY,STARFORMING,0.01771156,0,0.07229973763813,legacy,https://data.sdss.org/sas/dr18/spectro/sdss/redux/26/spectra/lite/0941/spec-0941-52709-0214.fits,https://dr18.sdss.org/optical/spectrum/view/data/format=fits/spec=lite?plateid=941&mjd=52709&fiberid=214,False,-4393.540000000001

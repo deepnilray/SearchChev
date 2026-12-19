@@ -1,0 +1,263 @@
+{
+ "tns_name": "AT 2016jmd",
+ "tag": "AT2016jmd",
+ "label": "AGN flare",
+ "why": "nuclear=YES; a=INCONCLUSIVE b=INCONCLUSIVE c=FAIL d=FAIL e=FAIL; AGN host indicators: Milliquas (N); variability: stochastic baseline (SF ratio 2.12); extras: eRASS1 X-ray source at 6.2\" (eRASS1 Dec 2019-Jun 2020 = 3.1 yr after the Gaia peak: late TDE X-rays or AGN)",
+ "criteria": {
+  "a": "INCONCLUSIVE",
+  "b": "INCONCLUSIVE",
+  "c": "FAIL",
+  "d": "FAIL",
+  "e": "FAIL",
+  "f": "eRASS1 X-ray source at 6.2\" (eRASS1 Dec 2019-Jun 2020 = 3.1 yr after the Gaia peak: late TDE X-rays or AGN)"
+ },
+ "agn_host": [
+  "Milliquas (N)"
+ ],
+ "agn_var": [
+  "stochastic baseline (SF ratio 2.12)"
+ ],
+ "settle": [
+  "colour/temperature: BP/RP or multi-band colours over >= 30 d, or the epoch XP spectra fit (N2b)",
+  "peak luminosity: a spectroscopic host redshift and a better-sampled peak",
+  "light-curve shape: denser sampling of the rise and of >= 60 d of decline",
+  "baseline: a longer quiet baseline (ZTF / ATLAS / later Gaia) to exclude repeated AGN flaring",
+  "host: AGN diagnostics (host spectrum emission-line ratios, WISE colours, pre-flare X-ray)",
+  "classification spectrum (broad H/He II, blue continuum) or UV/X-ray data during the flare"
+ ],
+ "tests": {
+  "N0": {
+   "test": "N0",
+   "outcome": "PASS",
+   "note": "6 Gaia G and 0 ATLAS flare points at S/N>5",
+   "n_gaia_s5": 6,
+   "n_atlas_s5": 0,
+   "has_gaia": true
+  },
+  "N1": {
+   "test": "N1",
+   "outcome": "YES",
+   "note": "C2 shift 2.1+-3.6 mas, scan span 89 deg, 2-D=True; C10 offset 0.015\" (0.5 sigma, sigma_major 0.032\")",
+   "nuclear_c2": true,
+   "nuclear_c10": true,
+   "off_nuclear": false
+  },
+  "N2a": {
+   "test": "N2a",
+   "outcome": "INCONCLUSIVE",
+   "note": "no BP/RP epoch pair at S/N>3 in the flare",
+   "n": 0
+  },
+  "N4a": {
+   "test": "N4a",
+   "outcome": "INFO",
+   "note": "Delta chi2(best SN - TDE)=-24.1 (tde-exp, tau_rest=10 d, T=10000 K); C3 PASS",
+   "delta_chi2_sn_minus_tde": -24.13328,
+   "sn_chi2": 41.50743,
+   "tde_chi2": 108.288078,
+   "tde_ndof": 12,
+   "tde_law": "tde-exp",
+   "tde_tau_rest": 10.132719,
+   "tde_sigma_rest": 12.059672,
+   "tde_T": 10000.007151,
+   "tde_z": 0.399988,
+   "err_scale2": 2.76716,
+   "best_sn": "v19-2004et",
+   "tde-exp_chi2": 108.288078,
+   "tde-pl_chi2": 108.290109,
+   "tde-exp_tau": 10.132719,
+   "tde-pl_tau": 15.465186
+  },
+  "N4b": {
+   "test": "N4b",
+   "outcome": "INFO",
+   "note": "e-fold tau_rest=249+-52 d (z=0.000), chi2 exp 42.3 / pl 51.4 (14 dof), 16 post-peak points over 470 d",
+   "n_post": 16,
+   "span_post": 470.388273,
+   "t_peak_obs": 57757.086275,
+   "n_gaia": 17,
+   "n_atlas_o": 0,
+   "tau_rest": 248.935785,
+   "tau_rest_err": 51.927314,
+   "chi2_exp": 42.304744,
+   "dof": 14,
+   "z_used": 0.0,
+   "chi2_pl": 51.36523
+  },
+  "c": {
+   "test": "c",
+   "outcome": "FAIL",
+   "note": "N4a: Delta chi2(best SN - TDE)=-24.1 (tde-exp, tau_rest=10 d, T=10000 K); C3 PASS | N4b: e-fold tau_rest=249+-52 d (z=0.000), chi2 exp 42.3 / pl 51.4 (14 dof), 16 post-peak points over 470 d"
+  },
+  "SF": {
+   "test": "SF",
+   "outcome": "FAIL",
+   "note": "max SF(>100 d)/SF(short) = 2.12 (stochastic, AGN-like): Gaia G raw SF ratio 2.72 (not used: scan-angle systematics of extended hosts); Gaia G scan-angle-corrected SF ratio 2.12 (177/1657 pairs)",
+   "sf_gaia_raw": 2.723041,
+   "sf_gaia_psi": 2.117261,
+   "sf_ratio": 2.117261
+  },
+  "N2b": {
+   "test": "N2b",
+   "outcome": "INCONCLUSIVE",
+   "note": "xpfit: no flare transits inside the template phase window"
+  },
+  "N3": {
+   "test": "N3",
+   "outcome": "INCONCLUSIVE",
+   "note": "no peak absolute magnitude: timed out after 180 s"
+  }
+ },
+ "checks": {
+  "C15": {
+   "check": "C15",
+   "outcome": "INCONCLUSIVE",
+   "note": "no 6dFGS/2dFGRS spectrum within 3.6\"",
+   "n_6dfgs": 0,
+   "n_2dfgrs": 0
+  },
+  "C1": {
+   "check": "C1",
+   "outcome": "INCONCLUSIVE",
+   "note": "no spectrum during the flare (not evidence against a SN): other spectra SDSS 2510902541286402048 MJD 53799.0 (peak-3958 d) class=GALAXY z=0.3603228 sep=0.0\"",
+   "n_spec": 1,
+   "n_in_window": 0
+  },
+  "C4": {
+   "check": "C4",
+   "outcome": "UNAVAILABLE",
+   "note": "timed out after 180 s"
+  },
+  "C11": {
+   "check": "C11",
+   "outcome": "INCONCLUSIVE",
+   "note": "no PS1 epochs in the flare window: PS1 objID 145301838346013710: 51 good detections MJD 55215-57056; g: 0 in window, 14 baseline; i: 0 in window, 7 baseline; r: 0 in window, 12 baseline; y: 0 in window, 11 baseline; z: 0 in window, 7 baseline",
+   "ps1_objid": "145301838346013710",
+   "n_det": 51,
+   "n_baseline": 51,
+   "n_window": 0,
+   "n_window_used": 0,
+   "n_window_s5": 0,
+   "mjd_first": 55214.61475,
+   "mjd_last": 57055.67275
+  },
+  "C3": {
+   "check": "C3",
+   "outcome": "PASS",
+   "note": "CC: v19-2004et z=0.245, Delta chi2=71.0 over SALT3",
+   "sn_type": "CC",
+   "n_points": 18,
+   "n_gaia": 18,
+   "n_atlas": 0,
+   "n_ps1": 0,
+   "z_fixed": "",
+   "salt3_chi2": 237.87429,
+   "salt3_ndof": 13,
+   "salt3_x1": -2.08036,
+   "salt3_c": -0.49999,
+   "salt3_z": 0.07123,
+   "salt3_t0": 57775.87574,
+   "best_cc": "v19-2004et",
+   "best_cc_chi2": 41.50743,
+   "best_cc_z": 0.24515,
+   "best_redchi2": 2.76716,
+   "err_scale2": 2.76716,
+   "dchi2_cc_minus_ia": -70.96327
+  },
+  "C2": {
+   "check": "C2",
+   "outcome": "INCONCLUSIVE",
+   "note": "shift 2.1+-3.6 mas (0.6 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed",
+   "n_transits": 83,
+   "n_flare": 10,
+   "n_quiet": 70,
+   "retrieval": "EPOCH_ASTROMETRY link",
+   "t_first": 56865.73707,
+   "t_last": 58838.16713,
+   "sep_mas": 2.1073,
+   "pa_deg": 149.3239,
+   "sA_mas": 1.07511,
+   "sD_mas": -1.81241,
+   "sig_major_mas": 3.63702,
+   "sig_minor_mas": 2.65023,
+   "z_offset": 0.58258,
+   "p_perm": 0.9022,
+   "loo_min_z": 0.13005,
+   "flare_psi_span_deg": 89.41072,
+   "err_scale": 1.18909
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "FAIL",
+   "note": "nuclear (consistent with 0 within 0.05\"): transient-nucleus offset 0.015+-0.032\" (0.5 sigma); nucleus = PS1 objID 145301838346013710 (extended, PSF-Kron=0.51, 55 det, 0.02\" from the Gaia position)",
+   "ps1_objid": "145301838346013710",
+   "ps1_extended": true,
+   "ps1_psf_kron": 0.5076,
+   "ps1_ra": 183.83458,
+   "ps1_dec": 31.08594,
+   "ps1_pos_err": 0.00337,
+   "gaia_pos_src": "gaiadr4.gaia_source",
+   "gaia_mean_minus_nucleus_arcsec": 0.01594,
+   "offset_arcsec": 0.01491,
+   "offset_err_arcsec": 0.03183,
+   "offset_sig": 0.46838,
+   "offset_pa_deg": 39.71724,
+   "sig_major_arcsec": 0.03189,
+   "c2_term": "quiet offset from C2 fit",
+   "transient_minus_gaia_mean_mas": 2.08944
+  },
+  "C7": {
+   "check": "C7",
+   "outcome": "PASS",
+   "note": "quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 10 sigma)",
+   "gaia_quiet_n": 73,
+   "gaia_quiet_out5": 0,
+   "gaia_quiet_groups": 0,
+   "gaia_flare_peak_sig": 9.74523
+  },
+  "C8": {
+   "check": "C8",
+   "outcome": "INCONCLUSIVE",
+   "note": "0 BP/RP epochs with S/N>3 spanning 0 d",
+   "n": 0
+  },
+  "C9": {
+   "check": "C9",
+   "outcome": "FAIL",
+   "note": "AGN indicator(s): Milliquas match (type N)",
+   "W1": 14.832,
+   "W2": 14.379,
+   "W1_W2": 0.453,
+   "milliquas": "N"
+  },
+  "C14": {
+   "check": "C14",
+   "outcome": "INCONCLUSIVE",
+   "note": "AGN flag: X-ray source within 15\" (eRASS1 source at 6.2\" (MLFlux1=4.52221776e-14)); could also be a cluster or star (positional errors: eRASS1 ~5\", 2RXS ~10-20\")",
+   "agn_flag": true,
+   "eRASS1": 1,
+   "eRASS1_sep": 6.169,
+   "eRASS1_ext": 0.0,
+   "2RXS": 0
+  },
+  "C5": {
+   "check": "C5",
+   "outcome": "INCONCLUSIVE",
+   "note": "no radio source within 5\": VLASS1=0, FIRST=0, NVSS=0",
+   "VLASS1": 0,
+   "FIRST": 0,
+   "NVSS": 0
+  },
+  "C13": {
+   "check": "C13",
+   "outcome": "UNAVAILABLE",
+   "note": "IRSA TAP neowiser_p1bs_psd: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /TAP/sync (Caused by ConnectTimeoutError(<HTTPSConnection("
+  }
+ },
+ "runtime_s": 593.5,
+ "plan": "archsn/NUCLEAR_PLAN.md",
+ "source_id": "4014572383305352960",
+ "ra": 183.834584,
+ "dec": 31.085939,
+ "mjd_peak": 57757.09
+}

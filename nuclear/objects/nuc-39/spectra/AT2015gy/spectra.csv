@@ -1,0 +1,2 @@
+survey,id,release,mjd,lmjd,obsdate,cls,subclass,z,snrg,snrr,sep,url,png,in_window,dt_peak
+LAMOST,1206707087,dr12/v1.0,60350.0,60351,2024-02-10,GALAXY,Non,0.20334,3.39,6.12,0.008077502521559171,https://www.lamost.org/dr12/v1.0/spectrum/fits/1206707087,https://www.lamost.org/dr12/v1.0/spectrum/png/1206707087,False,3257.209999999999

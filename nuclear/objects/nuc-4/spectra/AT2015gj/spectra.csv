@@ -1,0 +1,2 @@
+survey,id,release,mjd,obsdate,cls,subclass,z,zwarning,sep,program,url,url2,in_window,dt_peak
+SDSS,2477041982472480768,DR18,53875.0,,GALAXY,,0.1896889,0,0.1762953665748664,legacy,https://data.sdss.org/sas/dr18/spectro/sdss/redux/26/spectra/lite/2200/spec-2200-53875-0226.fits,https://dr18.sdss.org/optical/spectrum/view/data/format=fits/spec=lite?plateid=2200&mjd=53875&fiberid=226,False,-3191.6299999999974

@@ -1,0 +1,22 @@
+14:24:58 ===== AT2014ig
+14:25:05    gaia lc 270
+14:25:11    C15 INCONCLUSIVE (5s) no 6dFGS/2dFGRS spectrum within 3.6"
+14:25:26    C1 INCONCLUSIVE (15s) no spectrum during the flare (not evidence against a SN)
+14:28:26    C4 UNAVAILABLE (180s) timed out after 180 s
+14:28:26    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
+14:29:27    C3 PASS (61s) CC: v19-1998bw z=0.010, Delta chi2=18.8 over SALT3
+14:31:28    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
+14:32:47    C2 UNAVAILABLE (200s) timed out after 200 s
+14:32:47    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+14:32:47    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 87 sigma)
+14:32:47    C8 INCONCLUSIVE (0s) 1 BP/RP epochs with S/N>3 spanning 0 d
+14:32:54    C9 PASS (7s) no AGN indicator: AllWISE W1-W2=0.18; no Milliquas match
+14:32:58    C14 PASS (4s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+14:33:05    C5 INCONCLUSIVE (6s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:33:05    C13 PASS
+14:33:05    N2a done (0s)
+14:33:11    N4 done (6s)
+14:33:11    SF done (0s)
+14:33:11    N2b INCONCLUSIVE (22s)
+14:33:11    LABEL ambiguous nuclear transient
+14:33:11 DONE 1

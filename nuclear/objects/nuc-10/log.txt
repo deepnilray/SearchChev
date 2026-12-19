@@ -1,0 +1,22 @@
+14:24:55 ===== AT2017kjg
+14:25:02    gaia lc 166
+14:25:08    C15 INCONCLUSIVE (5s) no 6dFGS/2dFGRS spectrum within 3.6"
+14:25:23    C1 INCONCLUSIVE (15s) no spectrum during the flare (not evidence against a SN)
+14:28:23    C4 UNAVAILABLE (180s) timed out after 180 s
+14:28:23    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
+14:29:26    C3 PASS (62s) CC: v19-2011ht z=0.400, Delta chi2=130.1 over SALT3
+14:31:26    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
+14:32:46    C2 UNAVAILABLE (200s) timed out after 200 s
+14:32:46    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+14:32:46    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 32 sigma)
+14:32:46    C8 INCONCLUSIVE (0s) 2 BP/RP epochs with S/N>3 spanning 66 d
+14:32:52    C9 PASS (7s) no AGN indicator: AllWISE W1-W2=0.19; no Milliquas match
+14:32:56    C14 INCONCLUSIVE (4s) AGN flag: X-ray source within 15" (eRASS1 source at 2.8" (MLFlux1=2.64390614e-13)); could also be a cluster or star (positional errors: eRASS1 ~5", 2RXS ~10-20"
+14:33:03    C5 INCONCLUSIVE (6s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:33:03    C13 PASS
+14:33:03    N2a done (0s)
+14:33:06    N4 done (3s)
+14:33:06    SF done (0s)
+14:33:06    N2b FAIL (47s)
+14:33:06    LABEL nuclear, SN-consistent
+14:33:06 DONE 1

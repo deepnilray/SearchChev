@@ -1,0 +1,22 @@
+14:42:36 ===== AT2015gw
+14:42:46    gaia lc 140
+14:42:54    C15 INCONCLUSIVE (7s) host spectra only, taken years before the flare (redshift passed to C1/C4): 6dFGS 28172 z=0.04083 GALAXY sep=0.2" (6dFGS 2001-2009)
+14:43:07    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN): other spectra 6dFGS 28172 MJD 52254.6 (peak-5058 d) class=GALAXY z=0.04083 sep=0.2"
+14:46:07    C4 UNAVAILABLE (180s) timed out after 180 s
+14:46:08    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 78780717758534984: 41 good detections MJD 55464-57000; g: 0 in window, 6 baseline; i: 0 in window, 13 baseline; r: 
+14:47:37    C3 INCONCLUSIVE (89s) no SN template fits (best reduced chi2 16137.0, v19-1994i)
+14:49:38    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
+14:50:57    C2 UNAVAILABLE (200s) timed out after 200 s
+14:50:59    C10 INCONCLUSIVE (3s) no C2 flare photocentre shift, so the transient position is unknown; the Gaia mean position (host+flare blend) is 0.014" from the nucleus; nucleus = PS1 objID 7
+14:50:59    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 6 sigma)
+14:50:59    C8 INCONCLUSIVE (0s) 1 BP/RP epochs with S/N>3 spanning 0 d
+14:51:06    C9 PASS (7s) no AGN indicator: AllWISE W1-W2=0.03; no Milliquas match
+14:51:11    C14 PASS (5s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+14:51:17    C5 INCONCLUSIVE (6s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:51:17    C13 PASS
+14:51:17    N2a done (0s)
+14:51:23    N4 done (5s)
+14:51:23    SF done (0s)
+14:51:23    N2b FAIL (16s)
+14:51:23    LABEL insufficient data
+14:51:23 DONE 1

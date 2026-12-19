@@ -1,0 +1,25 @@
+14:25:13 ===== AT2015gq
+14:25:25    gaia lc 173
+14:26:25    retry 1 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=32.273592+-32.036997+equ+j20
+14:27:30    retry 2 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=32.273592+-32.036997+equ+j20
+14:27:40    E(B-V) unavailable
+14:27:49    C15 INCONCLUSIVE (9s) host spectra only, taken years before the flare (redshift passed to C1/C4): 2dFGRS TGS460Z308 z=0.11909999698400497 GALAXY sep=0.6" (2dFGRS 1997-2002)
+14:28:00    C1 INCONCLUSIVE (11s) no spectrum during the flare (not evidence against a SN): other spectra 2dFGRS TGS460Z308 MJD 52172.0 (peak-5073 d) class=GALAXY z=0.11909999698400497 sep=0.6"
+14:31:00    C4 UNAVAILABLE (180s) timed out after 180 s
+14:31:00    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
+14:31:55    C3 PASS (55s) CC: v19-2011bm z=0.010, Delta chi2=44.9 over SALT3
+14:33:55    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
+14:35:15    C2 UNAVAILABLE (200s) timed out after 200 s
+14:35:15    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+14:35:15    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 30 sigma); ATLAS baseline S/N>5 fraction 0.000 of 237 nights
+14:35:15    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
+14:35:22    C9 PASS (8s) no AGN indicator: AllWISE W1-W2=0.28; no Milliquas match
+14:35:27    C14 PASS (4s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+14:35:35    C5 INCONCLUSIVE (8s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:35:35    C13 UNAVAILABLE
+14:35:35    N2a done (0s)
+14:35:38    N4 done (3s)
+14:35:38    SF done (0s)
+14:35:38    N2b INCONCLUSIVE (18s)
+14:35:38    LABEL ambiguous nuclear transient
+14:35:38 DONE 1

@@ -1,0 +1,22 @@
+14:44:48 ===== AT2015ha
+14:44:55    gaia lc 372
+14:45:01    C15 INCONCLUSIVE (6s) no 6dFGS/2dFGRS spectrum within 3.6"
+14:45:15    C1 INCONCLUSIVE (14s) no spectrum during the flare (not evidence against a SN)
+14:48:15    C4 UNAVAILABLE (180s) timed out after 180 s
+14:48:15    C11 INCONCLUSIVE (0s) no Pan-STARRS DR2 object within 3"
+14:48:53    C3 INCONCLUSIVE (38s) Ia vs CC Delta chi2=-5.2 (SALT3 x1=5.00 c=0.52); best v19-2013ej
+14:50:54    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
+14:52:13    C2 UNAVAILABLE (200s) timed out after 200 s
+14:52:13    C10 INCONCLUSIVE (0s) no Pan-STARRS DR2 object within 3" (no nucleus position)
+14:52:13    C7 FAIL (0s) repeated activity outside the flare: Gaia G quiet transits: 2 >5 robust-sigma highs in 2 episodes (flare peak 83 sigma); ATLAS baseline S/N>5 fraction 0.000 of 
+14:52:13    C8 INCONCLUSIVE (0s) slope 0.44+-0.28 mag/100 d over 112 d
+14:52:19    C9 PASS (5s) no AGN indicator: AllWISE W1-W2=0.21; no Milliquas match
+14:52:22    C14 PASS (3s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+14:52:26    C5 INCONCLUSIVE (4s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:52:26    C13 PASS
+14:52:26    N2a done (0s)
+14:52:29    N4 done (3s)
+14:52:29    SF done (0s)
+14:52:29    N2b FAIL (32s)
+14:52:29    LABEL nuclear, SN-consistent
+14:52:29 DONE 1

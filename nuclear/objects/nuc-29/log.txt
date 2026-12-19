@@ -1,0 +1,22 @@
+14:34:54 ===== AT2016jmf
+14:35:02    gaia lc 229
+14:35:10    C15 INCONCLUSIVE (5s) no 6dFGS/2dFGRS spectrum within 3.6"
+14:35:22    C1 INCONCLUSIVE (11s) no spectrum during the flare (not evidence against a SN)
+14:38:22    C4 UNAVAILABLE (180s) timed out after 180 s
+14:38:22    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 73451764976757156: 53 good detections MJD 55268-56828; g: 0 in window, 8 baseline; i: 0 in window, 21 baseline; r: 
+14:39:24    C3 INCONCLUSIVE (61s) Ia vs CC Delta chi2=-0.4 (SALT3 x1=-2.16 c=-0.23); best nugent-sn1bc
+14:41:23    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+14:41:46    C2 INCONCLUSIVE (143s) shift 8.2+-3.3 mas (5.5 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+14:41:48    C10 FAIL (2s) nuclear (consistent with 0 within 0.05"): transient-nucleus offset 0.002+-0.032" (0.1 sigma); nucleus = PS1 objID 73451764976757156 (extended, PSF-Kron=0.87, 58
+14:41:48    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 50 sigma); ATLAS baseline S/N>5 fraction 0.000 of 187 nights
+14:41:48    C8 INCONCLUSIVE (0s) 3 BP/RP epochs with S/N>3 spanning 0 d
+14:41:53    C9 PASS (5s) no AGN indicator: AllWISE W1-W2=0.12; no Milliquas match
+14:41:57    C14 PASS (4s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+14:42:02    C5 INCONCLUSIVE (5s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:42:02    C13 PASS
+14:42:02    N2a done (0s)
+14:42:09    N4 done (7s)
+14:42:09    SF done (0s)
+14:42:09    N2b FAIL (14s)
+14:42:09    LABEL nuclear, SN-consistent
+14:42:09 DONE 1

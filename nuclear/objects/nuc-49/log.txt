@@ -1,0 +1,25 @@
+14:49:39 ===== AT2015hb
+14:49:51    gaia lc 216
+14:50:51    retry 1 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=144.178501+61.610605+equ+j20
+14:51:56    retry 2 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=144.178501+61.610605+equ+j20
+14:52:06    E(B-V) unavailable
+14:52:13    C15 INCONCLUSIVE (7s) no 6dFGS/2dFGRS spectrum within 3.6"
+14:52:26    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN)
+14:55:26    C4 UNAVAILABLE (180s) timed out after 180 s
+14:55:27    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 181931441784593463: 45 good detections MJD 55255-57031; g: 0 in window, 2 baseline (too few to subtract); i: 0 in w
+14:56:29    C3 INCONCLUSIVE (62s) Ia vs CC Delta chi2=0.2 (SALT3 x1=5.00 c=-0.50); best salt3
+14:58:29    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+14:58:52    C2 PASS (143s) off-nuclear photocentre shift 65 mas at PA 139 deg (13.2 sigma, permutation p=0.002)
+14:58:57    C10 INCONCLUSIVE (5s) transient-nucleus offset 0.055+-0.032" (1.7 sigma); nucleus = PS1 objID 181931441784593463 (extended, PSF-Kron=0.40, 54 det, 0.01" from the Gaia position)
+14:58:57    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 13 sigma)
+14:58:57    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
+14:59:03    C9 PASS (5s) no AGN indicator: AllWISE W1-W2=0.34; no Milliquas match
+14:59:05    C14 PASS (2s) no X-ray AGN flag: eRASS1: outside the eROSITA-DE sky (l=152); 2RXS: 0 within 15"
+14:59:09    C5 INCONCLUSIVE (5s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:59:09    C13 UNAVAILABLE
+14:59:09    N2a done (0s)
+14:59:11    N4 done (2s)
+14:59:11    SF done (0s)
+14:59:11    N2b INCONCLUSIVE (17s)
+14:59:11    LABEL off-nuclear (see sncheck)
+14:59:11 DONE 1

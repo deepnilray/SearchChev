@@ -1,0 +1,22 @@
+14:33:18 ===== AT2016jmb
+14:33:27    gaia lc 336
+14:33:39    C15 INCONCLUSIVE (8s) no 6dFGS/2dFGRS spectrum within 3.6"
+14:33:54    C1 INCONCLUSIVE (15s) no spectrum during the flare (not evidence against a SN)
+14:36:54    C4 UNAVAILABLE (180s) timed out after 180 s
+14:36:54    C11 INCONCLUSIVE (0s) no Pan-STARRS DR2 object within 3"
+14:37:43    C3 INCONCLUSIVE (49s) no SN template fits (best reduced chi2 34.2, salt3)
+14:39:43    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
+14:41:03    C2 UNAVAILABLE (200s) timed out after 200 s
+14:41:03    C10 INCONCLUSIVE (0s) no Pan-STARRS DR2 object within 3" (no nucleus position)
+14:41:03    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 15 sigma)
+14:41:03    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
+14:41:10    C9 PASS (7s) no AGN indicator: no AllWISE source; no Milliquas match
+14:41:14    C14 PASS (4s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+14:41:20    C5 INCONCLUSIVE (6s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+14:41:20    C13 INCONCLUSIVE
+14:41:20    N2a done (0s)
+14:41:24    N4 done (4s)
+14:41:24    SF done (0s)
+14:41:24    N2b INCONCLUSIVE (18s)
+14:41:24    LABEL insufficient data
+14:41:24 DONE 1
