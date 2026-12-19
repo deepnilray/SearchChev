@@ -1,146 +1,230 @@
-08:55:50 ATLAS files: 9
-08:55:50 ===== AT 2017kjm 1664434796548366848
-08:55:59    gaia lc 158 points; host G 415.3 peak G 16.63764096025531
-08:55:59    atlas: 285 c: baseline offset -34.8 uJy, error scale 5.17; o: baseline offset -14.5 uJy, error scale 4.96
-08:56:11    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN): other spectra SDSS 883982648962213888 MJD 52339.0 (peak-5671 d) class=GALAXY z=0.03080982 sep=0.0"
-09:02:17    C4 PASS (367s): M_G,peak=-19.13 at z=0.0308 (spec); no K-correction; peak = brightest Gaia transit
-09:03:04    C3 PASS (46s): CC: v19-2009ip z=0.031, Delta chi2=27.8 over SALT3
-09:03:30    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:03:54    C2 PASS (50s): off-nuclear photocentre shift 86 mas at PA 209 deg (38.6 sigma, permutation p=0.002)
-09:04:46    C5 INCONCLUSIVE (52s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-09:04:46    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 86 sigma); ATLAS baseline S/N>5 fraction 0.000 of 189 nights
-09:04:46    C8 INCONCLUSIVE (0s): 2 BP/RP epochs with S/N>3 spanning 28 d
-09:05:20    C9 PASS (33s): no AGN indicator: AllWISE W1-W2=0.00; no Milliquas match
-09:05:20 ===== AT 2015gi 1561192922443217280
-09:05:24    gaia lc 215 points; host G 132.5 peak G 18.249305167841207
-09:05:24    atlas: 329 c: baseline offset 6.6 uJy, error scale 1.32; o: baseline offset -1.0 uJy, error scale 1.39
-09:05:39    C1 INCONCLUSIVE (15s): no spectrum during the flare (not evidence against a SN): other spectra SDSS 1489633793399613440 MJD 52797.0 (peak-4523 d) class=GALAXY z=0.06730494 sep=0.1"
-09:11:10    C4 PASS (331s): M_G,peak=-19.27 at z=0.0673 (spec); no K-correction; peak = brightest Gaia transit
-09:11:19    C3 PASS (9s): CC: v19-2011ei z=0.067, Delta chi2=143.7 over SALT3
-09:12:17    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:12:44    C2 PASS (85s): off-nuclear photocentre shift 4 mas at PA 337 deg (4.6 sigma, permutation p=0.00599)
-09:13:23    C5 NOTE (40s): VLASS source with no FIRST/NVSS counterpart (new radio source after ~2011; could be a SN or an AGN): VLASS1=1, FIRST=0, NVSS=0
-09:13:23    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 290 nights
-09:13:23    C8 INCONCLUSIVE (0s): 2 BP/RP epochs with S/N>3 spanning 58 d
-09:13:50    C9 PASS (27s): no AGN indicator: AllWISE W1-W2=0.19; no Milliquas match
-09:13:50 ===== AT 2016jmf 3481034060985986304
-09:13:54    gaia lc 229 points; host G 216.2 peak G 18.712490256372305
-09:13:54    atlas: 270 c: baseline offset -0.5 uJy, error scale 1.27; o: baseline offset 17.3 uJy, error scale 1.22
-09:14:08    C1 INCONCLUSIVE (13s): no spectrum during the flare (not evidence against a SN)
-09:19:13    C4 UNAVAILABLE (305s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
-09:19:34    C3 INCONCLUSIVE (21s): Ia vs CC Delta chi2=-0.4 (SALT3 x1=-2.16 c=-0.23); best nugent-sn1bc
-09:20:57    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:21:20    C2 PASS (106s): off-nuclear photocentre shift 8 mas at PA 73 deg (5.5 sigma, permutation p=0.002)
-09:22:04    C5 INCONCLUSIVE (44s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-09:22:04    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 50 sigma); ATLAS baseline S/N>5 fraction 0.000 of 187 nights
-09:22:04    C8 INCONCLUSIVE (0s): 3 BP/RP epochs with S/N>3 spanning 0 d
-09:22:32    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.12; no Milliquas match
-09:22:32 ===== AT 2016jmh 6421299780555354240
-09:22:36    gaia lc 401 points; host G 267.6 peak G 17.858795893539153
-09:22:36    atlas: none no ATLAS forced photometry file for this position
-09:22:50    C1 INCONCLUSIVE (13s): no spectrum during the flare (not evidence against a SN)
-09:27:09    C4 UNAVAILABLE (259s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
-09:27:34    C3 INCONCLUSIVE (26s): no SN template fits (best reduced chi2 28.6, v19-2011ht)
-09:29:06    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:29:17    C2 PASS (102s): off-nuclear photocentre shift 69 mas at PA 137 deg (125.7 sigma, permutation p=0.002)
-09:29:58    C5 INCONCLUSIVE (41s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-09:29:58    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 115 sigma)
-09:29:58    C8 INCONCLUSIVE (0s): 12 BP/RP epochs with S/N>3 spanning 15 d
-09:30:26    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.05; no Milliquas match
-09:30:26 ===== AT 2017kje 3801800394951159424
-09:30:30    gaia lc 207 points; host G 118.8 peak G 19.23909322368346
-09:30:30    atlas: 287 c: baseline offset -4.9 uJy, error scale 1.78; o: baseline offset -23.1 uJy, error scale 3.01
-09:30:44    C1 INCONCLUSIVE (13s): no spectrum during the flare (not evidence against a SN)
-09:38:11    C4 PASS (447s): M_G,peak=-17.50 at z=0.0463 (spec); no K-correction; peak = brightest Gaia transit
-09:38:26    C3 PASS (15s): CC: v19-2013ge z=0.046, Delta chi2=39.4 over SALT3
-09:38:45    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:39:04    C2 FAIL (37s): offset constrained below 100 mas (|s|=7+2x3 mas): nuclear
-09:39:49    C5 INCONCLUSIVE (46s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-09:39:49    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 156 nights
-09:39:49    C8 INCONCLUSIVE (0s): 1 BP/RP epochs with S/N>3 spanning 0 d
-09:40:18    C9 PASS (29s): no AGN indicator: AllWISE W1-W2=0.13; no Milliquas match
-09:40:18 ===== AT 2017kjg 4729808343602281856
-09:40:22    gaia lc 166 points; host G 197.7 peak G 19.075761495600148
-09:40:22    atlas: none no ATLAS forced photometry file for this position
-09:40:34    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN)
-09:46:01    C4 UNAVAILABLE (327s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
-09:46:14    C3 PASS (14s): CC: v19-2011ht z=0.400, Delta chi2=130.1 over SALT3
-09:46:42    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:46:50    C2 PASS (36s): off-nuclear photocentre shift 32 mas at PA 241 deg (11.2 sigma, permutation p=0.002)
-09:47:32    C5 INCONCLUSIVE (42s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-09:47:32    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 32 sigma)
-09:47:32    C8 INCONCLUSIVE (0s): 2 BP/RP epochs with S/N>3 spanning 66 d
-09:48:00    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.19; no Milliquas match
-09:48:00 ===== AT 2015go 4706866071415670528
-09:48:04    gaia lc 247 points; host G 391.3 peak G 18.38052262235516
-09:48:04    atlas: none no ATLAS forced photometry file for this position
-09:48:21    C1 INCONCLUSIVE (16s): no spectrum during the flare (not evidence against a SN)
-09:53:03    C4 UNAVAILABLE (282s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
-09:53:15    C3 INCONCLUSIVE (12s): no SN template fits (best reduced chi2 26.7, nugent-sn2n)
-09:53:36    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-09:53:46    C2 PASS (31s): off-nuclear photocentre shift 3 mas at PA 25 deg (3.7 sigma, permutation p=0.002)
-09:54:27    C5 INCONCLUSIVE (41s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-09:54:27    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 31 sigma)
-09:54:27    C8 PASS (0s): reddens by 1.66 mag over 37 d (5.8 sigma)
-09:54:54    C9 PASS (27s): no AGN indicator: AllWISE W1-W2=0.10; no Milliquas match
-09:54:54 ===== AT 2015gq 4971353559117822848
-09:54:58    gaia lc 173 points; host G 112.3 peak G 20.055213141465448
-09:54:58    atlas: 258 c: baseline offset 0.2 uJy, error scale 1.41; o: baseline offset 0.5 uJy, error scale 1.28
-09:55:09    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN)
-10:00:07    C4 PASS (298s): M_G,peak=-18.79 at z=0.1191 (spec); no K-correction; peak = brightest Gaia transit
-10:00:19    C3 PASS (12s): CC: nugent-sn2p z=0.119, Delta chi2=43.0 over SALT3
-10:00:38    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-10:00:48    C2 FAIL (29s): offset constrained below 100 mas (|s|=18+2x6 mas): nuclear
-10:01:30    C5 INCONCLUSIVE (42s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-10:01:30    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 30 sigma); ATLAS baseline S/N>5 fraction 0.000 of 237 nights
-10:01:30    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
-10:01:58    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.28; no Milliquas match
-10:01:58 ===== AT 2016jme 1319888289519895808
-10:02:02    gaia lc 281 points; host G 147.8 peak G 20.818043266362643
-10:02:02    atlas: 312 c: baseline offset -3.1 uJy, error scale 1.00; o: baseline offset 3.7 uJy, error scale 1.28
-10:02:18    C1 INCONCLUSIVE (15s): no spectrum during the flare (not evidence against a SN): other spectra SDSS 1565009169562494976 MJD 53142.0 (peak-4349 d) class=GALAXY z=0.1072114 sep=0.1"
-10:08:14    C4 PASS (356s): M_G,peak=-17.85 at z=0.1072 (spec); no K-correction; peak = brightest Gaia transit
-10:08:32    C3 INCONCLUSIVE (18s): no SN template fits (best reduced chi2 146.7, v19-2009n)
-10:09:09    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-10:09:34    C2 FAIL (62s): offset constrained below 100 mas (|s|=1+2x4 mas): nuclear
-10:10:16    C5 INCONCLUSIVE (42s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-10:10:16    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 10 sigma); ATLAS baseline S/N>5 fraction 0.000 of 246 nights
-10:10:16    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
-10:10:45    C9 PASS (29s): no AGN indicator: AllWISE W1-W2=0.13; no Milliquas match
-10:10:45 ===== AT 2015gs 856097590387755776
-10:10:49    gaia lc 388 points; host G 161.3 peak G 19.117125429036214
-10:10:49    atlas: 297 c: baseline offset -7.4 uJy, error scale 1.19; o: baseline offset -6.7 uJy, error scale 1.05
-10:11:01    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN)
-10:17:43    C4 PASS (402s): M_G,peak=-20.01 at z=0.1359 (spec); no K-correction; peak = brightest Gaia transit
-10:18:01    C3 INCONCLUSIVE (18s): Ia vs CC Delta chi2=2.4 (SALT3 x1=4.58 c=-0.50); best salt3
-10:18:55    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-10:19:29    C2 PASS (87s): off-nuclear photocentre shift 14 mas at PA 38 deg (11.1 sigma, permutation p=0.002)
-10:20:10    C5 INCONCLUSIVE (42s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-10:20:10    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 16 sigma); ATLAS baseline S/N>5 fraction 0.000 of 264 nights
-10:20:10    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
-10:20:38    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.09; no Milliquas match
-10:20:38 ===== AT 2015ha 5058279608380695424
-10:20:42    gaia lc 372 points; host G 318.5 peak G 18.014409422623093
-10:20:42    atlas: 276 c: baseline offset -3.0 uJy, error scale 1.53; o: baseline offset -2.4 uJy, error scale 1.13
-10:20:57    C1 INCONCLUSIVE (13s): no spectrum during the flare (not evidence against a SN)
-10:26:41    C4 UNAVAILABLE (344s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
-10:26:53    C3 INCONCLUSIVE (13s): Ia vs CC Delta chi2=-5.2 (SALT3 x1=5.00 c=0.52); best v19-2013ej
-10:27:37    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-10:28:07    C2 PASS (73s): off-nuclear photocentre shift 8 mas at PA 178 deg (13.7 sigma, permutation p=0.002)
-10:28:49    C5 INCONCLUSIVE (42s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-10:28:49    C7 FAIL (0s): repeated activity outside the flare: Gaia G quiet transits: 2 >5 robust-sigma highs in 2 episodes (flare peak 83 sigma); ATLAS baseline S/N>5 fraction 0.000 of 247 nights
-10:28:49    C8 INCONCLUSIVE (0s): slope 0.44+-0.28 mag/100 d over 112 d
-10:29:16    C9 PASS (27s): no AGN indicator: AllWISE W1-W2=0.21; no Milliquas match
-10:29:16 ===== AT 2017kjl 1213211407946130176
-10:29:20    gaia lc 126 points; host G 100.4 peak G 19.45878463660486
-10:29:20    atlas: 307 c: baseline offset -6.1 uJy, error scale 1.60; o: baseline offset -3.3 uJy, error scale 1.38
-10:29:30    C1 INCONCLUSIVE (9s): no spectrum during the flare (not evidence against a SN)
-10:34:54    C4 UNAVAILABLE (324s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
-10:35:28    C3 INCONCLUSIVE (33s): Ia vs CC Delta chi2=2.3 (SALT3 x1=-0.41 c=-0.04); best salt3
-10:35:58    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-10:36:20    C2 PASS (52s): off-nuclear photocentre shift 89 mas at PA 7 deg (21.8 sigma, permutation p=0.002)
-10:37:02    C5 INCONCLUSIVE (42s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-10:37:02    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 162 nights
-10:37:02    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
-10:37:30    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.09; no Milliquas match
-10:37:30 DONE 12
+11:35:13 ATLAS files: 9
+11:35:13 ===== AT 2017kjm 1664434796548366848
+11:35:21    gaia lc 158 points; host G 415.3 peak G 16.63764096025531
+11:35:21    atlas: 285 c: baseline offset -34.8 uJy, error scale 5.17; o: baseline offset -14.5 uJy, error scale 4.96
+11:35:26    C15 INCONCLUSIVE (5s): no 6dFGS/2dFGRS spectrum within 3.6"
+11:35:36    C1 INCONCLUSIVE (10s): no spectrum during the flare (not evidence against a SN): other spectra SDSS 883982648962213888 MJD 52339.0 (peak-5671 d) class=GALAXY z=0.03080982 sep=0.0"
+11:43:27    C4 PASS (471s): M_G,peak=-19.13 at z=0.0308 (spec); no K-correction; peak = brightest Gaia transit
+11:43:28    C11 INCONCLUSIVE (0s): no PS1 epochs in the flare window: PS1 objID 182092046667869806: 64 good detections MJD 55288-56874; g: 0 in window, 9 baseline; i: 0 in window, 16 baseline; r: 0 in window, 14 baseline; y: 0 in windo
+11:44:10    C3 PASS (43s): CC: v19-2009ip z=0.031, Delta chi2=27.8 over SALT3
+11:44:39    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+11:45:06    C2 PASS (56s): off-nuclear photocentre shift 86 mas at PA 209 deg (38.6 sigma, permutation p=0.002)
+11:45:09    C10 INCONCLUSIVE (2s): transient-nucleus offset 0.094+-0.032" = 0.06+-0.02 kpc at z=0.0308 (spec) (3.0 sigma); nucleus = PS1 objID 182092046667869806 (extended, PSF-Kron=1.72, 70 det, 0.01" from the Gaia position)
+11:45:09    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 86 sigma); ATLAS baseline S/N>5 fraction 0.000 of 189 nights
+11:45:09    C8 INCONCLUSIVE (0s): 2 BP/RP epochs with S/N>3 spanning 28 d
+11:45:15    C9 PASS (6s): no AGN indicator: AllWISE W1-W2=0.00; no Milliquas match
+11:45:15    C5 skipped (budget)
+11:45:15    C14 skipped (budget)
+11:45:15    C12 skipped (budget)
+11:45:15    (C13 ran in background for 10s)
+11:45:15    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 0.7 sigma, brightest -0.01 mag vs pre-flare baseline; W2: max excess 1.6 sigma, brightest -0.02 mag vs pre-flare baseline
+11:45:15 ===== AT 2015gi 1561192922443217280
+11:45:18    gaia lc 215 points; host G 132.5 peak G 18.249305167841207
+11:45:18    atlas: 329 c: baseline offset 6.6 uJy, error scale 1.32; o: baseline offset -1.0 uJy, error scale 1.39
+11:45:20    C15 INCONCLUSIVE (1s): no 6dFGS/2dFGRS spectrum within 3.6"
+11:45:31    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN): other spectra SDSS 1489633793399613440 MJD 52797.0 (peak-4523 d) class=GALAXY z=0.06730494 sep=0.1"
+11:52:08    C4 PASS (397s): M_G,peak=-19.27 at z=0.0673 (spec); no K-correction; peak = brightest Gaia transit
+11:52:08    C11 INCONCLUSIVE (0s): no PS1 epochs in the flare window: PS1 objID 172862083373022360: 69 good detections MJD 55216-56864; g: 0 in window, 9 baseline; i: 0 in window, 22 baseline; r: 0 in window, 10 baseline; y: 0 in windo
+11:52:23    C3 PASS (15s): CC: v19-2011ei z=0.067, Delta chi2=143.7 over SALT3
+11:52:53    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+11:53:14    C2 INCONCLUSIVE (51s): shift 4.1+-1.0 mas (4.6 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+11:53:17    C10 FAIL (2s): nuclear (consistent with 0 within 0.05"): transient-nucleus offset 0.039+-0.032" = 0.05+-0.04 kpc at z=0.0673 (spec) (1.2 sigma); nucleus = PS1 objID 172862083373022360 (extended, PSF-Kron=1.45, 74 de
+11:53:17    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 290 nights
+11:53:17    C8 INCONCLUSIVE (0s): 2 BP/RP epochs with S/N>3 spanning 58 d
+11:53:41    C9 PASS (25s): no AGN indicator: AllWISE W1-W2=0.19; no Milliquas match
+11:53:47    C5 NOTE (5s): VLASS source with no FIRST/NVSS counterpart (new radio source after ~2011; could be a SN or an AGN): VLASS1=1, FIRST=0, NVSS=0
+11:53:49    C14 PASS (2s): no X-ray AGN flag: eRASS1: outside the eROSITA-DE sky (l=104); 2RXS: 0 within 15"
+11:53:49    C12 INCONCLUSIVE (0s): not run: Gaia peak G=18.25 is not < 18 (ASAS-SN depth)
+11:53:49    (C13 ran in background for 121s)
+11:53:49    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 2.2 sigma, brightest -0.10 mag vs pre-flare baseline; W2: max excess 2.1 sigma, brightest -0.22 mag vs pre-flare baseline
+11:53:49 ===== AT 2016jmf 3481034060985986304
+11:53:52    gaia lc 229 points; host G 216.2 peak G 18.712490256372305
+11:53:52    atlas: 270 c: baseline offset -0.5 uJy, error scale 1.27; o: baseline offset 17.3 uJy, error scale 1.22
+11:53:55    C15 INCONCLUSIVE (2s): no 6dFGS/2dFGRS spectrum within 3.6"
+11:54:06    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN)
+12:00:03    C4 UNAVAILABLE (357s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
+12:00:03    C11 INCONCLUSIVE (1s): no PS1 epochs in the flare window: PS1 objID 73451764976757156: 53 good detections MJD 55268-56828; g: 0 in window, 8 baseline; i: 0 in window, 21 baseline; r: 0 in window, 7 baseline; y: 0 in window,
+12:00:45    C3 INCONCLUSIVE (41s): Ia vs CC Delta chi2=-0.4 (SALT3 x1=-2.16 c=-0.23); best nugent-sn1bc
+12:01:05    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:01:19    C2 INCONCLUSIVE (34s): shift 8.2+-3.3 mas (5.5 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+12:01:30    C10 FAIL (11s): nuclear (consistent with 0 within 0.05"): transient-nucleus offset 0.002+-0.032" (0.1 sigma); nucleus = PS1 objID 73451764976757156 (extended, PSF-Kron=0.87, 58 det, 0.01" from the Gaia position)
+12:01:30    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 50 sigma); ATLAS baseline S/N>5 fraction 0.000 of 187 nights
+12:01:30    C8 INCONCLUSIVE (0s): 3 BP/RP epochs with S/N>3 spanning 0 d
+12:01:58    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.12; no Milliquas match
+12:02:02    C5 INCONCLUSIVE (3s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+12:02:06    C14 PASS (4s): no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+12:02:06    C12 INCONCLUSIVE (0s): not run: Gaia peak G=18.71 is not < 18 (ASAS-SN depth)
+12:02:06    (C13 ran in background for 172s)
+12:02:06    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 0.9 sigma, brightest -0.04 mag vs pre-flare baseline; W2: max excess 0.5 sigma, brightest -0.05 mag vs pre-flare baseline
+12:02:06 ===== AT 2016jmh 6421299780555354240
+12:02:09    gaia lc 401 points; host G 267.6 peak G 17.858795893539153
+12:02:09    atlas: none no ATLAS forced photometry file for this position
+12:02:11    C15 INCONCLUSIVE (2s): no 6dFGS/2dFGRS spectrum within 3.6"
+12:02:21    C1 INCONCLUSIVE (10s): no spectrum during the flare (not evidence against a SN)
+12:08:49    C4 UNAVAILABLE (388s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
+12:08:49    C11 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30)
+12:09:34    C3 INCONCLUSIVE (45s): no SN template fits (best reduced chi2 28.6, v19-2011ht)
+12:10:05    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:10:14    C2 PASS (40s): off-nuclear photocentre shift 69 mas at PA 137 deg (125.7 sigma, permutation p=0.002)
+12:10:14    C10 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+12:10:14    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 115 sigma)
+12:10:14    C8 INCONCLUSIVE (0s): 12 BP/RP epochs with S/N>3 spanning 15 d
+12:10:40    C9 PASS (26s): no AGN indicator: AllWISE W1-W2=0.05; no Milliquas match
+12:10:44    C5 INCONCLUSIVE (4s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+12:10:47    C14 PASS (4s): no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+12:10:50    C12 UNAVAILABLE (3s): ASAS-SN Sky Patrol: ValueError: one or more of the listed cols is not a column name in the selected catalog
+12:10:50    (C13 ran in background for 147s)
+12:10:50    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess -0.1 sigma, brightest +0.00 mag vs pre-flare baseline; W2: max excess 1.1 sigma, brightest -0.14 mag vs pre-flare baseline
+12:10:50 ===== AT 2017kje 3801800394951159424
+12:10:53    gaia lc 207 points; host G 118.8 peak G 19.23909322368346
+12:10:53    atlas: 287 c: baseline offset -4.9 uJy, error scale 1.78; o: baseline offset -23.1 uJy, error scale 3.01
+12:10:58    C15 INCONCLUSIVE (4s): host spectra only, taken years before the flare (redshift passed to C1/C4): 6dFGS 52912 z=0.04647 GALAXY sep=2.9" (6dFGS 2001-2009); 2dFGRS TGN230Z234 z=0.04670000076293945 GALAXY sep=2.8" (2dFGRS 199
+12:11:08    C1 INCONCLUSIVE (10s): no spectrum during the flare (not evidence against a SN): other spectra 6dFGS 52912 MJD 53141.4 (peak-4753 d) class=GALAXY z=0.04647 sep=2.9"; 2dFGRS TGN230Z234 MJD 51251.0 (peak-6643 d) class=GALAXY 
+12:15:54    C4 PASS (285s): M_G,peak=-17.50 at z=0.0463 (spec); no K-correction; peak = brightest Gaia transit
+12:15:54    C11 INCONCLUSIVE (0s): no PS1 epochs in the flare window: PS1 objID 105121652454834108: 3 good detections MJD 56029-56272; g: 0 in window, 2 baseline (too few to subtract); z: 0 in window, 1 baseline (too few to subtract)
+12:16:21    C3 PASS (27s): CC: v19-2013ge z=0.046, Delta chi2=39.4 over SALT3
+12:16:55    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:17:15    C2 INCONCLUSIVE (53s): shift 7.5+-2.6 mas (2.9 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+12:17:17    C10 PASS (2s): off-nuclear: transient-nucleus offset 1.295+-0.042" = 1.22+-0.04 kpc at z=0.0463 (spec) (30.9 sigma); nucleus = PS1 objID 105121652450364088 (extended, PSF-Kron=1.03, 1 det, 1.30" from the Gaia positi
+12:17:17    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 156 nights
+12:17:17    C8 INCONCLUSIVE (0s): 1 BP/RP epochs with S/N>3 spanning 0 d
+12:17:44    C9 PASS (27s): no AGN indicator: AllWISE W1-W2=0.13; no Milliquas match
+12:17:50    C5 INCONCLUSIVE (6s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+12:17:53    C14 PASS (3s): no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+12:17:53    C12 INCONCLUSIVE (0s): not run: Gaia peak G=19.24 is not < 18 (ASAS-SN depth)
+12:17:53    (C13 ran in background for 115s)
+12:17:53    C13 PASS (0s): no mid-IR echo: 6 visits 0.5-3 yr after peak; W1: max excess 0.5 sigma, brightest -0.01 mag vs pre-flare baseline; W2: max excess 1.1 sigma, brightest -0.04 mag vs pre-flare baseline
+12:17:53 ===== AT 2017kjg 4729808343602281856
+12:17:56    gaia lc 166 points; host G 197.7 peak G 19.075761495600148
+12:17:56    atlas: none no ATLAS forced photometry file for this position
+12:18:00    C15 INCONCLUSIVE (4s): no 6dFGS/2dFGRS spectrum within 3.6"
+12:18:10    C1 INCONCLUSIVE (10s): no spectrum during the flare (not evidence against a SN)
+12:23:51    C4 UNAVAILABLE (341s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
+12:23:51    C11 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30)
+12:24:17    C3 PASS (26s): CC: v19-2011ht z=0.400, Delta chi2=130.1 over SALT3
+12:24:35    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:24:44    C2 PASS (27s): off-nuclear photocentre shift 32 mas at PA 241 deg (11.2 sigma, permutation p=0.002)
+12:24:44    C10 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+12:24:44    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 32 sigma)
+12:24:44    C8 INCONCLUSIVE (0s): 2 BP/RP epochs with S/N>3 spanning 66 d
+12:25:12    C9 PASS (28s): no AGN indicator: AllWISE W1-W2=0.19; no Milliquas match
+12:25:16    C5 INCONCLUSIVE (5s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+12:25:21    C14 INCONCLUSIVE (5s): AGN flag: X-ray source within 15" (eRASS1 source at 2.8" (MLFlux1=2.64390614e-13)); could also be a cluster or star (positional errors: eRASS1 ~5", 2RXS ~10-20")
+12:25:21    C12 INCONCLUSIVE (0s): not run: Gaia peak G=19.08 is not < 18 (ASAS-SN depth)
+12:25:21    (C13 ran in background for 114s)
+12:25:21    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 1.2 sigma, brightest -0.03 mag vs pre-flare baseline; W2: max excess 1.0 sigma, brightest -0.06 mag vs pre-flare baseline
+12:25:21 ===== AT 2015go 4706866071415670528
+12:25:24    gaia lc 247 points; host G 391.3 peak G 18.38052262235516
+12:25:24    atlas: none no ATLAS forced photometry file for this position
+12:25:28    C15 INCONCLUSIVE (3s): no 6dFGS/2dFGRS spectrum within 3.6"
+12:25:39    C1 INCONCLUSIVE (11s): no spectrum during the flare (not evidence against a SN)
+12:31:34    C4 UNAVAILABLE (355s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
+12:31:34    C11 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30)
+12:31:56    C3 INCONCLUSIVE (22s): no SN template fits (best reduced chi2 26.7, nugent-sn2n)
+12:32:31    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:32:40    C2 INCONCLUSIVE (44s): shift 3.0+-0.9 mas (3.7 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+12:32:40    C10 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+12:32:40    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 31 sigma)
+12:32:40    C8 PASS (0s): reddens by 1.66 mag over 37 d (5.8 sigma)
+12:33:05    C9 PASS (25s): no AGN indicator: AllWISE W1-W2=0.10; no Milliquas match
+12:33:09    C5 INCONCLUSIVE (4s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+12:33:11    C14 PASS (2s): no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+12:33:11    C12 INCONCLUSIVE (0s): not run: Gaia peak G=18.38 is not < 18 (ASAS-SN depth)
+12:33:11    (C13 ran in background for 132s)
+12:33:11    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 1.2 sigma, brightest -0.04 mag vs pre-flare baseline; W2: max excess 0.6 sigma, brightest -0.05 mag vs pre-flare baseline
+12:33:11 ===== AT 2015gq 4971353559117822848
+12:33:14    gaia lc 173 points; host G 112.3 peak G 20.055213141465448
+12:33:14    atlas: 258 c: baseline offset 0.2 uJy, error scale 1.41; o: baseline offset 0.5 uJy, error scale 1.28
+12:33:18    C15 INCONCLUSIVE (3s): host spectra only, taken years before the flare (redshift passed to C1/C4): 2dFGRS TGS460Z308 z=0.11909999698400497 GALAXY sep=0.6" (2dFGRS 1997-2002)
+12:33:31    C1 INCONCLUSIVE (13s): no spectrum during the flare (not evidence against a SN): other spectra 2dFGRS TGS460Z308 MJD 52172.0 (peak-5073 d) class=GALAXY z=0.11909999698400497 sep=0.6"
+12:39:19    C4 PASS (349s): M_G,peak=-18.79 at z=0.1191 (spec); no K-correction; peak = brightest Gaia transit
+12:39:19    C11 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30)
+12:39:40    C3 PASS (21s): CC: nugent-sn2p z=0.119, Delta chi2=43.0 over SALT3
+12:40:24    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:40:35    C2 FAIL (55s): offset constrained below 100 mas (|s|=18+2x6 mas): nuclear
+12:40:35    C10 INCONCLUSIVE (0s): outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+12:40:35    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 30 sigma); ATLAS baseline S/N>5 fraction 0.000 of 237 nights
+12:40:35    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
+12:41:00    C9 PASS (24s): no AGN indicator: AllWISE W1-W2=0.28; no Milliquas match
+12:41:01    C5 INCONCLUSIVE (1s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+12:41:03    C14 PASS (2s): no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+12:41:03    C12 INCONCLUSIVE (0s): not run: Gaia peak G=20.06 is not < 18 (ASAS-SN depth)
+12:41:03    (C13 ran in background for 205s)
+12:41:03    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess -0.6 sigma, brightest +0.03 mag vs pre-flare baseline; W2: max excess 1.5 sigma, brightest -0.19 mag vs pre-flare baseline
+12:41:03 ===== AT 2016jme 1319888289519895808
+12:41:06    gaia lc 281 points; host G 147.8 peak G 20.818043266362643
+12:41:06    atlas: 312 c: baseline offset -3.1 uJy, error scale 1.00; o: baseline offset 3.7 uJy, error scale 1.28
+12:41:09    C15 INCONCLUSIVE (2s): no 6dFGS/2dFGRS spectrum within 3.6"
+12:41:22    C1 INCONCLUSIVE (13s): no spectrum during the flare (not evidence against a SN): other spectra SDSS 1565009169562494976 MJD 53142.0 (peak-4349 d) class=GALAXY z=0.1072114 sep=0.1"
+12:47:59    C4 PASS (397s): M_G,peak=-17.85 at z=0.1072 (spec); no K-correction; peak = brightest Gaia transit
+12:48:00    C11 INCONCLUSIVE (1s): no PS1 epochs in the flare window: PS1 objID 142482388556383595: 61 good detections MJD 55257-56848; g: 0 in window, 7 baseline; i: 0 in window, 21 baseline; r: 0 in window, 11 baseline; y: 0 in windo
+12:48:32    C3 INCONCLUSIVE (32s): no SN template fits (best reduced chi2 146.7, v19-2009n)
+12:49:18    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:49:44    C2 INCONCLUSIVE (72s): shift 1.0+-3.9 mas (0.3 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+12:49:46    C10 FAIL (2s): nuclear (consistent with 0 within 0.05"): transient-nucleus offset 0.010+-0.032" = 0.02+-0.06 kpc at z=0.1072 (spec) (0.3 sigma); nucleus = PS1 objID 142482388556383595 (extended, PSF-Kron=0.89, 66 de
+12:49:46    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 10 sigma); ATLAS baseline S/N>5 fraction 0.000 of 246 nights
+12:49:46    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
+12:50:12    C9 PASS (26s): no AGN indicator: AllWISE W1-W2=0.13; no Milliquas match
+12:50:12    C5 skipped (budget)
+12:50:12    C14 skipped (budget)
+12:50:12    C12 skipped (budget)
+12:50:12    (C13 ran in background for 153s)
+12:50:12    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 1.9 sigma, brightest -0.07 mag vs pre-flare baseline; W2: max excess 1.2 sigma, brightest -0.12 mag vs pre-flare baseline
+12:50:12 ===== AT 2015gs 856097590387755776
+12:50:15    gaia lc 388 points; host G 161.3 peak G 19.117125429036214
+12:50:15    atlas: 297 c: baseline offset -7.4 uJy, error scale 1.19; o: baseline offset -6.7 uJy, error scale 1.05
+12:50:17    C15 INCONCLUSIVE (1s): no 6dFGS/2dFGRS spectrum within 3.6"
+12:50:27    C1 INCONCLUSIVE (10s): no spectrum during the flare (not evidence against a SN)
+12:57:12    C4 PASS (405s): M_G,peak=-20.01 at z=0.1359 (spec); no K-correction; peak = brightest Gaia transit
+12:57:13    C11 INCONCLUSIVE (0s): 6 PS1 epochs in the window, none at S/N>5 (added to C3): PS1 objID 175581657393031237: 79 good detections MJD 55254-57055; g: 0 in window, 11 baseline; i: 6 in window, 16 baseline; r: 0 in window, 11 
+12:57:46    C3 INCONCLUSIVE (34s): Ia vs CC Delta chi2=2.6 (SALT3 x1=4.58 c=-0.50); best salt3
+12:58:58    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+12:59:37    C2 PASS (110s): off-nuclear photocentre shift 14 mas at PA 38 deg (11.1 sigma, permutation p=0.002)
+12:59:49    C10 FAIL (12s): nuclear (consistent with 0 within 0.05"): transient-nucleus offset 0.014+-0.032" = 0.04+-0.08 kpc at z=0.1359 (spec) (0.4 sigma); nucleus = PS1 objID 175581657393031237 (extended, PSF-Kron=0.54, 89 de
+12:59:49    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 1 >5 robust-sigma highs in 1 episodes (flare peak 16 sigma); ATLAS baseline S/N>5 fraction 0.000 of 264 nights
+12:59:49    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
+13:00:14    C9 PASS (26s): no AGN indicator: AllWISE W1-W2=0.09; no Milliquas match
+13:00:14    C5 skipped (budget)
+13:00:14    C14 skipped (budget)
+13:00:14    C12 skipped (budget)
+13:00:14    (C13 ran in background for 144s)
+13:00:14    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess -0.4 sigma, brightest +0.02 mag vs pre-flare baseline; W2: max excess 1.5 sigma, brightest -0.27 mag vs pre-flare baseline
+13:00:14 ===== AT 2015ha 5058279608380695424
+13:00:17    gaia lc 372 points; host G 318.5 peak G 18.014409422623093
+13:00:17    atlas: 276 c: baseline offset -3.0 uJy, error scale 1.53; o: baseline offset -2.4 uJy, error scale 1.13
+13:00:20    C15 INCONCLUSIVE (2s): no 6dFGS/2dFGRS spectrum within 3.6"
+13:00:30    C1 INCONCLUSIVE (10s): no spectrum during the flare (not evidence against a SN)
+13:05:41    C4 UNAVAILABLE (310s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
+13:05:41    C11 INCONCLUSIVE (0s): no Pan-STARRS DR2 object within 3"
+13:06:04    C3 INCONCLUSIVE (23s): Ia vs CC Delta chi2=-5.2 (SALT3 x1=5.00 c=0.52); best v19-2013ej
+13:06:34    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+13:07:03    C2 INCONCLUSIVE (59s): shift 7.6+-0.8 mas (13.7 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
+13:07:03    C10 INCONCLUSIVE (0s): no Pan-STARRS DR2 object within 3" (no nucleus position)
+13:07:03    C7 FAIL (0s): repeated activity outside the flare: Gaia G quiet transits: 2 >5 robust-sigma highs in 2 episodes (flare peak 83 sigma); ATLAS baseline S/N>5 fraction 0.000 of 247 nights
+13:07:03    C8 INCONCLUSIVE (0s): slope 0.44+-0.28 mag/100 d over 112 d
+13:07:28    C9 PASS (25s): no AGN indicator: AllWISE W1-W2=0.21; no Milliquas match
+13:07:31    C5 INCONCLUSIVE (2s): no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+13:07:32    C14 PASS (1s): no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+13:07:32    C12 INCONCLUSIVE (0s): not run: Gaia peak G=18.01 is not < 18 (ASAS-SN depth)
+13:07:32    (C13 ran in background for 147s)
+13:07:32    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 2.0 sigma, brightest -0.12 mag vs pre-flare baseline; W2: max excess 0.9 sigma, brightest -0.12 mag vs pre-flare baseline
+13:07:32 ===== AT 2017kjl 1213211407946130176
+13:07:35    gaia lc 126 points; host G 100.4 peak G 19.45878463660486
+13:07:35    atlas: 307 c: baseline offset -6.1 uJy, error scale 1.60; o: baseline offset -3.3 uJy, error scale 1.38
+13:07:36    C15 INCONCLUSIVE (1s): no 6dFGS/2dFGRS spectrum within 3.6"
+13:07:51    C1 INCONCLUSIVE (15s): no spectrum during the flare (not evidence against a SN)
+13:12:46    C4 UNAVAILABLE (295s): no host redshift; VizieR UNAVAILABLE (VizieR sweep: RemoteServiceError: ERROR: service adql_query is not available yetERROR : service adql_query is not availa)
+13:12:46    C11 INCONCLUSIVE (0s): no PS1 epochs in the flare window: PS1 objID 132032279238707930: 63 good detections MJD 55256-56882; g: 0 in window, 8 baseline; i: 0 in window, 21 baseline; r: 0 in window, 12 baseline; y: 0 in windo
+13:13:48    C3 INCONCLUSIVE (62s): Ia vs CC Delta chi2=3.1 (SALT3 x1=-0.37 c=-0.04); best salt3
+13:15:32    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+13:16:03    C2 PASS (134s): off-nuclear photocentre shift 89 mas at PA 7 deg (21.8 sigma, permutation p=0.002)
+13:16:13    C10 INCONCLUSIVE (10s): transient-nucleus offset 0.094+-0.032" (2.9 sigma); nucleus = PS1 objID 132032279238707930 (extended, PSF-Kron=0.88, 68 det, 0.01" from the Gaia position)
+13:16:13    C7 PASS (0s): quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 162 nights
+13:16:13    C8 INCONCLUSIVE (0s): 0 BP/RP epochs with S/N>3 spanning 0 d
+13:16:38    C9 PASS (25s): no AGN indicator: AllWISE W1-W2=0.09; no Milliquas match
+13:16:38    C5 skipped (budget)
+13:16:38    C14 skipped (budget)
+13:16:38    C12 skipped (budget)
+13:16:38    (C13 ran in background for 195s)
+13:16:38    C13 PASS (0s): no mid-IR echo: 5 visits 0.5-3 yr after peak; W1: max excess 1.0 sigma, brightest -0.06 mag vs pre-flare baseline; W2: max excess 0.6 sigma, brightest -0.05 mag vs pre-flare baseline
+13:16:38 DONE 12

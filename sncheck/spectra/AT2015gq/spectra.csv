@@ -1,1 +1,2 @@
-
+survey,id,release,mjd,cls,z,zwarning,epoch,sep,url,in_window,dt_peak
+2dFGRS,TGS460Z308,final,52172.0,GALAXY,0.11909999698400497,0,2dFGRS 1997-2002,0.57,,False,-5072.6600000000035
