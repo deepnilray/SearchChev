@@ -1,0 +1,37 @@
+name: archsn-sncheck
+# SearchChev channel 21: every independent supernova check (archival spectra, Gaia DR4 epoch astrometry offset,
+# multi-survey SALT3/CC light-curve fits, host redshift + peak magnitude, radio, quiescence, colour, host AGN)
+# for the 11 TNS transients + AT 2017kjl.  Code: archsn/sncheck.py.
+# Start: change archsn/SNCHECK_TRIGGER.  A line "ONLY=AT 2017kjm" runs that object only; without it all 12.
+# One runner.  Output: archsn-results/sncheck/.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/SNCHECK_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-sncheck, cancel-in-progress: false}
+jobs:
+  sncheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 sncosmo==2.13.3 iminuit astroquery pyarrow fsspec aiohttp requests matplotlib
+      - name: Run checks
+        run: |
+          ONLY=$(grep -E '^ONLY=' archsn/SNCHECK_TRIGGER | head -1 | cut -d= -f2- | sed 's/[[:space:]]*$//' || true)
+          if [ -n "$ONLY" ]; then echo "single object: $ONLY"; python archsn/sncheck.py sncheck_out --only "$ONLY"
+          else python archsn/sncheck.py sncheck_out; fi
+      - name: Publish
+        if: ${{ always() }}
+        run: |
+          [ -d sncheck_out ] || exit 0
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          rm -rf pub/sncheck && cp -r sncheck_out pub/sncheck
+          cd pub && git add sncheck && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "sncheck ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
