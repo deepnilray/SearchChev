@@ -16,7 +16,7 @@ on:
       groups: {description: "comma list of groups (nuclear, orphan, rest)", default: "nuclear", required: false}
 concurrency: {group: archsn-pool, cancel-in-progress: false}
 env:
-  PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 astroquery pyarrow pyrage==1.4.0 requests"
+  PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 astroquery pyarrow pyrage==1.4.0 requests"
 jobs:
   tns:
     runs-on: ubuntu-latest
