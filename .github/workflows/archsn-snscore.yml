@@ -1,0 +1,35 @@
+name: archsn-snscore
+# SearchChev channel 21 proof step, "is it a supernova at all" score from Gaia DR4 light curves
+# (archsn/snscore.py), controls scored first, target results sealed.  Start: change archsn/SNS_TRIGGER.  Output: archsn-results/snscore/.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/SNS_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-snscore, cancel-in-progress: false}
+jobs:
+  lc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 sncosmo==2.13.3 iminuit pyarrow fsspec aiohttp requests pyrage
+      - run: python archsn/fit_targets.py fit_targets.csv
+      - name: Fit (step timeout below the job timeout, so sealing always runs)
+        timeout-minutes: 270
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python archsn/snscore.py fit_targets.csv archsn/target_files.csv sns_out
+      - name: Gate, seal targets, publish
+        if: ${{ always() }}
+        run: |
+          [ -f sns_out/fits.csv ] || exit 0
+          python archsn/split_fits.py sns_out fit_targets.csv
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          rm -rf pub/snscore && cp -r sns_out pub/snscore
+          cd pub && git config user.name searchchev-bot && git config user.email bot@users.noreply.github.com && git add snscore && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "snscore ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done
