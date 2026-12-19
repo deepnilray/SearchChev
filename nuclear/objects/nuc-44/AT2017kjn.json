@@ -1,8 +1,8 @@
 {
  "tns_name": "AT 2017kjn",
  "tag": "AT2017kjn",
- "label": "nuclear, SN-consistent",
- "why": "nuclear=UNKNOWN; a=INCONCLUSIVE b=INCONCLUSIVE c=FAIL d=INCONCLUSIVE e=PASS; AGN host indicators: none; variability: none; extras: none found | position unconstrained beyond the Gaia window of the host source",
+ "label": "off-nuclear (see sncheck)",
+ "why": "nuclear=OFF; a=INCONCLUSIVE b=INCONCLUSIVE c=FAIL d=INCONCLUSIVE e=PASS; AGN host indicators: none; variability: none; extras: none found",
  "criteria": {
   "a": "INCONCLUSIVE",
   "b": "INCONCLUSIVE",
@@ -32,11 +32,12 @@
   },
   "N1": {
    "test": "N1",
-   "outcome": "UNKNOWN",
-   "note": "C2 UNAVAILABLE; C10 INCONCLUSIVE",
+   "outcome": "OFF",
+   "note": "C2 shift 309.4+-5.7 mas, scan span 88 deg, 2-D=True; C10 offset 0.302\" (9.5 sigma, sigma_major 0.032\")",
    "nuclear_c2": false,
    "nuclear_c10": false,
-   "off_nuclear": false
+   "off_nuclear": true,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -98,8 +99,9 @@
   "SF": {
    "test": "SF",
    "outcome": "INCONCLUSIVE",
-   "note": "no systematics-free baseline SF: Gaia G raw SF ratio nan (not used: scan-angle systematics of extended hosts)",
-   "sf_gaia_raw": null
+   "note": "no systematics-free baseline SF: Gaia G raw SF ratio nan (not used: scan-angle systematics of extended hosts); Gaia G scan-angle-corrected SF ratio nan (6/130 pairs)",
+   "sf_gaia_raw": null,
+   "sf_gaia_psi": null
   },
   "N2b": {
    "test": "N2b",
@@ -132,7 +134,7 @@
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -190,24 +192,6 @@
    "err_scale2": 1.36107,
    "dchi2_cc_minus_ia": 0.87378
   },
-  "C2": {
-   "check": "C2",
-   "outcome": "UNAVAILABLE",
-   "note": "timed out after 200 s"
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "no C2 flare photocentre shift, so the transient position is unknown; the Gaia mean position (host+flare blend) is 0.013\" from the nucleus; nucleus = PS1 objID 121640400951616943 (extended, PSF-Kron=1.27, 56 det, 0.01\" from the Gaia position)",
-   "ps1_objid": "121640400951616943",
-   "ps1_extended": true,
-   "ps1_psf_kron": 1.2703,
-   "ps1_ra": 40.09518,
-   "ps1_dec": 11.37207,
-   "ps1_pos_err": 0.00122,
-   "gaia_pos_src": "gaiadr4.gaia_source",
-   "gaia_mean_minus_nucleus_arcsec": 0.01345
-  },
   "C7": {
    "check": "C7",
    "outcome": "PASS",
@@ -247,6 +231,49 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "PASS",
+   "note": "off-nuclear photocentre shift 309 mas at PA 301 deg (91.7 sigma, permutation p=0.002)",
+   "n_transits": 27,
+   "n_flare": 4,
+   "n_quiet": 18,
+   "retrieval": "EPOCH_ASTROMETRY link",
+   "t_first": 56903.61133,
+   "t_last": 58862.10232,
+   "sep_mas": 309.3582,
+   "pa_deg": 300.58546,
+   "sA_mas": -266.31755,
+   "sD_mas": 157.40856,
+   "sig_major_mas": 5.69794,
+   "sig_minor_mas": 3.29412,
+   "z_offset": 91.68676,
+   "p_perm": 0.002,
+   "loo_min_z": 55.5085,
+   "flare_psi_span_deg": 88.21855,
+   "err_scale": 1.03936,
+   "astrometry_source": "fresh DataLink"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "PASS",
+   "note": "off-nuclear: transient-nucleus offset 0.302+-0.032\" (9.5 sigma); nucleus = PS1 objID 121640400951616943 (extended, PSF-Kron=1.27, 56 det, 0.01\" from the Gaia position)",
+   "ps1_objid": "121640400951616943",
+   "ps1_extended": true,
+   "ps1_psf_kron": 1.2703,
+   "ps1_ra": 40.09518,
+   "ps1_dec": 11.37207,
+   "ps1_pos_err": 0.00122,
+   "gaia_pos_src": "gaiadr4.gaia_source",
+   "gaia_mean_minus_nucleus_arcsec": 0.01345,
+   "offset_arcsec": 0.30237,
+   "offset_err_arcsec": 0.03184,
+   "offset_sig": 9.49616,
+   "offset_pa_deg": 301.64804,
+   "sig_major_arcsec": 0.03206,
+   "c2_term": "quiet offset from C2 fit",
+   "transient_minus_gaia_mean_mas": 310.05953
+  },
   "C13": {
    "check": "C13",
    "outcome": "PASS",
@@ -264,7 +291,7 @@
    "w2_baseline_rel_scatter": 0.05007
   }
  },
- "runtime_s": 470.9,
+ "runtime_s": 307.4,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "25050864906222976",
  "ra": 40.095188,

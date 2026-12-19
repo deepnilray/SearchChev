@@ -1,22 +1,23 @@
-14:37:09 ===== AT2014ik
-14:37:18    gaia lc 196
-14:37:25    C15 INCONCLUSIVE (6s) no 6dFGS/2dFGRS spectrum within 3.6"
-14:37:36    C1 INCONCLUSIVE (11s) no spectrum during the flare (not evidence against a SN)
-14:40:36    C4 UNAVAILABLE (180s) timed out after 180 s
-14:40:36    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
-14:41:21    C3 INCONCLUSIVE (45s) Ia vs CC Delta chi2=-1.6 (SALT3 x1=2.93 c=0.74); best v19-2011fu
-14:43:07    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-14:43:27    C2 PASS (126s) off-nuclear photocentre shift 103 mas at PA 99 deg (27.3 sigma, permutation p=0.002)
-14:43:27    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
-14:43:27    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 14 sigma)
-14:43:27    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
-14:43:33    C9 PASS (6s) no AGN indicator: no AllWISE source; no Milliquas match
-14:43:37    C14 PASS (5s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
-14:43:42    C5 INCONCLUSIVE (5s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-14:43:42    C13 INCONCLUSIVE
-14:43:42    N2a done (0s)
-14:43:45    N4 done (3s)
-14:43:45    SF done (0s)
-14:43:45    N2b INCONCLUSIVE (16s)
-14:43:45    LABEL off-nuclear (see sncheck)
-14:43:45 DONE 1
+16:33:07 ===== AT2014ik
+16:33:15    gaia lc 196
+16:33:22    C2 epoch astrometry from published transit table
+16:33:26    C15 INCONCLUSIVE (4s) no 6dFGS/2dFGRS spectrum within 3.6"
+16:33:39    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN)
+16:36:39    C4 UNAVAILABLE (180s) timed out after 180 s
+16:36:39    z none
+16:36:39    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
+16:37:37    C3 INCONCLUSIVE (58s) Ia vs CC Delta chi2=-1.6 (SALT3 x1=2.93 c=0.74); best v19-2011fu
+16:37:37    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 14 sigma)
+16:37:37    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
+16:37:40    C9 PASS (3s) no AGN indicator: no AllWISE source; no Milliquas match
+16:37:43    C14 PASS (2s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+16:37:46    C5 INCONCLUSIVE (3s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+16:37:46    C2 PASS (2s, published transit table) off-nuclear photocentre shift 103 mas at PA 99 deg (27.3 sigma, permutation p=0.002)
+16:37:46    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+16:37:46    C13 INCONCLUSIVE
+16:37:46    N2a done (0s)
+16:37:49    N4 done (3s)
+16:37:49    SF done (0s)
+16:37:49    N2b INCONCLUSIVE (36s)
+16:37:49    LABEL off-nuclear (see sncheck)
+16:37:49 DONE 1

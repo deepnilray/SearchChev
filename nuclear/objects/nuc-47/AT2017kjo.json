@@ -1,15 +1,15 @@
 {
  "tns_name": "AT 2017kjo",
  "tag": "AT2017kjo",
- "label": "ambiguous nuclear transient",
- "why": "nuclear=UNKNOWN; a=INCONCLUSIVE b=INCONCLUSIVE c=INCONCLUSIVE d=INCONCLUSIVE e=PASS; AGN host indicators: none; variability: none; extras: weak NEOWISE mid-IR excess",
+ "label": "off-nuclear (see sncheck)",
+ "why": "nuclear=OFF; a=INCONCLUSIVE b=INCONCLUSIVE c=INCONCLUSIVE d=PASS e=PASS; AGN host indicators: none; variability: none; extras: none found",
  "criteria": {
   "a": "INCONCLUSIVE",
   "b": "INCONCLUSIVE",
   "c": "INCONCLUSIVE",
-  "d": "INCONCLUSIVE",
+  "d": "PASS",
   "e": "PASS",
-  "f": "weak NEOWISE mid-IR excess"
+  "f": "none found"
  },
  "agn_host": [],
  "agn_var": [],
@@ -18,7 +18,6 @@
   "colour/temperature: BP/RP or multi-band colours over >= 30 d, or the epoch XP spectra fit (N2b)",
   "peak luminosity: a spectroscopic host redshift and a better-sampled peak",
   "light-curve shape: denser sampling of the rise and of >= 60 d of decline",
-  "baseline: a longer quiet baseline (ZTF / ATLAS / later Gaia) to exclude repeated AGN flaring",
   "classification spectrum (broad H/He II, blue continuum) or UV/X-ray data during the flare"
  ],
  "tests": {
@@ -32,11 +31,12 @@
   },
   "N1": {
    "test": "N1",
-   "outcome": "UNKNOWN",
-   "note": "C2 UNAVAILABLE; C10 INCONCLUSIVE",
-   "nuclear_c2": false,
-   "nuclear_c10": false,
-   "off_nuclear": false
+   "outcome": "OFF",
+   "note": "C2 shift 10.6+-3.1 mas, scan span 87 deg, 2-D=True; C10 offset 0.034\" (1.1 sigma, sigma_major 0.032\")",
+   "nuclear_c2": true,
+   "nuclear_c10": true,
+   "off_nuclear": true,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -87,9 +87,13 @@
   },
   "SF": {
    "test": "SF",
-   "outcome": "INCONCLUSIVE",
-   "note": "no systematics-free baseline SF: Gaia G raw SF ratio 2.38 (not used: scan-angle systematics of extended hosts)",
-   "sf_gaia_raw": 2.375627
+   "outcome": "PASS",
+   "note": "max SF(>100 d)/SF(short) = 1.46 (white): Gaia G raw SF ratio 2.38 (not used: scan-angle systematics of extended hosts); Gaia G scan-angle-corrected SF ratio 1.46 (157/1365 pairs)",
+   "sf_gaia_raw": 2.375627,
+   "sf_gaia_psi": 1.455139,
+   "sf_ratio": 1.455139,
+   "sf_host_ujy": 22.687117,
+   "sf_noise_ujy": null
   },
   "N2b": {
    "test": "N2b",
@@ -122,7 +126,7 @@
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -181,24 +185,6 @@
    "err_scale2": 1.0,
    "dchi2_cc_minus_ia": -24.95357
   },
-  "C2": {
-   "check": "C2",
-   "outcome": "UNAVAILABLE",
-   "note": "timed out after 200 s"
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "no C2 flare photocentre shift, so the transient position is unknown; the Gaia mean position (host+flare blend) is 0.037\" from the nucleus; nucleus = PS1 objID 85930139936865884 (extended, PSF-Kron=1.03, 70 det, 0.04\" from the Gaia position)",
-   "ps1_objid": "85930139936865884",
-   "ps1_extended": true,
-   "ps1_psf_kron": 1.0316,
-   "ps1_ra": 13.99373,
-   "ps1_dec": -18.38711,
-   "ps1_pos_err": 0.00198,
-   "gaia_pos_src": "gaiadr4.gaia_source",
-   "gaia_mean_minus_nucleus_arcsec": 0.03741
-  },
   "C7": {
    "check": "C7",
    "outcome": "PASS",
@@ -238,24 +224,56 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "PASS",
+   "note": "off-nuclear photocentre shift 11 mas at PA 325 deg (7.5 sigma, permutation p=0.002)",
+   "n_transits": 76,
+   "n_flare": 7,
+   "n_quiet": 64,
+   "retrieval": "EPOCH_ASTROMETRY link",
+   "t_first": 56882.11772,
+   "t_last": 58797.28657,
+   "sep_mas": 10.62795,
+   "pa_deg": 324.77505,
+   "sA_mas": -6.13007,
+   "sD_mas": 8.68191,
+   "sig_major_mas": 3.08465,
+   "sig_minor_mas": 1.37846,
+   "z_offset": 7.48705,
+   "p_perm": 0.002,
+   "loo_min_z": 6.11829,
+   "flare_psi_span_deg": 86.85133,
+   "err_scale": 1.04559,
+   "astrometry_source": "fresh DataLink"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "FAIL",
+   "note": "nuclear (consistent with 0 within 0.05\"): transient-nucleus offset 0.034+-0.032\" (1.1 sigma); nucleus = PS1 objID 85930139936865884 (extended, PSF-Kron=1.03, 70 det, 0.04\" from the Gaia position)",
+   "ps1_objid": "85930139936865884",
+   "ps1_extended": true,
+   "ps1_psf_kron": 1.0316,
+   "ps1_ra": 13.99373,
+   "ps1_dec": -18.38711,
+   "ps1_pos_err": 0.00198,
+   "gaia_pos_src": "gaiadr4.gaia_source",
+   "gaia_mean_minus_nucleus_arcsec": 0.03741,
+   "offset_arcsec": 0.0339,
+   "offset_err_arcsec": 0.03176,
+   "offset_sig": 1.06736,
+   "offset_pa_deg": 70.26075,
+   "sig_major_arcsec": 0.03177,
+   "c2_term": "quiet offset from C2 fit",
+   "transient_minus_gaia_mean_mas": 8.92009
+  },
   "C13": {
    "check": "C13",
-   "outcome": "INCONCLUSIVE",
-   "note": "weak or short mid-IR excess (SNe IIn can also show this): 5 visits 0.5-3 yr after peak; W1: max excess 4.6 sigma, brightest -0.23 mag vs pre-flare baseline; W2: max excess 2.1 sigma, brightest -0.25 mag vs pre-flare baseline",
-   "n_exp": 195,
-   "n_visits": 22,
-   "n_pre": 8,
-   "n_echo_visits": 5,
-   "baseline": "pre-flare",
-   "w1_max_sig": 4.62889,
-   "w1_max_dmag": -0.23257,
-   "w1_baseline_rel_scatter": 0.02623,
-   "w2_max_sig": 2.0713,
-   "w2_max_dmag": -0.25184,
-   "w2_baseline_rel_scatter": 0.10336
+   "outcome": "UNAVAILABLE",
+   "note": "IRSA TAP neowiser_p1bs_psd: ConnectTimeout: HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /TAP/sync (Caused by ConnectTimeoutError(<HTTPSConnection("
   }
  },
- "runtime_s": 478.9,
+ "runtime_s": 425.7,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "2357208245390462848",
  "ra": 13.993741,

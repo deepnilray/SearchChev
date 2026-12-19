@@ -34,7 +34,8 @@
    "note": "C2 shift 8.2+-3.3 mas, scan span 65 deg, 2-D=True; C10 offset 0.002\" (0.1 sigma, sigma_major 0.032\")",
    "nuclear_c2": true,
    "nuclear_c10": true,
-   "off_nuclear": false
+   "off_nuclear": false,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -136,7 +137,7 @@
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -194,48 +195,6 @@
    "err_scale2": 2.09255,
    "dchi2_cc_minus_ia": -0.3809
   },
-  "C2": {
-   "check": "C2",
-   "outcome": "INCONCLUSIVE",
-   "note": "shift 8.2+-3.3 mas (5.5 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed",
-   "n_transits": 71,
-   "n_flare": 5,
-   "n_quiet": 55,
-   "retrieval": "EPOCH_ASTROMETRY link",
-   "t_first": 56885.96055,
-   "t_last": 58831.27329,
-   "sep_mas": 8.20534,
-   "pa_deg": 73.45444,
-   "sA_mas": 7.86559,
-   "sD_mas": 2.3367,
-   "sig_major_mas": 3.28155,
-   "sig_minor_mas": 1.30741,
-   "z_offset": 5.46761,
-   "p_perm": 0.002,
-   "loo_min_z": 4.93664,
-   "flare_psi_span_deg": 65.32693,
-   "err_scale": 1.29427
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "FAIL",
-   "note": "nuclear (consistent with 0 within 0.05\"): transient-nucleus offset 0.002+-0.032\" (0.1 sigma); nucleus = PS1 objID 73451764976757156 (extended, PSF-Kron=0.87, 58 det, 0.01\" from the Gaia position)",
-   "ps1_objid": "73451764976757156",
-   "ps1_extended": true,
-   "ps1_psf_kron": 0.8666,
-   "ps1_ra": 176.49763,
-   "ps1_dec": -28.78593,
-   "ps1_pos_err": 0.00154,
-   "gaia_pos_src": "gaiadr4.gaia_source",
-   "gaia_mean_minus_nucleus_arcsec": 0.00554,
-   "offset_arcsec": 0.0019,
-   "offset_err_arcsec": 0.03176,
-   "offset_sig": 0.05993,
-   "offset_pa_deg": 98.72492,
-   "sig_major_arcsec": 0.0318,
-   "c2_term": "quiet offset from C2 fit",
-   "transient_minus_gaia_mean_mas": 7.27233
-  },
   "C7": {
    "check": "C7",
    "outcome": "PASS",
@@ -277,6 +236,49 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "INCONCLUSIVE",
+   "note": "shift 8.2+-3.3 mas (5.5 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed",
+   "n_transits": 71,
+   "n_flare": 5,
+   "n_quiet": 55,
+   "retrieval": "published transits table",
+   "t_first": 56885.96055,
+   "t_last": 58831.27329,
+   "sep_mas": 8.20534,
+   "pa_deg": 73.45444,
+   "sA_mas": 7.86559,
+   "sD_mas": 2.3367,
+   "sig_major_mas": 3.28155,
+   "sig_minor_mas": 1.30741,
+   "z_offset": 5.46761,
+   "p_perm": 0.002,
+   "loo_min_z": 4.93664,
+   "flare_psi_span_deg": 65.32693,
+   "err_scale": 1.29427,
+   "astrometry_source": "published transit table"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "FAIL",
+   "note": "nuclear (consistent with 0 within 0.05\"): transient-nucleus offset 0.002+-0.032\" (0.1 sigma); nucleus = PS1 objID 73451764976757156 (extended, PSF-Kron=0.87, 58 det, 0.01\" from the Gaia position)",
+   "ps1_objid": "73451764976757156",
+   "ps1_extended": true,
+   "ps1_psf_kron": 0.8666,
+   "ps1_ra": 176.49763,
+   "ps1_dec": -28.78593,
+   "ps1_pos_err": 0.00154,
+   "gaia_pos_src": "gaiadr4.gaia_source",
+   "gaia_mean_minus_nucleus_arcsec": 0.00554,
+   "offset_arcsec": 0.0019,
+   "offset_err_arcsec": 0.03176,
+   "offset_sig": 0.05993,
+   "offset_pa_deg": 98.72492,
+   "sig_major_arcsec": 0.0318,
+   "c2_term": "quiet offset from C2 fit",
+   "transient_minus_gaia_mean_mas": 7.27233
+  },
   "C13": {
    "check": "C13",
    "outcome": "PASS",
@@ -294,7 +296,7 @@
    "w2_baseline_rel_scatter": 0.07386
   }
  },
- "runtime_s": 435.3,
+ "runtime_s": 296.1,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "3481034060985986304",
  "ra": 176.497625,

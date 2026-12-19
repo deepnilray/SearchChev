@@ -1,25 +1,26 @@
-14:25:16 ===== AT2017kje
-14:25:28    gaia lc 207
-14:26:28    retry 1 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=165.245390+-2.396959+equ+j20
-14:27:33    retry 2 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=165.245390+-2.396959+equ+j20
-14:27:43    E(B-V) unavailable
-14:27:52    C15 INCONCLUSIVE (9s) host spectra only, taken years before the flare (redshift passed to C1/C4): 6dFGS 52912 z=0.04647 GALAXY sep=2.9" (6dFGS 2001-2009); 2dFGRS TGN230Z234 z=0.04670
-14:28:03    C1 INCONCLUSIVE (11s) no spectrum during the flare (not evidence against a SN): other spectra 6dFGS 52912 MJD 53141.4 (peak-4753 d) class=GALAXY z=0.04647 sep=2.9"; 2dFGRS TGN230Z234
-14:31:03    C4 UNAVAILABLE (180s) timed out after 180 s
-14:31:05    C11 INCONCLUSIVE (2s) no PS1 epochs in the flare window: PS1 objID 105121652454834108: 3 good detections MJD 56029-56272; g: 0 in window, 2 baseline (too few to subtract); z: 0 in wi
-14:32:17    C3 INCONCLUSIVE (72s) Ia vs CC Delta chi2=-4.6 (SALT3 x1=1.62 c=0.93); best v19-2013ge
-14:34:18    retry 1 https://gea.esac.esa.int/data-server/datalink/links ReadTimeout HTTPSConnectionPool(host='gea.esac.esa.int', port=443): Read timed out. (read timeout=120)
-14:35:37    C2 UNAVAILABLE (200s) timed out after 200 s
-14:35:39    C10 INCONCLUSIVE (2s) no C2 flare photocentre shift, so the transient position is unknown; the Gaia mean position (host+flare blend) is 1.301" from the nucleus; nucleus = PS1 objID 1
-14:35:39    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 156 nights
-14:35:39    C8 INCONCLUSIVE (0s) 1 BP/RP epochs with S/N>3 spanning 0 d
-14:35:46    C9 PASS (7s) no AGN indicator: AllWISE W1-W2=0.13; no Milliquas match
-14:35:51    C14 PASS (5s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
-14:35:58    C5 INCONCLUSIVE (7s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-14:35:58    C13 UNAVAILABLE
-14:35:58    N2a done (0s)
-14:36:07    N4 done (9s)
-14:36:07    SF done (0s)
-14:36:07    N2b INCONCLUSIVE (24s)
-14:36:07    LABEL ambiguous nuclear transient
-14:36:07 DONE 1
+16:03:01 ===== AT2017kje
+16:03:12    gaia lc 207
+16:04:13    retry 1 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=165.245390+-2.396959+equ+j20
+16:05:18    retry 2 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=165.245390+-2.396959+equ+j20
+16:05:28    E(B-V) unavailable
+16:05:35    C15 INCONCLUSIVE (6s) host spectra only, taken years before the flare (redshift passed to C1/C4): 6dFGS 52912 z=0.04647 GALAXY sep=2.9" (6dFGS 2001-2009); 2dFGRS TGN230Z234 z=0.04670
+16:05:44    C1 INCONCLUSIVE (10s) no spectrum during the flare (not evidence against a SN): other spectra 6dFGS 52912 MJD 53141.4 (peak-4753 d) class=GALAXY z=0.04647 sep=2.9"; 2dFGRS TGN230Z234
+16:08:26    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
+16:08:44    C4 UNAVAILABLE (180s) timed out after 180 s
+16:08:44    z 0.0463 spec [host_z.csv:spec_desi_sdss]
+16:08:45    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 105121652454834108: 3 good detections MJD 56029-56272; g: 0 in window, 2 baseline (too few to subtract); z: 0 in wi
+16:09:33    C3 PASS (48s) CC: v19-2013ge z=0.046, Delta chi2=39.4 over SALT3
+16:09:33    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 49 sigma); ATLAS baseline S/N>5 fraction 0.000 of 156 nights
+16:09:33    C8 INCONCLUSIVE (0s) 1 BP/RP epochs with S/N>3 spanning 0 d
+16:09:37    C9 PASS (4s) no AGN indicator: AllWISE W1-W2=0.13; no Milliquas match
+16:09:41    C14 PASS (4s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+16:09:46    C5 INCONCLUSIVE (5s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+16:09:46    C2 INCONCLUSIVE (208s, fresh DataLink) shift 7.5+-2.6 mas (2.9 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is clai
+16:09:48    C10 PASS (2s) off-nuclear: transient-nucleus offset 1.295+-0.042" = 1.22+-0.04 kpc at z=0.0463 (spec) (30.9 sigma); nucleus = PS1 objID 105121652450364088 (extended, PSF-Kron
+16:10:07    C13 UNAVAILABLE
+16:10:07    N2a done (0s)
+16:10:11    N4 done (4s)
+16:10:11    SF done (0s)
+16:10:11    N2b INCONCLUSIVE (28s)
+16:10:11    LABEL off-nuclear (see sncheck)
+16:10:11 DONE 1

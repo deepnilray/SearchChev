@@ -1,22 +1,23 @@
-14:32:58 ===== AT2017kjh
-14:33:06    gaia lc 181
-14:33:14    C15 INCONCLUSIVE (7s) no 6dFGS/2dFGRS spectrum within 3.6"
-14:33:26    C1 INCONCLUSIVE (12s) no spectrum during the flare (not evidence against a SN)
-14:36:26    C4 UNAVAILABLE (180s) timed out after 180 s
-14:36:27    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 73533083679876595: 55 good detections MJD 55331-56902; g: 0 in window, 7 baseline; i: 0 in window, 16 baseline; r: 
-14:37:07    C3 INCONCLUSIVE (40s) Ia vs CC Delta chi2=-0.2 (SALT3 x1=1.18 c=0.15); best v19-2011fu
-14:38:58    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-14:39:25    C2 PASS (138s) off-nuclear photocentre shift 11 mas at PA 344 deg (7.4 sigma, permutation p=0.002)
-14:39:27    C10 INCONCLUSIVE (2s) transient-nucleus offset 0.062+-0.032" (2.0 sigma); nucleus = PS1 objID 73533083679876595 (extended, PSF-Kron=0.60, 63 det, 0.06" from the Gaia position)
-14:39:27    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 30 sigma)
-14:39:27    C8 INCONCLUSIVE (0s) 1 BP/RP epochs with S/N>3 spanning 0 d
-14:39:35    C9 PASS (7s) no AGN indicator: AllWISE W1-W2=0.26; no Milliquas match
-14:39:37    C14 PASS (2s) no X-ray AGN flag: eRASS1: outside the eROSITA-DE sky (l=15); 2RXS: 0 within 15"
-14:39:44    C5 INCONCLUSIVE (7s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-14:39:44    C13 INCONCLUSIVE
-14:39:44    N2a done (0s)
-14:39:46    N4 done (2s)
-14:39:46    SF done (0s)
-14:39:46    N2b INCONCLUSIVE (15s)
-14:39:46    LABEL off-nuclear (see sncheck)
-14:39:46 DONE 1
+16:17:18 ===== AT2017kjh
+16:17:25    gaia lc 181
+16:17:26    C2 epoch astrometry from published transit table
+16:17:31    C15 INCONCLUSIVE (4s) no 6dFGS/2dFGRS spectrum within 3.6"
+16:17:44    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN)
+16:20:44    C4 UNAVAILABLE (180s) timed out after 180 s
+16:20:44    z none
+16:20:45    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 73533083679876595: 55 good detections MJD 55331-56902; g: 0 in window, 7 baseline; i: 0 in window, 16 baseline; r: 
+16:21:45    C3 INCONCLUSIVE (60s) Ia vs CC Delta chi2=-0.2 (SALT3 x1=1.18 c=0.15); best v19-2011fu
+16:21:45    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 30 sigma)
+16:21:45    C8 INCONCLUSIVE (0s) 1 BP/RP epochs with S/N>3 spanning 0 d
+16:21:48    C9 PASS (3s) no AGN indicator: AllWISE W1-W2=0.26; no Milliquas match
+16:21:49    C14 PASS (1s) no X-ray AGN flag: eRASS1: outside the eROSITA-DE sky (l=15); 2RXS: 0 within 15"
+16:21:53    C5 INCONCLUSIVE (4s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+16:21:53    C2 PASS (1s, published transit table) off-nuclear photocentre shift 11 mas at PA 344 deg (7.4 sigma, permutation p=0.002)
+16:21:55    C10 INCONCLUSIVE (2s) transient-nucleus offset 0.062+-0.032" (2.0 sigma); nucleus = PS1 objID 73533083679876595 (extended, PSF-Kron=0.60, 63 det, 0.06" from the Gaia position)
+16:21:55    C13 INCONCLUSIVE
+16:21:55    N2a done (0s)
+16:21:57    N4 done (2s)
+16:21:57    SF done (0s)
+16:21:57    N2b INCONCLUSIVE (18s)
+16:21:57    LABEL off-nuclear (see sncheck)
+16:21:57 DONE 1

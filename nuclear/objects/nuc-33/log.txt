@@ -1,22 +1,28 @@
-14:41:11 ===== AT2015gu
-14:41:20    gaia lc 149
-14:41:29    C15 INCONCLUSIVE (7s) no 6dFGS/2dFGRS spectrum within 3.6"
-14:41:42    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN)
-14:44:42    C4 UNAVAILABLE (180s) timed out after 180 s
-14:44:42    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
-14:45:39    C3 INCONCLUSIVE (57s) Ia vs CC Delta chi2=-2.7 (SALT3 x1=5.00 c=1.00); best v19-2011ht
-14:47:21    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-14:47:46    C2 INCONCLUSIVE (127s) shift 5.3+-6.6 mas (0.8 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed
-14:47:46    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
-14:47:46    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 10 sigma)
-14:47:46    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
-14:47:53    C9 PASS (7s) no AGN indicator: AllWISE W1-W2=0.38; no Milliquas match
-14:47:58    C14 INCONCLUSIVE (5s) AGN flag: X-ray source within 15" (eRASS1 source at 2.0" (MLFlux1=4.13201001e-14)); could also be a cluster or star (positional errors: eRASS1 ~5", 2RXS ~10-20"
-14:48:04    C5 INCONCLUSIVE (6s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-14:48:04    C13 PASS
-14:48:04    N2a done (0s)
-14:48:09    N4 done (4s)
-14:48:09    SF done (0s)
-14:48:09    N2b INCONCLUSIVE (18s)
-14:48:09    LABEL ambiguous nuclear transient
-14:48:09 DONE 1
+16:34:45 ===== AT2015gu
+16:34:53    gaia lc 149
+16:34:54    C2 epoch astrometry from published transit table
+16:34:58    C15 INCONCLUSIVE (4s) no 6dFGS/2dFGRS spectrum within 3.6"
+16:35:01    retry 1 https://www.lamost.org/dr11/v2.0/voservice/conesearch ConnectionError HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr11/v2.0/voservice/conesearch?ra=216.302351&dec=-32.999732&sr=0
+16:35:06    retry 2 https://www.lamost.org/dr11/v2.0/voservice/conesearch ConnectionError HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr11/v2.0/voservice/conesearch?ra=216.302351&dec=-32.999732&sr=0
+16:35:17    retry 1 https://www.lamost.org/dr11/v1.0/voservice/conesearch ConnectionError HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr11/v1.0/voservice/conesearch?ra=216.302351&dec=-32.999732&sr=0
+16:35:22    retry 2 https://www.lamost.org/dr11/v1.0/voservice/conesearch ConnectionError HTTPSConnectionPool(host='www.lamost.org', port=443): Max retries exceeded with url: /dr11/v1.0/voservice/conesearch?ra=216.302351&dec=-32.999732&sr=0
+16:35:36     LAMOST partial: ["dr11/v2.0: https://www.lamost.org/dr11/v2.0/voservice/conesearch: ConnectionError: HTTPSConnectionPool(host='www.lamost.org', port=", "dr11/v1.0: https://www.lamost.org/dr11/v1.0/voservice/conesearch: ConnectionError: HTTPSConnectionPool(host='www.lamost.org', port="]
+16:35:37    C1 INCONCLUSIVE (39s) no spectrum during the flare (not evidence against a SN)
+16:38:37    C4 UNAVAILABLE (180s) timed out after 180 s
+16:38:37    z none
+16:38:37    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
+16:39:31    C3 INCONCLUSIVE (54s) Ia vs CC Delta chi2=-2.7 (SALT3 x1=5.00 c=1.00); best v19-2011ht
+16:39:31    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 10 sigma)
+16:39:31    C8 INCONCLUSIVE (0s) 0 BP/RP epochs with S/N>3 spanning 0 d
+16:39:34    C9 PASS (3s) no AGN indicator: AllWISE W1-W2=0.38; no Milliquas match
+16:39:36    C14 INCONCLUSIVE (2s) AGN flag: X-ray source within 15" (eRASS1 source at 2.0" (MLFlux1=4.13201001e-14)); could also be a cluster or star (positional errors: eRASS1 ~5", 2RXS ~10-20"
+16:39:39    C5 INCONCLUSIVE (3s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+16:39:39    C2 INCONCLUSIVE (1s, published transit table) shift 5.3+-6.6 mas (0.8 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is clai
+16:39:39    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+16:39:39    C13 PASS
+16:39:39    N2a done (0s)
+16:39:43    N4 done (4s)
+16:39:43    SF done (0s)
+16:39:43    N2b INCONCLUSIVE (29s)
+16:39:43    LABEL ambiguous nuclear transient
+16:39:43 DONE 1

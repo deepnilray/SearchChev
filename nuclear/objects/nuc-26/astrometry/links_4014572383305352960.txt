@@ -1,8 +1,0 @@
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_ASTROMETRY&LINKING_PARAMETER=SOURCE_ID	Epoch astrometry, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_IMAGE&LINKING_PARAMETER=SOURCE_ID	Epoch images, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=MEAN_SPECTRUM_XP&LINKING_PARAMETER=SOURCE_ID	XP mean spectra, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY&LINKING_PARAMETER=SOURCE_ID	Epoch photometry, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_SPECTRUM_XP_CROWDING&LINKING_PARAMETER=SOURCE_ID	XP epoch crowding, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_PHOTOMETRY_CCD&LINKING_PARAMETER=SOURCE_ID	Epoch photometry CCDs, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_FLAGS_VARI&LINKING_PARAMETER=SOURCE_ID	Epoch flags variability, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID
-https://gea.esac.esa.int/data-server/data?ID=Gaia+DR4+4014572383305352960&RETRIEVAL_TYPE=EPOCH_SPECTRUM_XP&LINKING_PARAMETER=SOURCE_ID	XP epoch spectra, source Gaia DR4 4014572383305352960, linking_parameter SOURCE_ID

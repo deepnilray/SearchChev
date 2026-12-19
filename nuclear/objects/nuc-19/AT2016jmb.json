@@ -2,17 +2,19 @@
  "tns_name": "AT 2016jmb",
  "tag": "AT2016jmb",
  "label": "insufficient data",
- "why": "nuclear=UNKNOWN; a=INCONCLUSIVE b=INCONCLUSIVE c=FAIL d=INCONCLUSIVE e=PASS; AGN host indicators: none; variability: none; extras: none found",
+ "why": "nuclear=UNKNOWN; a=INCONCLUSIVE b=INCONCLUSIVE c=FAIL d=FAIL e=PASS; AGN host indicators: none; variability: stochastic baseline (SF ratio 2.08); extras: none found",
  "criteria": {
   "a": "INCONCLUSIVE",
   "b": "INCONCLUSIVE",
   "c": "FAIL",
-  "d": "INCONCLUSIVE",
+  "d": "FAIL",
   "e": "PASS",
   "f": "none found"
  },
  "agn_host": [],
- "agn_var": [],
+ "agn_var": [
+  "stochastic baseline (SF ratio 2.08)"
+ ],
  "settle": [
   "position: 2-D Gaia epoch astrometry (C2) or a sharper nucleus (HST / Legacy Survey) to show the flare is within ~0.1\" of the nucleus",
   "colour/temperature: BP/RP or multi-band colours over >= 30 d, or the epoch XP spectra fit (N2b)",
@@ -33,10 +35,11 @@
   "N1": {
    "test": "N1",
    "outcome": "UNKNOWN",
-   "note": "C2 UNAVAILABLE; C10 INCONCLUSIVE",
+   "note": "C2 shift 3078.0+-199.2 mas, scan span 2 deg, 2-D=False; C10 INCONCLUSIVE",
    "nuclear_c2": false,
    "nuclear_c10": false,
-   "off_nuclear": false
+   "off_nuclear": false,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -48,21 +51,21 @@
    "test": "N4a",
    "outcome": "INFO",
    "note": "Delta chi2(best SN - TDE)=-1.7 (tde-pl, tau_rest=10 d, T=10000 K); C3 INCONCLUSIVE",
-   "delta_chi2_sn_minus_tde": -1.690612,
-   "sn_chi2": 581.79949,
-   "tde_chi2": 639.658164,
+   "delta_chi2_sn_minus_tde": -1.690609,
+   "sn_chi2": 581.79953,
+   "tde_chi2": 639.658071,
    "tde_ndof": 16,
    "tde_law": "tde-pl",
-   "tde_tau_rest": 10.000003,
-   "tde_sigma_rest": 26.2966,
-   "tde_T": 10000.445838,
+   "tde_tau_rest": 10.0,
+   "tde_sigma_rest": 26.304189,
+   "tde_T": 10000.005113,
    "tde_z": 0.01,
    "err_scale2": 34.2235,
    "best_sn": "salt3",
    "tde-exp_chi2": 653.61259,
-   "tde-pl_chi2": 639.658164,
+   "tde-pl_chi2": 639.658071,
    "tde-exp_tau": 10.000001,
-   "tde-pl_tau": 10.000003
+   "tde-pl_tau": 10.0
   },
   "N4b": {
    "test": "N4b",
@@ -87,42 +90,44 @@
   },
   "SF": {
    "test": "SF",
-   "outcome": "INCONCLUSIVE",
-   "note": "no systematics-free baseline SF: Gaia G raw SF ratio 2.16 (not used: scan-angle systematics of extended hosts)",
-   "sf_gaia_raw": 2.157981
+   "outcome": "FAIL",
+   "note": "max SF(>100 d)/SF(short) = 2.08 (stochastic, AGN-like): Gaia G raw SF ratio 2.16 (not used: scan-angle systematics of extended hosts); Gaia G scan-angle-corrected SF ratio 2.08 (79/3129 pairs)",
+   "sf_gaia_raw": 2.157981,
+   "sf_gaia_psi": 2.077866,
+   "sf_ratio": 2.077866
   },
   "N2b": {
    "test": "N2b",
    "outcome": "INCONCLUSIVE",
    "note": "XP S/N=3.8; Delta chi2(best SN - hot)=-8.2; blackbody best T=40000 K",
-   "snr": 3.780042,
+   "snr": 3.779936,
    "n_flare": 7,
    "n_quiet": 88,
    "z_fit": 0.38,
    "chi2_family": {
-    "II": 1589.713364,
-    "Ibc": 1590.006084,
-    "Ia": 1590.130854,
-    "hot": 1597.914636
+    "II": 1589.723374,
+    "Ibc": 1590.016094,
+    "Ia": 1590.140884,
+    "hot": 1597.924283
    },
-   "dchi2_sn_minus_hot": -8.201272,
+   "dchi2_sn_minus_hot": -8.200909,
    "bb_chi2": {
-    "6000": 1597.005752,
-    "8000": 1592.374391,
-    "10000": 1591.39661,
-    "12500": 1591.832771,
-    "15000": 1586.773767,
-    "20000": 1579.094773,
-    "25000": 1575.553065,
-    "30000": 1573.830185,
-    "40000": 1572.308534
+    "6000": 1597.015403,
+    "8000": 1592.384539,
+    "10000": 1591.406798,
+    "12500": 1591.839179,
+    "15000": 1586.777353,
+    "20000": 1579.096723,
+    "25000": 1575.554658,
+    "30000": 1573.831653,
+    "40000": 1572.309907
    },
    "T_bb_best": 40000.0
   },
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -160,28 +165,18 @@
    "n_atlas": 0,
    "n_ps1": 0,
    "z_fixed": "",
-   "salt3_chi2": 581.79949,
+   "salt3_chi2": 581.79953,
    "salt3_ndof": 17,
    "salt3_x1": -5.0,
    "salt3_c": 0.99993,
-   "salt3_z": 0.13988,
-   "salt3_t0": 57514.10179,
+   "salt3_z": 0.13998,
+   "salt3_t0": 57514.09493,
    "best_cc": "v19-2010al",
    "best_cc_chi2": 607.11971,
    "best_cc_z": 0.01001,
    "best_redchi2": 34.2235,
    "err_scale2": 34.2235,
    "dchi2_cc_minus_ia": 0.73985
-  },
-  "C2": {
-   "check": "C2",
-   "outcome": "UNAVAILABLE",
-   "note": "timed out after 200 s"
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "no Pan-STARRS DR2 object within 3\" (no nucleus position)"
   },
   "C7": {
    "check": "C7",
@@ -219,6 +214,34 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "INCONCLUSIVE",
+   "note": "flare transits span only 2 deg of scan angle (1-D constraint)",
+   "n_transits": 116,
+   "n_flare": 6,
+   "n_quiet": 86,
+   "retrieval": "EPOCH_ASTROMETRY link",
+   "t_first": 56919.87141,
+   "t_last": 58866.88896,
+   "sep_mas": 3077.96813,
+   "pa_deg": 181.52224,
+   "sA_mas": -81.76607,
+   "sD_mas": -3076.88188,
+   "sig_major_mas": 199.19957,
+   "sig_minor_mas": 1.7609,
+   "z_offset": 15.47333,
+   "p_perm": 0.002,
+   "loo_min_z": 14.30185,
+   "flare_psi_span_deg": 2.43007,
+   "err_scale": 1.40982,
+   "astrometry_source": "fresh DataLink"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "INCONCLUSIVE",
+   "note": "no Pan-STARRS DR2 object within 3\" (no nucleus position)"
+  },
   "C13": {
    "check": "C13",
    "outcome": "INCONCLUSIVE",
@@ -230,7 +253,7 @@
    "baseline": "pre-flare"
   }
  },
- "runtime_s": 486.7,
+ "runtime_s": 300.0,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "2916152471795652096",
  "ra": 89.629323,

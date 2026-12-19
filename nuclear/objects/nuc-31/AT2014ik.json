@@ -36,7 +36,8 @@
    "note": "C2 shift 103.1+-9.9 mas, scan span 88 deg, 2-D=True; C10 INCONCLUSIVE",
    "nuclear_c2": false,
    "nuclear_c10": false,
-   "off_nuclear": true
+   "off_nuclear": true,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -123,7 +124,7 @@
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -174,33 +175,6 @@
    "err_scale2": 1.0,
    "dchi2_cc_minus_ia": -1.57494
   },
-  "C2": {
-   "check": "C2",
-   "outcome": "PASS",
-   "note": "off-nuclear photocentre shift 103 mas at PA 99 deg (27.3 sigma, permutation p=0.002)",
-   "n_transits": 77,
-   "n_flare": 8,
-   "n_quiet": 48,
-   "retrieval": "EPOCH_ASTROMETRY link",
-   "t_first": 56867.95457,
-   "t_last": 58843.03561,
-   "sep_mas": 103.12403,
-   "pa_deg": 99.15163,
-   "sA_mas": 101.81135,
-   "sD_mas": -16.40164,
-   "sig_major_mas": 9.90023,
-   "sig_minor_mas": 3.73929,
-   "z_offset": 27.32608,
-   "p_perm": 0.002,
-   "loo_min_z": 15.85046,
-   "flare_psi_span_deg": 87.90628,
-   "err_scale": 1.52992
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
-  },
   "C7": {
    "check": "C7",
    "outcome": "PASS",
@@ -237,6 +211,34 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "PASS",
+   "note": "off-nuclear photocentre shift 103 mas at PA 99 deg (27.3 sigma, permutation p=0.002)",
+   "n_transits": 77,
+   "n_flare": 8,
+   "n_quiet": 48,
+   "retrieval": "published transits table",
+   "t_first": 56867.95457,
+   "t_last": 58843.03561,
+   "sep_mas": 103.12403,
+   "pa_deg": 99.15163,
+   "sA_mas": 101.81135,
+   "sD_mas": -16.40164,
+   "sig_major_mas": 9.90023,
+   "sig_minor_mas": 3.73929,
+   "z_offset": 27.32608,
+   "p_perm": 0.002,
+   "loo_min_z": 15.85046,
+   "flare_psi_span_deg": 87.90628,
+   "err_scale": 1.52992,
+   "astrometry_source": "published transit table"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "INCONCLUSIVE",
+   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
+  },
   "C13": {
    "check": "C13",
    "outcome": "INCONCLUSIVE",
@@ -248,7 +250,7 @@
    "baseline": "pre-flare"
   }
  },
- "runtime_s": 396.4,
+ "runtime_s": 281.9,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "4917058128750470528",
  "ra": 23.448069,

@@ -1,18 +1,20 @@
 {
  "tns_name": "AT 2017kjc",
  "tag": "AT2017kjc",
- "label": "ambiguous nuclear transient",
- "why": "nuclear=UNKNOWN; a=INCONCLUSIVE b=INCONCLUSIVE c=PASS d=INCONCLUSIVE e=PASS; AGN host indicators: none; variability: none; extras: eRASS1 X-ray source at 3.0\" (eRASS1 Dec 2019-Jun 2020 = 2.9 yr after the Gaia peak: late TDE X-rays or AGN); radio: VLASS source with no FIRST/NVSS counterpart (new radio source after ~2011; could be a SN or an AGN): VLASS1=1, FIRST=0, ",
+ "label": "off-nuclear (see sncheck)",
+ "why": "nuclear=OFF; a=INCONCLUSIVE b=INCONCLUSIVE c=PASS d=FAIL e=PASS; AGN host indicators: none; variability: stochastic baseline (SF ratio 2.92); extras: eRASS1 X-ray source at 3.0\" (eRASS1 Dec 2019-Jun 2020 = 2.9 yr after the Gaia peak: late TDE X-rays or AGN); radio: VLASS source with no FIRST/NVSS counterpart (new radio source after ~2011; could be a SN or an AGN): VLASS1=1, FIRST=0, ",
  "criteria": {
   "a": "INCONCLUSIVE",
   "b": "INCONCLUSIVE",
   "c": "PASS",
-  "d": "INCONCLUSIVE",
+  "d": "FAIL",
   "e": "PASS",
   "f": "eRASS1 X-ray source at 3.0\" (eRASS1 Dec 2019-Jun 2020 = 2.9 yr after the Gaia peak: late TDE X-rays or AGN); radio: VLASS source with no FIRST/NVSS counterpart (new radio source after ~2011; could be a SN or an AGN): VLASS1=1, FIRST=0, "
  },
  "agn_host": [],
- "agn_var": [],
+ "agn_var": [
+  "stochastic baseline (SF ratio 2.92)"
+ ],
  "settle": [
   "position: 2-D Gaia epoch astrometry (C2) or a sharper nucleus (HST / Legacy Survey) to show the flare is within ~0.1\" of the nucleus",
   "colour/temperature: BP/RP or multi-band colours over >= 30 d, or the epoch XP spectra fit (N2b)",
@@ -31,11 +33,12 @@
   },
   "N1": {
    "test": "N1",
-   "outcome": "UNKNOWN",
-   "note": "C2 UNAVAILABLE; C10 INCONCLUSIVE",
-   "nuclear_c2": false,
+   "outcome": "OFF",
+   "note": "C2 shift 12.6+-0.9 mas, scan span 90 deg, 2-D=True; C10 INCONCLUSIVE",
+   "nuclear_c2": true,
    "nuclear_c10": false,
-   "off_nuclear": false
+   "off_nuclear": true,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -62,13 +65,13 @@
    "tde_law": "tde-pl",
    "tde_tau_rest": 36.424135,
    "tde_sigma_rest": 19.016033,
-   "tde_T": 10000.252974,
+   "tde_T": 10000.252975,
    "tde_z": 0.193374,
    "err_scale2": 2.094528,
    "best_sn": "v19-1994i",
-   "tde-exp_chi2": 47.112447,
+   "tde-exp_chi2": 47.107471,
    "tde-pl_chi2": 25.134337,
-   "tde-exp_tau": 35.848459,
+   "tde-exp_tau": 35.815131,
    "tde-pl_tau": 36.424135
   },
   "N4b": {
@@ -80,12 +83,12 @@
    "t_peak_obs": 57854.406242,
    "n_gaia": 27,
    "n_atlas_o": 0,
-   "tau_rest": 53.336348,
+   "tau_rest": 53.336349,
    "tau_rest_err": 3.317257,
-   "chi2_exp": 174.749128,
+   "chi2_exp": 174.749127,
    "dof": 24,
    "z_used": 0.0,
-   "chi2_pl": 8.388974
+   "chi2_pl": 8.388976
   },
   "c": {
    "test": "c",
@@ -94,42 +97,44 @@
   },
   "SF": {
    "test": "SF",
-   "outcome": "INCONCLUSIVE",
-   "note": "no systematics-free baseline SF: Gaia G raw SF ratio 2.65 (not used: scan-angle systematics of extended hosts)",
-   "sf_gaia_raw": 2.651134
+   "outcome": "FAIL",
+   "note": "max SF(>100 d)/SF(short) = 2.92 (stochastic, AGN-like): Gaia G raw SF ratio 2.65 (not used: scan-angle systematics of extended hosts); Gaia G scan-angle-corrected SF ratio 2.92 (28/1830 pairs)",
+   "sf_gaia_raw": 2.651134,
+   "sf_gaia_psi": 2.924194,
+   "sf_ratio": 2.924194
   },
   "N2b": {
    "test": "N2b",
    "outcome": "INCONCLUSIVE",
    "note": "XP S/N=2.5; Delta chi2(best SN - hot)=-0.2; blackbody best T=15000 K",
-   "snr": 2.53432,
+   "snr": 2.534328,
    "n_flare": 5,
    "n_quiet": 64,
    "z_fit": 0.29,
    "chi2_family": {
-    "II": 8.572991,
-    "hot": 8.727747,
-    "Ia": 9.027628,
-    "Ibc": 9.745256
+    "II": 8.573005,
+    "hot": 8.727758,
+    "Ia": 9.027635,
+    "Ibc": 9.74526
    },
-   "dchi2_sn_minus_hot": -0.154757,
+   "dchi2_sn_minus_hot": -0.154753,
    "bb_chi2": {
-    "6000": 13.841841,
-    "8000": 10.324252,
-    "10000": 8.5665,
-    "12500": 7.958394,
-    "15000": 7.867159,
-    "20000": 7.98379,
-    "25000": 8.130182,
-    "30000": 8.246106,
-    "40000": 8.402317
+    "6000": 13.84188,
+    "8000": 10.324265,
+    "10000": 8.566514,
+    "12500": 7.958408,
+    "15000": 7.867174,
+    "20000": 7.983806,
+    "25000": 8.130199,
+    "30000": 8.246124,
+    "40000": 8.402337
    },
    "T_bb_best": 15000.0
   },
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -168,28 +173,18 @@
    "n_atlas": 0,
    "n_ps1": 0,
    "z_fixed": "",
-   "salt3_chi2": 862.93275,
+   "salt3_chi2": 862.9327,
    "salt3_ndof": 13,
-   "salt3_x1": 4.9999,
-   "salt3_c": 0.32039,
+   "salt3_x1": 4.99987,
+   "salt3_c": 0.32041,
    "salt3_z": 0.01,
-   "salt3_t0": 57842.82857,
+   "salt3_t0": 57842.82834,
    "best_cc": "v19-1994i",
    "best_cc_chi2": 88.08543,
    "best_cc_z": 0.09945,
    "best_redchi2": 5.87236,
    "err_scale2": 5.87236,
-   "dchi2_cc_minus_ia": -131.94816
-  },
-  "C2": {
-   "check": "C2",
-   "outcome": "UNAVAILABLE",
-   "note": "timed out after 200 s"
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
+   "dchi2_cc_minus_ia": -131.94815
   },
   "C7": {
    "check": "C7",
@@ -233,6 +228,34 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "PASS",
+   "note": "off-nuclear photocentre shift 13 mas at PA 310 deg (15.0 sigma, permutation p=0.002)",
+   "n_transits": 88,
+   "n_flare": 17,
+   "n_quiet": 65,
+   "retrieval": "EPOCH_ASTROMETRY link",
+   "t_first": 56917.21758,
+   "t_last": 58847.37175,
+   "sep_mas": 12.599,
+   "pa_deg": 309.67395,
+   "sA_mas": -9.69733,
+   "sD_mas": 8.04343,
+   "sig_major_mas": 0.87603,
+   "sig_minor_mas": 0.62452,
+   "z_offset": 14.96187,
+   "p_perm": 0.002,
+   "loo_min_z": 12.36781,
+   "flare_psi_span_deg": 89.82451,
+   "err_scale": 1.22145,
+   "astrometry_source": "fresh DataLink"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "INCONCLUSIVE",
+   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
+  },
   "C13": {
    "check": "C13",
    "outcome": "PASS",
@@ -250,7 +273,7 @@
    "w2_baseline_rel_scatter": 0.05048
   }
  },
- "runtime_s": 485.8,
+ "runtime_s": 288.8,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "4852908669015512576",
  "ra": 51.389693,

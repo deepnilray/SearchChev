@@ -34,7 +34,8 @@
    "note": "C2 shift 5.3+-6.6 mas, scan span 85 deg, 2-D=True; C10 INCONCLUSIVE",
    "nuclear_c2": true,
    "nuclear_c10": false,
-   "off_nuclear": false
+   "off_nuclear": false,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -46,21 +47,21 @@
    "test": "N4a",
    "outcome": "INFO",
    "note": "Delta chi2(best SN - TDE)=0.4 (tde-exp, tau_rest=60 d, T=10000 K); C3 INCONCLUSIVE",
-   "delta_chi2_sn_minus_tde": 0.366684,
+   "delta_chi2_sn_minus_tde": 0.366682,
    "sn_chi2": 7.8312,
-   "tde_chi2": 7.464516,
+   "tde_chi2": 7.464518,
    "tde_ndof": 12,
    "tde_law": "tde-exp",
-   "tde_tau_rest": 60.165521,
-   "tde_sigma_rest": 9.381771,
-   "tde_T": 10000.029193,
-   "tde_z": 0.4,
+   "tde_tau_rest": 60.162652,
+   "tde_sigma_rest": 9.374114,
+   "tde_T": 10000.024169,
+   "tde_z": 0.399999,
    "err_scale2": 1.0,
    "best_sn": "v19-2011ht",
-   "tde-exp_chi2": 7.464516,
+   "tde-exp_chi2": 7.464518,
    "tde-pl_chi2": 7.46565,
-   "tde-exp_tau": 60.165521,
-   "tde-pl_tau": 83.296554
+   "tde-exp_tau": 60.162652,
+   "tde-pl_tau": 83.296561
   },
   "N4b": {
    "test": "N4b",
@@ -71,7 +72,7 @@
    "t_peak_obs": 57228.929358,
    "n_gaia": 11,
    "n_atlas_o": 0,
-   "tau_rest": 67.546823,
+   "tau_rest": 67.546822,
    "tau_rest_err": 18.242664,
    "chi2_exp": 5.034192,
    "dof": 8,
@@ -97,34 +98,34 @@
    "test": "N2b",
    "outcome": "INCONCLUSIVE",
    "note": "XP S/N=0.4; Delta chi2(best SN - hot)=0.0; blackbody best T=25000 K",
-   "snr": 0.406524,
+   "snr": 0.406515,
    "n_flare": 5,
    "n_quiet": 42,
    "z_fit": 0.02,
    "chi2_family": {
-    "hot": 2.442523,
-    "II": 2.443881,
-    "Ia": 2.449084,
-    "Ibc": 2.507219
+    "hot": 2.442492,
+    "II": 2.443851,
+    "Ia": 2.449055,
+    "Ibc": 2.507188
    },
    "dchi2_sn_minus_hot": 0.001359,
    "bb_chi2": {
-    "6000": 2.500785,
-    "8000": 2.464154,
-    "10000": 2.45117,
-    "12500": 2.444926,
-    "15000": 2.442523,
-    "20000": 2.441166,
-    "25000": 2.44107,
-    "30000": 2.441246,
-    "40000": 2.441686
+    "6000": 2.500758,
+    "8000": 2.464125,
+    "10000": 2.45114,
+    "12500": 2.444896,
+    "15000": 2.442492,
+    "20000": 2.441134,
+    "25000": 2.441039,
+    "30000": 2.441215,
+    "40000": 2.441654
    },
    "T_bb_best": 25000.0
   },
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -167,40 +168,13 @@
    "salt3_x1": 5.0,
    "salt3_c": 1.0,
    "salt3_z": 0.01,
-   "salt3_t0": 57217.18467,
+   "salt3_t0": 57217.1847,
    "best_cc": "v19-2011ht",
    "best_cc_chi2": 7.8312,
    "best_cc_z": 0.15791,
    "best_redchi2": 0.52208,
    "err_scale2": 1.0,
    "dchi2_cc_minus_ia": -2.67048
-  },
-  "C2": {
-   "check": "C2",
-   "outcome": "INCONCLUSIVE",
-   "note": "shift 5.3+-6.6 mas (0.8 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed",
-   "n_transits": 52,
-   "n_flare": 5,
-   "n_quiet": 41,
-   "retrieval": "EPOCH_ASTROMETRY link",
-   "t_first": 56900.97088,
-   "t_last": 58857.30856,
-   "sep_mas": 5.34611,
-   "pa_deg": 280.50241,
-   "sA_mas": -5.25655,
-   "sD_mas": 0.97447,
-   "sig_major_mas": 6.62493,
-   "sig_minor_mas": 3.93624,
-   "z_offset": 0.81763,
-   "p_perm": 0.75449,
-   "loo_min_z": 0.70155,
-   "flare_psi_span_deg": 84.67545,
-   "err_scale": 1.09194
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
   },
   "C7": {
    "check": "C7",
@@ -243,6 +217,34 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "INCONCLUSIVE",
+   "note": "shift 5.3+-6.6 mas (0.8 sigma) is below the 10 mas scan-angle systematics floor: neither off-nuclear nor nuclear is claimed",
+   "n_transits": 52,
+   "n_flare": 5,
+   "n_quiet": 41,
+   "retrieval": "published transits table",
+   "t_first": 56900.97088,
+   "t_last": 58857.30856,
+   "sep_mas": 5.34611,
+   "pa_deg": 280.50241,
+   "sA_mas": -5.25655,
+   "sD_mas": 0.97447,
+   "sig_major_mas": 6.62493,
+   "sig_minor_mas": 3.93624,
+   "z_offset": 0.81763,
+   "p_perm": 0.75449,
+   "loo_min_z": 0.70155,
+   "flare_psi_span_deg": 84.67545,
+   "err_scale": 1.09194,
+   "astrometry_source": "published transit table"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "INCONCLUSIVE",
+   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
+  },
   "C13": {
    "check": "C13",
    "outcome": "PASS",
@@ -260,7 +262,7 @@
    "w2_baseline_rel_scatter": 0.2487
   }
  },
- "runtime_s": 417.9,
+ "runtime_s": 297.4,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "6123385210925067008",
  "ra": 216.302351,

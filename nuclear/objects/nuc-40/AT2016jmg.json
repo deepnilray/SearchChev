@@ -1,18 +1,20 @@
 {
  "tns_name": "AT 2016jmg",
  "tag": "AT2016jmg",
- "label": "nuclear, SN-consistent",
- "why": "nuclear=UNKNOWN; a=FAIL b=INCONCLUSIVE c=INCONCLUSIVE d=INCONCLUSIVE e=PASS; AGN host indicators: none; variability: none; extras: strong long NEOWISE mid-IR echo (common in TDEs and AGN flares); eRASS1 X-ray source at 9.6\" (eRASS1 Dec 2019-Jun 2020 = 4.0 yr after the Gaia peak: late TDE X-rays or AGN) | position unconstrained beyond the Gaia window of the host source",
+ "label": "off-nuclear (see sncheck)",
+ "why": "nuclear=OFF; a=FAIL b=INCONCLUSIVE c=INCONCLUSIVE d=FAIL e=PASS; AGN host indicators: none; variability: stochastic baseline (SF ratio 4.23); extras: strong long NEOWISE mid-IR echo (common in TDEs and AGN flares); eRASS1 X-ray source at 9.6\" (eRASS1 Dec 2019-Jun 2020 = 4.0 yr after the Gaia peak: late TDE X-rays or AGN)",
  "criteria": {
   "a": "FAIL",
   "b": "INCONCLUSIVE",
   "c": "INCONCLUSIVE",
-  "d": "INCONCLUSIVE",
+  "d": "FAIL",
   "e": "PASS",
   "f": "strong long NEOWISE mid-IR echo (common in TDEs and AGN flares); eRASS1 X-ray source at 9.6\" (eRASS1 Dec 2019-Jun 2020 = 4.0 yr after the Gaia peak: late TDE X-rays or AGN)"
  },
  "agn_host": [],
- "agn_var": [],
+ "agn_var": [
+  "stochastic baseline (SF ratio 4.23)"
+ ],
  "settle": [
   "position: 2-D Gaia epoch astrometry (C2) or a sharper nucleus (HST / Legacy Survey) to show the flare is within ~0.1\" of the nucleus",
   "colour/temperature: BP/RP or multi-band colours over >= 30 d, or the epoch XP spectra fit (N2b)",
@@ -32,11 +34,12 @@
   },
   "N1": {
    "test": "N1",
-   "outcome": "UNKNOWN",
-   "note": "C2 UNAVAILABLE; C10 INCONCLUSIVE",
-   "nuclear_c2": false,
+   "outcome": "OFF",
+   "note": "C2 shift 13.5+-1.4 mas, scan span 65 deg, 2-D=True; C10 INCONCLUSIVE",
+   "nuclear_c2": true,
    "nuclear_c10": false,
-   "off_nuclear": false
+   "off_nuclear": true,
+   "off_gaia_window": false
   },
   "N2a": {
    "test": "N2a",
@@ -87,9 +90,11 @@
   },
   "SF": {
    "test": "SF",
-   "outcome": "INCONCLUSIVE",
-   "note": "no systematics-free baseline SF: Gaia G raw SF ratio 4.94 (not used: scan-angle systematics of extended hosts)",
-   "sf_gaia_raw": 4.94251
+   "outcome": "FAIL",
+   "note": "max SF(>100 d)/SF(short) = 4.23 (stochastic, AGN-like): Gaia G raw SF ratio 4.94 (not used: scan-angle systematics of extended hosts); Gaia G scan-angle-corrected SF ratio 4.23 (20/1458 pairs)",
+   "sf_gaia_raw": 4.94251,
+   "sf_gaia_psi": 4.227364,
+   "sf_ratio": 4.227364
   },
   "N2b": {
    "test": "N2b",
@@ -122,7 +127,7 @@
   "N3": {
    "test": "N3",
    "outcome": "INCONCLUSIVE",
-   "note": "no peak absolute magnitude: timed out after 180 s"
+   "note": "no host redshift (C4: timed out after 180 s)"
   }
  },
  "checks": {
@@ -173,16 +178,6 @@
    "err_scale2": 6428.88947,
    "dchi2_cc_minus_ia": 0.28271
   },
-  "C2": {
-   "check": "C2",
-   "outcome": "UNAVAILABLE",
-   "note": "timed out after 200 s"
-  },
-  "C10": {
-   "check": "C10",
-   "outcome": "INCONCLUSIVE",
-   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
-  },
   "C7": {
    "check": "C7",
    "outcome": "PASS",
@@ -224,6 +219,34 @@
    "FIRST": 0,
    "NVSS": 0
   },
+  "C2": {
+   "check": "C2",
+   "outcome": "PASS",
+   "note": "off-nuclear photocentre shift 14 mas at PA 263 deg (10.7 sigma, permutation p=0.002)",
+   "n_transits": 75,
+   "n_flare": 12,
+   "n_quiet": 58,
+   "retrieval": "EPOCH_ASTROMETRY link",
+   "t_first": 56921.97327,
+   "t_last": 58847.78815,
+   "sep_mas": 13.52135,
+   "pa_deg": 262.78209,
+   "sA_mas": -13.4142,
+   "sD_mas": -1.69887,
+   "sig_major_mas": 1.35273,
+   "sig_minor_mas": 1.26407,
+   "z_offset": 10.69585,
+   "p_perm": 0.002,
+   "loo_min_z": 9.59853,
+   "flare_psi_span_deg": 65.25338,
+   "err_scale": 2.07441,
+   "astrometry_source": "fresh DataLink"
+  },
+  "C10": {
+   "check": "C10",
+   "outcome": "INCONCLUSIVE",
+   "note": "outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position"
+  },
   "C13": {
    "check": "C13",
    "outcome": "FAIL",
@@ -241,7 +264,7 @@
    "w2_baseline_rel_scatter": 0.03898
   }
  },
- "runtime_s": 483.1,
+ "runtime_s": 260.6,
  "plan": "archsn/NUCLEAR_PLAN.md",
  "source_id": "4732808773395589120",
  "ra": 55.435446,

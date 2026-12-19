@@ -1,22 +1,23 @@
-14:34:44 ===== AT2017kjj
-14:34:53    gaia lc 150
-14:35:01    C15 INCONCLUSIVE (7s) host spectra only, taken years before the flare (redshift passed to C1/C4): 6dFGS 35915 z=0.04056 GALAXY sep=0.3" (6dFGS 2001-2009)
-14:35:14    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN): other spectra 6dFGS 35915 MJD 53474.4 (peak-4309 d) class=GALAXY z=0.04056 sep=0.3"
-14:38:14    C4 UNAVAILABLE (180s) timed out after 180 s
-14:38:14    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
-14:39:13    C3 INCONCLUSIVE (60s) Ia vs CC Delta chi2=3.9 (SALT3 x1=-1.37 c=-0.29); best salt3
-14:41:08    datalink types: ['MCMC_GSP_PHOT', 'EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-14:41:24    C2 PASS (131s) off-nuclear photocentre shift 21 mas at PA 355 deg (13.1 sigma, permutation p=0.002)
-14:41:24    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
-14:41:24    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 48 sigma)
-14:41:24    C8 PASS (0s) reddens by 0.99 mag over 30 d (5.7 sigma)
-14:41:30    C9 PASS (6s) no AGN indicator: AllWISE W1-W2=0.08; no Milliquas match
-14:41:35    C14 PASS (5s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
-14:41:43    C5 INCONCLUSIVE (8s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-14:41:43    C13 PASS
-14:41:43    N2a done (0s)
-14:41:45    N4 done (2s)
-14:41:45    SF done (0s)
-14:41:45    N2b FAIL (16s)
-14:41:45    LABEL off-nuclear (see sncheck)
-14:41:45 DONE 1
+16:29:06 ===== AT2017kjj
+16:29:14    gaia lc 150
+16:29:16    C2 epoch astrometry from published transit table
+16:29:21    C15 INCONCLUSIVE (4s) host spectra only, taken years before the flare (redshift passed to C1/C4): 6dFGS 35915 z=0.04056 GALAXY sep=0.3" (6dFGS 2001-2009)
+16:29:35    C1 INCONCLUSIVE (14s) no spectrum during the flare (not evidence against a SN): other spectra 6dFGS 35915 MJD 53474.4 (peak-4309 d) class=GALAXY z=0.04056 sep=0.3"
+16:32:35    C4 UNAVAILABLE (180s) timed out after 180 s
+16:32:35    z 0.0406 spec [6dFGS 35915 (GALAXY)]
+16:32:35    C11 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30)
+16:33:28    C3 PASS (53s) CC: v19-2009ip z=0.041, Delta chi2=20.5 over SALT3
+16:33:28    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 48 sigma)
+16:33:28    C8 PASS (0s) reddens by 0.99 mag over 30 d (5.7 sigma)
+16:33:30    C9 PASS (2s) no AGN indicator: AllWISE W1-W2=0.08; no Milliquas match
+16:33:33    C14 PASS (2s) no X-ray AGN flag: eRASS1: 0 within 15"; 2RXS: 0 within 15"
+16:33:35    C5 INCONCLUSIVE (3s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+16:33:35    C2 PASS (1s, published transit table) off-nuclear photocentre shift 21 mas at PA 355 deg (13.1 sigma, permutation p=0.002)
+16:33:35    C10 INCONCLUSIVE (0s) outside the Pan-STARRS 3pi footprint (dec < -30): no nucleus position
+16:33:35    C13 PASS
+16:33:35    N2a done (0s)
+16:33:39    N4 done (3s)
+16:33:39    SF done (0s)
+16:33:39    N2b FAIL (25s)
+16:33:39    LABEL off-nuclear (see sncheck)
+16:33:39 DONE 1

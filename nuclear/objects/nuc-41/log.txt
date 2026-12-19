@@ -1,22 +1,26 @@
-14:43:18 ===== AT2015gz
-14:43:28    gaia lc 138
-14:43:34    C15 INCONCLUSIVE (6s) no 6dFGS/2dFGRS spectrum within 3.6"
-14:43:47    C1 INCONCLUSIVE (13s) no spectrum during the flare (not evidence against a SN)
-14:46:47    C4 UNAVAILABLE (180s) timed out after 180 s
-14:46:48    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 159020129661583260: 57 good detections MJD 55379-56991; g: 0 in window, 11 baseline; i: 0 in window, 13 baseline; r
-14:47:26    C3 INCONCLUSIVE (39s) Ia vs CC Delta chi2=8.9 (SALT3 x1=2.09 c=1.00); best salt3
-14:49:16    datalink types: ['EPOCH_ASTROMETRY', 'EPOCH_IMAGE', 'MEAN_SPECTRUM_XP', 'EPOCH_PHOTOMETRY', 'EPOCH_SPECTRUM_XP_CROWDING', 'EPOCH_PHOTOMETRY_CCD', 'EPOCH_FLAGS_VARI', 'EPOCH_SPECTRUM_XP']
-14:49:40    C2 PASS (134s) off-nuclear photocentre shift 278 mas at PA 33 deg (35.3 sigma, permutation p=0.002)
-14:49:43    C10 PASS (3s) off-nuclear: transient-nucleus offset 0.276+-0.033" (8.5 sigma); nucleus = PS1 objID 159020129661583260 (extended, PSF-Kron=0.66, 61 det, 0.00" from the Gaia po
-14:49:43    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 31 sigma)
-14:49:43    C8 INCONCLUSIVE (0s) 2 BP/RP epochs with S/N>3 spanning 0 d
-14:49:49    C9 PASS (6s) no AGN indicator: AllWISE W1-W2=0.09; no Milliquas match
-14:49:51    C14 PASS (2s) no X-ray AGN flag: eRASS1: outside the eROSITA-DE sky (l=123); 2RXS: 0 within 15"
-14:49:57    C5 INCONCLUSIVE (6s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
-14:49:57    C13 PASS
-14:49:57    N2a done (0s)
-14:49:59    N4 done (3s)
-14:49:59    SF done (0s)
-14:49:59    N2b FAIL (21s)
-14:49:59    LABEL off-nuclear (see sncheck)
-14:49:59 DONE 1
+16:43:17 ===== AT2015gz
+16:43:25    gaia lc 138
+16:44:25    retry 1 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=12.966172+42.518863+equ+j200
+16:45:30    retry 2 https://irsa.ipac.caltech.edu/cgi-bin/DUST/nph-dust ConnectTimeout HTTPSConnectionPool(host='irsa.ipac.caltech.edu', port=443): Max retries exceeded with url: /cgi-bin/DUST/nph-dust?locstr=12.966172+42.518863+equ+j200
+16:45:40    E(B-V) unavailable
+16:45:41    C2 epoch astrometry from published transit table
+16:45:46    C15 INCONCLUSIVE (5s) no 6dFGS/2dFGRS spectrum within 3.6"
+16:45:58    C1 INCONCLUSIVE (12s) no spectrum during the flare (not evidence against a SN)
+16:48:58    C4 UNAVAILABLE (180s) timed out after 180 s
+16:48:58    z none
+16:48:58    C11 INCONCLUSIVE (1s) no PS1 epochs in the flare window: PS1 objID 159020129661583260: 57 good detections MJD 55379-56991; g: 0 in window, 11 baseline; i: 0 in window, 13 baseline; r
+16:49:33    C3 INCONCLUSIVE (34s) Ia vs CC Delta chi2=8.9 (SALT3 x1=2.09 c=1.00); best salt3
+16:49:33    C7 PASS (0s) quiet outside the flare: Gaia G quiet transits: 0 >5 robust-sigma highs in 0 episodes (flare peak 31 sigma)
+16:49:33    C8 INCONCLUSIVE (0s) 2 BP/RP epochs with S/N>3 spanning 0 d
+16:49:35    C9 PASS (3s) no AGN indicator: AllWISE W1-W2=0.09; no Milliquas match
+16:49:37    C14 PASS (1s) no X-ray AGN flag: eRASS1: outside the eROSITA-DE sky (l=123); 2RXS: 0 within 15"
+16:49:39    C5 INCONCLUSIVE (3s) no radio source within 5": VLASS1=0, FIRST=0, NVSS=0
+16:49:39    C2 PASS (2s, published transit table) off-nuclear photocentre shift 278 mas at PA 33 deg (35.3 sigma, permutation p=0.002)
+16:49:50    C10 PASS (10s) off-nuclear: transient-nucleus offset 0.276+-0.033" (8.5 sigma); nucleus = PS1 objID 159020129661583260 (extended, PSF-Kron=0.66, 61 det, 0.00" from the Gaia po
+16:50:20    C13 UNAVAILABLE
+16:50:20    N2a done (0s)
+16:50:24    N4 done (4s)
+16:50:24    SF done (0s)
+16:50:24    N2b FAIL (22s)
+16:50:24    LABEL off-nuclear (see sncheck)
+16:50:24 DONE 1
