@@ -1,27 +1,27 @@
 """Channel 21 funnel audit, step 1: screen the never-vetted groups of the sealed pool (archsn/private/pool.parquet.age,
 column `group`: orphan 7,834 / rest 22,273 / nuclear 1,578) against known objects, so that only genuinely new flares go
-to TNS.  No ARI Gaia TAP any more (502/503 on every run): every Gaia lookup goes through the VizieR mirrors
-(I/355/gaiadr3), and the candidate's own Gaia classifier output (p_galaxy, p_quasar) is already in the pool.
+to TNS.  Service fallback chains live in archsn/pool_checks.py; every check records which service answered (<check>_src).
 
 Per candidate (all radii frozen here, before results are opened):
-  tns     : TNS object within 3"  (public objects CSV if available, else live TNS cone search, 10" radius kept for info)
-  osc     : Open Supernova Catalog entry within 10" (archsn/osc_positions.csv.gz; old cut, kept)
-  mq      : Milliquas v8 (VizieR VII/294) within 2"  -> known quasar / AGN
-  simbad  : nearest SIMBAD object within 3" (main_id, otype); QSO/AGN/Seyfert/BL Lac/blazar, SN/TDE, any star or
-            variable-star type -> known
-  bright  : Gaia DR3 source with G < 13 within 60"  (artefact cut, old rule)
-  host    : Gaia DR3 source with PGal >= 0.5 within 30" other than the candidate (orphan / rest shortlist only)
-  vsx     : VSX (B/vsx/vsx) within 3"; astrom: the candidate's own Gaia DR3 parallax or proper motion > 5 sigma
-            (nearest DR3 source within 1")  -> known_star  (works when SIMBAD is down)
-status (first that applies): known_tns > known_qso > known_simbad > known_star > artefact > incomplete (a lookup other
-than SIMBAD failed) > NEW_nosimbad (all passed but SIMBAD unreachable) > NEW
-The old shortlist rule for orphan / rest (galaxy host or galaxy-like, no bright star, not stellar, not known SN) is kept
-as column `shortlist`.
+  tns     : browser-side TNS match (archsn/private/pool_tnsmatch.parquet.age, column tns_browser = 'clear' | TNS name |
+            'n/a'); rows it does not cover fall back to the public objects CSV / live cone (3"); OSC within 10" (old cut)
+  mq      : Milliquas v8 (VizieR VII/294) within 2"  -> known quasar / AGN        [VizieR mirrors CfA, IDIA, ..., cones]
+  simbad  : nearest SIMBAD object within 3" (CDS TAP -> CfA TAP -> NED cone); QSO/AGN/Seyfert/blazar, SN/TDE, any star
+  vsx     : VSX (B/vsx/vsx) within 3"
+  astrom  : nearest Gaia DR4 source within 1", parallax or proper motion > 5 sigma -> known_star  [Gaia CDN -> ESA TAP]
+  bright  : Gaia DR4 source with G < 13 within 60" -> artefact                                    [Gaia CDN -> ESA TAP]
+  gsa     : Gaia Science Alert (DR4 ScienceAlerts table) on the candidate or a DR4 source within 3" -> known_alert
+  crts    : CRTS transient (nesssi.cacr.caltech.edu lists) within 3" -> known_alert
+  host    : Gaia DR3 PGal >= 0.5 within 30" (orphan / rest shortlist only)
+status (first that applies): known_tns > known_alert > known_qso > known_simbad > known_star > artefact > incomplete
+(any check failed, or tns_browser not 'clear') > NEW.  NEW only if every check answered and passed and tns_browser=='clear'.
 
 usage: python archsn/pool_screen.py OUTDIR [--groups nuclear,orphan,rest] [--shard I --nshards N] [--limit N]
-env  : SEARCHCHEV_AGE_KEY (or --key FILE), optional TNS_CSV (path to tns_public_objects.csv[.zip])
-Nothing private is printed: logs carry counts and HTTP status codes only.  OUTDIR/screen.parquet must be sealed by
-the caller before it leaves the machine; OUTDIR/counts.csv holds aggregate counts only.
+       python archsn/pool_screen.py OUTDIR --recheck SCREEN.parquet.age [--shard I --nshards N]
+         (only rows still incomplete; only their failed checks are redone)
+env  : SEARCHCHEV_AGE_KEY (or --key FILE), GAIA_CACHE (per-pixel Gaia cache dir), optional TNS_CSV
+Nothing private is printed: logs carry counts, service names and HTTP status codes only.  OUTDIR/screen.parquet must be
+sealed by the caller before it leaves the machine; OUTDIR/counts.csv holds aggregate counts only.
 """
 import os, io, time, zipfile, argparse, numpy as np, pandas as pd, requests
 from astropy.table import Table
@@ -131,68 +131,7 @@ def tns_screen(P, todo):
         if n % 20 == 19: log("  tns cone", n + 1, "of", len(idx))
 
 
-# ------------------------------------------------------------------------------------------------ VizieR (mirrors)
-_good = {"srv": None}
-
-def viz_batch(P, catalog, radius, columns, filters=None, chunk=200):
-    """All catalogue rows within radius of each candidate, with column 'row' = position in P.  Raises on failure."""
-    from astroquery.vizier import Vizier
-    out = []
-    P = P.reset_index(drop=True)
-    for c in chunks(P.assign(row=P.index), chunk):
-        sc = SkyCoord(c.ra.values * u.deg, c.dec.values * u.deg)
-        order = ([_good["srv"]] if _good["srv"] else []) + [s for s in VIZ_SERVERS if s != _good["srv"]]
-        last = None
-        for k, srv in enumerate(order * 2):
-            try:
-                v = Vizier(vizier_server=srv, columns=["_q", "_r"] + columns, column_filters=filters or {}, row_limit=-1, timeout=300)
-                tl = v.query_region(sc, radius=radius * u.arcsec, catalog=catalog)
-                _good["srv"] = srv
-                if len(tl):
-                    t = tl[0].to_pandas()
-                    t["row"] = c.row.values[t["_q"].values.astype(int) - 1] if "_q" in t else c.row.values[0]
-                    rc, dc = [x for x in t.columns if x in ("RAJ2000", "RA_ICRS")][0], [x for x in t.columns if x in ("DEJ2000", "DE_ICRS")][0]
-                    t["_r"] = SkyCoord(t[rc].values * u.deg, t[dc].values * u.deg).separation(
-                        SkyCoord(P.ra.values[t.row.values] * u.deg, P.dec.values[t.row.values] * u.deg)).arcsec   # own sep, arcsec
-                    out.append(t[t["_r"] <= radius + 0.01])
-                break
-            except Exception as e:
-                last = e; log("  vizier", catalog, srv, type(e).__name__); time.sleep(5 * (k + 1))
-        else:
-            raise RuntimeError(f"VizieR {catalog}: {type(last).__name__}")
-    return pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["_q", "_r", "row"] + columns)
-
-
-def nearest(t, P, key="_r"):
-    t = t.sort_values(key).drop_duplicates("row")
-    return t.set_index("row").reindex(range(len(P)))
-
-
-# ------------------------------------------------------------------------------------------------ SIMBAD (TAP upload)
-def simbad_batch(P, chunk=300):
-    out = []
-    up = pd.DataFrame(dict(rid=np.arange(len(P)), ra=P.ra.values, dec=P.dec.values))
-    q = f"""SELECT t.rid, b.main_id, b.otype,
-        DISTANCE(POINT('ICRS', b.ra, b.dec), POINT('ICRS', t.ra, t.dec))*3600 AS simbad_sep
-        FROM TAP_UPLOAD.t AS t JOIN basic AS b
-        ON 1 = CONTAINS(POINT('ICRS', b.ra, b.dec), CIRCLE('ICRS', t.ra, t.dec, {R_SIMBAD}/3600))"""
-    for c in chunks(up, chunk):
-        buf = io.BytesIO(); Table.from_pandas(c).write(buf, format="votable"); data = buf.getvalue()
-        for k in range(4):
-            url = SIMBAD_TAP[k % len(SIMBAD_TAP)]
-            try:
-                r = requests.post(url + "/sync", data=dict(REQUEST="doQuery", LANG="ADQL", FORMAT="csv", QUERY=q, MAXREC="200000",
-                                  UPLOAD="t,param:t"), files={"t": ("t.xml", data)}, timeout=300)
-                if r.status_code == 200 and not r.text.lstrip().startswith("<"):
-                    out.append(pd.read_csv(io.StringIO(r.text)).rename(columns={"rid": "row"})); break
-                log("  simbad http", r.status_code)        # never print the body
-            except requests.RequestException as e:
-                log("  simbad error", type(e).__name__)
-            time.sleep(10 * (k + 1))
-        else:
-            raise RuntimeError("SIMBAD TAP failed")
-    S = pd.concat(out, ignore_index=True) if out else pd.DataFrame(columns=["row", "main_id", "otype", "simbad_sep"])
-    return nearest(S, P, "simbad_sep")
+from pool_checks import viz_batch, nearest, simbad_chain, astrom_bright, crts_match, ned_class
 
 
 def otype_class(ot):
@@ -205,11 +144,145 @@ def otype_class(ot):
     return ""
 
 
-def run_check(name, fn, P):
-    try:
-        fn(); P[name + "_ok"] = True; log(name, "done")
-    except Exception as e:
-        P[name + "_ok"] = False; log(name, "UNAVAILABLE", type(e).__name__)
+
+
+CHECKS = ("mq", "vsx", "simbad", "astrom", "bright", "gsa", "crts", "host")
+
+
+def setcol(P, rows, a, vals, numeric):
+    if numeric:
+        if a not in P: P[a] = np.nan
+        P[a] = pd.to_numeric(P[a], errors="coerce")
+        P.loc[rows, a] = pd.to_numeric(pd.Series(vals), errors="coerce").values
+    else:
+        if a not in P: P[a] = ""
+        P[a] = P[a].astype(object)
+        P.loc[rows, a] = pd.Series(vals, dtype=object).fillna("").astype(str).values
+
+
+def run_checks(P, need):
+    """need: check -> list of row positions to (re)do.  Sets per-row <check>_ok and <check>_src columns."""
+    for k in CHECKS:
+        if k + "_ok" not in P: P[k + "_ok"] = False
+        P[k + "_ok"] = P[k + "_ok"].fillna(False).astype(bool)
+        if k + "_src" not in P: P[k + "_src"] = ""
+        P[k + "_src"] = P[k + "_src"].astype(object).fillna("")
+    def viz(k, rows, cat, rad, cols, filt=None, fill=None):
+        if not rows: return
+        Q = P.iloc[rows].reset_index(drop=True)
+        try:
+            t, srv = viz_batch(Q, cat, rad, cols, filt)
+            fill(rows, Q, t); P.loc[rows, k + "_ok"] = True; P.loc[rows, k + "_src"] = srv
+            log(k, "done", len(rows), "rows via", srv)
+        except Exception as e:
+            import traceback
+            P.loc[rows, k + "_ok"] = False; log(k, "UNAVAILABLE", type(e).__name__, len(rows), "rows",
+                                                [f"{os.path.basename(f.filename)}:{f.lineno}" for f in traceback.extract_tb(e.__traceback__)][:4])
+
+    def f_mq(rows, Q, t):
+        t = nearest(t, len(Q))
+        for a, b in (("mq_name", "Name"), ("mq_type", "Type"), ("mq_z", "z"), ("mq_sep", "_r")):
+            if a not in P: P[a] = np.nan
+            setcol(P, rows, a, t[b].values, a in ("mq_z", "mq_sep"))
+    viz("mq", need.get("mq", []), "VII/294", R_MQ, ["Name", "Type", "z", "RAJ2000", "DEJ2000"], fill=f_mq)
+
+    def f_vsx(rows, Q, t):
+        t = nearest(t, len(Q))
+        for a, b in (("vsx_name", "Name"), ("vsx_type", "Type"), ("vsx_sep", "_r")):
+            if a not in P: P[a] = np.nan
+            setcol(P, rows, a, t[b].values, a == "vsx_sep")
+    viz("vsx", need.get("vsx", []), "B/vsx/vsx", R_SIMBAD, ["Name", "Type", "RAJ2000", "DEJ2000"], fill=f_vsx)
+
+    rows = need.get("simbad", [])
+    if rows:
+        ok, bad = simbad_chain(P, rows)
+        P.loc[ok, "simbad_ok"] = True; P.loc[bad, "simbad_ok"] = False
+        log("simbad answered", len(ok), "failed", len(bad), P.loc[ok, "simbad_src"].value_counts().to_dict())
+
+    rows = sorted(set(need.get("astrom", [])) | set(need.get("bright", [])) | set(need.get("gsa", [])))
+    if rows:
+        try:
+            ok, bad = astrom_bright(P, rows)
+        except Exception as e:
+            log("gaia UNAVAILABLE", type(e).__name__); ok, bad = [], rows
+        for k in ("astrom", "bright", "gsa"):
+            P.loc[ok, k + "_ok"] = True; P.loc[bad, k + "_ok"] = False
+            P.loc[ok, k + "_src"] = P.loc[ok, "astrom_src"].values
+        log("gaia astrometry/bright/alerts answered", len(ok), "failed", len(bad), P.loc[ok, "astrom_src"].value_counts().to_dict())
+
+    rows = need.get("crts", [])
+    if rows:
+        try:
+            crts_match(P, rows); P.loc[rows, "crts_ok"] = True; P.loc[rows, "crts_src"] = "nesssi"; log("crts done", len(rows))
+        except Exception as e:
+            P.loc[rows, "crts_ok"] = False; log("crts UNAVAILABLE", type(e).__name__)
+
+    rows = [r for r in need.get("host", []) if P["group"].values[r] != "nuclear"]
+    for r in need.get("host", []):
+        if P["group"].values[r] == "nuclear": P.loc[r, ["host_ok", "host_src"]] = [True, "n/a"]
+    def f_host(rows, Q, t):
+        t = t[t["Source"].astype("int64").values != Q.source_id.values[t["row"].astype(int).values]] if len(t) else t
+        t = nearest(t, len(Q))
+        for a, b in (("host_g", "Gmag"), ("host_sep", "_r")):
+            setcol(P, rows, a, t[b].values, True)
+    viz("host", rows, "I/355/gaiadr3", R_HOST, ["Source", "Gmag", "PGal", "RA_ICRS", "DE_ICRS"], {"PGal": ">=0.5"}, fill=f_host)
+
+
+def load_tnsmatch(P, path, key):
+    """tns_browser from the browser-side TNS match (sealed parquet with source_id + tns_browser)."""
+    if not path or not os.path.isfile(path):
+        if "tns_browser" not in P: P["tns_browser"] = "n/a"
+        log("no TNS browser match file"); return False
+    T = pd.read_parquet(io.BytesIO(unseal(path, key)), columns=["source_id", "tns_browser"])
+    m = dict(zip(T.source_id.astype("int64"), T.tns_browser.astype(str)))
+    prev = P["tns_browser"].fillna("n/a").astype(str).values if "tns_browser" in P else ["n/a"] * len(P)
+    P["tns_browser"] = [m.get(int(s), pv) for s, pv in zip(P.source_id.values, prev)]     # keep an earlier cone/CSV answer
+    log("tns browser match: clear", int((P.tns_browser == "clear").sum()), "known",
+        int((~P.tns_browser.isin(["clear", "n/a"])).sum()), "n/a", int((P.tns_browser == "n/a").sum()))
+    return True
+
+
+def classify(P):
+    for c in ("mq_sep", "simbad_sep", "vsx_sep", "plx_snr", "pm_snr", "bright_g", "host_sep", "tns_sep", "gsa_sep", "crts_sep"):
+        if c not in P: P[c] = np.nan
+        P[c] = pd.to_numeric(P[c], errors="coerce")
+    for c in ("simbad_otype", "osc", "gsa_name", "crts_name"):
+        if c not in P: P[c] = ""
+    ot = P["simbad_otype"].fillna("").astype(str)
+    P["simbad_class"] = [ned_class(o[4:]) if o.startswith("NED:") else otype_class(o) for o in ot]
+    tb = P["tns_browser"].fillna("n/a").astype(str)
+    known_tns = (P.tns_sep.fillna(99) <= R_TNS) | (P.osc.fillna("") != "") | ~tb.isin(["clear", "n/a", ""])
+    known_alert = (P.gsa_name.fillna("") != "") | (P.crts_name.fillna("") != "")
+    known_qso = (P.mq_sep.fillna(99) <= R_MQ) | (P.simbad_class == "qso")
+    known_sb = P.simbad_class.isin(["sn", "star"])
+    known_star = P.vsx_sep.notna() | (P.plx_snr.fillna(0) > 5) | (P.pm_snr.fillna(0) > 5)
+    artefact = P.bright_g.notna()
+    complete = (tb == "clear")
+    for k in CHECKS:
+        if k + "_ok" not in P: P[k + "_ok"] = False
+        complete &= P[k + "_ok"].fillna(False).astype(bool)
+    P["status"] = np.select([known_tns, known_alert, known_qso, known_sb, known_star, artefact, ~complete],
+                            ["known_tns", "known_alert", "known_qso", "known_simbad", "known_star", "artefact", "incomplete"], "NEW")
+    hosted = P.host_sep.notna()
+    galaxy_like = (P.host_sep.fillna(99) <= 1.5) | (pd.to_numeric(P.p_galaxy, errors="coerce").fillna(0) >= 0.5)
+    new = P.status == "NEW"
+    P["shortlist"] = np.where(P["group"] == "nuclear", new, np.where(P["group"] == "orphan", hosted & new, (galaxy_like | hosted) & new))
+    P["tns_within_10"] = P.tns_sep.notna()
+
+
+def write_out(P, out):
+    P.to_parquet(os.path.join(out, "screen.parquet"))
+    cnt = P.groupby(["group", "status"]).size().rename("n").reset_index()
+    cnt = pd.concat([cnt, P.groupby("group").agg(n=("source_id", "size")).reset_index().assign(status="ALL"),
+                     P.groupby("group").agg(n=("shortlist", "sum")).reset_index().assign(status="info_shortlist")], ignore_index=True)
+    for k in CHECKS:
+        cnt.loc[len(cnt)] = ["*", f"check_failed_{k}", int((~P[k + "_ok"].astype(bool)).sum())]
+        for s, v in P.loc[P[k + "_ok"].astype(bool), k + "_src"].astype(str).value_counts().items():
+            cnt.loc[len(cnt)] = ["*", f"src_{k}_{s}", int(v)]
+    for s, v in P.tns_browser.map(lambda x: x if x in ("clear", "n/a") else "known").value_counts().items():
+        cnt.loc[len(cnt)] = ["*", f"tns_browser_{s}", int(v)]
+    cnt.to_csv(os.path.join(out, "counts.csv"), index=False)     # aggregate counts only: safe to publish
+    log("\n" + cnt.to_string(index=False))
 
 
 def main():
@@ -217,98 +290,47 @@ def main():
     ap.add_argument("out"); ap.add_argument("--groups", default="nuclear"); ap.add_argument("--shard", type=int, default=0)
     ap.add_argument("--nshards", type=int, default=1); ap.add_argument("--limit", type=int, default=0); ap.add_argument("--key")
     ap.add_argument("--pool", default=os.path.join(ROOT, "private", "pool.parquet.age"))
+    ap.add_argument("--tnsmatch", default=os.path.join(ROOT, "private", "pool_tnsmatch.parquet.age"))
+    ap.add_argument("--recheck", help="sealed screen.parquet.age of an earlier run: redo only failed checks of incomplete rows")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
-    P = pd.read_parquet(io.BytesIO(unseal(a.pool, a.key)))
-    log("pool", len(P), P["group"].value_counts().to_dict())
-    groups = [g.strip() for g in a.groups.split(",") if g.strip()]
-    P = P[P["group"].isin(groups)].sort_values("source_id").reset_index(drop=True)
-    P = P.iloc[a.shard::a.nshards].reset_index(drop=True)
-    if a.limit: P = P.iloc[:a.limit].reset_index(drop=True)
-    log("shard", a.shard, "of", a.nshards, "rows", len(P), P["group"].value_counts().to_dict())
 
-    # OSC
-    O = pd.read_csv(os.path.join(ROOT, "osc_positions.csv.gz"))
-    j, s = match_table(P, O.ra.values, O.dec.values, R_OSC)
-    P["osc"] = np.where(j >= 0, O.name.values[np.maximum(j, 0)], ""); P["osc_sep"] = s
+    if a.recheck:
+        P = pd.read_parquet(io.BytesIO(unseal(a.recheck, a.key)))
+        load_tnsmatch(P, a.tnsmatch, a.key); classify(P)
+        P = P[P.status == "incomplete"].sort_values("source_id").reset_index(drop=True)
+        P = P.iloc[a.shard::a.nshards].reset_index(drop=True)
+        if a.limit: P = P.iloc[:a.limit].reset_index(drop=True)
+        for k in CHECKS:
+            if k + "_ok" not in P: P[k + "_ok"] = False
+        need = {k: list(np.flatnonzero(~P[k + "_ok"].fillna(False).astype(bool).values)) for k in CHECKS}
+        log("recheck shard", a.shard, "of", a.nshards, "incomplete rows", len(P), {k: len(v) for k, v in need.items()})
+    else:
+        P = pd.read_parquet(io.BytesIO(unseal(a.pool, a.key)))
+        log("pool", len(P), P["group"].value_counts().to_dict())
+        groups = [g.strip() for g in a.groups.split(",") if g.strip()]
+        P = P[P["group"].isin(groups)].sort_values("source_id").reset_index(drop=True)
+        P = P.iloc[a.shard::a.nshards].reset_index(drop=True)
+        if a.limit: P = P.iloc[:a.limit].reset_index(drop=True)
+        log("shard", a.shard, "of", a.nshards, "rows", len(P), P["group"].value_counts().to_dict())
+        O = pd.read_csv(os.path.join(ROOT, "osc_positions.csv.gz"))
+        j, s = match_table(P, O.ra.values, O.dec.values, R_OSC)
+        P["osc"] = np.where(j >= 0, O.name.values[np.maximum(j, 0)], ""); P["osc_sep"] = s
+        load_tnsmatch(P, a.tnsmatch, a.key)
+        need = {k: list(range(len(P))) for k in CHECKS}
 
-    # Milliquas v8
-    def mq():
-        t = nearest(viz_batch(P, "VII/294", R_MQ, ["Name", "Type", "z", "RAJ2000", "DEJ2000"]), P)
-        P["mq_name"] = t["Name"].values; P["mq_type"] = t["Type"].values; P["mq_z"] = t["z"].values; P["mq_sep"] = t["_r"].values
-    run_check("mq", mq, P)
-
-    # SIMBAD
-    def sb():
-        t = simbad_batch(P)
-        P["simbad_id"] = t["main_id"].values; P["simbad_otype"] = t["otype"].values; P["simbad_sep"] = t["simbad_sep"].values
-    run_check("simbad", sb, P)
-
-    # stars without SIMBAD: VSX (B/vsx/vsx) within 3", and the candidate's own Gaia DR3 astrometry (nearest DR3 source
-    # within 1"; parallax or proper motion detected at > 5 sigma -> a Galactic star, not a nucleus)
-    def vsx():
-        t = nearest(viz_batch(P, "B/vsx/vsx", R_SIMBAD, ["Name", "Type", "RAJ2000", "DEJ2000"]), P)
-        P["vsx_name"] = t["Name"].values; P["vsx_type"] = t["Type"].values; P["vsx_sep"] = t["_r"].values
-    run_check("vsx", vsx, P)
-    def astrom():
-        t = nearest(viz_batch(P, "I/355/gaiadr3", 1.0, ["Source", "Plx", "e_Plx", "pmRA", "e_pmRA", "pmDE", "e_pmDE", "RA_ICRS", "DE_ICRS"]), P)
-        f = lambda c: pd.to_numeric(t[c], errors="coerce").values
-        P["plx_snr"] = f("Plx") / f("e_Plx")
-        P["pm_snr"] = np.hypot(f("pmRA") / f("e_pmRA"), f("pmDE") / f("e_pmDE"))
-    run_check("astrom", astrom, P)
-
-    # Gaia DR3 bright star (artefact) and galaxy host, through VizieR
-    def bright():
-        t = viz_batch(P, "I/355/gaiadr3", R_BRIGHT, ["Gmag", "RA_ICRS", "DE_ICRS"], {"Gmag": "<13"})
-        t = t.sort_values("Gmag").drop_duplicates("row").set_index("row").reindex(range(len(P)))
-        P["bright_g"] = t["Gmag"].values; P["bright_sep"] = t["_r"].values
-    run_check("bright", bright, P)
-    need_host = P["group"] != "nuclear"
-    def host():
-        Q = P[need_host]
-        t = viz_batch(Q, "I/355/gaiadr3", R_HOST, ["Source", "Gmag", "PGal", "RA_ICRS", "DE_ICRS"], {"PGal": ">=0.5"})
-        t = t[t["Source"].astype("int64").values != Q.source_id.values[t["row"].astype(int).values]] if len(t) else t
-        t = nearest(t, Q)
-        P.loc[need_host, "host_g"] = t["Gmag"].values; P.loc[need_host, "host_sep"] = t["_r"].values
-    if need_host.any(): run_check("host", host, P)
-    else: P["host_ok"] = True; P["host_g"] = np.nan; P["host_sep"] = np.nan
-
-    # classification of the catalogue checks, then TNS (live cone search, if needed, only for rows still open)
-    for c in ("mq_name", "simbad_id", "simbad_otype", "bright_g", "host_sep", "mq_sep", "simbad_sep", "vsx_sep", "plx_snr", "pm_snr"):
-        if c not in P: P[c] = np.nan
-    oc = P["simbad_otype"].map(otype_class)
-    P["simbad_class"] = oc
-    known_qso = P.mq_sep.fillna(99) <= R_MQ
-    known_sb = oc.isin(["qso", "sn", "star"])
-    known_star = P.vsx_sep.notna() | (P.plx_snr.fillna(0) > 5) | (P.pm_snr.fillna(0) > 5)
-    artefact = P.bright_g.notna()
-    try:
-        tns_screen(P, (~known_qso & ~known_sb & ~known_star & ~artefact & (P.osc == "")).values)
-    except Exception as e:
-        log("tns UNAVAILABLE", type(e).__name__)
-        for c, v in (("tns_name", ""), ("tns_sep", np.nan), ("tns_type", ""), ("tns_ok", False), ("tns_source", "none")):
-            if c not in P: P[c] = v
-    P["tns_ok"] = P["tns_ok"].astype(bool)
-    known_tns = (P.tns_sep.fillna(99) <= R_TNS) | (P.osc != "")
-    complete = P.tns_ok & P.mq_ok & P.vsx_ok & P.astrom_ok & P.bright_ok      # rows already known need no TNS answer
-    P["status"] = np.select([known_tns, known_qso, known_sb, known_star, artefact, ~complete, ~P.simbad_ok],
-                            ["known_tns", "known_qso", "known_simbad", "known_star", "artefact", "incomplete", "NEW_nosimbad"], "NEW")
-    hosted = P.host_sep.notna()
-    galaxy_like = (P.host_sep.fillna(99) <= 1.5) | (pd.to_numeric(P.p_galaxy, errors="coerce").fillna(0) >= 0.5)
-    new = P.status.isin(["NEW", "NEW_nosimbad"])
-    P["shortlist"] = np.where(P["group"] == "nuclear", new, np.where(P["group"] == "orphan", hosted & new, (galaxy_like | hosted) & new))
-    P["tns_within_10"] = P.tns_sep.notna()
-    P.to_parquet(os.path.join(a.out, "screen.parquet"))
-    cnt = P.groupby(["group", "status"]).size().rename("n").reset_index()
-    cnt = pd.concat([cnt, P.groupby("group").agg(n=("source_id", "size")).reset_index().assign(status="ALL"),
-                     P.groupby("group").agg(n=("tns_within_10", "sum")).reset_index().assign(status="info_tns_within_10"),
-                     P.groupby("group").agg(n=("shortlist", "sum")).reset_index().assign(status="info_shortlist")],
-                    ignore_index=True)
-    for k in ("mq_ok", "simbad_ok", "vsx_ok", "astrom_ok", "bright_ok", "host_ok"):
-        cnt.loc[len(cnt)] = ["*", f"check_failed_{k[:-3]}", int((~P[k].astype(bool)).sum())]
-    for k, v in P.tns_source.value_counts().items():
-        cnt.loc[len(cnt)] = ["*", f"tns_source_{k}", int(v)]
-    cnt.to_csv(os.path.join(a.out, "counts.csv"), index=False)     # aggregate counts only: safe to publish
-    log("\n" + cnt.to_string(index=False))
+    run_checks(P, need)
+    na = (P.tns_browser == "n/a").values
+    if na.any() and not a.recheck:      # rows the browser match does not cover: old TNS route (CSV, else live cone)
+        try:
+            tns_screen(P, na)
+            hit = na & P.tns_ok.values.astype(bool)
+            known = P.tns_sep.fillna(99).values <= R_TNS
+            P.loc[hit, "tns_browser"] = np.where(known[hit], P.tns_name.astype(str).values[hit], "clear")
+            log("tns (non-browser) answered", int(hit.sum()), "of", int(na.sum()))
+        except Exception as e:
+            log("tns UNAVAILABLE", type(e).__name__)
+    classify(P)
+    write_out(P, a.out)
 
 
 if __name__ == "__main__":
