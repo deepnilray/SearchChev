@@ -32,6 +32,6 @@ jobs:
         run: |
           [ -d sncheck_out ] || exit 0
           git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
-          rm -rf pub/sncheck && cp -r sncheck_out pub/sncheck
+          rm -rf pub/sncheck && find sncheck_out -name "*.xml" -delete && cp -r sncheck_out pub/sncheck
           cd pub && git add sncheck && git -c user.name=searchchev-bot -c user.email=bot@users.noreply.github.com commit -qm "sncheck ${{ github.run_id }}" || exit 0
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin archsn-results && git push -q origin HEAD:archsn-results && break; sleep 10; done

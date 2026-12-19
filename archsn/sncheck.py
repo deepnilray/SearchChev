@@ -635,6 +635,19 @@ PHOT_RE = re.compile(r"^(z_?ph(ot)?(o)?|zph|zphot|photo_?z|z_?photo|zbest|z_?pho
 GEN_RE = re.compile(r"^(z|redshift|[a-z_]*redshift[a-z_]*)$", re.I)
 
 
+VIZ_SERVERS = ["vizier.cds.unistra.fr", "vizier.cfa.harvard.edu", "vizier.iucaa.in", "vizier.idia.ac.za"]
+def _viz(**kw):
+    """Vizier object bound to the first mirror that answers (the main CDS server returned 404 on runners)."""
+    from astroquery.vizier import Vizier
+    for srv in VIZ_SERVERS:
+        try:
+            v = Vizier(vizier_server=srv, **kw)
+            v.get_catalogs("I/239/hip_main")   # tiny probe
+            return v
+        except Exception:
+            continue
+    raise Unavailable("VizieR: no mirror reachable")
+
 def vizier_sweep(T):
     from astroquery.vizier import Vizier
     from astropy.coordinates import SkyCoord
@@ -642,7 +655,7 @@ def vizier_sweep(T):
     last = None
     for k in range(3):
         try:
-            tl = Vizier(columns=["**", "_r"], row_limit=-1, timeout=240).query_region(
+            tl = _viz(columns=["**", "_r"], row_limit=-1, timeout=240).query_region(
                 SkyCoord(T["ra"], T["dec"], unit="deg"), radius=3 * u.arcsec)
             break
         except Exception as e:
@@ -742,7 +755,7 @@ def vizier_cat(cat, T, radius_arcsec, columns=("**", "_r")):
     import astropy.units as u
     if cat not in _catok:
         try:
-            tl = Vizier(row_limit=1, timeout=120).get_catalogs(cat)
+            tl = _viz(row_limit=1, timeout=120).get_catalogs(cat)
             _catok[cat] = len(tl) > 0
         except Exception as e:
             _catok[cat] = f"{type(e).__name__}: {str(e)[:100]}"
@@ -750,7 +763,7 @@ def vizier_cat(cat, T, radius_arcsec, columns=("**", "_r")):
     last = None
     for k in range(3):
         try:
-            tl = Vizier(columns=list(columns), row_limit=-1, timeout=180).query_region(
+            tl = _viz(columns=list(columns), row_limit=-1, timeout=180).query_region(
                 SkyCoord(T["ra"], T["dec"], unit="deg"), radius=radius_arcsec * u.arcsec, catalog=cat)
             return tl[0] if len(tl) else None
         except Exception as e:
