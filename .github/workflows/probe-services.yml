@@ -1,0 +1,38 @@
+name: probe-services
+# Checks which catalogue servers answer from a GitHub runner. Public test positions only (M87); no private data.
+on:
+  workflow_dispatch:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/PROBE_TRIGGER"]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Probe endpoints
+        run: |
+          RA=187.70593; DEC=12.39112
+          probe () {
+            code=$(curl -s -o /tmp/out -w "%{http_code} %{time_total}" --max-time 60 "$2" || echo "000 timeout")
+            size=$(stat -c %s /tmp/out 2>/dev/null || echo 0)
+            echo "$1 | $code | ${size} bytes"
+          }
+          Q="SELECT TOP 1 main_id FROM basic WHERE CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',$RA,$DEC,0.01))=1"
+          QE=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$Q")
+          probe "SIMBAD TAP CDS"   "https://simbad.cds.unistra.fr/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=$QE"
+          probe "SIMBAD TAP CfA"   "https://simbad.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=$QE"
+          probe "SIMBAD script CDS" "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=$RA+$DEC&Radius=5&Radius.unit=arcsec&output.format=VOTable"
+          probe "SIMBAD script CfA" "https://simbad.harvard.edu/simbad/sim-coo?Coord=$RA+$DEC&Radius=5&Radius.unit=arcsec&output.format=VOTable"
+          probe "NED cone"         "https://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000&lon=${RA}d&lat=${DEC}d&radius=0.1&of=xml_main"
+          for h in vizier.cds.unistra.fr vizier.cfa.harvard.edu vizier.idia.ac.za vizier.iucaa.in vizier.nao.ac.jp vizier.ast.cam.ac.uk vizier.inasan.ru vizier.china-vo.org; do
+            probe "VizieR $h I/355" "https://$h/viz-bin/asu-tsv?-source=I/355/gaiadr3&-c=$RA%20$DEC&-c.rs=10&-out.max=5"
+          done
+          probe "VizieR TAP CDS"   "https://tapvizier.cds.unistra.fr/TAPVizieR/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT%20TOP%201%20*%20FROM%20%22I/355/gaiadr3%22"
+          probe "Gaia ESA TAP"     "https://gea.esac.esa.int/tap-server/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT%20TOP%201%20source_id%20FROM%20gaiadr3.gaia_source"
+          probe "Gaia CDN DR4"     "https://gaia-dr4.eu-1.cdn77-storage.com/?list-type=2&max-keys=5"
+          probe "Gaia CDN DR3 (ESA)" "https://cdn.gea.esac.esa.int/Gaia/gdr3/gaia_source/"
+          probe "ARI Gaia TAP"     "https://gaia.ari.uni-heidelberg.de/tap/sync?request=doQuery&lang=adql&format=csv&query=SELECT%20TOP%201%20source_id%20FROM%20gaiadr3.gaia_source"
+          probe "MAST PS1"         "https://catalogs.mast.stsci.edu/api/v0.1/panstarrs/dr2/mean.csv?ra=$RA&dec=$DEC&radius=0.001"
+          probe "IRSA TAP"         "https://irsa.ipac.caltech.edu/TAP/sync?request=doQuery&lang=adql&format=csv&query=SELECT%20TOP%201%20*%20FROM%20allwise_p3as_psd"
+          probe "TNS search"       "https://www.wis-tns.org/search?ra=$RA&decl=$DEC&radius=5&coords_unit=arcsec&format=csv"
