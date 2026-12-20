@@ -105,13 +105,17 @@ def plot(lc, out, path):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("inp"); ap.add_argument("outdir")
     ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1)
-    ap.add_argument("--min-dmag", type=float, default=1.5)
+    ap.add_argument("--min-dmag", type=float, default=float(os.environ.get("VET_MIN_DMAG", 1.5)))
+    ap.add_argument("--any-host", action="store_true", default=os.environ.get("VET_ANY_HOST") == "1")
     a = ap.parse_args(); os.makedirs(a.outdir, exist_ok=True)
     P = pd.read_parquet(io.BytesIO(unseal(a.inp, os.environ.get("AGE_KEYFILE"))))
     oks = [c for c in P.columns if c.endswith("_ok") and c != "tns_ok"]
     sel = (P.tns_browser == "clear") & P[oks].fillna(False).astype(bool).all(axis=1) \
-          & (pd.to_numeric(P.dmag, errors="coerce") >= a.min_dmag) & P.host_sep.notna()
-    S = P[sel]; S = S.iloc[a.shard::a.nshards]
+          & (pd.to_numeric(P.dmag, errors="coerce") >= a.min_dmag) & (P.host_sep.notna() | a.any_host)
+    S = P[sel]
+    if os.environ.get("VET_SKIP_DONE") == "1":   # skip rows already vetted (strongest tier: dmag>=1.5 with host)
+        S = S[~((pd.to_numeric(S.dmag, errors="coerce") >= 1.5) & S.host_sep.notna())]
+    S = S.iloc[a.shard::a.nshards]
     log("selected", int(sel.sum()), "| this shard", len(S))
     rows, pngdir = [], os.path.join(a.outdir, "png"); os.makedirs(pngdir, exist_ok=True)
     for _, r in S.iterrows():
