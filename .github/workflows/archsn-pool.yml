@@ -77,8 +77,8 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 2
-      matrix: {shard: [0, 1, 2, 3]}
+      max-parallel: 12
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
     steps:
       - uses: actions/checkout@v4
         with: {ref: dr4-engine}
@@ -103,7 +103,7 @@ jobs:
             python -c "import os,pyrage; k=[pyrage.x25519.Identity.from_str(l.strip()) for l in os.environ['SEARCHCHEV_AGE_KEY'].splitlines() if l.strip().startswith('AGE-SECRET-KEY')]; open('tns.zip','wb').write(pyrage.decrypt(open('archsn/private/tns_public_objects.csv.zip.age','rb').read(),k))"
             export TNS_CSV=tns.zip
           fi
-          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards 4
+          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards 12
       - name: Seal shard
         if: ${{ always() }}
         run: |
@@ -186,8 +186,8 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 2
-      matrix: {shard: [0, 1]}
+      max-parallel: 6
+      matrix: {shard: [0, 1, 2, 3, 4, 5]}
     steps:
       - uses: actions/checkout@v4
         with: {ref: dr4-engine}
@@ -204,7 +204,7 @@ jobs:
       - name: Recheck failed checks of incomplete rows (key from secret; nothing private is printed)
         timeout-minutes: 310
         env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}", GAIA_CACHE: gaia_cache}
-        run: python archsn/pool_screen.py rout --recheck prev_screen.parquet.age --shard ${{ matrix.shard }} --nshards 2
+        run: python archsn/pool_screen.py rout --recheck prev_screen.parquet.age --shard ${{ matrix.shard }} --nshards 6
       - name: Seal shard
         if: ${{ always() }}
         run: |
