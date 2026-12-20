@@ -41,8 +41,8 @@ jobs:
         env: {IN: "${{ github.event.inputs.groups }}"}
         run: |
           G="$IN"
-          [ -z "$G" ] && G=$(grep -E '^GROUPS=' archsn/POOL_TRIGGER 2>/dev/null | head -1 | cut -d= -f2- | tr -d '[:space:]' || true)
-          [ -z "$G" ] && G=nuclear
+          [ -z "$G" ] && G=$(grep -E "^GROUPS=" archsn/POOLPART_TRIGGER 2>/dev/null | head -1 | cut -d= -f2- | tr -d '[:space:]' || true)
+          [ -z "$G" ] && G=orphan
           echo "groups=$G" >> "$GITHUB_OUTPUT"; echo "groups: $G"
       - name: Download TNS public objects CSV (credentials from secrets; nothing printed)
         env:
@@ -81,7 +81,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 10
-      matrix: {shard: "${{ fromJSON(github.event.inputs.shards || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}"}
+      matrix: {shard: "${{ fromJSON(github.event.inputs.shards || '[7,19,31,43,55,67,11,23,35,47,59,71]') }}"}
     steps:
       - uses: actions/checkout@v4
         with: {ref: dr4-engine}
@@ -106,7 +106,7 @@ jobs:
             python -c "import os,pyrage; k=[pyrage.x25519.Identity.from_str(l.strip()) for l in os.environ['SEARCHCHEV_AGE_KEY'].splitlines() if l.strip().startswith('AGE-SECRET-KEY')]; open('tns.zip','wb').write(pyrage.decrypt(open('archsn/private/tns_public_objects.csv.zip.age','rb').read(),k))"
             export TNS_CSV=tns.zip
           fi
-          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards ${{ github.event.inputs.nshards || 12 }}
+          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards ${{ github.event.inputs.nshards || 72 }}
       - name: Seal shard
         if: ${{ always() }}
         run: |
@@ -172,7 +172,7 @@ jobs:
           cd pub
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          OUT="${{ github.event.inputs.outdir || 'pool' }}"
+          OUT="${{ github.event.inputs.outdir || 'pool_orphan_rerun' }}"
           rm -rf "$OUT" && mkdir "$OUT" && cp ../pool_out/* "$OUT"/
           find "$OUT" -name "*.xml" -delete
           git add -A "$OUT" && git commit -qm "pool screen ${{ github.run_id }} -> $OUT" || exit 0
@@ -185,7 +185,7 @@ jobs:
 
   recheck:
     needs: publish
-    if: ${{ always() && (github.event.inputs.outdir || 'pool') == 'pool' && (needs.publish.result == 'success' || github.event.inputs.mode == 'recheck') }}
+    if: ${{ always() && (github.event.inputs.outdir || 'pool_orphan_rerun') == 'pool' && (needs.publish.result == 'success' || github.event.inputs.mode == 'recheck') }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
