@@ -313,17 +313,33 @@ def _simbad_tap(P, url, chunk=300, tries=2):
     return nearest(S, len(P), "simbad_sep")
 
 
+NED_URL = "https://ned.ipac.caltech.edu/cgi-bin/objsearch"
 def _ned_one(ra, dec, tries=4):
-    from astroquery.ipac.ned import Ned
+    """Direct NED cone (the objsearch endpoint answered from runners when astroquery's did not)."""
+    from astropy.io.votable import parse_single_table
+    params = dict(search_type="Near Position Search", in_csys="Equatorial", in_equinox="J2000",
+                  lon=f"{ra:.6f}d", lat=f"{dec:.6f}d", radius=f"{R_SIMBAD/60.0:.4f}", of="xml_main")
     for k in range(tries):
         try:
-            t = Ned.query_region(SkyCoord(ra * u.deg, dec * u.deg), radius=R_SIMBAD * u.arcsec)
-            if not len(t): return "", "", np.nan
-            d = t.to_pandas(); d["c"] = d["Type"].astype(str).map(ned_class)
-            d = d.assign(pri=d.c.map({"qso": 0, "sn": 1, "star": 2}).fillna(3)).sort_values(["pri", "Separation"])
-            return str(d["Object Name"].iloc[0]), "NED:" + str(d["Type"].iloc[0]).strip(), float(d["Separation"].iloc[0]) * 60.0
+            r = requests.get(NED_URL, params=params, headers=UA, timeout=(10, 60))
+            if r.status_code == 200 and b"<VOTABLE" in r.content[:4000].upper():
+                if b"<TABLEDATA>" not in r.content and b"<TR>" not in r.content:
+                    return "", "", np.nan
+                t = parse_single_table(io.BytesIO(r.content)).to_table(use_names_over_ids=True).to_pandas()
+                cols = {c.lower(): c for c in t.columns}
+                nm = cols.get("object name") or cols.get("main_col2") or list(t.columns)[1]
+                ty = cols.get("type") or cols.get("object type")
+                se = cols.get("separation") or cols.get("distance (arcmin)")
+                if ty is None or not len(t): return "", "", np.nan
+                t["c"] = t[ty].astype(str).map(ned_class)
+                t["pri"] = t["c"].map({"qso": 0, "sn": 1, "star": 2}).fillna(3)
+                t = t.sort_values(["pri"] + ([se] if se else []))
+                sep = float(t[se].iloc[0]) * 60.0 if se else np.nan
+                return str(t[nm].iloc[0]), "NED:" + str(t[ty].iloc[0]).strip(), sep
+            log("  ned http", r.status_code)
         except Exception as e:
-            log("  ned", type(e).__name__); time.sleep(10 * (k + 1))
+            log("  ned", type(e).__name__)
+        time.sleep(15 * (k + 1))
     raise RuntimeError("NED failed")
 
 
@@ -348,13 +364,13 @@ def simbad_chain(P, rows=None):
     log("simbad unavailable, NED used for", len(rows), "rows")
     ok, bad, fails = [], [], 0
     for r in rows:
-        if fails >= 15: bad.append(r); continue
+        if fails >= 40: bad.append(r); continue
         try:
             a, b, c = _ned_one(P.ra.values[r], P.dec.values[r]); fails = 0
             P.loc[r, ["simbad_id", "simbad_otype", "simbad_sep", "simbad_src"]] = [a, b, c, "ned"]; ok.append(r)
         except RuntimeError:
-            fails += 1; bad.append(r)
-        time.sleep(0.5)
+            fails += 1; bad.append(r); time.sleep(60)
+        time.sleep(2.0)   # throttle: NED limits fast clients
     return ok, bad
 
 

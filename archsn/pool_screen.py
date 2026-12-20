@@ -13,7 +13,7 @@ Per candidate (all radii frozen here, before results are opened):
   gsa     : Gaia Science Alert (DR4 ScienceAlerts table) on the candidate or a DR4 source within 3" -> known_alert
   crts    : CRTS transient (nesssi.cacr.caltech.edu lists) within 3" -> known_alert
   host    : Gaia DR3 PGal >= 0.5 within 30" (orphan / rest shortlist only)
-status (first that applies): known_tns > known_alert > known_qso > known_simbad > known_star > artefact > incomplete
+status (first that applies): known_tns > known_alert > known_qso > probable_qso_gaia (Gaia DSC p_quasar>=0.5) > known_simbad > known_star > artefact > incomplete
 (any check failed, or tns_browser not 'clear') > NEW.  NEW only if every check answered and passed and tns_browser=='clear'.
 
 usage: python archsn/pool_screen.py OUTDIR [--groups nuclear,orphan,rest] [--shard I --nshards N] [--limit N]
@@ -254,6 +254,8 @@ def classify(P):
     known_tns = (P.tns_sep.fillna(99) <= R_TNS) | (P.osc.fillna("") != "") | ~tb.isin(["clear", "n/a", ""])
     known_alert = (P.gsa_name.fillna("") != "") | (P.crts_name.fillna("") != "")
     known_qso = (P.mq_sep.fillna(99) <= R_MQ) | (P.simbad_class == "qso")
+    # Gaia DR3 DSC quasar probability (added 20 Dec 2026, after 5 'NEW' rows turned out quasar-like): >= 0.5 -> probable quasar
+    gaia_qso = (pd.to_numeric(P["p_quasar"], errors="coerce").fillna(0) >= 0.5 if "p_quasar" in P else pd.Series(False, index=P.index))
     known_sb = P.simbad_class.isin(["sn", "star"])
     known_star = P.vsx_sep.notna() | (P.plx_snr.fillna(0) > 5) | (P.pm_snr.fillna(0) > 5)
     artefact = P.bright_g.notna()
@@ -261,8 +263,8 @@ def classify(P):
     for k in CHECKS:
         if k + "_ok" not in P: P[k + "_ok"] = False
         complete &= P[k + "_ok"].fillna(False).astype(bool)
-    P["status"] = np.select([known_tns, known_alert, known_qso, known_sb, known_star, artefact, ~complete],
-                            ["known_tns", "known_alert", "known_qso", "known_simbad", "known_star", "artefact", "incomplete"], "NEW")
+    P["status"] = np.select([known_tns, known_alert, known_qso, gaia_qso, known_sb, known_star, artefact, ~complete],
+                            ["known_tns", "known_alert", "known_qso", "probable_qso_gaia", "known_simbad", "known_star", "artefact", "incomplete"], "NEW")
     hosted = P.host_sep.notna()
     galaxy_like = (P.host_sep.fillna(99) <= 1.5) | (pd.to_numeric(P.p_galaxy, errors="coerce").fillna(0) >= 0.5)
     new = P.status == "NEW"
