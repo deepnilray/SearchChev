@@ -34,8 +34,8 @@ orphan,info_shortlist,0
 *,src_bright_gaia_cdn,410
 *,check_failed_gsa,0
 *,src_gsa_gaia_cdn,410
-*,check_failed_crts,44
-*,src_crts_nesssi,366
+*,check_failed_crts,0
+*,src_crts_nesssi,410
 *,check_failed_host,0
 *,src_host_cone:vizier.cfa.harvard.edu,410
 *,tns_browser_n/a,410
@@ -74,8 +74,8 @@ orphan,info_shortlist,0
 *,src_bright_gaia_cdn,409
 *,check_failed_gsa,0
 *,src_gsa_gaia_cdn,409
-*,check_failed_crts,30
-*,src_crts_nesssi,379
+*,check_failed_crts,0
+*,src_crts_nesssi,409
 *,check_failed_host,0
 *,src_host_cone:vizier.cfa.harvard.edu,409
 *,tns_browser_n/a,409
