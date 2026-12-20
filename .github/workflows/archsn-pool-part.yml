@@ -1,0 +1,313 @@
+name: archsn-pool-part
+# Channel 21 funnel audit, step 1: screen the never-vetted pool groups against known objects (archsn/pool_screen.py):
+# TNS (3") + Open Supernova Catalog, Milliquas v8 (2"), SIMBAD types (3"), VSX + own Gaia DR3 astrometry, bright-star
+# artefact cut.  No ARI Gaia TAP (502/503): Gaia lookups go through the VizieR mirrors.
+# Input and per-row output are sealed with age; only aggregate counts are public (archsn-results, pool/).
+# Fallback chains (archsn/pool_checks.py): Gaia DR4 astrometry / bright stars / Science Alerts from the Gaia bulk CDN
+# (cached with actions/cache; ESA TAP fallback), SIMBAD CDS -> CfA -> NED, eight VizieR mirrors, CRTS lists.  TNS status
+# comes from the browser-side match (archsn/private/pool_tnsmatch.parquet.age, sealed).  The recheck job then redoes
+# only the failed checks of rows still incomplete; it relaunches itself (2 h apart, at most 3 relaunches) until none are.
+# Start: change archsn/POOL_TRIGGER, or run by hand.  A line GROUPS=nuclear,orphan,rest in POOL_TRIGGER widens the run
+# (default nuclear).  TNS: if secrets TNS_ID + TNS_NAME (and TNS_API_KEY for a bot; TNS_TYPE user/bot, default user)
+# or TNS_CSV_URL are set, the public objects CSV is downloaded once and matched for every row; otherwise each shard
+# runs the anonymous TNS cone search (2 per minute per IP) only on rows not already known.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/POOLPART_TRIGGER"]
+  workflow_dispatch:
+    inputs:
+      groups: {description: "comma list of groups (nuclear, orphan, rest)", default: "nuclear", required: false}
+      mode: {description: "screen (full screen, then recheck) or recheck (recheck only)", default: "screen", required: false}
+      attempt: {description: "recheck attempt number (relaunches stop after 3)", default: "0", required: false}
+      shards: {description: "JSON list of shard indices to run (partial reruns)", default: "[0,1,2,3,4,5,6,7,8,9,10,11]", required: false}
+      nshards: {description: "total number of shards the rows are split into", default: "12", required: false}
+      outdir: {description: "results folder on archsn-results (use a new one for partial reruns)", default: "pool", required: false}
+concurrency: {group: archsn-pool-part, cancel-in-progress: false}
+env:
+  PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 astroquery pyarrow pyrage==1.4.0 requests fsspec aiohttp astropy-healpix"
+jobs:
+  tns:
+    if: ${{ github.event.inputs.mode != 'recheck' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      groups: ${{ steps.g.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - id: g
+        name: Groups
+        env: {IN: "${{ github.event.inputs.groups }}"}
+        run: |
+          G="$IN"
+          [ -z "$G" ] && G=$(grep -E '^GROUPS=' archsn/POOL_TRIGGER 2>/dev/null | head -1 | cut -d= -f2- | tr -d '[:space:]' || true)
+          [ -z "$G" ] && G=nuclear
+          echo "groups=$G" >> "$GITHUB_OUTPUT"; echo "groups: $G"
+      - name: Download TNS public objects CSV (credentials from secrets; nothing printed)
+        env:
+          TNS_ID: "${{ secrets.TNS_BOT_ID }}"
+          TNS_NAME: "${{ secrets.TNS_BOT_NAME }}"
+          TNS_TYPE: "bot"
+          TNS_API_KEY: "${{ secrets.TNS_API_KEY }}"
+          TNS_CSV_URL: "${{ secrets.TNS_CSV_URL }}"
+        run: |
+          mkdir -p tnsdl
+          URL=https://www.wis-tns.org/system/files/tns_public_objects/tns_public_objects.csv.zip
+          if [ -n "$TNS_CSV_URL" ]; then
+            curl -sfL --retry 3 -o tnsdl/tns.zip "$TNS_CSV_URL" || echo "TNS_CSV_URL download failed"
+          elif [ -n "$TNS_ID" ] && [ -n "$TNS_NAME" ]; then
+            T="${TNS_TYPE:-user}"
+            UA="tns_marker{\"tns_id\":${TNS_ID},\"type\":\"${T}\",\"name\":\"${TNS_NAME}\"}"
+            if [ -n "$TNS_API_KEY" ]; then
+              curl -s --retry 3 -X POST -A "$UA" --data-urlencode "api_key=${TNS_API_KEY}" -o tnsdl/tns.zip -w "tns http %{http_code}\n" "$URL"
+            else
+              curl -s --retry 3 -X POST -A "$UA" -o tnsdl/tns.zip -w "tns http %{http_code}\n" "$URL"
+            fi
+          elif [ -f archsn/private/tns_public_objects.csv.zip.age ]; then
+            echo "using committed sealed TNS file"
+          else
+            echo "no TNS credentials: shards fall back to the anonymous cone search"
+          fi
+          if [ -f tnsdl/tns.zip ] && ! head -c 2 tnsdl/tns.zip | grep -q PK; then echo "TNS answer is not a zip (size $(stat -c %s tnsdl/tns.zip))"; rm -f tnsdl/tns.zip; fi
+          ls -la tnsdl
+      - uses: actions/upload-artifact@v4
+        with: {name: tns-csv, path: tnsdl/, if-no-files-found: ignore, retention-days: 2}
+
+  screen:
+    needs: tns
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix: {shard: "${{ fromJSON(github.event.inputs.shards || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - uses: actions/cache@v4
+        with: {path: gaia_cache, key: "gaia-dr4-hpx12-screen${{ matrix.shard }}-${{ github.run_id }}", restore-keys: "gaia-dr4-hpx12-"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {name: tns-csv, path: tnsdl}
+      - name: Screen shard (key from secret; nothing private is printed)
+        timeout-minutes: 310
+        env:
+          SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"
+          SCREEN_GROUPS: "${{ needs.tns.outputs.groups }}"
+          TNS_CONE_BUDGET: "16500"
+          GAIA_CACHE: gaia_cache
+        run: |
+          if [ -f tnsdl/tns.zip ]; then export TNS_CSV=tnsdl/tns.zip
+          elif [ -f archsn/private/tns_public_objects.csv.zip.age ]; then
+            python -c "import os,pyrage; k=[pyrage.x25519.Identity.from_str(l.strip()) for l in os.environ['SEARCHCHEV_AGE_KEY'].splitlines() if l.strip().startswith('AGE-SECRET-KEY')]; open('tns.zip','wb').write(pyrage.decrypt(open('archsn/private/tns_public_objects.csv.zip.age','rb').read(),k))"
+            export TNS_CSV=tns.zip
+          fi
+          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards ${{ github.event.inputs.nshards || 12 }}
+      - name: Seal shard
+        if: ${{ always() }}
+        run: |
+          mkdir -p out
+          find out -name "*.xml" -delete
+          if [ -f out/screen.parquet ]; then python seal.py --files out/screen.parquet || { rm -f out/screen.parquet; echo "seal failed"; exit 1; }; fi
+          test ! -f out/screen.parquet
+          [ -f out/counts.csv ] && mv out/counts.csv out/counts_shard${{ matrix.shard }}.csv
+          [ -f out/screen.parquet.age ] && mv out/screen.parquet.age out/screen_shard${{ matrix.shard }}.parquet.age
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: "pool-shard-${{ matrix.shard }}"
+          path: |
+            out/*.age
+            out/counts_shard*.csv
+          if-no-files-found: ignore
+          retention-days: 7
+
+  publish:
+    needs: screen
+    if: ${{ always() && github.event.inputs.mode != 'recheck' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - uses: actions/download-artifact@v4
+        with: {pattern: "pool-shard-*", path: shards, merge-multiple: true}
+      - name: Merge shards, re-seal (key from secret; nothing private is printed)
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: |
+          mkdir -p pool_out
+          python - <<'EOF'
+          import os, io, glob, pandas as pd, pyrage
+          k = [pyrage.x25519.Identity.from_str(l.strip()) for l in os.environ["SEARCHCHEV_AGE_KEY"].splitlines() if l.strip().startswith("AGE-SECRET-KEY")]
+          F = sorted(glob.glob("shards/screen_shard*.parquet.age"))
+          print("shards with results:", len(F))
+          if F:
+              P = pd.concat([pd.read_parquet(io.BytesIO(pyrage.decrypt(open(f, "rb").read(), k))) for f in F], ignore_index=True)
+              P.to_parquet("pool_out/screen.parquet")
+              c = P.groupby(["group", "status"]).size().unstack(fill_value=0)
+              c["ALL"] = c.sum(axis=1); c.loc["ALL"] = c.sum(axis=0)
+              c.to_csv("pool_out/summary_counts.csv"); print(c.to_string())
+          C = sorted(glob.glob("shards/counts_shard*.csv"))
+          if C: pd.concat([pd.read_csv(f).assign(shard=os.path.basename(f)[12:-4]) for f in C]).to_csv("pool_out/counts_by_shard.csv", index=False)
+          EOF
+          if [ -f pool_out/screen.parquet ]; then python seal.py --files pool_out/screen.parquet || { rm -f pool_out/screen.parquet; echo "seal failed"; exit 1; }; fi
+          test ! -f pool_out/screen.parquet
+          cp shards/screen_shard*.parquet.age pool_out/ 2>/dev/null || true
+          find pool_out -name "*.xml" -delete
+          ls -la pool_out
+      - name: Publish (sealed rows + aggregate counts only)
+        run: |
+          [ -n "$(ls pool_out)" ] || exit 0
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          cd pub
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          OUT="${{ github.event.inputs.outdir || 'pool' }}"
+          rm -rf "$OUT" && mkdir "$OUT" && cp ../pool_out/* "$OUT"/
+          find "$OUT" -name "*.xml" -delete
+          git add -A "$OUT" && git commit -qm "pool screen ${{ github.run_id }} -> $OUT" || exit 0
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
+            sleep $((10 * i))
+          done
+          [ "$ok" = 1 ] || { echo "publish failed"; exit 1; }
+
+  recheck:
+    needs: publish
+    if: ${{ always() && (github.event.inputs.outdir || 'pool') == 'pool' && (needs.publish.result == 'success' || github.event.inputs.mode == 'recheck') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: {shard: [0, 1, 2, 3, 4, 5]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - uses: actions/cache@v4
+        with: {path: gaia_cache, key: "gaia-dr4-hpx12-recheck${{ matrix.shard }}-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "gaia-dr4-hpx12-"}
+      - name: Fetch the latest sealed screen
+        run: |
+          git fetch -q --depth 1 origin archsn-results
+          git show FETCH_HEAD:pool/screen.parquet.age > prev_screen.parquet.age
+          ls -la prev_screen.parquet.age
+      - name: Recheck failed checks of incomplete rows (key from secret; nothing private is printed)
+        timeout-minutes: 310
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}", GAIA_CACHE: gaia_cache}
+        run: python archsn/pool_screen.py rout --recheck prev_screen.parquet.age --shard ${{ matrix.shard }} --nshards 6
+      - name: Seal shard
+        if: ${{ always() }}
+        run: |
+          mkdir -p rout
+          find rout -name "*.xml" -delete
+          if [ -f rout/screen.parquet ]; then python seal.py --files rout/screen.parquet || { rm -f rout/screen.parquet; echo "seal failed"; exit 1; }; fi
+          test ! -f rout/screen.parquet
+          [ -f rout/counts.csv ] && mv rout/counts.csv rout/recheck_counts_shard${{ matrix.shard }}.csv
+          [ -f rout/screen.parquet.age ] && mv rout/screen.parquet.age rout/recheck_shard${{ matrix.shard }}.parquet.age
+          ls -la rout
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with:
+          name: "recheck-shard-${{ matrix.shard }}"
+          path: |
+            rout/*.age
+            rout/recheck_counts_shard*.csv
+          if-no-files-found: ignore
+          retention-days: 7
+
+  recheck-publish:
+    needs: recheck
+    if: ${{ always() && needs.recheck.result != 'skipped' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    outputs:
+      incomplete: ${{ steps.merge.outputs.incomplete }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "recheck-shard-*", path: rshards, merge-multiple: true}
+      - id: merge
+        name: Merge rechecked rows into the screen, re-seal (key from secret; nothing private is printed)
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: |
+          git fetch -q --depth 1 origin archsn-results
+          git show FETCH_HEAD:pool/screen.parquet.age > prev_screen.parquet.age
+          mkdir -p pool_out
+          python - <<'EOF'
+          import os, io, glob, sys, pandas as pd, pyrage
+          sys.path.insert(0, "archsn")
+          from pool_screen import load_tnsmatch, classify
+          k = [pyrage.x25519.Identity.from_str(l.strip()) for l in os.environ["SEARCHCHEV_AGE_KEY"].splitlines() if l.strip().startswith("AGE-SECRET-KEY")]
+          rd = lambda f: pd.read_parquet(io.BytesIO(pyrage.decrypt(open(f, "rb").read(), k)))
+          P = rd("prev_screen.parquet.age")
+          F = sorted(glob.glob("rshards/recheck_shard*.parquet.age")); print("recheck shards with results:", len(F))
+          if F:
+              R = pd.concat([rd(f) for f in F], ignore_index=True)
+              P = pd.concat([P[~P.source_id.isin(R.source_id)], R], ignore_index=True).sort_values("source_id").reset_index(drop=True)
+          load_tnsmatch(P, "archsn/private/pool_tnsmatch.parquet.age", None); classify(P)
+          P.to_parquet("pool_out/screen.parquet")
+          c = P.groupby(["group", "status"]).size().unstack(fill_value=0)
+          c["ALL"] = c.sum(axis=1); c.loc["ALL"] = c.sum(axis=0)
+          c.to_csv("pool_out/summary_counts.csv"); print(c.to_string())
+          n = int((P.status == "incomplete").sum()); print("incomplete:", n)
+          open(os.environ["GITHUB_OUTPUT"], "a").write(f"incomplete={n}\n")
+          C = sorted(glob.glob("rshards/recheck_counts_shard*.csv"))
+          if C: pd.concat([pd.read_csv(f) for f in C]).to_csv("pool_out/recheck_counts.csv", index=False)
+          EOF
+          if [ -f pool_out/screen.parquet ]; then python seal.py --files pool_out/screen.parquet || { rm -f pool_out/screen.parquet; echo "seal failed"; exit 1; }; fi
+          test ! -f pool_out/screen.parquet
+          find pool_out -name "*.xml" -delete
+          ls -la pool_out
+      - name: Publish (sealed rows + aggregate counts only)
+        run: |
+          [ -f pool_out/screen.parquet.age ] || exit 0
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          cd pub
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          mkdir -p pool && cp ../pool_out/* pool/
+          find pool -name "*.xml" -delete
+          git add -A pool && git commit -qm "pool recheck ${{ github.run_id }} attempt ${{ github.event.inputs.attempt || '0' }}" || exit 0
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
+            sleep $((10 * i))
+          done
+          [ "$ok" = 1 ] || { echo "publish failed"; exit 1; }
+
+  relaunch:
+    # rows still incomplete: wait 2 h (no runner work besides the wait), then start another recheck-only run; at most 3
+    needs: recheck-publish
+    if: ${{ always() && needs.recheck-publish.result == 'success' && needs.recheck-publish.outputs.incomplete != '0' && needs.recheck-publish.outputs.incomplete != '' && fromJSON(github.event.inputs.attempt || '0') < 3 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    permissions: {actions: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - name: Wait 2 h, then relaunch the recheck
+        env: {ATTEMPT: "${{ github.event.inputs.attempt || '0' }}", LEFT: "${{ needs.recheck-publish.outputs.incomplete }}"}
+        run: |
+          N=$((ATTEMPT + 1)); echo "incomplete rows: $LEFT; relaunching as attempt $N in 2 h"
+          sleep 7200
+          gh workflow run archsn-pool.yml --repo "${{ github.repository }}" --ref dr4-engine -f mode=recheck -f attempt=$N -f groups="${{ github.event.inputs.groups || 'nuclear' }}"
