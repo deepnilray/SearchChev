@@ -1,0 +1,69 @@
+name: archsn-vet
+# Vets TNS-clear orphan flares (archsn/vet_orphans.py) on 8 machines. Input and outputs are age-sealed; only counts are public.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/VET_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-vet, cancel-in-progress: false}
+env:
+  PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 pyarrow pyrage==1.4.0 requests fsspec aiohttp matplotlib"
+jobs:
+  vet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - name: Vet (private input; logs carry counts and reasons only)
+        timeout-minutes: 100
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python archsn/vet_orphans.py archsn/private/orphan_survivors.parquet.age out --shard ${{ matrix.shard }} --nshards 8
+      - name: Seal outputs (plaintext deleted whatever happens)
+        if: ${{ always() }}
+        run: |
+          mkdir -p out
+          for f in out/vet.parquet out/lightcurves.tar; do
+            [ -f "$f" ] && { python seal.py --files "$f" || rm -f "$f"; }
+          done
+          rm -rf out/png out/vet.parquet out/lightcurves.tar
+          for f in out/*.age; do [ -f "$f" ] && mv "$f" "${f%.age}_s${{ matrix.shard }}.age"; done
+          [ -f out/vet_counts.csv ] && mv out/vet_counts.csv out/vet_counts_s${{ matrix.shard }}.csv || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with: {name: "vet-${{ matrix.shard }}", path: "out/*_s*.*", if-no-files-found: ignore, retention-days: 7}
+  publish:
+    needs: vet
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "vet-*", path: vout, merge-multiple: true}
+      - name: Publish (sealed files + counts only)
+        run: |
+          [ -d vout ] && [ -n "$(ls vout)" ] || { echo "nothing to publish"; exit 1; }
+          python3 -c "import glob,csv,collections;c=collections.Counter();[c.update({r['verdict']:int(r['n'])}) for f in glob.glob('vout/vet_counts_s*.csv') for r in csv.DictReader(open(f))];open('vout/vet_counts.csv','w').write('verdict,n\n'+''.join(f'{k},{v}\n' for k,v in c.items()));print(dict(c))"
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          cd pub
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          rm -rf vet && mkdir vet && cp ../vout/*.age ../vout/vet_counts.csv vet/ 2>/dev/null || true
+          find vet -name "*.xml" -delete
+          git add -A vet && git commit -qm "orphan vet ${{ github.run_id }}" || exit 0
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
+            sleep $((10 * i))
+          done
+          [ "$ok" = 1 ] || { echo "publish failed"; exit 1; }
