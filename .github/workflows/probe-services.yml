@@ -24,6 +24,10 @@ jobs:
           probe "SIMBAD TAP CfA"   "https://simbad.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=$QE"
           probe "SIMBAD script CDS" "https://simbad.cds.unistra.fr/simbad/sim-coo?Coord=$RA+$DEC&Radius=5&Radius.unit=arcsec&output.format=VOTable"
           probe "SIMBAD script CfA" "https://simbad.harvard.edu/simbad/sim-coo?Coord=$RA+$DEC&Radius=5&Radius.unit=arcsec&output.format=VOTable"
+          probe "SIMBAD TAP CfA2"  "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=$QE"
+          probe "SIMBAD TAP IDIA"  "https://simbad.idia.ac.za/simbad/sim-tap/sync?request=doQuery&lang=adql&format=csv&query=$QE"
+          probe "SIMBAD coo CfA2"  "https://simbad.cfa.harvard.edu/simbad/sim-coo?Coord=$RA+$DEC&Radius=5&Radius.unit=arcsec&output.format=VOTable"
+          probe "SIMBAD coo IDIA"  "https://simbad.idia.ac.za/simbad/sim-coo?Coord=$RA+$DEC&Radius=5&Radius.unit=arcsec&output.format=VOTable"
           probe "NED cone"         "https://ned.ipac.caltech.edu/cgi-bin/objsearch?search_type=Near+Position+Search&in_csys=Equatorial&in_equinox=J2000&lon=${RA}d&lat=${DEC}d&radius=0.1&of=xml_main"
           for h in vizier.cds.unistra.fr vizier.cfa.harvard.edu vizier.idia.ac.za vizier.iucaa.in vizier.nao.ac.jp vizier.ast.cam.ac.uk vizier.inasan.ru vizier.china-vo.org; do
             probe "VizieR $h I/355" "https://$h/viz-bin/asu-tsv?-source=I/355/gaiadr3&-c=$RA%20$DEC&-c.rs=10&-out.max=5"
