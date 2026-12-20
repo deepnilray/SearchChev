@@ -1,2 +1,2 @@
-GROUPS=orphan
-rerun of timed-out orphan shards 7 and 11 as 12 sub-shards (nshards 72) 2026-12-20T10:26:49Z
+GROUPS=rest
+screen the 22,273 'rest' flares, 24 shards, NED only for unresolved rows 2026-12-20T14:02:25Z

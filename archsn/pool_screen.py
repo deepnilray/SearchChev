@@ -193,12 +193,6 @@ def run_checks(P, need):
             setcol(P, rows, a, t[b].values, a == "vsx_sep")
     viz("vsx", need.get("vsx", []), "B/vsx/vsx", R_SIMBAD, ["Name", "Type", "RAJ2000", "DEJ2000"], fill=f_vsx)
 
-    rows = need.get("simbad", [])
-    if rows:
-        ok, bad = simbad_chain(P, rows)
-        P.loc[ok, "simbad_ok"] = True; P.loc[bad, "simbad_ok"] = False
-        log("simbad answered", len(ok), "failed", len(bad), P.loc[ok, "simbad_src"].value_counts().to_dict())
-
     rows = sorted(set(need.get("astrom", [])) | set(need.get("bright", [])) | set(need.get("gsa", [])))
     if rows:
         try:
@@ -226,6 +220,24 @@ def run_checks(P, need):
         for a, b in (("host_g", "Gmag"), ("host_sep", "_r")):
             setcol(P, rows, a, t[b].values, True)
     viz("host", rows, "I/355/gaiadr3", R_HOST, ["Source", "Gmag", "PGal", "RA_ICRS", "DE_ICRS"], {"PGal": ">=0.5"}, fill=f_host)
+
+    # SIMBAD/NED last, and only for rows the cheaper checks left unresolved (NED answers one row at a time).
+    rows = need.get("simbad", [])
+    if rows:
+        def num(c): return pd.to_numeric(P[c], errors="coerce") if c in P else pd.Series(np.nan, index=P.index)
+        resolved = (num("mq_sep") <= R_MQ) | num("vsx_sep").notna() | (num("p_quasar") >= 0.5) \
+                   | (num("plx_snr") > 5) | (num("pm_snr") > 5) | num("bright_g").notna() \
+                   | (P.get("gsa_name", pd.Series("", index=P.index)).fillna("") != "") \
+                   | (P.get("crts_name", pd.Series("", index=P.index)).fillna("") != "")
+        skip = [r for r in rows if bool(resolved.iloc[r])]
+        rows = [r for r in rows if not bool(resolved.iloc[r])]
+        P.loc[skip, "simbad_ok"] = True; P.loc[skip, "simbad_src"] = "skipped:resolved"
+        log("simbad/ned skipped for", len(skip), "already-resolved rows; querying", len(rows))
+        if rows:
+            ok, bad = simbad_chain(P, rows)
+            P.loc[ok, "simbad_ok"] = True; P.loc[bad, "simbad_ok"] = False
+            log("simbad answered", len(ok), "failed", len(bad), P.loc[ok, "simbad_src"].value_counts().to_dict())
+
 
 
 def load_tnsmatch(P, path, key):
