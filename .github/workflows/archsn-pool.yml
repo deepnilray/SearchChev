@@ -20,6 +20,9 @@ on:
       groups: {description: "comma list of groups (nuclear, orphan, rest)", default: "nuclear", required: false}
       mode: {description: "screen (full screen, then recheck) or recheck (recheck only)", default: "screen", required: false}
       attempt: {description: "recheck attempt number (relaunches stop after 3)", default: "0", required: false}
+      shards: {description: "JSON list of shard indices to run (partial reruns)", default: "[0,1,2,3,4,5,6,7,8,9,10,11]", required: false}
+      nshards: {description: "total number of shards the rows are split into", default: "12", required: false}
+      outdir: {description: "results folder on archsn-results (use a new one for partial reruns)", default: "pool", required: false}
 concurrency: {group: archsn-pool, cancel-in-progress: false}
 env:
   PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 astroquery pyarrow pyrage==1.4.0 requests fsspec aiohttp astropy-healpix"
@@ -77,8 +80,8 @@ jobs:
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 12
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+      max-parallel: 10
+      matrix: {shard: "${{ fromJSON(github.event.inputs.shards || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}"}
     steps:
       - uses: actions/checkout@v4
         with: {ref: dr4-engine}
@@ -103,7 +106,7 @@ jobs:
             python -c "import os,pyrage; k=[pyrage.x25519.Identity.from_str(l.strip()) for l in os.environ['SEARCHCHEV_AGE_KEY'].splitlines() if l.strip().startswith('AGE-SECRET-KEY')]; open('tns.zip','wb').write(pyrage.decrypt(open('archsn/private/tns_public_objects.csv.zip.age','rb').read(),k))"
             export TNS_CSV=tns.zip
           fi
-          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards 12
+          python archsn/pool_screen.py out --groups "$SCREEN_GROUPS" --shard ${{ matrix.shard }} --nshards ${{ github.event.inputs.nshards || 12 }}
       - name: Seal shard
         if: ${{ always() }}
         run: |
@@ -169,9 +172,10 @@ jobs:
           cd pub
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          rm -rf pool && mkdir pool && cp ../pool_out/* pool/
-          find pool -name "*.xml" -delete
-          git add -A pool && git commit -qm "pool screen ${{ github.run_id }}" || exit 0
+          OUT="${{ github.event.inputs.outdir || 'pool' }}"
+          rm -rf "$OUT" && mkdir "$OUT" && cp ../pool_out/* "$OUT"/
+          find "$OUT" -name "*.xml" -delete
+          git add -A "$OUT" && git commit -qm "pool screen ${{ github.run_id }} -> $OUT" || exit 0
           ok=0
           for i in 1 2 3 4 5 6; do
             if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
@@ -181,7 +185,7 @@ jobs:
 
   recheck:
     needs: publish
-    if: ${{ always() && (needs.publish.result == 'success' || github.event.inputs.mode == 'recheck') }}
+    if: ${{ always() && (github.event.inputs.outdir || 'pool') == 'pool' && (needs.publish.result == 'success' || github.event.inputs.mode == 'recheck') }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     strategy:
