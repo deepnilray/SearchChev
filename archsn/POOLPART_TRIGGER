@@ -1,2 +1,2 @@
 GROUPS=rest
-screen the 22,273 'rest' flares, 24 shards, NED only for unresolved rows 2026-12-20T14:02:25Z
+rerun the 5 timed-out rest shards (2,7,9,15,21 of 24) as 15 sub-shards of 72 2026-12-21T23:56:12Z
