@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 8
-      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7]}
     steps:
       - uses: actions/checkout@v4
         with: {ref: dr4-engine}
@@ -24,8 +24,8 @@ jobs:
       - run: pip install -q $PIP
       - name: Vet (private input; logs carry counts and reasons only)
         timeout-minutes: 180
-        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}", VET_MIN_DMAG: "0.5", VET_ANY_HOST: "1", VET_SKIP_DONE: "1"}
-        run: python archsn/vet_orphans.py archsn/private/orphan_survivors.parquet.age out --shard ${{ matrix.shard }} --nshards 16
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}", VET_MIN_DMAG: "0.5", VET_ANY_HOST: "1", VET_SKIP_DONE: "0"}
+        run: python archsn/vet_orphans.py archsn/private/survivors_prevet.parquet.age out --shard ${{ matrix.shard }} --nshards 8
       - name: Seal outputs (plaintext deleted whatever happens)
         if: ${{ always() }}
         run: |
@@ -58,9 +58,9 @@ jobs:
           cd pub
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          rm -rf vet2 && mkdir vet2 && cp ../vout/*.age ../vout/vet_counts.csv vet2/ 2>/dev/null || true
-          find vet2 -name "*.xml" -delete
-          git add -A vet2 && git commit -qm "orphan vet ${{ github.run_id }}" || exit 0
+          rm -rf vet3 && mkdir vet3 && cp ../vout/*.age ../vout/vet_counts.csv vet3/ 2>/dev/null || true
+          find vet3 -name "*.xml" -delete
+          git add -A vet3 && git commit -qm "orphan vet ${{ github.run_id }}" || exit 0
           ok=0
           for i in 1 2 3 4 5 6; do
             if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
