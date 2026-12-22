@@ -1,0 +1,60 @@
+name: spherex-wide
+on:
+  push:
+    branches: [spherex-mwd]
+    paths: ["spherex/WIDE"]
+permissions:
+  contents: write
+concurrency:
+  group: spherex-mwd-wide
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  THREADS: "14"
+  BUDGET_MIN: "300"
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        machine: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r spherex/requirements.txt
+      - run: bash spherex/results_worktree.sh
+      - name: Quit early if this machine cannot reach IRSA
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 90 -o /tmp/sia.csv "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle%20241.6657%20-10.003%200.002&RESPONSEFORMAT=CSV" || true
+            [ "$(wc -l < /tmp/sia.csv 2>/dev/null || echo 0)" -gt 50 ] && exit 0
+            sleep 20
+          done
+          echo "IRSA unreachable from this machine"; exit 1
+      - name: Survey (sealed)
+        working-directory: spherex
+        run: |
+          pids=""
+          for k in 0 1 2; do
+            s=$(( ${{ matrix.machine }} + 8 * k ))
+            python -u wide.py --shard $s --nshard 24 --out ../../results --nopush 2>/dev/null &
+            pids="$pids $!"
+          done
+          n=0
+          while [ -n "$(jobs -rp)" ]; do
+            sleep 30; n=$((n+1))
+            if [ $((n % 45)) -eq 0 ]; then
+              python -c "import store; store.push('../../results', 'wide machine ${{ matrix.machine }}')" || echo "push retry later"
+            fi
+          done
+          bad=0; for p in $pids; do wait $p || bad=$((bad+1)); done
+          python -c "import store; store.push('../../results', 'wide machine ${{ matrix.machine }} end')"
+          [ $bad -eq 0 ]

@@ -18,3 +18,6 @@ The search stars are extracted and sealed now; they stay unscored until a round 
 # Round 2 result (22 Dec 2026): PASSED
 Fresh ordinary stars: 0 of 131 flagged. Fresh known magnetic systems: 12 of 19 usable recovered (13 of 27 overall).
 Search opened afterwards and scored privately.
+
+# Wide survey (started 22 Dec 2026)
+5405 Gentile Fusillo+2021 sources (Plx > 3 mas, |b| > 10): all with Pwd < 0.9 to G 17.8, then G < 17.0. Same frozen detector and rule. Results sealed.
