@@ -1,0 +1,69 @@
+name: archsn-recheck
+# Redo the failed SIMBAD/NED and CRTS checks for the 315 rows left incomplete by server outages (archsn/pool_screen.py --recheck).
+# Input and output are age-sealed; only counts are public (archsn-results, recheck22/).
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/RECHECK_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-recheck, cancel-in-progress: false}
+env:
+  PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 pyarrow pyrage==1.4.0 requests fsspec aiohttp astroquery"
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: {shard: [0, 1, 2, 3, 4, 5]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - name: Recheck (key from secret; nothing private is printed)
+        timeout-minutes: 310
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python archsn/pool_screen.py rout --recheck archsn/private/recheck_in.parquet.age --shard ${{ matrix.shard }} --nshards 6
+      - name: Seal shard
+        if: ${{ always() }}
+        run: |
+          mkdir -p rout
+          find rout -name "*.xml" -delete
+          if [ -f rout/screen.parquet ]; then python seal.py --files rout/screen.parquet || { rm -f rout/screen.parquet; exit 1; }; fi
+          test ! -f rout/screen.parquet
+          [ -f rout/counts.csv ] && mv rout/counts.csv rout/recheck_counts_shard${{ matrix.shard }}.csv
+          [ -f rout/screen.parquet.age ] && mv rout/screen.parquet.age rout/recheck_shard${{ matrix.shard }}.parquet.age
+          ls -la rout
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with: {name: "recheck-shard-${{ matrix.shard }}", path: "rout/recheck_*", if-no-files-found: ignore, retention-days: 7}
+  publish:
+    needs: recheck
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "recheck-shard-*", path: rs, merge-multiple: true}
+      - name: Publish (sealed rows + counts only)
+        run: |
+          [ -d rs ] && [ -n "$(ls rs)" ] || { echo "nothing to publish"; exit 1; }
+          echo "shards with results: $(ls rs/recheck_shard*.age 2>/dev/null | wc -l)"
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          cd pub
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          mkdir -p recheck22 && cp ../rs/* recheck22/
+          find recheck22 -name "*.xml" -delete
+          git add -A recheck22 && git commit -qm "server recheck ${{ github.run_id }}" || exit 0
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then exit 0; fi
+            sleep $((10 * i))
+          done
+          exit 1
