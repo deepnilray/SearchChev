@@ -1,0 +1,14 @@
+{
+ "thresholds": {
+  "nored": 50.937235340625236,
+  "red": 29.957933041119837
+ },
+ "detect_sha256": "8eac23f876e5aa5cefd0b5b5e619e25e51909b003419c0a87342a5d57e0dd253",
+ "templates_sha256": "fb7240bd519fa73c67b38f1979c6ba95dfa4b730829dc022729a0b12e6d74943",
+ "seed": 20261222,
+ "passed": false,
+ "train_n": {
+  "nored": 24,
+  "red": 54
+ }
+}
