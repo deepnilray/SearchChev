@@ -58,9 +58,9 @@ jobs:
           cd pub
           git config user.name searchchev-bot
           git config user.email bot@users.noreply.github.com
-          rm -rf vet4 && mkdir vet4 && cp ../vout/*.age ../vout/vet_counts.csv vet4/ 2>/dev/null || true
-          find vet4 -name "*.xml" -delete
-          git add -A vet4 && git commit -qm "orphan vet ${{ github.run_id }}" || exit 0
+          rm -rf vet5 && mkdir vet5 && cp ../vout/*.age ../vout/vet_counts.csv vet5/ 2>/dev/null || true
+          find vet5 -name "*.xml" -delete
+          git add -A vet5 && git commit -qm "orphan vet ${{ github.run_id }}" || exit 0
           ok=0
           for i in 1 2 3 4 5 6; do
             if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
