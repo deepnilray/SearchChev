@@ -6,7 +6,7 @@ import argparse, glob, json, os, time
 from extract import extract, read_list, pack
 import store
 
-LISTS = ("templates", "ctrl_wdm", "ctrl_wd", "pos")
+LISTS = tuple(os.environ.get("LISTS", "templates,ctrl_wdm,ctrl_wd,pos").split(","))
 
 
 def todo(shard, nshard):

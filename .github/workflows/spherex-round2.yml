@@ -1,0 +1,58 @@
+name: spherex-round2
+on:
+  push:
+    branches: [spherex-mwd]
+    paths: ["spherex/ROUND2"]
+permissions:
+  contents: write
+concurrency:
+  group: spherex-mwd-round2
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  THREADS: "24"
+  BUDGET_MIN: "300"
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {kind: fresh, shard: 0}
+          - {kind: fresh, shard: 1}
+          - {kind: sealed, shard: 0}
+          - {kind: sealed, shard: 1}
+          - {kind: sealed, shard: 2}
+          - {kind: sealed, shard: 3}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r spherex/requirements.txt
+      - run: bash spherex/results_worktree.sh
+      - name: Quit early if this machine cannot reach IRSA
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 90 -o /tmp/sia.csv "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle%20241.6657%20-10.003%200.002&RESPONSEFORMAT=CSV" || true
+            [ "$(wc -l < /tmp/sia.csv 2>/dev/null || echo 0)" -gt 50 ] && exit 0
+            sleep 20
+          done
+          echo "IRSA unreachable from this machine"; exit 1
+      - name: Extract fresh test stars
+        if: matrix.kind == 'fresh'
+        working-directory: spherex
+        env:
+          LISTS: fresh_wd,fresh_wdm,fresh_pos
+          SHARD_DIR: fresh${{ matrix.shard }}
+        run: python -u run_controls.py --shard ${{ matrix.shard }} --nshard 2 --out ../../results --push
+      - name: Extract search stars (sealed, not scored)
+        if: matrix.kind == 'sealed'
+        working-directory: spherex
+        run: python -u seal_extract.py --shard ${{ matrix.shard }} --nshard 4 --out ../../results 2>/dev/null
