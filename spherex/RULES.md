@@ -14,3 +14,7 @@ The search stars are extracted and sealed now; they stay unscored until a round 
 - Detected: median S/N >= 3 per bin AND (flicker: V > 2.2 with both date halves > 1.5, OR humps: S > 50 with both halves supporting the field).
 - PASS: at most 2 false positives among fresh_wd + fresh_wdm, and >= 40% of usable (S/N >= 4) fresh_pos recovered. Scored once.
 - Flicker alone marks a variable infrared source. It is not by itself proof of a magnetic field.
+
+# Round 2 result (22 Dec 2026): PASSED
+Fresh ordinary stars: 0 of 131 flagged. Fresh known magnetic systems: 12 of 19 usable recovered (13 of 27 overall).
+Search opened afterwards and scored privately.
