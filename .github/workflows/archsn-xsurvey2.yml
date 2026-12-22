@@ -1,0 +1,71 @@
+name: archsn-xsurvey2
+# Cross-survey check (ZTF, NEOWISE, PS1) of held Gaia DR4 flares (archsn/xsurvey.py) on 48 shards. Input and outputs are age-sealed; only counts are public.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/XSURVEY2_TRIGGER"]
+  workflow_dispatch:
+concurrency: {group: archsn-xsurvey2, cancel-in-progress: false}
+env:
+  PIP: "numpy==2.3.5 pandas==3.0.5 astropy==8.0.3 scipy==1.18.1 pyarrow pyrage==1.4.0 requests fsspec aiohttp matplotlib"
+jobs:
+  xs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: {shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q $PIP
+      - name: Cross-survey check (private input; logs carry counts only; controls must pass first)
+        timeout-minutes: 280
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python archsn/xsurvey.py archsn/private/fill_in.parquet.age out --shard ${{ matrix.shard }} --nshards 16
+      - name: Seal outputs (plaintext deleted whatever happens)
+        if: ${{ always() }}
+        run: |
+          mkdir -p out
+          for f in out/xsurvey.parquet; do
+            [ -f "$f" ] && { python seal.py --files "$f" || rm -f "$f"; }
+          done
+          rm -f out/xsurvey.parquet
+          for f in out/*.age; do [ -f "$f" ] && mv "$f" "${f%.age}_s${{ matrix.shard }}.age"; done
+          [ -f out/xsurvey_counts.csv ] && mv out/xsurvey_counts.csv out/xsurvey_counts_s${{ matrix.shard }}.csv || true
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        if: ${{ always() }}
+        with: {name: "xs-${{ matrix.shard }}", path: "out/*_s*.*", if-no-files-found: ignore, retention-days: 7}
+  publish:
+    needs: xs
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: "xs-*", path: vout, merge-multiple: true}
+      - name: Publish (sealed files + counts only)
+        run: |
+          [ -d vout ] && [ -n "$(ls vout)" ] || { echo "nothing to publish"; exit 1; }
+          n=$(ls vout/xsurvey_counts_s*.csv 2>/dev/null | wc -l); echo "shards with results: $n"
+          [ "$n" = 16 ] || { echo "only $n of 48 shards: not replacing published results"; exit 1; }
+          python3 -c "import glob,csv,collections;c=collections.Counter();[c.update({r['xverdict']:int(r['n'])}) for f in glob.glob('vout/xsurvey_counts_s*.csv') for r in csv.DictReader(open(f))];open('vout/xsurvey_counts.csv','w').write('xverdict,n\n'+''.join(f'{k},{v}\n' for k,v in c.items()));print(dict(c))"
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          cd pub
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          rm -rf xsurvey2 && mkdir xsurvey2 && cp ../vout/*.age ../vout/xsurvey_counts.csv xsurvey2/ 2>/dev/null || true
+          find xsurvey2 -name "*.xml" -delete
+          git add -A xsurvey2 && git commit -qm "xsurvey2 ${{ github.run_id }}" || exit 0
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then ok=1; break; fi
+            sleep $((10 * i))
+          done
+          [ "$ok" = 1 ] || { echo "publish failed"; exit 1; }
