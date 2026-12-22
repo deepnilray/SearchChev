@@ -8,3 +8,9 @@
 Holdout false positives 2 of 79 (allowed 1). Known magnetic systems recovered 7 of 59.
 Round 1 holdout is spent. Round 2 is judged only on lists/fresh_*.csv, extracted after round 1 was scored.
 The search stars are extracted and sealed now; they stay unscored until a round 2 detector is frozen and passes on the fresh stars.
+
+# Round 2 rule, frozen 2026-12-22T14:24:58Z, before any fresh spectrum was opened
+- Built only on round 1 stars. detect2.py sha256 23ad8b52d313f37656aeca9b76a3afc4a7d70b40471d518947b5c0500c0c91e3; rule2.py sha256 96dd9331dec4dbe18b95f6eb75ac292a829e64c2ac44586d4d331dd7df258019
+- Detected: median S/N >= 3 per bin AND (flicker: V > 2.2 with both date halves > 1.5, OR humps: S > 50 with both halves supporting the field).
+- PASS: at most 2 false positives among fresh_wd + fresh_wdm, and >= 40% of usable (S/N >= 4) fresh_pos recovered. Scored once.
+- Flicker alone marks a variable infrared source. It is not by itself proof of a magnetic field.
