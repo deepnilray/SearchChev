@@ -2,11 +2,13 @@ label,nuclear,orphan,rest,ALL
 FILED (ours),0,15,0,15
 "FILED, probable single-CCD artefact",0,0,4,4
 Gaia/CRTS alert (known),5,12,1,18
-already on TNS,17,730,10,757
+already on TNS,17,728,10,755
 artefact (bright-star / photometry),0,1066,141,1207
 below 0.5 mag flare threshold,0,0,38,38
 held: Gaia glitch (per-CCD),0,42,1,43
-held: checks pending (per-CCD/ZTF/ATLAS),0,2775,329,3104
+"held: ZTF brightening seen, eye-check found variable/unclear",0,9,0,9
+held: checks pending (per-CCD/ZTF/ATLAS),0,2766,329,3095
+"held: near an unrelated TNS object (3-10""), checks pending",0,2,0,2
 "held: real in Gaia, second line pending/insufficient",0,34,22,56
 known object (SIMBAD/NED),0,524,16,540
 known star (catalogued),0,1641,21702,23343
