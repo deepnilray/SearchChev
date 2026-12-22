@@ -21,7 +21,7 @@ def main():
     a.add_argument("--out", required=True)
     a.add_argument("--push", action="store_true")
     a = a.parse_args()
-    d = os.path.join(a.out, "data", f"shard{a.shard}")
+    d = os.path.join(a.out, "data", os.environ.get("SHARD_DIR") or f"shard{a.shard}")
     os.makedirs(d, exist_ok=True)
     mine, _ = todo(a.shard, a.nshard)
     budget = float(os.environ.get("BUDGET_MIN", "300")) * 60

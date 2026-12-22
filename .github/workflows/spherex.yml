@@ -55,6 +55,14 @@ jobs:
           python-version: "3.13"
       - run: pip install -q -r spherex/requirements.txt
       - run: bash spherex/results_worktree.sh
+      - name: Quit early if this machine cannot reach IRSA
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 90 -o /tmp/sia.csv "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle%20241.6657%20-10.003%200.002&RESPONSEFORMAT=CSV" || true
+            [ "$(wc -l < /tmp/sia.csv 2>/dev/null || echo 0)" -gt 50 ] && exit 0
+            sleep 20
+          done
+          echo "IRSA unreachable from this machine"; exit 1
       - name: Extract controls, templates and positives
         working-directory: spherex
         run: python -u run_controls.py --shard ${{ matrix.shard }} --nshard 4 --out ../../results --push
@@ -102,6 +110,14 @@ jobs:
           python-version: "3.13"
       - run: pip install -q -r spherex/requirements.txt
       - run: bash spherex/results_worktree.sh
+      - name: Quit early if this machine cannot reach IRSA
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 90 -o /tmp/sia.csv "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle%20241.6657%20-10.003%200.002&RESPONSEFORMAT=CSV" || true
+            [ "$(wc -l < /tmp/sia.csv 2>/dev/null || echo 0)" -gt 50 ] && exit 0
+            sleep 20
+          done
+          echo "IRSA unreachable from this machine"; exit 1
       - name: Refuse unless calibration passed
         working-directory: spherex
         run: python search.py --check ../../results

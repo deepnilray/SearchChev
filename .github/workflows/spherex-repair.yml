@@ -1,0 +1,46 @@
+name: spherex-repair
+on:
+  push:
+    branches: [spherex-mwd]
+    paths: ["spherex/REPAIR"]
+permissions:
+  contents: write
+concurrency:
+  group: spherex-mwd-repair
+  cancel-in-progress: false
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  THREADS: "24"
+  BUDGET_MIN: "150"
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        shard: [1, 5, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r spherex/requirements.txt
+      - run: bash spherex/results_worktree.sh
+      - name: Quit early if this machine cannot reach IRSA
+        run: |
+          for i in 1 2 3; do
+            curl -sS -m 90 -o /tmp/sia.csv "https://irsa.ipac.caltech.edu/SIA?COLLECTION=spherex_dr1&POS=circle%20241.6657%20-10.003%200.002&RESPONSEFORMAT=CSV" || true
+            [ "$(wc -l < /tmp/sia.csv 2>/dev/null || echo 0)" -gt 50 ] && exit 0
+            sleep 20
+          done
+          echo "IRSA unreachable from this machine"; exit 1
+      - name: Extract the missing stars
+        working-directory: spherex
+        env:
+          SHARD_DIR: repair${{ matrix.shard }}
+        run: python -u run_controls.py --shard ${{ matrix.shard }} --nshard 12 --out ../../results --push
