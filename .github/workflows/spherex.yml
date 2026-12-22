@@ -1,0 +1,112 @@
+name: spherex
+on:
+  push:
+    branches: [spherex-mwd]
+    paths: ["spherex/TRIGGER"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spherex-mwd
+  cancel-in-progress: false
+
+env:
+  OMP_NUM_THREADS: "1"
+  OPENBLAS_NUM_THREADS: "1"
+  THREADS: "24"
+  BUDGET_MIN: "300"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      stage: ${{ steps.stage.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: stage
+        run: |
+          stage=$(tr -d '[:space:]' < spherex/TRIGGER)
+          case "$stage" in
+            controls|calibrate|search) echo "stage=$stage" >> "$GITHUB_OUTPUT" ;;
+            *) echo "TRIGGER must be controls, calibrate or search"; exit 1 ;;
+          esac
+      - name: Create the results branch if needed
+        run: bash spherex/results_worktree.sh
+
+  extract:
+    needs: plan
+    if: needs.plan.outputs.stage == 'controls'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r spherex/requirements.txt
+      - run: bash spherex/results_worktree.sh
+      - name: Extract controls, templates and positives
+        working-directory: spherex
+        run: python -u run_controls.py --shard ${{ matrix.shard }} --nshard 4 --out ../../results --push
+
+  calibrate:
+    needs: [plan, extract]
+    if: >-
+      always() && needs.plan.result == 'success' &&
+      (needs.plan.outputs.stage == 'controls' || needs.plan.outputs.stage == 'calibrate')
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r spherex/requirements.txt
+      - run: bash spherex/results_worktree.sh
+      - name: Calibrate and report once
+        working-directory: spherex
+        run: python -u calibrate.py ../../results
+      - name: Save calibration
+        if: always()
+        working-directory: spherex
+        run: python -c "import store; store.push('../../results', 'calibration')"
+
+  search:
+    needs: plan
+    if: needs.plan.outputs.stage == 'search'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install -q -r spherex/requirements.txt
+      - run: bash spherex/results_worktree.sh
+      - name: Refuse unless calibration passed
+        working-directory: spherex
+        run: python search.py --check ../../results
+      - name: Search (encrypted output only)
+        working-directory: spherex
+        run: |
+          python -u search.py --shard ${{ matrix.shard }} --nshard 4 --out ../../results --push 2>/dev/null \
+            || { echo "search shard failed"; exit 1; }

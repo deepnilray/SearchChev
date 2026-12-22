@@ -1,0 +1,5 @@
+numpy==2.5.3
+scipy==1.18.1
+astropy==8.0.3
+requests==2.34.2
+pyrage==1.4.0
