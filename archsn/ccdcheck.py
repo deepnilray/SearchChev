@@ -54,7 +54,39 @@ def skybot(ra, dec, mjd):
         time.sleep(5 * (k + 1))
     return None
 
-def analyse(xml, tp, ra, dec):
+def orphan_verdict(rows, tp, ra, dec, o, base=()):
+    """No usable baseline (<5 transits outside +-150 d): judge the event transits on their own.
+    Event window |t - tp| <= 150 d. A transit is CONSISTENT when >=6 AF CCDs measured it, its median flux is
+    positive, the CCD-to-CCD robust relative scatter is <= 0.25, no CCD exceeds 3x the median, and >=6 CCDs lie
+    within +-50% of the median. A transit is a GLITCH when a CCD exceeds 3x the median (flux on one or two CCDs).
+    CCD_REAL_ORPHAN needs >=2 consistent transits AND the brightest event transit (the peak) among them; a glitch
+    at the peak gives CCD_GLITCH. If 1-4 baseline transits exist and the peak is < 1.3x their median, CCD_WEAK."""
+    ev = [(t, f) for t, f in rows if abs(t - tp) <= 150]
+    o.update(mode="orphan", n_flare=len(ev))
+    if len(ev) < 1: o["ccd_verdict"] = "CCD_NO_DATA"; return o
+    pk_t, pk_f = max(ev, key=lambda x: np.mean(x[1]))
+    cons, glit = [], 0
+    for t, f in ev:
+        med = np.median(f)
+        if med <= 0:
+            if np.sum(f > 0) <= 2 and np.max(f) > 0: glit += 1
+            continue
+        rs = 1.4826 * np.median(np.abs(f - med)) / med
+        if len(f) >= 6 and rs <= 0.25 and np.max(f) <= 3 * med and np.sum(np.abs(f / med - 1) <= 0.5) >= 6: cons.append(t)
+        elif np.max(f) > 3 * med: glit += 1
+    span = (max(cons) - min(cons)) if cons else 0.0
+    o.update(n_consistent=len(cons), n_glitch=glit, lift_span_d=float(span), peak_consistent=bool(pk_t in cons))
+    if cons:
+        d = skybot(ra, dec, pk_t); o["skybot_sep"] = d
+        if d is None: o["ccd_verdict"] = "INCOMPLETE"; o["err"] = "skybot"; return o
+        if d <= 10 and span < 1.0: o["ccd_verdict"] = "ASTEROID"; return o
+    if len(base) and np.mean(pk_f) < 1.3 * np.median(np.concatenate(base)): o["ccd_verdict"] = "CCD_WEAK"; return o
+    if len(cons) >= 2 and pk_t in cons: o["ccd_verdict"] = "CCD_REAL_ORPHAN"
+    elif glit >= 1 and pk_t not in cons: o["ccd_verdict"] = "CCD_GLITCH"
+    else: o["ccd_verdict"] = "CCD_WEAK"
+    return o
+
+def rows_of(xml):
     T = parse(io.BytesIO(xml)).get_first_table().to_table()
     rows = []
     for r in T:
@@ -62,10 +94,16 @@ def analyse(xml, tp, ra, dec):
         ok = np.isfinite(t) & np.isfinite(f)
         if ok.sum() < 3: continue
         rows.append((float(np.nanmedian(t[ok])) + 55197.0, f[ok]))
+    return rows
+
+def analyse(xml, tp, ra, dec, mutate=None):
+    rows = rows_of(xml)
+    if mutate: rows = mutate(rows)
     o = dict(n_tr=len(rows))
     base = [f for t, f in rows if abs(t - tp) > 150]; fl = [(t, f) for t, f in rows if abs(t - tp) <= 60]
     o.update(n_base=len(base), n_flare=len(fl))
-    if len(base) < 5 or len(fl) < 1: o["ccd_verdict"] = "CCD_NO_DATA"; return o
+    if len(base) < 5: return orphan_verdict(rows, tp, ra, dec, o, base)
+    if len(fl) < 1: o["ccd_verdict"] = "CCD_NO_DATA"; return o
     allb = np.concatenate(base); med = np.median(allb)
     sig = max(1.4826 * np.median(np.abs(allb - med)), 0.02 * abs(med), 1e-6)
     cons, glit, lifted = [], 0, []
@@ -86,13 +124,30 @@ def analyse(xml, tp, ra, dec):
     else: o["ccd_verdict"] = "CCD_WEAK"
     return o
 
-def check(sid, tp, ra, dec):
+def check(sid, tp, ra, dec, mutate=None):
     x = fetch(sid)
     if x is None: return dict(source_id=str(sid), ccd_verdict="INCOMPLETE")
     if not x: return dict(source_id=str(sid), ccd_verdict="CCD_NO_DATA", n_tr=0)
-    o = analyse(x, float(tp), ra, dec); o["source_id"] = str(sid); return o
+    o = analyse(x, float(tp), ra, dec, mutate); o["source_id"] = str(sid); return o
+
+def _single_ccd(rows):
+    # planted failure: keep each transit's flux on ONE CCD only, others at 2% of it (single-CCD artefact)
+    out = []
+    for t, f in rows:
+        g = np.full_like(f, 0.02 * np.max(f)); g[0] = np.max(f); out.append((t, g))
+    return out
+
+def _peak_glitch(rows):
+    # planted failure 2: only the brightest transit is corrupted (flux on one CCD); other transits untouched
+    i = max(range(len(rows)), key=lambda k: np.mean(rows[k][1])); out = list(rows); t, f = rows[i]
+    g = np.full_like(f, 0.02 * np.max(f)); g[0] = 5 * np.max(f); out[i] = (t, g); return out
 
 CONTROLS = [("1664434796548366848", 58010.95, 204.666795, 61.749227, True), ("1664434796548366848", 57250.0, 204.666795, 61.749227, False)]
+# orphan controls: AT 2017kjz (filed, per-CCD verified by hand) must be CCD_REAL_ORPHAN; the same data with the
+# flux planted on a single CCD must NOT be.
+ORPHAN_CONTROLS = [("2896625007849208960", 58031.8, 94.875242, -29.931468, None, True),
+                   ("2896625007849208960", 58031.8, 94.875242, -29.931468, _single_ccd, False),
+                   ("2896625007849208960", 58031.8, 94.875242, -29.931468, _peak_glitch, False)]
 def run_controls():
     ok = True
     for sid, tp, ra, dec, want in CONTROLS:
@@ -101,6 +156,13 @@ def run_controls():
             if o["ccd_verdict"] != "INCOMPLETE": break
             time.sleep(120)
         got = o["ccd_verdict"] == "CCD_REAL"; log("control", tp, o["ccd_verdict"], o.get("n_consistent"), "PASS" if got == want else "FAIL"); ok &= got == want
+    for sid, tp, ra, dec, mut, want in ORPHAN_CONTROLS:
+        for _ in range(5):
+            o = check(sid, tp, ra, dec, mut)
+            if o["ccd_verdict"] != "INCOMPLETE": break
+            time.sleep(120)
+        got = o["ccd_verdict"] == ("CCD_REAL_ORPHAN" if want else "CCD_GLITCH") and o.get("mode") == "orphan"
+        log("orphan control", mut.__name__ if mut else "real", o["ccd_verdict"], o.get("n_consistent"), "PASS" if got else "FAIL"); ok &= got
     return ok
 
 def main():
