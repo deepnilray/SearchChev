@@ -1,0 +1,24 @@
+label,n
+known star (catalogued),23343
+quasar (Gaia classifier),1848
+artefact (bright-star / photometry),1207
+"real in Gaia (per-CCD), light curve not a confirmable transient",983
+weak Gaia per-CCD evidence; not claimable,932
+already on TNS,755
+quasar (catalogued),712
+known object (SIMBAD/NED),540
+"real in Gaia, awaiting ATLAS result",502
+artefact: Gaia per-CCD glitch,453
+"real in Gaia, ATLAS not seen; no second line",108
+FILED (ours),67
+no Gaia per-CCD data; not claimable,43
+"real in Gaia, ATLAS no coverage; no second line",40
+below 0.5 mag flare threshold,38
+rejected on light-curve inspection (variable or single-night),33
+INCOMPLETE: ESA DataLink failed (per-CCD),24
+Gaia/CRTS alert (known),18
+rejected: variable (ATLAS varies outside the flare),12
+"passes gate, TNS filing queued (browser offline)",11
+rejected: variable (ZTF + light-curve inspection),9
+"FILED, probable single-CCD artefact",4
+on TNS: reported by another group,3
