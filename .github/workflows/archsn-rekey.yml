@@ -1,0 +1,23 @@
+# Re-encrypt sealed archsn inputs/results to a second recipient after a workspace reset. Outputs stay age-encrypted.
+name: archsn-rekey
+on:
+  push:
+    branches: [dr4-engine]
+    paths: [archsn/REKEY_TRIGGER]
+permissions: {contents: read}
+jobs:
+  rekey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: archsn-results, path: results, persist-credentials: false}
+      - run: pip install pyrage==1.4.0
+      - name: rekey
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python archsn/rekey.py rk archsn/private/*.age $(find results -name '*.age')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: rekeyed, path: rk/, retention-days: 3}
