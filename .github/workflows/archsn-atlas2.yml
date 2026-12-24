@@ -1,0 +1,54 @@
+name: archsn-atlas2
+# ATLAS forced photometry via the official API for the sealed list archsn/private/atlas2_in.txt.age.
+# Trigger: push archsn/ATLAS2_TRIGGER on dr4-engine; its first word is the mode (submit or collect).
+# Positions, task URLs and results stay age-sealed; only counts.csv is public.
+on:
+  push:
+    branches: [dr4-engine]
+    paths: ["archsn/ATLAS2_TRIGGER"]
+concurrency: {group: archsn-atlas2, cancel-in-progress: false}
+permissions: {contents: read}
+jobs:
+  atlas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    permissions: {contents: write}
+    env: {GH_TOKEN: "${{ github.token }}"}
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine, persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -q requests==2.32.5 pyrage==1.4.0
+      - name: Mode and sealed state
+        run: |
+          MODE=$(awk 'NR==1{print $1}' archsn/ATLAS2_TRIGGER)
+          case "$MODE" in submit|collect) ;; *) echo "bad mode"; exit 1;; esac
+          echo "MODE=$MODE" >> $GITHUB_ENV
+          git clone -q --depth 1 --branch archsn-results "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" pub
+          mkdir -p pub/atlas2
+      - name: Run (logs carry counts only)
+        timeout-minutes: 305
+        env:
+          SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"
+          ATLAS_USER: "${{ secrets.ATLAS_USER }}"
+          ATLAS_PASS: "${{ secrets.ATLAS_PASS }}"
+        run: python archsn/atlas_api.py "$MODE" --out pub/atlas2 --minutes 290
+      - name: Publish sealed state, results and counts
+        if: ${{ always() }}
+        run: |
+          cd pub
+          [ -f atlas2/state.json.age ] || { echo "no state"; exit 0; }
+          find atlas2 -type f ! -name "*.age" ! -name "counts.csv" -delete
+          rm -f atlas2/state.tmp.age
+          git config user.name searchchev-bot
+          git config user.email bot@users.noreply.github.com
+          git add -A atlas2
+          git diff --cached --quiet && exit 0
+          git commit -qm "atlas2 $MODE ${{ github.run_id }}"
+          for i in 1 2 3 4 5 6; do
+            if git fetch -q origin archsn-results && git rebase -q FETCH_HEAD && git push -q origin HEAD:archsn-results; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((10 * i))
+          done
+          echo "publish failed"; exit 1
