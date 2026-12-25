@@ -1,0 +1,19 @@
+name: preflight-probe
+on:
+  push:
+    branches: [preflight-probe]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet astroquery
+      - run: pip install --quiet dace-query || true
+      - run: python preflight/preflight_probe.py
