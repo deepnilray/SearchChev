@@ -56,5 +56,16 @@
  "GctrlAcc": "93.9",
  "GctrlConf": "3.0",
  "GctrlN": 49,
- "GctrlCls": 33
+ "GctrlCls": 33,
+ "NauditN": 89,
+ "NauditPass": 42,
+ "NauditFail": 47,
+ "NauditFadeAuto": 12,
+ "NauditFadeStrict": 19,
+ "NauditFadeEye": 8,
+ "NauditNoCCD": 19,
+ "NauditFadeOKnoCCD": 8,
+ "NgonlyScreened": 49,
+ "NeyeStrict": 97,
+ "NeyePass": 55
 }

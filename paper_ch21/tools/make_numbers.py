@@ -47,3 +47,16 @@ assert n['NfiledTotal']==n['NfiledPool']+n['NfiledArt']+n['NfiledHostFlare']
 def fmt(v): return f"{v:,}".replace(',','{,}') if isinstance(v,int) else str(v)
 open('numbers.tex','w').write(''.join(f"\\newcommand{{\\{k}}}{{{fmt(v)}}}\n" for k,v in n.items()))
 json.dump(n,open('numbers.json','w'),indent=1); print(json.dumps(n,indent=0))
+
+# Retrospective audit (25 Dec) of the Gaia-only reports filed 14-23 Dec, before the Gaia-only route existed:
+# same fade screen (work/gaudit/screen.py = gonly/screen.py on these ids), strict cut and eye check, plus per-CCD record.
+au=pd.read_csv(f'{W}/priv/audit89_25dec.csv',dtype={'source_id':str})
+a={'NauditN':len(au),'NauditPass':int(au.full.sum()),'NauditFail':int((~au.full).sum()),
+   'NauditFadeAuto':int(au.fade.str.startswith('fail auto').sum()),'NauditFadeStrict':int((au.fade=='fail strict').sum()),
+   'NauditFadeEye':int((au.fade=='fail eye').sum()),'NauditNoCCD':int((au.ccd=='none').sum()),
+   'NauditFadeOKnoCCD':int(((au.fade=='pass')&(au.ccd=='none')).sum()),
+   'NgonlyScreened':n['NfiledGaiaOnly']-len(au),'NeyeStrict':97,'NeyePass':55}
+assert a['NauditPass']+a['NauditFadeAuto']+a['NauditFadeStrict']+a['NauditFadeEye']+a['NauditFadeOKnoCCD']==a['NauditN']
+n.update(a)
+open('numbers.tex','w').write(''.join(f"\\newcommand{{\\{k}}}{{{fmt(v)}}}\n" for k,v in n.items()))
+json.dump(n,open('numbers.json','w'),indent=1)
