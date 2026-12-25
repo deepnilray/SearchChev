@@ -1,0 +1,23 @@
+name: pilots
+on:
+  push:
+    branches: [pilots]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        script: [a_gaia_novelty, b_uv_variables, c_jwst_guidestars, d_uranus_trojans]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet astroquery scikit-learn scipy
+      - run: python pilots/${{ matrix.script }}.py
