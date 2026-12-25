@@ -16,4 +16,4 @@ jobs:
           python-version: "3.11"
       - run: pip install --quiet astroquery
       - run: pip install --quiet dace-query || true
-      - run: python preflight/preflight_probe.py
+      - run: python preflight/preflight_probe2.py
