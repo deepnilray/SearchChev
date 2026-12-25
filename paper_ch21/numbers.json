@@ -67,5 +67,11 @@
  "NauditFadeOKnoCCD": 8,
  "NgonlyScreened": 49,
  "NeyeStrict": 97,
- "NeyePass": 55
+ "NeyePass": 55,
+ "PeakJns": "17.1",
+ "DmagJns": "3.9",
+ "SnrJns": "51",
+ "PeakMxg": "18.8",
+ "DmagMxg": "1.8",
+ "SnrMxg": "112"
 }

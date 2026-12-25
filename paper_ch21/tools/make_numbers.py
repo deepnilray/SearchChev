@@ -60,3 +60,11 @@ assert a['NauditPass']+a['NauditFadeAuto']+a['NauditFadeStrict']+a['NauditFadeEy
 n.update(a)
 open('numbers.tex','w').write(''.join(f"\\newcommand{{\\{k}}}{{{fmt(v)}}}\n" for k,v in n.items()))
 json.dump(n,open('numbers.json','w'),indent=1)
+
+# Notable objects (Fig. examples): pool peak/contrast and best-night ATLAS S/N
+pp=p.drop_duplicates('source_id').set_index('source_id'); Ln=log.set_index('name').source_id
+cs=sc[sc.atlas.str.startswith('CONFIRMED',na=False)].groupby('source_id').max_snr.max()
+for k,nm in [('Jns','AT 2016jns'),('Mxg','AT 2018mxg')]:
+    s=Ln[nm]; n[f'Peak{k}']=f"{pp.peak_mag[s]:.1f}"; n[f'Dmag{k}']=f"{pp.dmag[s]:.1f}"; n[f'Snr{k}']=f"{cs[s]:.0f}"
+open('numbers.tex','w').write(''.join(f"\\newcommand{{\\{k}}}{{{fmt(v)}}}\n" for k,v in n.items()))
+json.dump(n,open('numbers.json','w'),indent=1)

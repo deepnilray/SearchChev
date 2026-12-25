@@ -108,6 +108,22 @@ Most of the pool reports are orphans: the source is visible in Gaia only while t
 
 Other reporters have also used DR4: during this work, S.~Landi reported ten DR4 archival transients and N.~McDermott six. Three of Landi's ten are in this pool and were left to him.
 
+\subsection{Notable objects}
+\label{sec:notable}
+
+Fig.~\ref{fig:examples} shows four reports. AT~2016jns is the brightest ATLAS-confirmed event: an orphan that peaked at $G=\PeakJns$ and faded by \DmagJns\,mag in the following Gaia visits, and that ATLAS detected at S/N~\SnrJns{} on its best night. AT~2018mxg ($G=\PeakMxg$) has the strongest ATLAS detection, at S/N~\SnrMxg{}. AT~2018mxm and AT~2015jw show the Gaia-only route: both fade steadily in G, BP and RP over the following Gaia visits, with no rebrightening.
+
+Three objects have candidate types from their epoch BP/RP spectra (Section~\ref{sec:types}, Table~\ref{tab:types}). AT~2016jmh is a type Ia candidate whose spectra prefer Ia over every other family by $\Delta\chi^2=101$; its implied peak lies at the bright end of the Ia range. AT~2017kjk is a type II candidate, and AT~2016jmf is a type Ia candidate on its host's nucleus. AT~2017kje and AT~2017kjm, from the host-flare pass, carry the strongest photometric evidence of being supernovae \citep{RayAN2026}. AT~2014jc is the Gaia detection of the known tidal disruption event VT~J1356 (Section~\ref{sec:results}).
+
+\begin{figure*}
+\centering
+\includegraphics[width=0.85\textwidth]{fig_examples.pdf}
+\caption{Gaia G, BP and RP epoch photometry of four reports. Top: ATLAS-confirmed events, with ATLAS forced-photometry nightly fluxes in the $o$ and $c$ bands (right axis). Bottom: events reported through the Gaia-only route.}
+\label{fig:examples}
+\end{figure*}
+
+\input{table_notable}
+
 \subsection{Probable artefacts}
 \label{sec:artefacts}
 
@@ -121,9 +137,9 @@ On 25 December I applied the Gaia-only route, with the same code, thresholds and
 \section{Types from epoch BP/RP spectra}
 \label{sec:types}
 
-DR4 also publishes epoch BP/RP spectra, taken at each transit, so some transients have low-resolution spectra from while they were bright. I fitted each flare's spectra as a host model (from the quiet transits) plus a scaled supernova template (Ia, II-P, II-L, IIn, Ib/c, or a hot blackbody) at the host redshift, with two gates fixed before any target was opened. Fifty-six objects were fitted. On alerted supernovae of known type, the fit classified \GctrlCls{} of \GctrlN{} and gave the correct family for \GctrlAcc{} per cent of them, with \GctrlConf{} per cent Ia/II confusion. On template supernovae injected into the epoch spectra of quiet galaxies, it classified \GinjCls{} of \GinjN{} and gave the correct family for \GinjAcc{} per cent, with \GinjConf{} per cent Ia/II confusion. A type is claimed only when one family beats every other by $\Delta\chi^2\geq25$ above the injection S/N threshold and the implied peak absolute magnitude lies in that type's known range.
+DR4 also publishes epoch BP/RP spectra, taken at each transit, so some transients have low-resolution spectra from while they were bright. I fitted each flare's spectra as a host model (from the quiet transits) plus a scaled supernova template (Ia, II-P, II-L, IIn, Ib/c, or a hot blackbody) at the host redshift where one is known and otherwise over a redshift grid from 0.02 to 0.41, with two gates fixed before any target was opened. Fifty-six objects were fitted. On alerted supernovae of known type, the fit classified \GctrlCls{} of \GctrlN{} and gave the correct family for \GctrlAcc{} per cent of them, with \GctrlConf{} per cent Ia/II confusion. On template supernovae injected into the epoch spectra of quiet galaxies, it classified \GinjCls{} of \GinjN{} and gave the correct family for \GinjAcc{} per cent, with \GinjConf{} per cent Ia/II confusion. A type is claimed only when one family beats every other by $\Delta\chi^2\geq25$ above the injection S/N threshold and the implied peak absolute magnitude lies in that type's known range.
 
-Three objects meet this standard: AT~2016jmh and AT~2016jmf are best fitted as type Ia and AT~2017kjk as type II. AT~2016jmf sits on its host's nucleus, so its Ia fit should be read together with that position. A fourth fit (Ib/c) belongs to AT~2015ho, one of the probable artefacts, and is not claimed. Types from light curves alone failed their gate (69 per cent correct) and none are claimed. A separate pre-registered nuclear classifier labels two host-flare objects as AGN flares, nine as ambiguous nuclear transients and five as nuclear but consistent with supernovae; it finds no strong tidal-disruption candidate.
+Three objects meet this standard (Table~\ref{tab:types}): AT~2016jmh and AT~2016jmf are best fitted as type Ia and AT~2017kjk as type II. Their redshifts come from the grid fit, so the absolute magnitudes are uncertain by several tenths of a magnitude. AT~2016jmf sits on its host's nucleus, so its Ia fit should be read together with that position. A fourth fit (Ib/c) belongs to AT~2015ho, one of the probable artefacts, and is not claimed. Types from light curves alone failed their gate (69 per cent correct) and none are claimed. A separate pre-registered nuclear classifier labels two host-flare objects as AGN flares, nine as ambiguous nuclear transients and five as nuclear but consistent with supernovae; it finds no strong tidal-disruption candidate.
 
 \section{Discussion and limitations}
 
@@ -162,6 +178,7 @@ Code, the frozen pre-registration, the deviation log, the ledger counts, the rou
 \bibitem[\protect\citeauthoryear{{Gaia Collaboration} et~al.}{2026}]{GaiaDR4} Gaia Collaboration, Brown A. G. A., Vallenari A., et al., 2026, preprint (arXiv:2612.06191)
 \bibitem[\protect\citeauthoryear{Hodgkin et~al.}{2021}]{Hodgkin2021} Hodgkin S. T., et al., 2021, A\&A, 652, A76
 \bibitem[\protect\citeauthoryear{Lacy et~al.}{2020}]{Lacy2020} Lacy M., et al., 2020, PASP, 132, 035001
+\bibitem[\protect\citeauthoryear{Ray}{2026}]{RayAN2026} Ray D., 2026, Transient Name Server AstroNote, 2026-397
 \bibitem[\protect\citeauthoryear{Riello et~al.}{2021}]{Riello2021} Riello M., et al., 2021, A\&A, 649, A3
 \bibitem[\protect\citeauthoryear{Shingles et~al.}{2021}]{Shingles2021} Shingles L., et al., 2021, Transient Name Server AstroNote, 2021-7, 1
 \bibitem[\protect\citeauthoryear{Somalwar et~al.}{2023}]{Somalwar2023} Somalwar J. J., et al., 2023, preprint (arXiv:2310.03791)
