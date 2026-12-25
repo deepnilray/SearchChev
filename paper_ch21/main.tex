@@ -1,0 +1,158 @@
+\documentclass[fleqn,usenatbib]{mnras}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\input{numbers}
+
+\title[Archival transients in Gaia DR4 epoch photometry]{Archival transients in Gaia DR4 epoch photometry: \NfiledTotal{} new reports from a pre-registered search of 2.75 billion light curves}
+\author[D. Ray]{Deepnil Ray$^{1}$\thanks{E-mail: deepnil.ray@gmail.com; ORCID 0000-0001-8779-0700}\\
+$^{1}$The NoRCEL Institute, 1 Scott Hall Crescent, Leeds LS7 3RB, UK}
+\date{Accepted XXX. Received YYY; in original form ZZZ}
+\pubyear{2026}
+
+\begin{document}
+\label{firstpage}
+\pagerange{\pageref{firstpage}--\pageref{lastpage}}
+\maketitle
+
+\begin{abstract}
+The Gaia Science Alerts announced fewer than half of the supernovae that Gaia observed. Gaia Data Release 4 (DR4) publishes the epoch photometry behind those alerts, which makes a full archival search possible. I searched the G-band light curves of \Nsources{} DR4 sources for one-off brightenings, with a detector, sky cuts and three acceptance gates frozen before any DR4 light curve was opened. On a pilot of \PilotFiles{} files the detector recovered \GoneInj{} per cent of \GoneN{} injected supernova light curves, \GtwoRec{} of \GtwoSeen{} Gaia-alerted supernovae and gave \GthreeRate{} per cent false detections on time-shuffled light curves. The full search of \Neligible{} eligible light curves returned \Ndet{} detections and recovered \NalertRec{} of the \NalertSeen{} alerted supernovae it could see (\PalertRec{} per cent). After removing stars, quasars and catalogued objects, \Npool{} candidates entered a vetting ladder in which every one now carries a single final label: a per-detector (per-CCD) consistency test, forced photometry from ATLAS as an independent survey, visual inspection of every light curve, and SIMBAD and Transient Name Server (TNS) searches before each report. I reported \NfiledTotal{} transients to the TNS. Of the \NfiledPool{} drawn from the vetting pool, \NfiledATLAS{} are confirmed by ATLAS and \NfiledGaiaOnly{} rest on Gaia alone, where they pass the per-CCD test and fade smoothly in G, BP and RP over several Gaia visits. Four earlier reports are flagged as probable single-CCD artefacts. Epoch BP/RP spectra, validated on alerted supernovae (\GctrlAcc{} per cent correct) and on injections (\GinjAcc{} per cent correct), give candidate types for three objects. The frozen ledger, code and sealed candidate tables are public.
+\end{abstract}
+
+\begin{keywords}
+supernovae: general -- transients: supernovae -- surveys -- methods: data analysis -- catalogues
+\end{keywords}
+
+\section{Introduction}
+
+Gaia \citep{GaiaMission} scanned the whole sky repeatedly between 2014 and 2020, and its Science Alerts programme turned part of that stream into public transient announcements. The alerts were tuned for purity, and \citet{Hodgkin2021} measured their external completeness for supernovae at 0.46: more than half of the supernovae that crossed Gaia's field of view were seen and never announced. Those events are recorded in the epoch photometry that Gaia DR4 now releases for about 2.8 billion sources over the first 66 months of the mission \citep{GaiaDR4}.
+
+This paper reports a search of that archive for one-off brightenings that the alerts missed (SearchChev channel 21). The search was run as a pre-registered experiment. The detector, sky cuts, pilot sample and three acceptance gates were written down and hashed before any DR4 light curve was opened, and every later change is logged as a dated deviation. The vetting that followed was designed around one rule: every one of the \Npool{} candidates that reached the vetting stage ends with exactly one final label, and the counts in Table~\ref{tab:ledger} add up to the pool. Candidate positions stayed encrypted until each object was reported, so the public record shows only counts until a report exists.
+
+\section{Data}
+
+The input is the DR4 epoch photometry in its bulk form: \Nfiles{} files holding the G, BP and RP transit photometry of \Nsources{} sources. I converted the published fluxes to magnitudes with the DR4 zero points (G 25.6874, BP 25.3385, RP 24.7479). A light curve is eligible if the source lies at $|b|\geq15^\circ$, outside the Magellanic Clouds (radii 8 and 4 deg), has a median $G\leq20.7$ and at least six epochs. \Neligible{} light curves passed these cuts.
+
+\section{Detector and pre-registration}
+\label{sec:detector}
+
+The detector has two branches. A \emph{flare} is a source observed for more than 730\,d with at least three points brighter than its baseline by $\max(0.3\,\mathrm{mag},5\sigma)$ and by five photon errors, spread over at least two separate visits within 300\,d, with at least ten baseline points outside the window and at most 5 per cent of them brighter than $3\sigma$. An \emph{orphan} is a source observed for 730\,d or less, in three or more visits, which fades by at least 0.5\,mag after its brightest point, with three or more post-peak points, a magnitude--time correlation of at least 0.6 and a positive slope. Orphans matter here because a supernova in a faint host often appears in Gaia only while it is bright, and so receives its own short-lived source entry.
+
+Three gates, scored on a pilot of \PilotFiles{} files chosen before the detector ran (\PilotEligible{} eligible light curves), had to pass before the full search. Injected supernova light curves (G1) were recovered at \GoneInj{} per cent (threshold 50 per cent). Gaia-alerted supernovae (G2) were recovered \GtwoRec{} times out of \GtwoSeen{} (threshold 50 per cent). Time-shuffled light curves (G3) gave detections at a rate of \GthreeRate{} per cent among \GthreeN{} trials (threshold 0.2 per cent). Recovery rises steeply with peak contrast (Fig.~\ref{fig:recovery}): it is 9 per cent for 0.3--0.5\,mag and about 80 per cent above 0.75\,mag.
+
+The full search ran on GitHub Actions with the frozen code (its hash is recorded in every output file, and all \Nfiles{} files carry the frozen value). It returned \Ndet{} detections (\Nflare{} flares and \Norphan{} orphans). As a completeness check on the full sky, it recovered \NalertRec{} of the \NalertSeen{} alerted supernovae whose light curves it could see, \PalertRec{} per cent.
+
+\begin{figure}
+\centering
+\includegraphics[width=\columnwidth]{fig_recovery.pdf}
+\caption{Recovery of injected supernova light curves on the pilot sample, against injected peak contrast. The dashed line is the 50 per cent G1 threshold.}
+\label{fig:recovery}
+\end{figure}
+
+\section{Vetting ladder}
+\label{sec:ladder}
+
+Detections on sources that Gaia classes as stars with high probability were set aside as a separate stellar list. The remaining \Npool{} candidates form the vetting pool: \NpoolOrphan{} orphans, \NpoolNuclear{} flares on quasar-like sources (the nuclear group) and \NpoolRest{} other detections. Each was taken through the following steps, in order, and stopped at the first that decided it.
+
+\textbf{Catalogue matches.} Sources matching catalogued stars, quasars (Gaia classifier and catalogues), SIMBAD or NED objects, Gaia or CRTS alerts and existing TNS objects within 5\,arcsec are labelled known.
+
+\textbf{Per-CCD consistency.} Gaia measures each transit on nine astrometric-field CCDs. A cosmic ray or a detector glitch brightens one CCD; a real source brightens all of them by the same amount. I fetched the per-CCD photometry through the ESA DataLink service and required, for at least two flare transits including the brightest, at least six CCDs with a robust relative scatter of at most 0.25, a maximum no larger than three times the median, and at least six CCDs within 50 per cent of the median. The test was validated with planted controls: a single-CCD spike and a glitch placed on the peak transit were both rejected.
+
+\textbf{Second survey.} For candidates that pass the per-CCD test, I requested ATLAS forced photometry \citep{Tonry2018,Shingles2021} and combined each night's difference fluxes. An event is \emph{confirmed} when at least two nights exceed $5\sigma$ between 60\,d before and 100\,d after the Gaia peak while fewer than 5 per cent of nights outside the event (more than 150\,d before or 400\,d after) do. Sources that also vary outside the event are rejected as variables.
+
+\textbf{Gaia-only route.} Many events lie below ATLAS's sensitivity, outside its 2015--2020 coverage, or in a sky area it did not observe. An event without a second survey was reported only if it passed the per-CCD test, its G light curve declined over at least three later Gaia observing nights with a magnitude--time rank correlation of at least 0.6 and a fade of at least 0.3\,mag, no later point rebrightened by more than 0.1\,mag, BP and RP both faded by at least 0.3\,mag, the peak was not a lone spike more than 1.5\,mag above the next night, and the source was not already comparably bright before the flare. \textbf{Every light curve was inspected by eye before filing}, and between a half and two thirds of those passing the automatic cuts were rejected at this step.
+
+\textbf{Before each report.} Each position was cross-matched with SIMBAD (5\,arcsec) and searched on the TNS within 10\,arcsec. The TNS search was paired with a control query on SN~2011fe, so that a rate-limited reply could not be mistaken for an empty result.
+
+Table~\ref{tab:ledger} gives the frozen ledger. The recount was checked against the pool with three planted errors (an extra row, a missing row and a duplicated row), each of which the check caught.
+
+\begin{table}
+\caption{Final labels of the \Npool{} candidates in the vetting pool (frozen 25 December 2026).}
+\label{tab:ledger}
+\centering\footnotesize
+\begin{tabular}{lr}
+\toprule
+Label & $N$\\
+\midrule
+Known star (catalogued) & \NknownStar\\
+Quasar (Gaia classifier or catalogue) & \NquasarAll\\
+Known object (SIMBAD/NED) & \NknownObj\\
+Already on TNS & \NonTNS\\
+Gaia or CRTS alert & \Nalertknown\\
+Artefact (incl.\ per-CCD glitch) & \Nartefact\\
+Weak per-CCD evidence & \Nweak\\
+No per-CCD data & \Nnoccd\\
+Below 0.5\,mag flare threshold & \Nbelow\\
+Real in Gaia, not a clear transient & \NrealNotTr\\
+Real in Gaia, no second survey & \NrealNoSecond\\
+Real in Gaia, no ATLAS result & \Nawaiting\\
+Rejected as variable or on inspection & \Nrejected\\
+Per-CCD data unavailable & \Nincomplete\\
+Reported to TNS (this work) & \NfiledPool\\
+Reported, flagged as artefact & \NfiledArt\\
+\midrule
+Total & \Npool\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}
+
+I reported \NfiledTotal{} transients to the TNS under the internal names \texttt{Gaia DR4 <source\_id>} and \texttt{SearchChev-<source\_id>} (Table~\ref{tab:names}). \NfiledPool{} come from the vetting pool and \NfiledHostFlare{} from an earlier pass over flares on catalogued galaxies, which used the same per-CCD and catalogue checks and is characterised further in Section~\ref{sec:types}. Of the \NfiledPool{} pool reports, \NfiledATLAS{} are confirmed by ATLAS and \NfiledGaiaOnly{} rest on the Gaia-only route. One Gaia-only report has an ATLAS light curve that also varies outside the event; it is listed here so that it can be treated with caution. The reported transients peaked at $G=\PeakMin$--$\PeakMax$, with a median of \PeakMedian.
+
+Most of the pool reports are orphans: the source is visible in Gaia only while the transient is bright, and the reports state that no quiescent counterpart exists in the DR4 source catalogue. About 60 reports lie within a few arcsec of a catalogued galaxy. Four sit on or near an active nucleus (AT~2017kjm and AT~2016jmg on the nuclei of a LINER and a Seyfert galaxy, AT~2015gr and AT~2016jnu within 1.1 and 2.4\,arcsec of possible active nuclei), so nuclear variability cannot be excluded for them. AT~2014jc coincides to 0.04\,arcsec with the VLASS radio transient VT~J135612.14$-$265850.71. At the position of one candidate that I did not report, ALeRCE reported SN~2026omv from ZTF in 2026; the Gaia event there dates from 2016.
+
+Other reporters have also used DR4: during this work, S.~Landi reported ten DR4 archival transients and N.~McDermott six. Three of Landi's ten are in this pool and were left to him.
+
+\subsection{Probable artefacts}
+\label{sec:artefacts}
+
+Four reports (AT~2015hn, AT~2015ho, AT~2016jml and AT~2017kjt) were made before the per-CCD test existed. When it was run, each flare turned out to be bright on a single CCD. They are flagged in Table~\ref{tab:names} and are not counted among the \NfiledPool{} pool reports. Five early reports stated that an ATLAS check was pending before the request had been submitted; the requests were submitted on 23 December 2026 and the statements now hold.
+
+\section{Types from epoch BP/RP spectra}
+\label{sec:types}
+
+DR4 also publishes epoch BP/RP spectra, taken at each transit, so some transients have low-resolution spectra from while they were bright. I fitted each flare's spectra as a host model (from the quiet transits) plus a scaled supernova template (Ia, II-P, II-L, IIn, Ib/c, or a hot blackbody) at the host redshift, with two gates fixed before any target was opened. On alerted supernovae of known type, the fit classified \GctrlCls{} of \GctrlN{} and gave the correct family for \GctrlAcc{} per cent of them, with \GctrlConf{} per cent Ia/II confusion. On template supernovae injected into the epoch spectra of quiet galaxies, it classified \GinjCls{} of \GinjN{} and gave the correct family for \GinjAcc{} per cent, with \GinjConf{} per cent Ia/II confusion. A type is claimed only when one family beats every other by $\Delta\chi^2\geq25$ above the injection S/N threshold and the implied peak absolute magnitude lies in that type's known range.
+
+Three objects meet this standard: AT~2016jmh and AT~2016jmf are best fitted as type Ia and AT~2017kjk as type II. AT~2016jmf sits on its host's nucleus, so its Ia fit should be read together with that position. A fourth fit (Ib/c) belongs to AT~2015ho, one of the probable artefacts, and is not claimed. Types from light curves alone failed their gate (69 per cent correct) and none are claimed. A separate pre-registered nuclear classifier labels two host-flare objects as AGN flares, nine as ambiguous nuclear transients and five as nuclear but consistent with supernovae; it finds no strong tidal-disruption candidate.
+
+\section{Discussion and limitations}
+
+The \NfiledGaiaOnly{} Gaia-only reports are the weakest part of this work. They rest on one instrument, and the per-CCD test removes detector artefacts but cannot tell a supernova from, for example, a dwarf-nova outburst in a faint, uncatalogued binary. TNS AT reports are designed for exactly this situation, and each report states the evidence it rests on. The \Nawaiting{} candidates without an ATLAS result and the \NrealNoSecond{} without a second survey stay unreported; later forced photometry or other archives (ZTF from 2018, Pan-STARRS) can still promote them.
+
+The completeness figures describe the detector, not the full ladder. Each later step removes real events (for example, transients near bright stars), so the reported sample is a lower limit on what Gaia saw.
+
+\section{Conclusions}
+
+A frozen detector applied to \Nsources{} Gaia DR4 light curves recovers \PalertRec{} per cent of the alerted supernovae it could see, and its \Npool{} non-stellar candidates are fully accounted for in a single ledger. \NfiledTotal{} transients that the Gaia alerts did not announce are now on the TNS, \NfiledATLAS{} of the pool reports confirmed by ATLAS, and three have candidate types from Gaia's own epoch spectra.
+
+\section*{Use of AI tools}
+
+The analysis code, which uses Astropy, was developed, and the analysis and drafting of this manuscript were carried out, with the assistance of an AI system (Claude, Anthropic). The author designed and directed the work, checked every number against the data files and code, and takes full responsibility for the content. The numbers in the text are generated by scripts from the archived data (Data availability).
+
+\section*{Acknowledgements}
+
+This work has made use of data from the European Space Agency mission Gaia (\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement. This work uses data from the ATLAS project, the SIMBAD database operated at CDS, Strasbourg \citep{Wenger2000}, and the Transient Name Server.
+
+\section*{Data availability}
+
+Code, the frozen pre-registration, the deviation log, the ledger counts and the encrypted candidate tables are at \url{https://github.com/deepnilray/SearchChev} (branches \texttt{dr4-engine} and \texttt{archsn-results}). The reported transients are public on the TNS.
+
+\bibliographystyle{mnras}
+\begin{thebibliography}{99}
+\bibitem[\protect\citeauthoryear{{Gaia Collaboration} et~al.}{2016}]{GaiaMission} Gaia Collaboration, Prusti T., et al., 2016, A\&A, 595, A1
+\bibitem[\protect\citeauthoryear{{Gaia Collaboration}, Brown \& Vallenari}{2026}]{GaiaDR4} Gaia Collaboration, Brown A. G. A., Vallenari A., 2026, A\&A, accepted (arXiv:2612.06191)
+\bibitem[\protect\citeauthoryear{Hodgkin et~al.}{2021}]{Hodgkin2021} Hodgkin S. T., et al., 2021, A\&A, 652, A76
+\bibitem[\protect\citeauthoryear{Shingles et~al.}{2021}]{Shingles2021} Shingles L., et al., 2021, Transient Name Server AstroNote, 2021-7, 1
+\bibitem[\protect\citeauthoryear{Tonry et~al.}{2018}]{Tonry2018} Tonry J. L., et al., 2018, PASP, 130, 064505
+\bibitem[\protect\citeauthoryear{Wenger et~al.}{2000}]{Wenger2000} Wenger M., et al., 2000, A\&AS, 143, 9
+\end{thebibliography}
+
+\appendix
+\section{Reported objects}
+\input{table_names}
+
+\bsp
+\label{lastpage}
+\end{document}
