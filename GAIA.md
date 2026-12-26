@@ -17,4 +17,5 @@ Only if the gate passes do the unlabelled top-scoring sources become candidates 
 Gaia DR3/DR4 variability tables, literature) before anything is reported. Candidate source_ids are sealed; public
 logs and artifacts hold counts and histograms only.
 
-Smoke test before the full run: 4 fit pages, 2 shards x 2 pages, full merge.
+Smoke test (run 51922536345, 26 Dec): 20 x 5,000-row fit pages, 2 shards x 2 pages, merge; ran clean, no duplicate rows, no invalid vectors.
+Full run settings: 600 x 5,000-row fit pages, 200,000-row kNN reference, 8 shards.
