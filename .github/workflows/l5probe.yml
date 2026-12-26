@@ -1,0 +1,19 @@
+name: l5-probe
+on:
+  push:
+    branches: [uranus-l5]
+    paths: [l5/probe.py, l5/geom.py, .github/workflows/l5probe.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet astroquery scipy
+      - run: python l5/probe.py
