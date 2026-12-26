@@ -2,7 +2,7 @@ name: l5-probe
 on:
   push:
     branches: [uranus-l5]
-    paths: [l5/probe.py, l5/geom.py, .github/workflows/l5probe.yml]
+    paths: [l5/probe2.py, .github/workflows/l5probe.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,4 +16,4 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install --quiet astroquery scipy
-      - run: python l5/probe.py
+      - run: python l5/probe2.py
