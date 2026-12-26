@@ -1,0 +1,31 @@
+# Re-encrypt sealed results to a second recipient after a workspace reset. Outputs stay age-encrypted; nothing is written to the repo.
+name: rekey-all
+on:
+  push:
+    branches: [rekey-all]
+permissions: {contents: read}
+jobs:
+  rekey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: dr4-engine, path: engine, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: archsn-results, path: archsn, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: xray-results, path: xray, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: century-results, path: century, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: realsky-1b-results, path: realsky, persist-credentials: false}
+      - uses: actions/checkout@v4
+        with: {ref: dr4bulk-results, path: dr4bulk, persist-credentials: false}
+      - run: pip install -q pyrage==1.4.0
+      - name: rekey
+        env: {SEARCHCHEV_AGE_KEY: "${{ secrets.SEARCHCHEV_AGE_KEY }}"}
+        run: python rekey_all.py
+      - uses: actions/upload-artifact@v4
+        with: {name: rekeyed, path: out/, retention-days: 3}
