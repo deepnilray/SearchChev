@@ -3,7 +3,7 @@ Public output: row counts and per-class score histograms. The top-scoring source
 import heapq, json, os, sys, time
 import numpy as np, joblib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import tap, walk, unpack, seal, print_sealed, SID_MAX
+from common import tap, walk, unpack, seal, print_sealed, SID_MAX, CLS_TAB, CLS_COL
 
 SHARD, NSHARD = int(os.environ["SHARD"]), int(os.environ["NSHARD"])
 MAXP = int(os.environ.get("MAX_PAGES", "0")) or None
@@ -26,6 +26,7 @@ def pct(cal, s):
 
 def on_rows(t):
     sid, model, X, lab, ok = unpack(t)
+    lab = np.array([LABELS.get(int(x), "NONE") for x in sid])
     key = np.char.add(np.char.add(sid.astype(str), "|"), model)
     _, first = np.unique(key, return_index=True)
     if len(first) < len(key):
@@ -52,8 +53,22 @@ def on_rows(t):
                 heapq.heapreplace(hp, (float(sc), int(si), str(L)))
 
 G = tap()
+# labels for this shard: the classifier table, paged on its own (sorted single-table pages), joined locally
+LABELS = {}
+def on_labels(t):
+    from common import dec
+    for si, c in zip(t["source_id"], t[CLS_COL]):
+        if c is np.ma.masked:
+            continue
+        L = dec(c)
+        if L in ("", "--", "None"):
+            continue
+        LABELS.setdefault(int(si), sys.intern(L))   # first row wins if a source has several
+lp, lr = walk(G, lo, hi, on_labels, log=lambda s: print(f"[{time.time() - T0:6.0f}s] shard {SHARD} labels: {s}", flush=True),
+              max_pages=MAXP, table=CLS_TAB, cols=f"source_id, {CLS_COL}")
+print(f"labels: {lr} rows in {lp} pages", flush=True)
 n_pages, n_rows = walk(G, lo, hi, on_rows, log=lambda s: print(f"[{time.time() - T0:6.0f}s] shard {SHARD}: {s}", flush=True), max_pages=MAXP)
-summ = {"shard": SHARD, "pages": n_pages, "rows": stats["rows"], "invalid_vectors": stats["invalid"], "dup_rows": stats["dup_rows"],
+summ = {"shard": SHARD, "label_pages": lp, "label_rows": lr, "pages": n_pages, "rows": stats["rows"], "invalid_vectors": stats["invalid"], "dup_rows": stats["dup_rows"],
         "seconds": round(time.time() - T0), "seconds_per_page": round((time.time() - T0) / max(1, n_pages), 1)}
 print("SUMMARY", json.dumps(summ), flush=True)
 os.makedirs("out", exist_ok=True)

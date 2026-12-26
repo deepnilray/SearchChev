@@ -20,11 +20,13 @@ def run(G, adql, tries=6):
                 raise
             time.sleep(min(300, 15 * 2 ** k))
 
-def page(G, lo, hi, size=PAGE):
-    """rows with lo < source_id < hi, in source_id order, at most `size` rows"""
-    return run(G, f"SELECT TOP {int(size)} u.source_id, u.model_name, u.latent_coordinates, c.{CLS_COL} AS cls "
-                  f"FROM gaiadr4.vari_unsupervised AS u LEFT OUTER JOIN {CLS_TAB} AS c ON c.source_id = u.source_id "
-                  f"WHERE u.source_id > {int(lo)} AND u.source_id < {int(hi)} ORDER BY u.source_id ASC")
+UNSUP_COLS = "source_id, model_name, latent_coordinates"
+
+def page(G, lo, hi, size=PAGE, table="gaiadr4.vari_unsupervised", cols=UNSUP_COLS):
+    """rows of one table with lo < source_id < hi, in source_id order, at most `size` rows.
+    No JOIN: the ESA archive answers sorted pages only for single-table queries (probe 26 Dec 2026)."""
+    return run(G, f"SELECT TOP {int(size)} {cols} FROM {table} "
+                  f"WHERE source_id > {int(lo)} AND source_id < {int(hi)} ORDER BY source_id ASC")
 
 def dec(x):
     return x.decode() if isinstance(x, bytes) else str(x)
@@ -45,7 +47,8 @@ def unpack(t):
     """astropy table -> (source_id int64, model str, X (n,18), label str, valid mask)"""
     sid = np.asarray(t["source_id"], np.int64)
     model = np.array([dec(m) for m in t["model_name"]])
-    lab = np.array([dec(c) if c is not np.ma.masked and dec(c) not in ("--", "", "None") else "NONE" for c in t["cls"]])
+    lab = np.array([dec(c) if c is not np.ma.masked and dec(c) not in ("--", "", "None") else "NONE" for c in t["cls"]]) \
+        if "cls" in t.colnames else np.full(len(sid), "NONE")
     vecs = [parse(v) for v in t["latent_coordinates"]]
     ok = np.array([len(v) == 18 and np.isfinite(v).all() for v in vecs])
     X = np.zeros((len(vecs), 18))
@@ -54,12 +57,12 @@ def unpack(t):
             X[i] = v
     return sid, model, X, lab, ok
 
-def walk(G, lo, hi, on_rows, log=print, max_pages=None, size=PAGE):
+def walk(G, lo, hi, on_rows, log=print, max_pages=None, size=PAGE, table="gaiadr4.vari_unsupervised", cols=UNSUP_COLS):
     """keyset pagination over lo < source_id < hi. The last source_id of a full page is re-read on the next page
     (a source can have two model rows), so no row is lost or counted twice."""
     last, n_pages, n_rows = lo, 0, 0
     while True:
-        t0 = time.time(); t = page(G, last, hi, size)
+        t0 = time.time(); t = page(G, last, hi, size, table, cols)
         n = len(t)
         if n_pages == 0:
             log(f"first page {n} rows in {time.time() - t0:.1f}s")
