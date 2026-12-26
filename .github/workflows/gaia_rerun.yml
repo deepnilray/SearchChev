@@ -1,0 +1,82 @@
+name: gaia-novelty-rerun
+# rerun of shards 4 and 6 of run 51923519588 in 12 and 10 pieces, then a merge of everything
+on:
+  push:
+    branches: [gaia-novelty]
+    paths: [.github/workflows/gaia_rerun.yml]
+permissions:
+  contents: read
+  actions: read
+concurrency: gaia-novelty-rerun
+env:
+  NSHARD: "8"
+  FULL_RUN: "51923519588"
+jobs:
+  score:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        include:
+          - {shard: 4, split: 12, sub: 0}
+          - {shard: 4, split: 12, sub: 1}
+          - {shard: 4, split: 12, sub: 2}
+          - {shard: 4, split: 12, sub: 3}
+          - {shard: 4, split: 12, sub: 4}
+          - {shard: 4, split: 12, sub: 5}
+          - {shard: 4, split: 12, sub: 6}
+          - {shard: 4, split: 12, sub: 7}
+          - {shard: 4, split: 12, sub: 8}
+          - {shard: 4, split: 12, sub: 9}
+          - {shard: 4, split: 12, sub: 10}
+          - {shard: 4, split: 12, sub: 11}
+          - {shard: 6, split: 10, sub: 0}
+          - {shard: 6, split: 10, sub: 1}
+          - {shard: 6, split: 10, sub: 2}
+          - {shard: 6, split: 10, sub: 3}
+          - {shard: 6, split: 10, sub: 4}
+          - {shard: 6, split: 10, sub: 5}
+          - {shard: 6, split: 10, sub: 6}
+          - {shard: 6, split: 10, sub: 7}
+          - {shard: 6, split: 10, sub: 8}
+          - {shard: 6, split: 10, sub: 9}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --quiet astroquery scikit-learn joblib pynacl
+      - uses: actions/download-artifact@v4
+        with: {name: models, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - run: python gn/score.py
+        timeout-minutes: 320
+        env: {SHARD: "${{ matrix.shard }}", SPLIT: "${{ matrix.split }}", SUB: "${{ matrix.sub }}", MAX_PAGES: "0"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "part-${{ matrix.shard }}-${{ matrix.sub }}", path: out/, retention-days: 14, if-no-files-found: ignore, overwrite: true}
+  merge:
+    needs: score
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --quiet numpy pynacl
+      - uses: actions/download-artifact@v4
+        with: {pattern: "part-*", path: parts}
+      - uses: actions/download-artifact@v4
+        with: {name: part-0, path: parts/full-0, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: part-1, path: parts/full-1, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: part-2, path: parts/full-2, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: part-3, path: parts/full-3, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: part-5, path: parts/full-5, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: part-7, path: parts/full-7, run-id: "${{ env.FULL_RUN }}", github-token: "${{ secrets.GITHUB_TOKEN }}"}
+      - run: python gn/merge.py

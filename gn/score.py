@@ -6,6 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import tap, walk, unpack, seal, print_sealed, SID_MAX, CLS_TAB, CLS_COL
 
 SHARD, NSHARD = int(os.environ["SHARD"]), int(os.environ["NSHARD"])
+SPLIT, SUB = int(os.environ.get("SPLIT", "1")), int(os.environ.get("SUB", "0"))   # optional sub-range of a shard
+TAG = f"{SHARD}" if SPLIT == 1 else f"{SHARD}_{SUB}of{SPLIT}"
+CKPT = int(os.environ.get("CKPT_PAGES", "20"))
 MAXP = int(os.environ.get("MAX_PAGES", "0")) or None
 KEEP = int(os.environ.get("KEEP", "5000"))
 NB = 2000
@@ -13,11 +16,28 @@ M = joblib.load("models.joblib")
 STEP = SID_MAX // NSHARD
 lo = STEP * SHARD - 1 if SHARD else -1                              # walk takes lo < source_id < hi
 hi = STEP * (SHARD + 1) if SHARD < NSHARD - 1 else 2 ** 63 - 1
+if SPLIT > 1:
+    sub_step = (hi - lo) // SPLIT
+    lo, hi = lo + sub_step * SUB, (lo + sub_step * (SUB + 1) + 1 if SUB < SPLIT - 1 else hi)   # lo < sid < hi, no gaps
 if MAXP:   # smoke test: start somewhere inside the shard
     lo = lo + (hi - lo) // 3
 hist = {}      # (model, label) -> counts in NB score bins
 heaps = {m: [] for m in M}
-stats = {"rows": 0, "invalid": 0, "dup_rows": 0}
+stats = {"rows": 0, "invalid": 0, "dup_rows": 0, "pages": 0, "last_sid": None}
+os.makedirs("out", exist_ok=True)
+
+def save(finished):
+    summ = {"shard": SHARD, "split": SPLIT, "sub": SUB, "lo": int(lo), "hi": int(hi), "finished": bool(finished),
+            "last_sid": stats["last_sid"], "label_pages": stats.get("lp"), "label_rows": stats.get("lr"),
+            "pages": stats["pages"], "rows": stats["rows"], "invalid_vectors": stats["invalid"], "dup_rows": stats["dup_rows"],
+            "seconds": round(time.time() - T0), "seconds_per_page": round((time.time() - T0) / max(1, stats["pages"]), 1)}
+    np.savez_compressed(f"out/tmp_hist_{TAG}.npz", **{k: v for k, v in hist.items()})
+    os.replace(f"out/tmp_hist_{TAG}.npz", f"out/hist_{TAG}.npz")
+    open(f"out/top_{TAG}.tmp", "w").write(seal({m: sorted(h, reverse=True) for m, h in heaps.items()}))
+    os.replace(f"out/top_{TAG}.tmp", f"out/top_{TAG}.sealed")
+    json.dump(summ, open(f"out/summary_{TAG}.tmp", "w"))
+    os.replace(f"out/summary_{TAG}.tmp", f"out/summary_{TAG}.json")   # summary last: it marks a consistent set
+    return summ
 seen_last = set()
 T0 = time.time()
 
@@ -25,6 +45,12 @@ def pct(cal, s):
     return np.searchsorted(cal, s, side="right") / len(cal)
 
 def on_rows(t):
+    on_rows_inner(t)
+    stats["pages"] += 1; stats["last_sid"] = int(np.max(np.asarray(t["source_id"], np.int64)))
+    if stats["pages"] % CKPT == 0:
+        save(False)
+
+def on_rows_inner(t):
     sid, model, X, lab, ok = unpack(t)
     lab = np.array([LABELS.get(int(x), "NONE") for x in sid])
     key = np.char.add(np.char.add(sid.astype(str), "|"), model)
@@ -67,12 +93,7 @@ def on_labels(t):
 lp, lr = walk(G, lo, hi, on_labels, log=lambda s: print(f"[{time.time() - T0:6.0f}s] shard {SHARD} labels: {s}", flush=True),
               max_pages=MAXP, table=CLS_TAB, cols=f"source_id, {CLS_COL}")
 print(f"labels: {lr} rows in {lp} pages", flush=True)
+stats["lp"], stats["lr"] = lp, lr
 n_pages, n_rows = walk(G, lo, hi, on_rows, log=lambda s: print(f"[{time.time() - T0:6.0f}s] shard {SHARD}: {s}", flush=True), max_pages=MAXP)
-summ = {"shard": SHARD, "label_pages": lp, "label_rows": lr, "pages": n_pages, "rows": stats["rows"], "invalid_vectors": stats["invalid"], "dup_rows": stats["dup_rows"],
-        "seconds": round(time.time() - T0), "seconds_per_page": round((time.time() - T0) / max(1, n_pages), 1)}
+summ = save(True)
 print("SUMMARY", json.dumps(summ), flush=True)
-os.makedirs("out", exist_ok=True)
-np.savez_compressed(f"out/hist_{SHARD}.npz", **{k: v for k, v in hist.items()})
-json.dump(summ, open(f"out/summary_{SHARD}.json", "w"))
-b64 = seal({m: sorted(h, reverse=True) for m, h in heaps.items()})
-open(f"out/top_{SHARD}.sealed", "w").write(b64)

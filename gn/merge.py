@@ -14,7 +14,9 @@ for f in glob.glob("parts/**/hist_*.npz", recursive=True):
 S = [json.load(open(f)) for f in glob.glob("parts/**/summary_*.json", recursive=True)]
 tot = sum(s["rows"] for s in S)
 models = sorted({k.split("|", 1)[0] for k in H}); labels = sorted({k.split("|", 1)[1] for k in H})
-res = {"complete": len(S) == int(os.environ.get("NSHARD", "0")), "shards": len(S), "dup_rows": sum(s.get("dup_rows", 0) for s in S), "rows": tot, "invalid_vectors": sum(s["invalid_vectors"] for s in S), "models": {}}
+TOTAL = int(os.environ.get("TOTAL_ROWS", "101836005"))
+res = {"complete": bool(S) and all(s.get("finished", True) for s in S) and sum(s["rows"] + s.get("dup_rows", 0) for s in S) == TOTAL,
+       "parts": len(S), "parts_unfinished": sum(1 for s in S if not s.get("finished", True)), "expected_rows": TOTAL, "shards": len(S), "dup_rows": sum(s.get("dup_rows", 0) for s in S), "rows": tot, "invalid_vectors": sum(s["invalid_vectors"] for s in S), "models": {}}
 gate = []
 for m in models:
     per = {L: H.get(f"{m}|{L}", np.zeros(NB, np.int64)) for L in labels}
