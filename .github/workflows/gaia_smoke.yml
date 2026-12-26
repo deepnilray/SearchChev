@@ -2,7 +2,7 @@ name: gaia-novelty-smoke
 on:
   push:
     branches: [gaia-novelty]
-    paths: [gn/**, .github/workflows/gaia_smoke.yml]
+    paths: [gn/common.py, gn/fit.py, gn/score.py, gn/merge.py, .github/workflows/gaia_smoke.yml]
 permissions:
   contents: read
 concurrency: gaia-novelty
